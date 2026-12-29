@@ -128,7 +128,7 @@ async def synth(items, limit):
         async with sem:
             for attempt in range(4):
                 try:
-                    await edge_tts.Communicate(text, voice).save(path + ".part")
+                    await edge_tts.Communicate(text, voice, proxy=os.environ.get("HTTPS_PROXY")).save(path + ".part")
                     os.replace(path + ".part", path)
                     break
                 except Exception as e:                   # network hiccup / throttling: back off, retry
