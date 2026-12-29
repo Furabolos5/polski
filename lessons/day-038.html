@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 38 — Bitwa o Atlantyk i polska Marynarka Wojenna</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 38 — Bitwa o Atlantyk i polska Marynarka Wojenna <span class="en">/ The Battle of the Atlantic and the Polish Navy</span></h1>
+  <div class="meta">Cykl: <b>Maritime History</b> · Sesja <b>38</b> · Gramatyka: <b>konsolidacja — tło a wydarzenie · czas teraźniejszy historyczny</b> · <b>bez quizu</b> (quiz jutro, sesja 39, Dni 37–38)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>This course has been at sea for thirty-seven days and has never once reached the twentieth-century
+  navy.</b> D4 took the Vistula grain trade, D11 the Battle of Oliwa in 1627, D18 the transatlantic liners,
+  D25 the disasters, D31 the change from sail to steam. Today is the first war fought with the machinery
+  this course has actually been teaching — D36's diesel engine, D35's propeller shaft, D24's welded hull —
+  and the first Polish story in it that is neither a shipyard nor a government.</p>
+
+  <p><b>The organising fact is a small one with a very long shadow.</b> On the afternoon of <b>29 August
+  1939</b>, three days before the war began, three Polish destroyers left Gdynia and steamed west. Poland's
+  coastline was ninety miles long, its naval base sat inside German bomber range, and the Baltic would be a
+  German lake within a week; three modern ships left there would have been sunk at their moorings without
+  firing usefully at anything. Sent to Britain instead, they fought for five and a half years. The plan was
+  called <b>Plan Peking</b>, and it is the reason there is a Polish chapter in the Battle of the Atlantic at
+  all.</p>
+
+  <div class="rule"><b>TWO WORDS TODAY WERE MET IN PASSING AND FOUR MORE WERE ALREADY OWNED — SAID UP FRONT,
+  AS ALWAYS.</b> <b>niszczyciel</b> has appeared twice: once inside <i>niszczyć</i>'s own word-family list
+  (glossed there as "destroyer — <i>okręt</i>, not <i>statek</i>") and once in the <b>-ciel</b> suffix note
+  filed under Tablica 7 beside <i>nauczyciel</i>. <b>konwój</b> appeared once, as a throwaway example inside
+  a grammar note on distributive <i>po</i>. <b>podwodny</b> was glossed once inside <i>łódź podwodna</i>.
+  All three get real entries today. Already fully owned and merely reactivated: <b>okręt, bitwa, działo,
+  mina, załoga, dowódca, dowodzić, zwycięstwo, walczyć, wróg, żołnierz, bandera, flota, tonąć/zatonąć,
+  niszczyć, rozbitek, ewakuacja, ofiara</b>.</div>
+
+  <div class="rule"><b>ONE CLAIM IN THIS LESSON IS DISPUTED AND IS MARKED AS DISPUTED.</b> The signal
+  <i>Jestem Polakiem</i> ("I am a Pole"), often said to have been transmitted by ORP <i>Piorun</i> to the
+  <i>Bismarck</i>, is attested in some accounts and contradicted in others, which give the order to open
+  fire as <i>Trzy salwy na cześć Polski</i>. Both are reported; neither is certain. Everything else stated
+  below was checked, and where a number appears it came from a source rather than from memory.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Fourteen entries. Three (<b>niszczyciel</b>, <b>konwój</b>, <b>podwodny</b>) were met in
+  passing and say so. <b>zatapiać/zatopić</b> is the day's most important entry: it finally gives D11's <i>tonąć</i> its
+  <b>causative twin</b>, a pair built on one root — the difference between a ship going
+  down and something sending it down.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">marynarka</span><span class="e">navy; (and: suit jacket)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., <b>velar stem</b>: Dop. <b>marynarki</b> (<b>-i</b> after <b>k</b>) ·
+        Cel./Miejsc. <b>marynarce</b> (<span class="mono">k→c</span>, D3's <i>suwmiarce</i> rule) · Biern.
+        <b>marynarkę</b> · Narz. <b>marynarką</b> · Dop. l.mn. <b>marynarek</b> (fleeting <b>-e-</b>, D4).
+        <b>MARYNARKA WOJENNA</b> = the navy · <b>marynarka handlowa</b> = the merchant marine.</dd>
+        <dt>Rozbiór</dt><dd>← <b>marynarz</b> "sailor" (met in passing in a noun-suffix list, never taught)
+        + <b>-ka</b>; <i>marynarz</i> ← It. <i>marinaro</i> ← Lat. <b>marīnus</b> ← <b>mare</b> "sea". So
+        this word is Latin for "sea" wearing two Polish suffixes. Sp. <i>marinero, marina</i> — free
+        cognates. <b>The homonym is not an accident and is worth learning with the word:</b>
+        <i>marynarka</i> also means <b>a suit jacket</b>, because the short jacket was the sailor's coat.
+        Context does all the disambiguating; nobody is confused in practice.</dd>
+        <dt>Wymowa</dt><dd>[ma-rɨ-ˈnar-ka] — <b>y = [ɨ]</b>, the back vowel Spanish has no equivalent for.
+        Miejsc. <b>marynarce</b> [ma-rɨ-ˈnar-tsɛ], where <b>c = [ts]</b>, never [k] and never [s].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the sea (<i>mare</i>) is inside the navy, inside the sailor, and
+      inside your suit jacket. Spanish keeps the root visible in <i>marino, marinero, marina</i>; Polish
+      buried it under two suffixes and then hung a coat on it.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">niszczyciel</span><span class="e">destroyer → niszczyć + -ciel</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan. (a <b>ship</b>, so not the personal declension despite the
+        person-forming suffix): Biern.=Mian. <b>niszczyciel</b> · Dop. <b>niszczyciela</b> · Cel.
+        <b>niszczycielowi</b> · Narz. <b>niszczycielem</b> · Miejsc./Woł. <b>niszczycielu</b> (soft stem
+        → <b>-u</b>) · l.mn. <b>niszczyciele</b> · Dop. l.mn. <b>niszczycieli</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>MET IN PASSING TWICE, NEVER TAUGHT</b>: inside <i>niszczyć</i>'s own family
+        list, and again in the <b>-ciel</b> note filed under Tablica 7 next to <i>nauczyciel</i>.
+        <b>niszczyć</b> "to destroy" + <b>-ciel</b>, the agent suffix that normally makes <b>people</b>
+        (<i>nauczyciel, zbawiciel, przyjaciel</i>) — which is exactly why the word is interesting: Polish
+        named the ship as though it were a person who destroys, then declined it as an object.
+        <b>Terminological boundary reactivated, not re-taught:</b> a warship is an <b>okręt</b>, never a
+        <i>statek</i> — D11's distinction, and today every vessel in the reading obeys it.</dd>
+        <dt>Wymowa</dt><dd>[niʂ-tʂɨ-ˈtɕɛl] — <b>szcz = [ʂtʂ]</b> then <b>ci = [tɕ]</b>: a hard pair
+        followed immediately by its soft twin, which is the single best drill in the language for the
+        <b>cz / ć</b> distinction. Four syllables, stress on the third.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> English "destroyer" is short for <i>torpedo-boat destroyer</i> — a ship
+      built to kill other small ships. Polish translated the noun literally, suffix and all, and got a word
+      that looks like a job title.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">konwój</span><span class="e">convoy</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan., <b>soft -j stem — the same class as D10's <i>przekrój</i></b>:
+        Biern.=Mian. <b>konwój</b> · Dop. <b>konwoju</b> · Cel. <b>konwojowi</b> · Narz. <b>konwojem</b> ·
+        Miejsc./Woł. <b>konwoju</b> · Mian./Biern. l.mn. <b>konwoje</b> · Dop. l.mn. <b>konwojów</b>.
+        Note the <b>ó → o</b> the moment any ending is added, exactly as in <i>przekrój → przekroju</i> and
+        D30's <i>otwór → otworu</i>. Czas. <b>konwojować</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>MET IN PASSING ONCE</b>, as a throwaway example in a grammar note on the
+        distributive <i>po</i> — never declined. ← Fr. <b>convoi</b> ← Late Lat. <i>conviāre</i> = <b>con-</b>
+        "together" + <b>via</b> "road": literally "to road together", to travel in company. Sp. <b>convoy</b>
+        is the same word, borrowed the same way. <b>Why the word matters historically:</b> a convoy is not a
+        formation, it is a statistic — many ships in one box are harder to <i>find</i> than the same ships
+        scattered, and the ocean is mostly empty.</dd>
+        <dt>Wymowa</dt><dd>[ˈkɔn-vuj] — <b>w = [v]</b>, <b>ó = [u]</b>, and final <b>-j</b> is the
+        consonant [j], so the word ends in a glide, not a vowel. Dop. <b>konwoju</b> [kɔn-ˈvɔ-ju] with a
+        plain <b>o</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>con + via</i> — "with, along the road". Spanish <i>convoy</i>,
+      French <i>convoi</i>, Polish <i>konwój</i>: one Latin word that never really changed shape, only
+      spelling.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">eskorta</span><span class="e">escort → eskortować</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., hard: Dop. <b>eskorty</b> · Cel./Miejsc. <b>eskorcie</b>
+        (<span class="mono">t→ci</span>) · Biern. <b>eskortę</b> · Narz. <b>eskortą</b> · Dop. l.mn.
+        <b>eskort</b> (zero ending). Czas. <b>eskortować</b> (ndk., the <b>-ować/-uj-</b> class taught at
+        D37 under <i>rzutować</i>): <i>eskortuję, eskortujesz, eskortują</i>.</dd>
+        <dt>Rozbiór</dt><dd>← It. <b>scorta</b> ← <i>scorgere</i> "to catch sight of, to guide" ← Vulgar
+        Lat. <span class="mono">*excorrigere</span>. Sp. <b>escolta / escoltar</b> — a free cognate, and the
+        initial <b>e-</b> in both Spanish and Polish is the same prop vowel Romance adds before
+        <i>s</i> + consonant (<i>escuela, España</i>). Polish kept the Italian word with the Spanish-shaped
+        vowel because it came through French and German, which had already done that job.</dd>
+        <dt>Wymowa</dt><dd>[ɛs-ˈkɔr-ta] — stress penultimate, and the <b>r</b> is trilled as in Spanish.
+        Miejsc. <b>eskorcie</b> [ɛs-ˈkɔr-tɕɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>escolta</i> and Polish <i>eskorta</i> are close enough to
+      guess in either direction — one of the very few military words in this lesson you already know
+      without being told.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podwodny</span><span class="e">underwater; okręt podwodny = submarine</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Ż. <b>podwodna</b> · N. <b>podwodne</b> · l.mn. niemęskoos. <b>podwodne</b>.
+        <b>OKRĘT PODWODNY</b> = a submarine (a warship, hence <i>okręt</i>) · <b>łódź podwodna</b> = the
+        same thing colloquially · <b>skała podwodna</b>, <b>kabel podwodny</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>MET IN PASSING ONCE</b>, glossed inside <i>łódź podwodna</i> and explicitly
+        not counted. <b>pod-</b> "under" (D3's prefix inventory, and D37's own preposition) + <b>wod-</b>
+        (← <i>woda</i>, D1) + <b>-ny</b>. This is the <b>prefix + noun + suffix</b> adjective pattern, a
+        different machine from D35's and D37's compound adjectives (<i>wysokoprężny, prostopadły</i>), which
+        join two full stems with the interfix <b>-o-</b>. Here there is <b>no interfix</b>, because the first
+        element is a preposition, not a stem. Worth keeping apart: <i>pod-wod-ny</i> has three pieces,
+        <i>prosto-o-padły</i> has three of a different kind.</dd>
+        <dt>Wymowa</dt><dd>[pɔd-ˈvɔd-nɨ] — the first <b>d</b> stays voiced before <b>w</b>; <b>w = [v]</b>.
+        The feminine <b>podwodna</b> [pɔd-ˈvɔd-na].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> you have owned <i>pod</i> since Day 3 and <i>woda</i> since Day 1.
+      Polish builds "submarine" out of exactly those two, where Spanish borrows <i>sub-</i> and
+      <i>marinus</i> from Latin to do the identical job — <i>submarino</i> is <i>pod</i> + <i>wodny</i> in
+      another language's morphemes.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zatapiać / zatopić</span><span class="e">to sink sth ↔ tonąć/zatonąć (intr.)</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>zatapiać</b> (ndk., conj. III: <i>zatapiam, zatapiasz, zatapiają</i>) /
+        <b>zatopić</b> (dk., conj. II: <i>zatopię, zatopisz, zatopią</i>). <b>Rząd: zatopić COŚ +
+        BIERNIK</b> — <i>U-Boot zatopił statek</i>.</dd>
+        <dt>Rozbiór</dt><dd><b>THE MOST IMPORTANT ENTRY TODAY, because it completes a pair you have owned
+        half of since the beginning.</b> You already have <b>tonąć / zatonąć</b> — <i>intransitive</i>: the
+        ship goes down, no one does it to her. Today's verb is the <b>causative twin from the same PSl
+        root</b>: <span class="mono">*tonǫti</span> "to sink, to go under" beside
+        <span class="mono">*topiti</span> "to cause to go under". One root, two vowel grades, two
+        argument structures. <b>Grom zatonął</b> = Grom sank. <b>Bomba zatopiła Groma</b> = a bomb sank
+        Grom. Polish makes you choose the verb; English uses one word for both and lets the syntax carry
+        it.<br><b>Beware the third sense:</b> <i>topić</i> also means "to melt" and "to drown (a person)" —
+        related but not the same word as <i>topnieć</i> "to melt (intr.)", which this course already has.</dd>
+        <dt>Wymowa</dt><dd><b>zatapiać</b> [za-ˈta-pjatɕ] — <b>pia = [pja]</b>, one syllable. <b>zatopić</b>
+        [za-ˈtɔ-pitɕ]; 3rd pl. <b>zatopią</b> [za-ˈtɔ-pjɔ̃] with a genuinely nasal final <b>ą</b>, since
+        nothing follows it.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish has the same split and hides it in the pronoun —
+      <i>el barco se hundió</i> against <i>la bomba hundió el barco</i>. Polish puts the difference in the
+      verb itself, which is more honest and, once you see it, easier.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">torpeda</span><span class="e">torpedo</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., hard: Dop. <b>torpedy</b> · Cel./Miejsc. <b>torpedzie</b>
+        (<span class="mono">d→dzi</span>, D1's palatalisation) · Biern. <b>torpedę</b> · Narz.
+        <b>torpedą</b> · l.mn. <b>torpedy</b> · Dop. l.mn. <b>torped</b> (zero). <b>wyrzutnia torpedowa</b>
+        = torpedo tube — and note <b>wyrzutnia</b>, built with the very same <b>-nia</b> suffix D37 taught
+        under <i>rzutnia</i>, from the same root <i>rzucić</i>.</dd>
+        <dt>Rozbiór</dt><dd>← Lat. <b>torpēdō</b>, which meant two things at once: <b>numbness</b> and
+        <b>the electric ray</b>, the fish that numbs what it touches — from <b>torpēre</b> "to be stiff,
+        numb". Robert Fulton took the fish's name for his weapon in 1800. <b>Sp. <i>torpe</i> "clumsy,
+        slow-witted" is the same root</b>, and so is <i>entorpecer</i>. So a torpedo is, etymologically, a
+        numbing fish.</dd>
+        <dt>Wymowa</dt><dd>[tɔr-ˈpɛ-da] — trilled <b>r</b>, stress penultimate. Cel./Miejsc.
+        <b>torpedzie</b> [tɔr-ˈpɛ-dʑɛ], where <b>dzi = [dʑ]</b>, the voiced twin of <b>ć</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>torpe</i> is sitting inside <i>torpeda</i>. The weapon is
+      named after a fish that makes you go numb — which, for a warship, is an unusually accurate piece of
+      branding.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wybuch</span><span class="e">explosion → wybuchnąć</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan., velar: Biern.=Mian. <b>wybuch</b> · Dop. <b>wybuchu</b> · Narz.
+        <b>wybuchem</b> · Miejsc./Woł. <b>wybuchu</b> · l.mn. <b>wybuchy</b> · Dop. l.mn. <b>wybuchów</b>.
+        Czas. <b>wybuchać / wybuchnąć</b>. Przym. <b>wybuchowy</b> — <i>materiał wybuchowy</i> = explosive.</dd>
+        <dt>Rozbiór</dt><dd>The <b>fifteenth</b> zero-suffix deverbal noun of this course, arriving the day
+        after D37's <i>rzut</i> and <i>obrys</i> made thirteen and fourteen: <b>wy-</b> "out" (D3) +
+        <b>buch</b>, an <b>onomatopoeic root</b> — <i>buchać</i> means to gush, to belch out, to burst
+        forth, and the root is simply the sound of it. Polish has a whole quiet layer of these
+        (<i>huk, trzask, brzęk</i>) and they are among the few words in the language with no foreign
+        history at all.<br><b>Extended sense worth having:</b> <b>wybuch wojny</b> = "the outbreak of war",
+        which is how sentence 3 of today's reading dates Plan Peking.</dd>
+        <dt>Wymowa</dt><dd>[ˈvɨ-bux] — <b>ch = [x]</b>, exactly Spanish <i>j</i> in <i>jamón</i>; <b>y =
+        [ɨ]</b>. Stress on the first of two syllables.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> say <i>buch</i> out loud. That is the word, and that is also the
+      noise. Almost nothing else in this course's technical vocabulary is that direct.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pościg</span><span class="e">pursuit, chase → ścigać; cf. wyścig</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan.: Biern.=Mian. <b>pościg</b> · Dop. <b>pościgu</b> · Narz.
+        <b>pościgiem</b> (<b>-iem</b> after <b>g</b>, D3's velar rule) · Miejsc. <b>pościgu</b> · l.mn.
+        <b>pościgi</b>. <b>ruszyć w pościg za kimś</b> (+ narz.) = to set off in pursuit of.</dd>
+        <dt>Rozbiór</dt><dd>The <b>sixteenth</b> zero-suffix deverbal noun — and this one has a sibling you
+        already own. <b>po-</b> + <b>ścig</b> (← <b>ścigać</b> "to chase") against D31's <i>wyścig</i>'s
+        <b>wy-</b> + <b>ścig</b> "a race". <b>Same root, two prefixes, two nouns:</b> <i>wyścig</i> is
+        chasing <i>out</i> in front — a race; <i>pościg</i> is chasing <i>after</i> — a pursuit. This is
+        D3's prefixation engine doing in two words what it has been doing all along, and it is the cleanest
+        example the course has produced of why learning a root pays more than learning a word.
+        <i>ścigać</i> ← PSl <span class="mono">*stigati</span> "to reach, to overtake", from the PIE root
+        also behind Gk <i>steíkhein</i> "to step, to march".</dd>
+        <dt>Wymowa</dt><dd>[ˈpɔɕ-tɕik] — <b>ś = [ɕ]</b> then <b>ci = [tɕ]</b>, two soft sounds in a row;
+        and the final <b>g</b> <b>devoices to [k]</b> at the end of the word (word-final devoicing), while in
+        <b>pościgu</b> [pɔɕ-ˈtɕi-gu] it comes back as a real [g].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> you already know <i>wyścig</i>. Change one prefix and you have the
+      other half: racing <i>out</i> versus chasing <i>after</i>. Two English words, one Polish root.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">strata</span><span class="e">loss; straty (pl.) = casualties</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., hard: Dop. <b>straty</b> · Cel./Miejsc. <b>stracie</b>
+        (<span class="mono">t→ci</span>) · Biern. <b>stratę</b> · Narz. <b>stratą</b> · l.mn.
+        <b>straty</b> · Dop. l.mn. <b>strat</b> (zero). <b>W LICZBIE MNOGIEJ THE WORD CHANGES JOB:</b>
+        <i>straty</i> = <b>casualties, losses in men and ships</b> — <i>ponieść ciężkie straty</i>
+        "to take heavy losses", <i>straty w ludziach</i>.</dd>
+        <dt>Rozbiór</dt><dd>← <b>tracić / stracić</b> "to lose", with the noun formed by the
+        <b>feminine zero-suffix</b> device — the same one that gave <i>przerwa</i> from <i>przerwać</i> at
+        D37, and the feminine counterpart of the masculine <i>rzut / obrys / wybuch / pościg</i> family.
+        <b>Paired in today's reading</b> with the already-owned <b>zwycięstwo</b>: sentence 10 sets the navy's
+        <i>straty</i> against the one ship that outlived them.</dd>
+        <dt>Wymowa</dt><dd>[ˈstra-ta] — the <b>str-</b> cluster is pronounced fully, all three consonants,
+        with a trilled <b>r</b>. Miejsc. <b>stracie</b> [ˈstra-tɕɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Sp. <i>pérdida</i> gives you nothing here, but the plural rule does:
+      one <i>strata</i> is an accounting loss; <i>straty</i> in the plural is a casualty list. The number
+      changes the meaning, which Polish does more often than Spanish.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stado</span><span class="e">pack, herd → wilcze stado = wolfpack</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N.: Dop. <b>stada</b> · Cel. <b>stadu</b> · Narz. <b>stadem</b> · Miejsc.
+        <b>stadzie</b> (<span class="mono">d→dzi</span>) · Mian./Biern. l.mn. <b>stada</b> · Dop. l.mn.
+        <b>stad</b> (zero). Przym. <b>wilczy</b> (← <b>wilk</b> "wolf", with
+        <span class="mono">k→cz</span>, the <b>first palatalisation</b> — the same change D37 met in
+        <i>znak → znaczyć</i>).</dd>
+        <dt>Rozbiór</dt><dd><b>WILCZE STADO</b> is a <b>kalka</b> of German <i>Rudeltaktik</i> / "wolfpack"
+        — the second calque this course has flagged in two days, after D37's <i>równoległy</i> ←
+        <i>parállēlos</i>. ← PSl <span class="mono">*stado</span>, standardly connected with the PIE root
+        <span class="mono">*steh₂-</span> "to stand" (the root of <i>stać</i> and Lat. <i>stāre</i>) — a
+        herd being what stands together; <span class="gloss">the connection is the usual one but is not
+        beyond dispute, and is given as such.</span></dd>
+        <dt>Fakt</dt><dd><b>Verified.</b> The tactic was conceived in 1939 and first used against a convoy
+        in <b>September 1940</b>, against convoy <b>SC-2</b>. Groups of roughly six or seven U-boats
+        attacked <b>at night, on the surface</b> — where a submerged-detection system cannot see them and a
+        surfaced U-boat is faster than the convoy it is hunting.</dd>
+        <dt>Wymowa</dt><dd>[ˈsta-dɔ]; <b>wilczy</b> [ˈvil-tʂɨ] — <b>w = [v]</b>, <b>cz = [tʂ]</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the Germans named the tactic after wolves, the British translated it,
+      and Polish translated the translation — morpheme for morpheme, <i>wilcze stado</i>. Three languages,
+      one metaphor, no borrowed sounds.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przeciwlotniczy</span><span class="e">anti-aircraft → przeciw + lot + -niczy</span><span class="tag">przymiotnik złożony</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Ż. <b>przeciwlotnicza</b> · N. <b>przeciwlotnicze</b>. <b>artyleria
+        przeciwlotnicza</b>, <b>działo przeciwlotnicze</b> (D11, reactivated),
+        <b>obrona przeciwlotnicza</b>. Abbreviated in Polish sources as <b>plot.</b> or <b>p-lot.</b></dd>
+        <dt>Rozbiór</dt><dd>Three pieces and <b>no interfix</b>, like <i>podwodny</i> above and unlike
+        D35's <i>wysokoprężny</i>: <b>przeciw-</b> "against" (a preposition governing the <b>celownik</b> —
+        <i>przeciw komuś</i>) + <b>lot</b> "flight" (← <i>lecieć</i>, and the same <i>lot</i> as in
+        <i>lotnisko</i> "airport", <i>lotnik</i> "airman") + <b>-niczy</b>, an adjective suffix built on
+        D6's agent suffix <b>-nik</b> (<i>lotnik</i> → <i>lotniczy</i>). So the word decomposes as
+        "against-airman-ish", and it is assembled entirely from parts this course already owns.</dd>
+        <dt>Wymowa</dt><dd>[pʂɛ-tɕiv-lɔt-ˈɲi-tʂɨ] — five syllables. <b>prz = [pʂ]</b> (devoiced, D3's
+        cluster rule); the <b>-ciw-</b> is [tɕif] in isolation but stays voiced here before <b>l</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> break it at the seams — <b>przeciw</b> + <b>lot</b> + <b>-niczy</b> —
+      and a five-syllable monster becomes three things you already knew. This is the whole argument for
+      learning Polish morphology rather than Polish words.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sojusznik</span><span class="e">ally → sojusz + -nik (D6)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. <b>OSOBOWY</b> (a person, so the personal declension): Dop./Biern.
+        <b>sojusznika</b> · Cel. <b>sojusznikowi</b> · Narz. <b>sojusznikiem</b> · Miejsc./Woł.
+        <b>sojuszniku</b> · <b>Mian. l.mn. SOJUSZNICY</b> (<span class="mono">k→c</span>, the virile plural,
+        as <i>inżynierowie/inżynierzy</i> and <i>robotnicy</i>) · Dop./Biern. l.mn. <b>sojuszników</b>.
+        Base noun <b>sojusz</b> (m.) "an alliance"; przym. <b>sojuszniczy</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>sojusz</b> + D6's <b>-nik</b>. And the base noun has a history worth having:
+        <b>sojusz is a borrowing from Russian <i>союз</i></b>, itself Church Slavonic, built from
+        <b>so-</b> "together" + a root meaning "bonds, ties" — which means <b>the native Polish form of the
+        very same morphemes is <i>związek</i></b>, the word this course already owns from
+        <i>związek zawodowy</i>. <i>Sojusz</i> and <i>związek</i> are the same word twice: one inherited,
+        one imported from Russian in the eighteenth century. <b>This is the third such doublet in two
+        days</b>, after D37's <i>płaszczyzna/plan</i> and <i>równoległy/paralelny</i> — the pattern is
+        becoming one of the real shapes of Polish technical and political vocabulary.</dd>
+        <dt>Wymowa</dt><dd>[sɔ-ˈjuʂ-nik] — <b>sz = [ʂ]</b>. Plural <b>sojusznicy</b> [sɔ-juʂ-ˈɲi-tsɨ],
+        where the <b>c</b> is [ts] and the <b>n</b> has softened to [ɲ] before it.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>sojusz</i> and <i>związek</i> are the same three morphemes,
+      assembled once in Poland and once in Russia. When you meet a Polish word that feels oddly
+      un-Polish, checking whether the native twin already exists is usually a good bet.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ucieczka</span><span class="e">escape → uciec ← u- + ciec</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., velar: Dop. <b>ucieczki</b> · Cel./Miejsc. <b>ucieczce</b>
+        (<span class="mono">k→c</span>) · Biern. <b>ucieczkę</b> · Narz. <b>ucieczką</b> · Dop. l.mn.
+        <b>ucieczek</b> (fleeting <b>-e-</b>, D4). Czas. <b>uciekać</b> (ndk.) / <b>uciec</b> (dk.):
+        <i>ucieknę, uciekniesz, uciekną</i>; past <b>uciekł, uciekła</b>. <b>Rząd: uciec Z + dop.</b>
+        (whence) <b>DO + dop.</b> (whither).</dd>
+        <dt>Rozbiór</dt><dd><b>u-</b> "away, off" (D3) + <b>ciec</b> "to flow, to trickle" — so an escape
+        is, morphologically, <b>a flowing-away</b>. The same root gives <i>przeciek</i> "a leak" (D21), and <i>ciecz</i> "a liquid" (D9): <b>a leak, a liquid and an
+        escape are one root in three prefixes</b>, and the metaphor is the same in each. ← PSl
+        <span class="mono">*tekti</span> "to flow, to run".</dd>
+        <dt>Wymowa</dt><dd>[u-ˈtɕɛtʂ-ka] — <b>cie = [tɕɛ]</b> then <b>cz = [tʂ]</b>, soft then hard, the
+        same drill as <i>niszczyciel</i> in reverse.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> you already have <b>przeciek</b> (a leak, D21) and <b>ciecz</b> (a liquid, D9).
+      An escape is water getting out. Once the root <i>ciec</i> is visible, all three stop being separate
+      vocabulary.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — TŁO A WYDARZENIE, i jeden przypadek graniczny, którego D31 nie podał</h3>
+  <p>No new form. D31 established the paragraph-level tool: <b>imperfective past for the background</b>
+  (description, state, repetition) and <b>perfective past for the event</b> (a single closed action that
+  moves the story forward) — exactly Spanish <i>imperfecto</i> against <i>indefinido</i>. Today runs it on
+  material that moves much faster than D31's century of steam, and adds the one boundary case that trips
+  Spanish speakers specifically.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Rola</th><th>Aspekt</th><th>Ze zdania</th><th>Hiszpański</th></tr>
+    <tr><td>TŁO</td><td>ndk. przeszły</td><td><b>atakowały</b> konwoje nocą</td><td>atacaban — imperfecto</td></tr>
+    <tr><td>TŁO</td><td>ndk. przeszły</td><td>bitwa <b>trwała</b> od 1939 do 1945</td><td>duraba/duró</td></tr>
+    <tr><td>WYDARZENIE</td><td>dk. przeszły</td><td>trzy niszczyciele <b>wyszły</b> z Gdyni</td><td>salieron — indefinido</td></tr>
+    <tr><td>WYDARZENIE</td><td>dk. przeszły</td><td>okręt <b>zatonął</b> niemal natychmiast</td><td>se hundió</td></tr>
+  </table></div>
+
+  <div class="rule"><b>THE BOUNDARY CASE, AND POLISH AND SPANISH GENUINELY DIVERGE HERE.</b> A duration
+  phrase — <b>przez</b> + <b>BIERNIK</b>, "for an hour", "for five years" — forces the
+  <b>IMPERFECTIVE</b> in Polish, even when the action is a single, finished, story-advancing event:<br><br>
+  <b>Piorun <i>ostrzeliwał</i> pancernik przez godzinę.</b> ndk. — obligatory.<br>
+  <span class="mono">*Piorun ostrzelał pancernik przez godzinę.</span> — wrong.<br><br>
+  Spanish does the opposite and takes the <b>preterite</b>: <i>disparó durante una hora</i>, not
+  <i>*disparaba durante una hora</i> in that sense. So the rule "imperfective = background" is not quite
+  right, and this is where it breaks: the imperfective also carries <b>events with a measured duration</b>.
+  A perfective verb in Polish means the action reached its endpoint; <i>przez godzinę</i> describes the
+  stretch, not the endpoint, and the two cannot be asserted at once. <b>This is a new observation, not a new
+  form</b> — the tenses and aspects involved have been owned since D2 and D4.</div>
+
+  <h3>§3B — CZAS TERAŹNIEJSZY HISTORYCZNY, drugi raz i tym razem na całej scenie</h3>
+  <p>Also no new morphology — the present tense you have had since Day 1, used as a <b>register</b>. D31
+  introduced it on a single sentence (the opening of the Suez Canal). Today it carries a whole turning
+  point: sentence 4 of the reading switches into the present for the night of 26–27 May 1941 and switches
+  back out again afterwards.</p>
+
+  <div class="rule"><b>THE RULE THAT MAKES IT WORK.</b> The historic present is <b>reserved for the
+  EVENT</b>, never for the background. A paragraph that puts everything in the present loses the very
+  contrast that makes the device do anything. So: background stays in the imperfective past, the turning
+  point flips to the present, and the narration drops back into the past for the consequences. Read
+  sentences 3, 4 and 5 in order and you can watch the tense move and come back.</div>
+
+  <p class="gloss">No new case, tense, form or Tablica — numbering stays closed at eleven. No word-order
+  instalment; that thread has given nothing since D21 and gives nothing today. Nothing here approaches
+  D26's <i>powinien</i> standard for admitting a new form, and this is stated rather than passed over.
+  Open risk #5 (backshifting) is serviced in sentence 9 and is due for its <b>direct retest in tomorrow's
+  quiz</b>, session 39.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for: the
+  <b>background/event alternation</b> across sentences 1–3; the <b>historic present</b> arriving in
+  sentence 4 and leaving in sentence 5; <b>§3A's boundary case</b> (<i>przez godzinę</i> + imperfective) in
+  sentence 5; one <b>unshifted present in reported speech</b> in sentence 9; and <b>five verified dates</b>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. <span class="sp">Bitwa</span> o Atlantyk <span class="sp">trwała</span> od trzeciego września tysiąc dziewięćset trzydziestego dziewiątego roku aż do kapitulacji Niemiec w maju czterdziestego piątego — była najdłuższą kampanią całej wojny.</div>
+      <div class="t">The Battle of the Atlantic lasted from 3 September 1939 right up to the German surrender in May 1945 — it was the longest campaign of the whole war.</div>
+      <div class="n"><b>Fact, verified.</b> Grammar: <b>trwała, była</b> — imperfective past, pure TŁO.
+      <b>bitwa</b> (D11) reactivated; the full genitive date is D13's own construction.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Niemieckie <span class="sp">okręty podwodne</span> <span class="sp">atakowały</span> <span class="sp">konwoje</span> nocą, na powierzchni i w grupach, które nazywano <span class="sp">wilczymi stadami</span>.</div>
+      <div class="t">German submarines attacked convoys at night, on the surface, and in groups that were called wolfpacks.</div>
+      <div class="n">More TŁO — <b>atakowały</b> imperfective for a repeated habit. <b>nazywano</b> —
+      D10's impersonal <i>-no</i>, past and subjectless. <b>wilczymi stadami</b> — instrumental plural after
+      <i>nazywać kogoś czymś</i>, D18's own noun-predicate rule.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Dwudziestego dziewiątego sierpnia, trzy dni przed <span class="sp">wybuchem</span> wojny, trzy polskie <span class="sp">niszczyciele</span> — Błyskawica, Grom i Burza — <span class="sp">wyszły</span> z Gdyni i pierwszego września <span class="sp">dotarły</span> do Leith w Szkocji.</div>
+      <div class="t">On 29 August, three days before the outbreak of war, three Polish destroyers — Błyskawica, Grom and Burza — left Gdynia and on 1 September reached Leith in Scotland.</div>
+      <div class="n"><b>Fact, verified:</b> the execution signal ("Peking", repeated three times) came on
+      29 August 1939; the flotilla sailed that afternoon and reached Leith at 17:30 on 1 September. Grammar:
+      <b>wyszły, dotarły</b> — perfective, WYDARZENIE, the first event of the story. <b>przed wybuchem</b> —
+      D37's own <i>przed</i> + narzędnik, on today's new noun.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Jest noc z dwudziestego szóstego na dwudziesty siódmy maja czterdziestego pierwszego roku. ORP „Piorun" <span class="sp">wykrywa</span> „Bismarcka" i zamiast <span class="sp">uciekać</span>, <span class="sp">otwiera</span> ogień.</div>
+      <div class="t">It is the night of 26–27 May 1941. ORP Piorun detects the Bismarck and, instead of fleeing, opens fire.</div>
+      <div class="n"><b>CZAS TERAŹNIEJSZY HISTORYCZNY</b>, §3B — the tense flips to the present at the
+      turning point and nowhere else. <b>zamiast + bezokolicznik</b> ("instead of doing"). A destroyer
+      engaging a battleship is roughly a van attacking a fortress.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. <span class="sp">Ostrzeliwał</span> pancernik <span class="sp">przez</span> prawie godzinę; żadna strona nie trafiła, ale Piorun nie <span class="sp">stracił</span> kontaktu i naprowadził na cel resztę zespołu.</div>
+      <div class="t">He shelled the battleship for almost an hour; neither side scored a hit, but Piorun did not lose contact and guided the rest of the force onto the target.</div>
+      <div class="n"><b>THE §3A BOUNDARY CASE, LIVE.</b> <b>ostrzeliwał</b> is <b>imperfective</b> because
+      <i>przez godzinę</i> demands it — a Spanish speaker's instinct here is <i>disparó</i>, a perfective,
+      and it is wrong. Then the narration drops back out of the present: <b>stracił, naprowadził</b> are
+      perfective events. <b>Fact, verified:</b> the exchange lasted about an hour with no hits on either
+      side; after the third salvo a near miss of roughly twenty yards made Cdr Pławski pull away.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Czwartego maja czterdziestego roku bomba trafiła w wyrzutnię <span class="sp">torped</span> „Groma"; nastąpił <span class="sp">wybuch</span>, kadłub pękł na dwie części, a okręt <span class="sp">zatonął</span> niemal natychmiast. Zginęło pięćdziesięciu dziewięciu marynarzy.</div>
+      <div class="t">On 4 May 1940 a bomb hit Grom's torpedo tubes; there was an explosion, the hull broke into two parts, and the ship sank almost immediately. Fifty-nine sailors were killed.</div>
+      <div class="n"><b>Fact, verified:</b> a He 111 bomb struck the loaded midships torpedo launcher in
+      Rombaken fjord during the Narvik campaign; 59 dead. Grammar: a chain of five perfectives, the densest
+      WYDARZENIE run in the text. <b>zatonął</b> — the <b>intransitive</b> verb you already owned; sentence
+      8 will use today's transitive twin instead. <b>kadłub, pękł</b> (D16) reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. „Orzeł", polski <span class="sp">okręt podwodny</span> internowany w Tallinie, <span class="sp">uciekł</span> z neutralnej Estonii we wrześniu trzydziestego dziewiątego roku; ta <span class="sp">ucieczka</span> stała się jedną z najsłynniejszych historii całej wojny.</div>
+      <div class="t">Orzeł, a Polish submarine interned in Tallinn, escaped from neutral Estonia in September 1939; that escape became one of the most famous stories of the whole war.</div>
+      <div class="n"><b>Fact, verified:</b> Orzeł reached Tallinn on 14 September 1939 and was interned;
+      after escaping she reached Britain, and was declared lost on 8 June 1940. Grammar: the verb
+      <b>uciekł</b> and the noun <b>ucieczka</b> in one sentence, so the derivation is visible rather than
+      asserted. <b>internować</b> (D33) reactivated on a completely different subject.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. „Błyskawicę" zbudowano w stoczni na wyspie Wight, a w nocy z czwartego na piąty maja czterdziestego drugiego roku ten sam okręt bronił tego samego miasta <span class="sp">artylerią przeciwlotniczą</span> przed nalotem stu sześćdziesięciu bombowców.</div>
+      <div class="t">Błyskawica was built at a shipyard on the Isle of Wight, and on the night of 4–5 May 1942 that same ship defended that same town with anti-aircraft fire against a raid by 160 bombers.</div>
+      <div class="n"><b>Fact, verified:</b> built by J. Samuel White at Cowes, 1935–37; on the night of
+      4–5 May 1942 she defended Cowes and East Cowes, firing 2,030 40 mm rounds; some 160 German aircraft
+      took part. Grammar: <b>zbudowano</b> — D10's impersonal, keeping its accusative object
+      (<i>Błyskawicę</i>); <b>artylerią przeciwlotniczą</b> — bare instrumental of means, D3;
+      <b>bronił … przed</b> + narzędnik, D37's preposition again. <b>stocznia</b> (D6) reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. <span class="sp">Dowódca</span> <span class="sp">zameldował</span> dowództwu, że <span class="sp">konwój</span> <b>jest</b> atakowany i że <span class="sp">eskorta</span> <b>traci</b> kontakt z <span class="sp">wilczym stadem</span>.</div>
+      <div class="t">The commander reported to headquarters that the convoy is under attack and that the escort is losing contact with the wolfpack.</div>
+      <div class="n"><b>jest atakowany, traci</b> — PRESENT, unshifted, though <i>zameldował</i> is past
+      (<b>open risk #5</b>, D18's rule, due for direct retest in tomorrow's quiz). <b>dowódca</b> (D11) and
+      <b>dowództwu</b> (dative) reactivated; <b>jest atakowany</b> is D10's passive, present tense.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Polska <span class="sp">Marynarka Wojenna</span> poniosła ciężkie <span class="sp">straty</span>, ale „Błyskawica" <span class="sp">stoi</span> dziś w Gdyni jako okręt-muzeum i jest najstarszym zachowanym <span class="sp">niszczycielem</span> na świecie.</div>
+      <div class="t">The Polish Navy took heavy losses, but Błyskawica stands today in Gdynia as a museum ship and is the oldest preserved destroyer in the world.</div>
+      <div class="n"><b>Fact, verified.</b> Grammar: <b>poniosła</b> perfective (a closed reckoning) against
+      <b>stoi, jest</b> — a real present, not a historic one, which is why the sentence can hold both.
+      <b>najstarszym … niszczycielem</b> — superlative plus noun, both in the instrumental after
+      <i>być</i>, D3's guardrail.</div></div>
+
+    <h4>Dialog — na mostku niszczyciela</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Ile okrętów ma <span class="sp">konwój</span>?</div>
+      <div class="t">— How many ships does the convoy have?</div>
+      <div class="n"><b>okrętów</b> — genitive plural after <i>ile</i>, D5.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Czterdzieści dwa, a <span class="sp">eskorta</span> tylko sześć. Za mało.</div>
+      <div class="t">— Forty-two, and the escort only six. Too few.</div>
+      <div class="n"><b>za mało</b> — D5's <i>za</i> + adjective/adverb, "too much of", the third job of
+      that preposition.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Coś wykryliśmy?</div>
+      <div class="t">— Have we detected anything?</div>
+      <div class="n">Perfective past, first person plural — a completed check, not a state.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Tak, kontakt na lewej burcie. Proszę zmienić kurs i przygotować się do <span class="sp">pościgu</span>.</div>
+      <div class="t">— Yes, a contact on the port side. Please change course and prepare for the pursuit.</div>
+      <div class="n"><b>proszę + bezokolicznik</b> twice (former open risk #11, closed at D33), used
+      naturally and unflagged. <b>burcie</b> (D22) reactivated; <b>do pościgu</b> — genitive
+      after <i>do</i>.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Dlaczego trzy polskie niszczyciele wyszły z Gdyni jeszcze przed wybuchem wojny?</div>
+    <div class="qh">Comprehension. The answer has to give the reasoning, not just repeat the date.</div>
+    <div class="a"><span class="pl">Bo Bałtyk był za mały i za blisko Niemiec: baza w Gdyni leżała w
+    zasięgu niemieckich bombowców, więc okręty zostałyby zatopione w porcie, zanim zdążyłyby walczyć.
+    W Wielkiej Brytanii mogły walczyć dalej, u boku sojusznika.</span><br>
+    <b>Gramatyka:</b> <i>był, leżała</i> — niedokonane, TŁO (the situation that made the decision
+    necessary); <i>zostałyby zatopione</i> — the conditional passive, on today's own verb; <i>sojusznika</i>
+    — genitive after <i>u boku</i>.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Jaka jest różnica między zdaniami „Grom zatonął" i „Bomba zatopiła Groma"? Nazwij oba czasowniki.</div>
+    <div class="qh">Written. The whole point of today's most important entry, forced as production rather than recognition.</div>
+    <div class="a"><span class="pl">„Grom zatonął" — czasownik NIEPRZECHODNI (zatonąć), bez dopełnienia:
+    okręt poszedł na dno, zdanie nie mówi z czyjej winy. „Bomba zatopiła Groma" — czasownik PRZECHODNI
+    (zatopić) z DOPEŁNIENIEM W BIERNIKU: coś posłało okręt na dno, i to coś jest podmiotem.</span><br>
+    <b>Gramatyka:</b> one PSl root (<span class="mono">*tonǫti</span> / <span class="mono">*topiti</span>),
+    two vowel grades, two argument structures. Note <b>Groma</b> — a ship's name in the accusative takes the
+    animate-looking <b>-a</b>, as most masculine proper names do. Spanish hides the same distinction in a
+    pronoun: <i>se hundió</i> against <i>la bomba hundió</i>.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Przetłumacz, nie cofając czasu, a potem napisz to samo zdanie w §3A's boundary form: „The commander reported that the escort is losing contact." · „Piorun shelled the battleship for an hour."</div>
+    <div class="qh">Written. Open risk #5 plus the one genuinely new observation in today's grammar, in a single item.</div>
+    <div class="a"><span class="pl">(a) Dowódca zameldował, że eskorta <b>traci</b> kontakt.</span> Present,
+    unshifted — Polish does not backshift, D18. <span class="pl">(b) Piorun <b>ostrzeliwał</b> pancernik
+    przez godzinę.</span> <b>Niedokonany, obowiązkowo</b>, because <i>przez</i> + biernik describes the
+    stretch rather than the endpoint; <span class="mono">*ostrzelał … przez godzinę</span> is
+    ungrammatical. If you wrote the perfective here, that is Spanish <i>indefinido</i> transferring across,
+    and it is exactly the error §3A was written to catch.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>A causative pair completed after thirty-seven days.</b> You have owned <b>tonąć / zatonąć</b>
+    (intransitive) since early in the course; <b>zatapiać / zatopić</b> is its transitive twin from the same
+    Proto-Slavic root. <i>Grom zatonął</i> against <i>Bomba zatopiła Groma</i> — Polish makes you choose the
+    verb, English uses one word for both, Spanish hides the difference in <i>se</i>.</li>
+
+    <li><b>One root, two prefixes, two nouns — and you already had one of them.</b> <b>pościg</b>
+    (chasing after) beside the owned <b>wyścig</b> (D31) (chasing out in front). With <b>wybuch</b> that makes
+    the zero-suffix deverbal family <b>sixteen</b> members, two of them added yesterday and two today.</li>
+
+    <li><b>A third doublet in two days, and the pattern is now worth naming.</b> <b>sojusz</b> is Russian
+    <i>союз</i>; its native Polish twin, built from the identical morphemes, is the <b>związek</b> this
+    course already owns. Yesterday gave <i>płaszczyzna/plan</i> and <i>równoległy/paralelny</i>. Polish
+    routinely owns the same word twice — once inherited, once imported — with the jobs divided between
+    them.</li>
+
+    <li><b>A second calque, flagged like the first.</b> <b>wilcze stado</b> translates German
+    <i>Rudeltaktik</i> morpheme for morpheme, exactly as D37's <b>równoległy</b> translates Greek
+    <i>parállēlos</i>. Three languages, one metaphor, no borrowed sounds.</li>
+
+    <li><b>The one genuinely new grammatical observation — and it is a divergence, not a parallel.</b>
+    <i>przez</i> + biernik ("for an hour") <b>forces the imperfective</b> in Polish even for a single
+    finished event: <i>ostrzeliwał przez godzinę</i>, never <span class="mono">*ostrzelał przez godzinę</span>.
+    Spanish takes the preterite in the same sentence. So D31's "imperfective = background" needs this
+    boundary added: the imperfective also carries <b>events with a measured duration</b>. No new form —
+    the aspects have been owned since D2.</li>
+
+    <li><b>Three passing mentions converted to real entries.</b> <b>niszczyciel</b> (twice: in
+    <i>niszczyć</i>'s family list and in the <b>-ciel</b> note under Tablica 7), <b>konwój</b> (once, as a
+    grammar example), <b>podwodny</b> (once, inside <i>łódź podwodna</i>). Flagged, as at D33, D36 and D37.</li>
+
+    <li><b>Five verified facts.</b> The Peking Plan sailed on the afternoon of <b>29 August 1939</b> and
+    reached Leith at 17:30 on <b>1 September</b>. <b>ORP Grom</b> was sunk on <b>4 May 1940</b> in Rombaken
+    fjord when a bomb hit her loaded torpedo launcher; <b>59</b> died. <b>ORP Piorun</b> engaged the
+    <i>Bismarck</i> on the night of <b>26–27 May 1941</b>, exchanging fire for about an hour with no hits on
+    either side. <b>ORP Orzeł</b> reached Tallinn on <b>14 September 1939</b>, escaped, and was declared
+    lost on <b>8 June 1940</b>. <b>ORP Błyskawica</b> was built at Cowes and defended Cowes on the night of
+    <b>4–5 May 1942</b> against a raid of some 160 aircraft; she is preserved at Gdynia as the oldest
+    surviving destroyer in the world.</li>
+
+    <li><b>One claim marked disputed rather than repeated.</b> The signal <i>Jestem Polakiem</i> attributed
+    to <i>Piorun</i> is attested in some accounts and contradicted in others, which give
+    <i>Trzy salwy na cześć Polski</i> instead. Both are reported; the lesson says so rather than choosing
+    the better story.</li>
+
+    <li><b>Nothing new admitted structurally.</b> No new case, tense, form, Tablica (still eleven) or
+    word-order instalment. Open risk #5 serviced in sentence 9 and in Q3, ahead of its <b>required direct
+    retest in tomorrow's quiz</b>.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 39: Kable podmorskie i infrastruktura krytyczna.</b> Slot 5,
+  Geopolitics, and the most current topic this course has attempted: submarine cables and pipelines as
+  strategic infrastructure, the run of Baltic cable and pipeline incidents since 2022, and why a cut cable
+  is a jurisdiction problem the moment it stops being an engineering one. It sits on D12 (gas and
+  pipelines), D19 (the Arctic route), D26 (law of the sea) and D32 (Baltic ports) without repeating any of
+  their specific facts — and today's <b>sojusznik</b> and <b>straty</b> will both be back. Grammar: D32's
+  comparison connectors (<i>w porównaniu z, w przeciwieństwie do, natomiast</i>) reactivated on
+  current-events material; no new connector. <b>REVIEW QUIZ IS DUE</b> — session 39 is a multiple of three,
+  it covers <b>Days 37–38</b>, and per the block's standing instruction it must retest <b>open risk #5</b>
+  directly.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

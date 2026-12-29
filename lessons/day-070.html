@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 70 — Stabilizatory i kołysanie statku</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 70 — Stabilizatory i kołysanie statku <span class="en">/ Ship stabilisers and rolling</span></h1>
+  <div class="meta">Cykl: <b>Marine/Ocean Engineering</b> · Sesja <b>70</b> · Gramatyka: <b>czasowniki zmiany: przechodni vs „się” (płetwy zmniejszają kołysanie / kołysanie się zmniejsza); miary zmiany (o + Biern., z … do …); pary aspektowe: -yć/-ać, -nąć/-wać, e/o, przedrostek, -ować</b> · Quiz: <b>nie</b> (następny w sesji 72, Dni 70–71)</div>
+</header>
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Today is a <b>marine engineering</b> day: <b>why a ship rolls and how engineers stop it</b>. Any ship on a wave moves in four ways (you met the names in D15); the one that makes passengers ill and damages cargo is <b>rolling</b> (<i>kołysanie boczne</i>). We follow the logic in three steps: (1) the <b>natural roll period</b> depends on the <b>metacentric height</b> (D42): the bigger it is, the <b>shorter</b> the period and the less comfort; (2) when the wave period equals the ship's own period, <b>resonance</b> (D16) appears; (3) <b>stabilisers</b> reduce the roll: bilge keels (passive, drag), active <b>fins</b> (lift, they need speed), anti-roll tanks and, historically, <b>gyroscopes</b> with heavy <b>flywheels</b>.</p>
+  <p>Polish: <i>Dzisiaj uczymy się, dlaczego statek się kołysze i jak inżynierowie zmniejszają kołysanie. Nowe słowa: stabilizator, żyroskop, wahadło, bezwładność, koło zamachowe, wychylenie, siła nośna, komfort i choroba morska. Gramatyka: czasowniki zmiany (zmniejszać, zwiększać, podnosić, obniżać), przechodnie i zwrotne, oraz pary aspektowe.</i></p>
+  <div class="card"><b>Facts verified by search on 2026-10-20</b> (English Wikipedia: <i>Stabilizer (ship)</i> and <i>Metacentric height</i>):
+  <ul>
+  <li><b>Types:</b> bilge keels / fixed fins (reduce roll by drag); <b>active fins</b> (a control system changes the fin's angle; the forward motion creates lift; retractable on medium and large cruise ships and ferries; flaps raise lift by about 15%); <b>anti-roll tanks</b> (British warships at the end of the 19th century); <b>gyroscopic</b> stabilisers (flywheels; later replaced by fins because of lower weight and bulk; interest returned from the 1990s).</li>
+  <li><b>Fins need speed:</b> they are much more effective at higher speed and lose effect below a minimum speed, so separate at-rest and low-speed solutions exist.</li>
+  <li><b>Dates:</b> 1915 gyro on USS Worden; <b>1917</b> USS Henderson completed, first large ship with gyro stabilisers (two 25-ton flywheels, 2.7 m, 1,100 rpm, roll reduced to about 3° in the roughest seas); <b>1922</b> Motora Shintaro patents the fin stabiliser; <b>1932</b> Italian liner <i>Conte di Savoia</i> with three gyro flywheels (about 100 t in total); <b>1933</b> a Japanese liner, first known use of fins; Denny-Brown fins on British warships from the late 1930s, over 100 installations by 1950.</li>
+  <li><b>Roll period:</b> a large GM gives a short period, uncomfortable for passengers; a small GM (a “tender” ship) a long one; roughly 12 s for comfort on a passenger ship, 6–8 s for a tanker or freighter; excessive roll when the wave period coincides with the ship's roll period, which bilge keels reduce.</li>
+  <li><b>Not verified:</b> every Polish term for a stabiliser type (<i>stępki przechyłowe</i>, <i>płetwy stabilizujące</i>, anti-roll tank), all etymologies, Foucault's date for “gyroscope”, the invented numbers in the grammar examples and dialogue. Sources are a single encyclopedia; the two verified roll-period figures are orientation values.</li>
+  </ul></div>
+</section>
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen table entries, about thirty-five words. Click a row to expand. <b>One debt closed:</b> <i>kołysanie boczne / wzdłużne, kiwanie, nurzanie, myszkowanie</i> stood inside the D15 entry <i>kołysać się</i> without a headword of their own. Every headword was checked in <code>log.md</code> with <code>course_tools.py find</code>; <i>kołysać się, fala, okres, częstotliwość, amplituda, drgania, rezonans, tłumienie, przechył, stateczność, metacentrum, balast, płetwa, siłownik, czujnik, opór, siła, moment, oś, kąt, zbiornik, sztorm, gwałtowny, pasażer, burta, stępka, wzdłużny, poprzeczny, wykrywać, sterować, układ</i> were already tabled and are <b>reused</b>. Met in passing and <b>not</b> counted: <i>sekunda, montować, zastąpić, połowa, chory, nosić, nieść, chylić, sunąć, machać, suwak, tłumik, amortyzator, pochylenie, nachylenie, mdłości, kajuta, USS Henderson, Conte di Savoia, Foucault</i>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stabilizator · stabilizować · ustabilizować</span><span class="e">stabiliser · to stabilise</span><span class="tag">rzeczownik m. · czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>stabilizator</b> (m. nieżyw.): Dop. <b>stabilizatora</b> · Cel. <b>stabilizatorowi</b> · Biern. = Mian. · Narz. <b>stabilizatorem</b> · Miejsc. <b>stabilizatorze</b> (<b>r → rz</b>) · l.mn. <b>stabilizatory</b> · Dop. l.mn. <b>stabilizatorów</b>. <b>stabilizować</b> (ndk, klasa <b>-ować</b>): <b>stabilizuję, stabilizujesz, stabilizuje, stabilizujemy, stabilizujecie, stabilizują</b>; przeszły <b>stabilizował</b>. Dokonany: <b>ustabilizować</b> (prefiks <b>u-</b>; <i>ustabilizował kurs</i>). Rzeczownik: <b>stabilizacja</b> (f.).</dd><dt>Rozbiór</dt><dd><b>stabiliz-</b> (rdzeń obcy) + <b>-ator</b> (przyrostek <b>wykonawcy</b>, jak <i>generator, regulator, separator</i> D63): „to, co stabilizuje”. Czasownik: <b>stabiliz-</b> + <b>-ować</b>, ten sam układ co <i>regulować</i> i <i>separować</i>: przyrostek <b>-ować</b> daje koniugację <b>-uję, -ujesz</b> (a nie *<i>-ować-ę</i>). Z D8 znasz <b>stateczność</b> (<i>stać</i>); <b>stabilizator</b> to to samo pojęcie w wersji łacińskiej.</dd><dt>Wymowa</dt><dd><b>stabilizator</b> [stabiliˈzatɔr]: akcent na <b>przedostatniej</b> sylabie: sta-bi-li-<b>ZA</b>-tor (nie na <i>-tor</i>). <b>z</b> między samogłoskami = [z]. <b>stabilizuję</b> [stabiliˈzujɛ̃]: akcent na <b>-zu-</b>, a nie na <b>-bi-</b>.</dd><dt>Etymologia</dt><dd><b>stabilizator</b> ← <b>stabilizować</b> ← łac. <i>stabilis</i> „stały, mocny” ← <i>stāre</i> „stać” ← PIE *<i>steh₂-</i> „stać” — <b>RECALLED</b>; to ten sam korzeń, co w polskim <b>stać</b> (psł. *<i>stati</i>), więc <i>stateczność</i> (D8) i <i>stabilizator</i> to <b>kuzyni</b> z dwóch gałęzi rodziny. Przyrostek <i>-izować</i> ← gr. <i>-ízein</i> przez łacinę/francuski — <b>RECALLED</b>. Rzeczownik <i>stabilizator</i> w technice: z francuskiego <i>stabilisateur</i>/niemieckiego <i>Stabilisator</i> — <b>PROBABLE, droga NIE sprawdzona</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>estabilizador</i>, <i>estabilizar</i>; <i>estable</i> = <i>stabilis</i>; a polskie <i>stać</i> = hiszp. <i>estar</i> (to samo <i>stāre</i>).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kołysanie boczne · kołysanie wzdłużne · kiwanie · nurzanie · myszkowanie</span><span class="e">rolling · pitching · pitching (alt.) · heaving · yawing</span><span class="tag">rzeczowniki n. · <b>DŁUG D15</b></span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kołysanie</b> (n.): Dop. <b>kołysania</b> · Cel. <b>kołysaniu</b> · Narz. <b>kołysaniem</b> · Miejsc. <b>kołysaniu</b> (rzeczowniki na <b>-nie</b>: D2, D12). Dop. l.mn. <b>kołysań</b>. <b>kiwanie</b> (<i>kiwać</i>: kiwam, kiwasz), <b>nurzanie</b> (<i>nurzać</i>: nurzam), <b>myszkowanie</b> (<i>myszkować</i>: myszkuję, myszkujesz) — wszystkie n., ta sama odmiana jak <i>kołysanie</i>. Przymiotniki: <b>boczny</b> (<i>bok</i>), <b>wzdłużny</b> (D56).</dd><dt>Rozbiór</dt><dd>Rzeczownik odczasownikowy: <b>kołysa-</b> (<i>kołysać</i>, D15) + <b>-nie</b>: „to, że coś się kołysze”. <b>Cztery ruchy statku</b> (z D15): <b>kołysanie boczne</b> = obrót wokół <b>osi wzdłużnej</b> (D8: <i>oś</i>) — statek kładzie się raz na jedną, raz na drugą burtę; <b>kołysanie wzdłużne</b> (lub <b>kiwanie</b>) = obrót wokół osi poprzecznej — dziób w górę, rufa w dół i odwrotnie; <b>nurzanie</b> = ruch w górę i w dół całego kadłuba (<i>nurzać</i> „zanurzać”, ten sam rdzeń co D8 <i>zanurzenie</i>); <b>myszkowanie</b> = obrót wokół osi pionowej, statek „zbacza” z kursu (<i>myszkować</i> „krążyć jak mysz”). <b>Uwaga na nazwę:</b> <i>boczne</i> to <b>sposób ruchu</b> (na boki), nie oś; oś jest wzdłużna.</dd><dt>Wymowa</dt><dd><b>kołysanie</b> [kɔwɨˈsaɲɛ]: <b>ł</b> = [w], <b>y</b> = [ɨ]; akcent na <b>-sa-</b>. <b>nurzanie</b> [nuˈʐaɲɛ]: <b>rz</b> = [ʐ] (jak <i>morze</i>, ale tu to rz, nie r+z). <b>myszkowanie</b> [mɨʂkɔˈvaɲɛ]: <b>szk</b> to skupisko [ʂk], akcent na <b>-wa-</b>.</dd><dt>Etymologia</dt><dd><b>kołysać</b> — rodzina <i>kolebać, kolebka, kołyska</i>; głębszy źródłosłów niepewny (tak mówi już D15) — <b>UNVERIFIED</b>. <b>kiwać</b> „poruszać w przód i w tył” — <b>prawdopodobnie dźwiękonaśladowcze, NIE sprawdzone</b>. <b>nurzać</b> ← psł. *<i>nuriti</i> „zanurzać” (kuzyn <i>nurt</i>?) — <b>RECALLED / UNVERIFIED</b>. <b>myszkować</b> ← <i>mysz</i> ← psł. *<i>myšь</i> ← PIE *<i>muh₁s</i> (łac. <i>mūs</i>, hiszp. <i>músculo</i> „mała mysz”, bo mięsień pod skórą wygląda jak mysz) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>balanceo</i> (rolling), <i>cabeceo</i> (pitching), <i>arfada</i> (heaving), <i>guiñada</i> (yawing); <b>kołysanie boczne</b> = <i>balanceo transversal</i>. DŁUG D15: te cztery nazwy stały już w haśle <i>kołysać się</i>, teraz dostają własną tabelę.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żyroskop</span><span class="e">gyroscope</span><span class="tag">rzeczownik m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>żyroskop</b> (m. nieżyw.): Dop. <b>żyroskopu</b> · Cel. <b>żyroskopowi</b> · Biern. = Mian. · Narz. <b>żyroskopem</b> · Miejsc. <b>żyroskopie</b> (<b>p → pi</b>) · l.mn. <b>żyroskopy</b> · Dop. l.mn. <b>żyroskopów</b>. Przymiotnik: <b>żyroskopowy</b> (<i>stabilizator żyroskopowy</i>).</dd><dt>Rozbiór</dt><dd><b>żyro-</b> („wirujący, kołowy”) + <b>-skop</b> („przyrząd do patrzenia / pokazywania”, jak <i>teleskop, mikroskop, peryskop</i>). Dosłownie „przyrząd pokazujący obrót”. Ruch obrotu znasz z D2 (<i>obrót, obracać</i>) i z D16 (<i>wirnik</i>); żyroskop to <b>wirujące koło</b>, które opiera się zmianie kierunku osi.</dd><dt>Wymowa</dt><dd><b>żyroskop</b> [ʐɨˈrɔskɔp]: <b>ż</b> = [ʐ], <b>y</b> = [ɨ]; akcent na <b>przedostatniej</b>: ży-<b>RO</b>-skop. Skupisko <b>-sk-</b> wymawiaj ciągle: [sk].</dd><dt>Etymologia</dt><dd>gr. <i>gŷros</i> „krąg, obrót” + <i>skopeîn</i> „patrzeć”; słowo <i>gyroscope</i> wprowadził we Francji w 1852 r. Léon Foucault — <b>RECALLED</b>. Polskie <b>ż-</b> (nie <i>g-</i>) pochodzi z francuskiej wymowy <i>gy-</i> = [ʒi] — to samo zjawisko w <i>żyrandol</i> (fr. <i>girandole</i>) — <b>PROBABLE, NIE sprawdzone</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>giroscopio</i> (prawie to samo, ale <i>g-</i>); <i>girar</i> = obracać się; <i>telescopio</i>, <i>microscopio</i>, <i>periscopio</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wahadło · wahać się</span><span class="e">pendulum · to swing, to waver</span><span class="tag">rzeczownik n. · czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wahadło</b> (n.): Dop. <b>wahadła</b> · Cel. <b>wahadłu</b> · Biern. = Mian. · Narz. <b>wahadłem</b> · Miejsc. <b>wahadle</b> (<b>ł → l</b> przed <i>-e</i>, jak <i>mydło → w mydle</i>) · l.mn. <b>wahadła</b> · Dop. l.mn. <b>wahadeł</b> (ruchome <b>e</b>, D5). <b>wahać się</b> (ndk): <b>waham się, wahasz się, waha się, wahamy się, wahacie się, wahają się</b>; przeszły <b>wahał się</b>. Dokonany: <b>zawahać się</b> („zawahać się” = jeden raz, ze zwątpieniem).</dd><dt>Rozbiór</dt><dd><b>waha-</b> (<i>wahać</i>, „kołysać tam i z powrotem”) + <b>-dło</b> (przyrostek <b>narzędzia</b>, jak <i>mydło</i> „to, czym się myje”, <i>wiosło</i>, <i>szydło</i>): „narzędzie do wahania się”. Drugie znaczenie <i>wahać się</i> to „być niezdecydowanym”: myśl <b>wychyla się</b> raz w jedną, raz w drugą stronę. Ruch wahadła to <b>drgania</b> (D16) z <b>okresem</b> (D15) i <b>amplitudą</b> (D16).</dd><dt>Wymowa</dt><dd><b>wahadło</b> [vaˈxadwɔ]: <b>h</b> = [x] (jak <b>ch</b>), <b>w</b> = [v], <b>ł</b> = [w]; akcent na <b>-ha-</b>. <b>waham się</b> [ˈvaxam ɕɛ̃].</dd><dt>Etymologia</dt><dd><b>wahać</b> ← psł. *<i>vahati</i> „kołysać” — <b>UNVERIFIED</b> (droga niepewna). <b>-dło</b> ← psł. *<i>-dlo</i> (przyrostek narzędzia) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>péndulo</i>, <i>oscilar</i>, <i>vacilar</i> (wahać się = niezdecydowanie — dosłownie to samo przeniesienie).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">bezwładność · bezwładny</span><span class="e">inertia · inert</span><span class="tag">rzeczownik f. · przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>bezwładność</b> (f.): Dop. <b>bezwładności</b> · Cel. <b>bezwładności</b> · Biern. <b>bezwładność</b> · Narz. <b>bezwładnością</b> · Miejsc. <b>bezwładności</b> (rzeczowniki na <b>-ość</b>, D1–D3; bez l.mn.). Przymiotnik: <b>bezwładny</b>. Termin: <b>moment bezwładności</b> (moment, D8, + <b>Dop.</b>).</dd><dt>Rozbiór</dt><dd><b>bez-</b> („bez”) + <b>władn-</b> (<i>władać, władza</i>, „panować, sprawować”) + <b>-ość</b> (D1: cecha). Dosłownie „stan bez władzy (nad własnym ruchem)”: ciało nie zmienia ruchu samo z siebie. <b>bezwładny</b> w zwykłym języku to „bezwładnie zwisająca ręka”; w fizyce — „obdarzony bezwładnością”. Pisownia: <b>bez-</b> jest przedrostkiem, więc <b>razem</b> (D16).</dd><dt>Wymowa</dt><dd><b>bezwładność</b> [bɛzˈvwadnɔɕtɕ]: <b>bez-</b> przed <b>w</b> zostaje dźwięczne [bɛz-]; <b>ł</b> = [w] zaraz po [v] — [vw]; skupisko <b>-dn-</b>; końcówka <b>-ość</b> = [ɔɕtɕ] (jak <i>wielkość</i>). Akcent na <b>-wład-</b>: bez-<b>WŁAD</b>-ność.</dd><dt>Etymologia</dt><dd><b>bezwładność</b> — przypuszczalnie z <b>bez</b> + <b>władać</b> (psł. *<i>voldati</i>, *<i>voldъ</i> „władza”, kuzyn rosyjskiego <i>władimir</i>) — <b>PROBABLE</b>; czy polski wyraz jest kalką łac. <i>inertia</i> (← <i>iners</i> „bez umiejętności”, <i>in-</i> + <i>ars</i>) — <b>UNVERIFIED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>inercia</i> = <b>bezwładność</b>; <i>momento de inercia</i> = <b>moment bezwładności</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">koło zamachowe · zamach</span><span class="e">flywheel · swing, stroke; coup</span><span class="tag">rzeczownik n. + przymiotnik · rzeczownik m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>koło zamachowe</b> (n.): Dop. <b>koła zamachowego</b> · Cel. <b>kołu zamachowemu</b> · Narz. <b>kołem zamachowym</b> · Miejsc. <b>kole zamachowym</b> · l.mn. <b>koła zamachowe</b> · Dop. l.mn. <b>kół zamachowych</b> (<b>o → ó</b> w <i>kół</i>). <b>zamach</b> (m. nieżyw.): Dop. <b>zamachu</b> · Narz. <b>zamachem</b> · Miejsc. <b>zamachu</b> · l.mn. <b>zamachy</b>. Przymiotnik <b>zamachowy</b> (-a, -e).</dd><dt>Rozbiór</dt><dd><b>koło</b> (D2) + <b>zamachowe</b> ← <b>zamach</b> ← <b>za-</b> + <b>mach-</b> (<i>machać, machnąć</i>, „wymachiwać”) + <b>-owy</b>. <b>zamach</b> to „wymach ręką do uderzenia”: energia ruchu zebrana przed ciosem. <b>Koło zamachowe</b> to więc dosłownie „koło od zamachu”: ciężkie koło, które przechowuje energię obrotu i <b>nie pozwala jej szybko zmienić</b> (duża <b>bezwładność</b>). Drugie znaczenie <i>zamach</i> (zamach stanu) znasz z historii; tu chodzi o fizykę.</dd><dt>Wymowa</dt><dd><b>koło zamachowe</b> [ˈkɔwɔ zamaˈxɔvɛ]: <b>ł</b> = [w], <b>ch</b> = [x]; akcent na <b>-cho-</b> (zama-<b>CHO</b>-we). <b>kół</b> [kuw]: <b>ó</b> = [u].</dd><dt>Etymologia</dt><dd><b>machać</b> ← psł. *<i>maxati</i> (dźwiękonaśladowcze) — <b>RECALLED</b>. Niemiecki <i>Schwungrad</i> (<i>Schwung</i> „rozmach” + <i>Rad</i> „koło”) ma ten sam obraz — <b>RECALLED</b>; kto skąd wziął, <b>NIE sprawdzone</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>volante de inercia</i> (dosłownie „kierownica bezwładności”); ang. <i>flywheel</i>. Polski wzór: koło zamachowe = „koło, które ma duży zamach i go trzyma”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wychylenie · wychylać się · wychylić się</span><span class="e">deflection, tilt angle · to lean out, to tilt</span><span class="tag">rzeczownik n. · czasowniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wychylenie</b> (n.): Dop. <b>wychylenia</b> · Narz. <b>wychyleniem</b> · Miejsc. <b>wychyleniu</b> · l.mn. <b>wychylenia</b> · Dop. l.mn. <b>wychyleń</b>. Termin: <b>kąt wychylenia</b> (kąt, D37, + Dop.). <b>wychylać się</b> (ndk): <b>wychylam się, wychylasz się</b>, <b>wychylają się</b>; <b>wychylić się</b> (dk): <b>wychylę się, wychylisz się, wychyli się, wychylimy się, wychylicie się, wychylą się</b>; przeszły <b>wychylił się</b>. Para: <b>-ić ↔ -ać</b>.</dd><dt>Rozbiór</dt><dd><b>wy-</b> („na zewnątrz, z położenia środkowego”) + <b>chyl-</b> (<i>chylić</i> „pochylać”) + <b>-enie</b> (rzeczownik odczasownikowy). Rdzeń <b>chyl-</b> znasz z D8: <i>przechył</i> = <b>prze-chył</b> i <i>przechylać się</i>. Ta sama rodzina: <i>pochylenie, nachylenie</i> (nie liczone). <b>Wychylenie</b> to „odchylenie od położenia równowagi” (D8): wahadło i statek <b>wychylają się</b> z pionu.</dd><dt>Wymowa</dt><dd><b>wychylenie</b> [vɨxɨˈlɛɲɛ]: <b>ch</b> = [x], dwa razy <b>y</b> = [ɨ]; akcent na <b>-le-</b>: wy-chy-<b>LE</b>-nie. <b>wychylę</b> [vɨˈxɨlɛ̃]: <b>ę</b> na końcu = [ɛ̃] (lekko nosowe).</dd><dt>Etymologia</dt><dd><b>chylić</b> ← psł. *<i>xyliti</i> „pochylać” — <b>RECALLED</b>; przymiotnik <i>chyły</i> (rzadki) — UNVERIFIED.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>desviación</i>, <i>inclinación</i>; <b>ángulo de escora</b> (D8 przechył) i <b>ángulo de inclinación</b> = <b>kąt wychylenia</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wysuwać · wysunąć · wsuwać · wsunąć</span><span class="e">to extend, push out · to retract, push in</span><span class="tag">czasowniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wysunąć</b> (dk, klasa <b>-nąć</b>): <b>wysunę, wysuniesz, wysunie, wysuniemy, wysuniecie, wysuną</b>; przeszły <b>wysunął, wysunęła, wysunęło, wysunęli</b> (po samogłosce <b>-nąć</b> zostaje: <i>ną → nę</i> tylko przez zmianę <b>ą → ę</b> w formach żeńskiej i mnogiej, jak <i>minąć → minął, minęła</i>); tryb rozkazujący <b>wysuń!</b>. <b>wysuwać</b> (ndk): <b>wysuwam, wysuwasz, wysuwa, wysuwamy, wysuwacie, wysuwają</b>. Para: <b>-nąć ↔ -wać</b>. <b>wsunąć / wsuwać</b> — identycznie. Imiesłów: <b>wysuwany</b> (<i>płetwa wysuwana</i> = „płetwa, którą można wysunąć”).</dd><dt>Rozbiór</dt><dd><b>wy-</b> („na zewnątrz”) lub <b>w-</b> („do środka”) + <b>sun-</b> (<i>sunąć</i> „przesuwać po powierzchni”). Ta rodzina to też <b>suwmiarka</b> (D3, <i>suwać</i>) = „miarka, która się <b>suwa</b>”: przedrostki <b>wy-/w-</b> to <b>przeciwne kierunki</b> tej samej czynności. <b>ndk</b> powstaje przez wstawienie <b>-w-</b> do rdzenia: <i>sun- → suw-</i>, potem <b>-ać</b>. Ten sam wzorzec: <i>zasunąć/zasuwać, wsunąć/wsuwać, wysunąć/wysuwać</i> — i <i>suwak</i> („zamek błyskawiczny”, nie liczony).</dd><dt>Wymowa</dt><dd><b>wysunąć</b> [vɨˈsunɔɲtɕ]: <b>ą</b> przed <b>ć</b> = [ɔɲ] (nosowa przed spółgłoską zwartą); akcent na <b>-su-</b>. <b>wysuwać</b> [vɨˈsuvatɕ]: <b>w</b> po <b>u</b> = [v]. <b>wsunąć</b> [ˈfsunɔɲtɕ]: <b>w</b> przed <b>s</b> = <b>[f]</b> (ogłuszenie); akcent na pierwszej sylabie <b>WSU-</b>.</dd><dt>Etymologia</dt><dd><b>sunąć</b> ← psł. *<i>sunǫti</i> „przesunąć” — <b>RECALLED</b>; kuzyni: <i>suwać, suwak, przesuwać</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> ang. <i>extend / retract</i> (fins), hiszp. <i>extender / retraer</i>; polskie obrazy: <b>wy-sunąć</b> = „posunąć na zewnątrz”, <b>w-sunąć</b> = „posunąć do wewnątrz”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">siła nośna · nośny</span><span class="e">lift (hydro- or aerodynamic) · load-bearing, carrying</span><span class="tag">rzeczownik f. + przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>siła nośna</b> (f.): Dop. <b>siły nośnej</b> · Cel. <b>sile nośnej</b> · Biern. <b>siłę nośną</b> · Narz. <b>siłą nośną</b> · Miejsc. <b>sile nośnej</b> (<b>ł → l</b> w <i>sile</i>, D8). <b>nośny</b> (-a, -e): <b>nośny, nośna, nośne</b>; Dop. <b>nośnego / nośnej</b>. Powiązane: <b>nosić</b> (ndk, <b>noszę, nosisz, noszą</b>; <b>s → sz</b> w 1. os., jak <i>kołyszę</i> D15) — nie liczone.</dd><dt>Rozbiór</dt><dd><b>nos-</b> (<i>nosić</i> „dźwigać, trzymać w górze”) + <b>-ny</b> (przyrostek przymiotnika, D8). <b>Siła nośna</b> to „siła, która <b>niesie</b>”, czyli siła prostopadła do przepływu, wytwarzana przez płetwę (lub skrzydło). Siła nośna rośnie z <b>prędkością</b>, a nie z kierunkiem ruchu: dlatego płetwy działają tylko, gdy statek płynie (D8: <i>siła</i>; <i>prędkość</i> mamy z D15). Rodzina <i>nieść → nosić → nośny</i>.</dd><dt>Wymowa</dt><dd><b>siła nośna</b> [ˈɕiwa ˈnɔɕna]: <b>ś</b> = [ɕ] w <i>nośna</i> (<b>ś</b> przed <b>n</b>), <b>ł</b> = [w]; akcent na <b>przedostatniej</b> każdego wyrazu: <b>SI</b>-ła, <b>NOŚ</b>-na (oba dwusylabowe).</dd><dt>Etymologia</dt><dd><b>nosić</b> ← psł. *<i>nositi</i> (forma wielokrotna od *<i>nesti</i> „nieść”) ← PIE *<i>h₁nek-</i>? — <b>UNVERIFIED</b>; rodzinny związek <i>nieść ↔ nosić</i> (o-stopień) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>fuerza de sustentación</i> (nie ten sam obraz), ang. <i>lift</i>; polski obraz: płetwa „<b>niesie</b>” statek w bok, żeby się nie przechylił.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zmniejszać · zmniejszyć · zwiększać · zwiększyć</span><span class="e">to reduce · to increase</span><span class="tag">czasowniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zmniejszyć</b> (dk, klasa <b>-yć</b>): <b>zmniejszę, zmniejszysz, zmniejszy, zmniejszymy, zmniejszycie, zmniejszą</b>; przeszły <b>zmniejszył</b>. <b>zmniejszać</b> (ndk): <b>zmniejszam, zmniejszasz, zmniejsza, zmniejszamy, zmniejszacie, zmniejszają</b>. <b>zwiększyć / zwiększać</b> — identycznie (<b>zwiększę, zwiększysz</b>; <b>zwiększam</b>). Zwrotnie: <b>zmniejszyć się</b> (kołysanie zmniejszyło się), <b>zwiększyć się</b>. Para: <b>-yć ↔ -ać</b> (samogłoska tematyczna <b>y → a</b>).</dd><dt>Rozbiór</dt><dd><b>z-</b> (przedrostek rezultatu, „stać się takim”) + <b>mniejsz-</b> (stopień wyższy od <i>mały</i>, D8: <i>mały → mniejszy</i>) + <b>-yć</b> (czasownik „uczynić takim”). Dosłownie „<b>zrobić mniejszym</b>”. Analogicznie <b>z-</b> + <b>większ-</b> (<i>wielki → większy</i>, D69 <i>większość</i>) + <b>-yć</b> = „zrobić większym”. Wzór: <b>przymiotnik w stopniu wyższym + -yć</b> daje czasownik zmiany, jak <i>obniżyć</i> („zrobić niższym”). <b>ndk</b> powstaje przez <b>-yć → -ać</b>, bez zmiany spółgłoski (<i>sz</i> zostaje).</dd><dt>Wymowa</dt><dd><b>zmniejszyć</b> [zmɲɛjˈʂɨtɕ]: skupisko <b>zmn-</b> [zmɲ], potem <b>-jsz-</b> [jʂ]; akcent na <b>-szyć</b>: zmnie-j-<b>SZYĆ</b> (przedostatnia). <b>zwiększyć</b> [zvjɛŋkˈʂɨtɕ]: <b>ę</b> przed <b>k</b> = [ɛŋ] (nosowa + [ŋ]); akcent na <b>-szyć</b>.</dd><dt>Etymologia</dt><dd><b>mniejszy</b> ← psł. *<i>mьnьjь</i> (stopień wyższy od *<i>mal-</i>) — <b>RECALLED</b>; <b>większy</b> ← <i>wielki</i> ← psł. *<i>velikъ</i> — <b>RECALLED</b>. Czasowniki typu <i>z-…-yć</i> od stopnia wyższego — <b>wzorzec RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>aminorar</i> (<i>menor</i> = <b>mniejszy</b>), <i>aumentar</i>; i <i>mayor</i> (D68 <i>major</i>) = <b>większy</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podnosić · podnieść · obniżać · obniżyć</span><span class="e">to raise · to lower</span><span class="tag">czasowniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>podnieść</b> (dk): <b>podniosę, podniesiesz, podniesie, podniesiemy, podniesiecie, podniosą</b>; przeszły <b>podniósł, podniosła, podniosło, podnieśli</b> (<b>ó</b> w m. l.poj. i <b>e → o</b> w 1. os. i 3. os. l.mn.). <b>podnosić</b> (ndk): <b>podnoszę, podnosisz, podnosi, podnosimy, podnosicie, podnoszą</b> (<b>s → sz</b> w 1. os. l.poj. i 3. os. l.mn.). <b>obniżyć</b> (dk): <b>obniżę, obniżysz</b>; przeszły <b>obniżył</b>. <b>obniżać</b> (ndk): <b>obniżam, obniżasz</b>.</dd><dt>Rozbiór</dt><dd><b>pod-</b> („w górę od dołu”) + <b>nieść</b> („nieść”): „podnieść” = „wziąć pod coś i unieść”. Para <b>podnieść ↔ podnosić</b> to wzór <b>e ↔ o</b> (ablaut): ndk ma <b>nos-</b> (z <i>nosić</i>), dk ma <b>nieś-</b> (z <i>nieść</i>) — dokładnie rodzina z poprzedniej tabeli (<i>nośny</i>). <b>ob-</b> + <b>niż-</b> (<i>niski → niższy</i>) + <b>-yć</b> = „zrobić niższym”. Para <b>obniżyć ↔ obniżać</b> = <b>-yć ↔ -ać</b>, jak <i>zmniejszać</i>.</dd><dt>Wymowa</dt><dd><b>podnieść</b> [pɔdˈɲɛɕtɕ]: <b>dn</b> = [dɲ], <b>-eść</b> = [ɛɕtɕ]; akcent na <b>-nieść</b>. <b>podniósł</b> [ˈpɔdɲusw]: <b>ó</b> = [u], końcówka <b>-ósł</b> = [usw]. <b>obniżyć</b> [ɔbˈɲiʐɨtɕ]: <b>ż</b> = [ʐ], akcent na <b>-ni-</b>: ob-<b>NI</b>-żyć.</dd><dt>Etymologia</dt><dd><b>nieść</b> ← psł. *<i>nesti</i>, <b>niski</b> ← psł. *<i>nizъkъ</i> (kuzyn <i>niż, niżej</i>) — <b>RECALLED</b>; wzór <b>e ↔ o</b> w parach aspektowych — standardowy opis, <b>NIE sprawdzony w osobnym źródle</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>subir / elevar</i> i <i>bajar / rebajar</i>; <b>podnieść</b> to „wziąć pod” (jak <i>sub-levare</i>), a <b>obniżyć</b> to „zrobić niższym”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tłumić · stłumić</span><span class="e">to damp, to suppress</span><span class="tag">czasowniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>tłumić</b> (ndk, klasa <b>-ić</b>): <b>tłumię, tłumisz, tłumi, tłumimy, tłumicie, tłumią</b>; przeszły <b>tłumił</b>. <b>stłumić</b> (dk): <b>stłumię, stłumisz</b>; przeszły <b>stłumił</b>. Rzeczowniki: <b>tłumienie</b> (D16: <i>tłumienie</i> „damping”, teraz znasz czasownik), <b>tłumik</b> (m., nie liczony: „tłumik hałasu”, „tłumik drgań”).</dd><dt>Rozbiór</dt><dd><b>tłum-</b> + <b>-ić</b> (czasownik „sprawić, że coś jest słabsze”). <b>s-</b> + <b>tłumić</b> = prefiks dokonany <b>s-</b> (<i>s-tłumić</i> → <i>stłumić</i>, razem). Znaczenie: „zmniejszyć amplitudę (kołysania, drgań, hałasu)”; ta sama rodzina co <b>tłumienie</b> z D16, tam mówiliśmy o drganiach, tu o kołysaniu statku. Opór wody (D23: <i>opór</i>) <b>tłumi</b> ruch.</dd><dt>Wymowa</dt><dd><b>tłumić</b> [ˈtwumitɕ]: <b>tł</b> = [tw] (ł = [w]), <b>ł</b> przed <b>u</b>: [twu]; akcent na pierwszej sylabie (<b>TŁU</b>-mić, przedostatnia). <b>stłumić</b> [ˈstwumitɕ]: skupisko <b>stł-</b> [stw].</dd><dt>Etymologia</dt><dd><b>tłumić</b> ← psł. *<i>tъlmiti</i> / *<i>tlumiti</i> (od *<i>tlumъ</i>) — <b>UNVERIFIED</b>; polski <b>tłum</b> „crowd” jest przypuszczalnie spokrewniony („coś, co przygniata”), ale <b>tłumaczyć</b> jest najpewniej innego pochodzenia (turecki <i>tilmač</i>, „tłumacz”) — <b>UNVERIFIED</b>; nie zakładaj rodziny.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>amortiguar</i> (amortyzator), <i>reprimir</i>; polski <b>amortyzator</b> (nie liczony) jest wzięty z tej samej dziedziny co <b>tłumik</b>: oba zmniejszają amplitudę.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">komfort · komfortowy</span><span class="e">comfort · comfortable</span><span class="tag">rzeczownik m. · przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>komfort</b> (m. nieżyw.): Dop. <b>komfortu</b> · Cel. <b>komfortowi</b> · Biern. = Mian. · Narz. <b>komfortem</b> · Miejsc. <b>komforcie</b> (<b>rt → rc</b>) · bez l.mn. w tym znaczeniu. <b>komfortowy</b> (-a, -e): <b>komfortowy statek</b>, <b>komfortowa kajuta</b>, <b>komfortowe warunki</b>.</dd><dt>Rozbiór</dt><dd><b>kom-</b> (z łac. <i>con-</i>, „razem”) + <b>fort</b> (z <i>fortis</i> „mocny”): „wzmocnienie”, „pocieszenie”, potem „wygoda”. Polskie <b>komfort</b> weszło przez francuski <i>confort</i> (z angielskiego <i>comfort</i>), z dostosowaniem pisowni do <b>k</b> (jak <i>kolor, kontakt</i>). Na statku pasażerskim komfort zależy od <b>okresu kołysania</b> (D15) i od jego <b>amplitudy</b> (D16).</dd><dt>Wymowa</dt><dd><b>komfort</b> [ˈkɔmfɔrt]: <b>mf</b> zgodnie z pisownią; akcent na <b>pierwszej</b> sylabie: <b>KOM</b>-fort (dwusylabowy, przedostatnia = pierwsza). <b>komforcie</b> [kɔmˈfɔrtɕɛ]: <b>rt</b> → <b>rc</b> = [rtɕ].</dd><dt>Etymologia</dt><dd>fr. <i>confort</i> ← ang. <i>comfort</i> ← starofr. <i>conforter</i> „wzmacniać” ← łac. <i>confortāre</i> ← <i>con-</i> + <i>fortis</i> „mocny” — <b>RECALLED</b>; przeniesienie znaczenia „wzmocnienie → wygoda” (angielski XIX w.) — <b>RECALLED, nie sprawdzone</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>confort</i> / <i>comodidad</i>, <i>confortable</i>; <i>fuerte</i> i <i>fortaleza</i> to rodzina tego samego <i>fortis</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">choroba · choroba morska</span><span class="e">illness · seasickness</span><span class="tag">rzeczownik f.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>choroba</b> (f. miękka): Dop. <b>choroby</b> · Cel. <b>chorobie</b> (<b>b → bi</b>, D6) · Biern. <b>chorobę</b> · Narz. <b>chorobą</b> · Miejsc. <b>chorobie</b> · l.mn. <b>choroby</b> · Dop. l.mn. <b>chorób</b> (zero, <b>o → ó</b>). <b>choroba morska</b> = Mian.; w pełnym zdaniu: <b>cierpieć na chorobę morską</b> (cierpieć na + Biern.) lub <b>mieć chorobę morską</b>. Przymiotnik: <b>chory</b> (-a, -e) — nie liczony osobno.</dd><dt>Rozbiór</dt><dd><b>chor-</b> (<i>chory</i> „niezdrowy”) + <b>-oba</b> (przyrostek rzeczowników od cech, jak <i>choroba, żałoba, ozdoba</i>). <b>morska</b> ← <b>morze</b> (D1) + <b>-ski</b> (przymiotnik relacyjny; <i>morze → morski</i>, <i>mila morska</i> D52). Nazwa jest dosłowna: „choroba, która zdarza się na morzu”. Polska nazwa nie mówi o przyczynie: rozchwiany układ równowagi w uchu wewnętrznym w ruchu, który widzimy inaczej, niż czujemy (opis ogólny, <b>RECALLED</b>).</dd><dt>Wymowa</dt><dd><b>choroba</b> [xɔˈrɔba]: <b>ch</b> = [x], dwa razy <b>o</b>; akcent na <b>-ro-</b> (przedostatnia). <b>morska</b> [ˈmɔrska]: skupisko <b>-rsk-</b> [rsk].</dd><dt>Etymologia</dt><dd><b>choroba</b> ← psł. *<i>xorba</i> ← *<i>xorъ</i> „chory” — <b>RECALLED</b>; głębszy źródłosłów <b>UNVERIFIED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>mareo</i> ← <i>mar</i> „morze”: nazwa też ma „morze” w sobie, tak jak polska <b>morska</b>; <i>enfermedad</i> ≈ <b>choroba</b>.</div></div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new tense, case or Tablica (still eleven). §3A shows how Polish says <b>“X reduces Y”</b> and <b>“Y decreases”</b> with the <i>same verb</i> (transitive vs <i>się</i>) and how it measures the change (<i>o</i>, <i>z … do</i>), reusing D19, D64 and D67. §3B shows the <b>aspect pairs of verbs of change</b> and the five ways Polish builds them.</p>
+
+<h3>§3A. Płetwy zmniejszają kołysanie · kołysanie się zmniejsza: ten sam czasownik, dwa układy</h3>
+<div class="scroll"><table class="g tight">
+  <tr><th>Układ</th><th>Zdanie</th><th>Podmiot</th><th>Hiszpański</th></tr>
+  <tr><td>przechodni</td><td><i>Płetwy zmniejszają kołysanie.</i></td><td><b>sprawca</b> (płetwy); przedmiot w <b>Biernik</b> (<i>kołysanie</i> = Mian. w nijakim)</td><td><i>Las aletas reducen el balanceo.</i></td></tr>
+  <tr><td>ze <i>się</i></td><td><i>Kołysanie się zmniejsza.</i></td><td><b>zmieniający się przedmiot</b> w <b>Mianowniku</b>; sprawcy brak</td><td><i>El balanceo se reduce.</i></td></tr>
+  <tr><td>ze <i>się</i>, przeszły</td><td><i>Kołysanie zmniejszyło się o połowę.</i></td><td>tak samo; <b>dk</b> = wynik</td><td><i>El balanceo se redujo a la mitad.</i></td></tr>
+  <tr><td>z przyczyną</td><td><i>Dzięki płetwom kołysanie zmniejszyło się o połowę.</i></td><td><b>dzięki + Cel.</b> (D67): przyczyna <b>pozytywna</b></td><td><i>Gracias a las aletas…</i></td></tr>
+  <tr><td>z przyczyną</td><td><i>Przez sztorm kołysanie zwiększyło się.</i></td><td><b>przez + Biern.</b> (D67): przyczyna <b>negatywna</b></td><td><i>Por la tormenta…</i></td></tr>
+  <tr><td>przeczenie</td><td><i>Płetwy nie zmniejszyły kołysania.</i> / <i>Kołysanie się nie zmniejszyło.</i></td><td>przechodni: <b>Dop. po negacji</b> (D27)</td><td></td></tr>
+</table></div>
+<div class="rule"><b>Mechanizm.</b> Przy czasowniku zmiany wielkości (<i>zmniejszać, zwiększać, podnosić, obniżać, zmieniać, stabilizować</i>) Polak wybiera, <b>co jest podmiotem zdania</b>. (1) Gdy mówi o <b>sprawcy</b>, czasownik jest przechodni, a zmieniana rzecz stoi w <b>Bierniku</b>. (2) Gdy sprawca jest nieistotny lub nieznany, ten sam przedmiot <b>awansuje do Mianownika</b>, a czasownik dostaje <b>się</b>: <i>się</i> „pochłania” sprawcę. To <b>nie jest strona bierna</b> (<i>kołysanie jest zmniejszane przez płetwy</i> — istnieje, ale jest ciężkie): sprawcy po <i>się</i> <b>nie można dodać</b> w Narzędniku (*<i>kołysanie zmniejszyło się przez płetwy</i> znaczy „z powodu płetw, na ich winę”, nie „płetwy to zrobiły”). Hiszpański ma ten sam mechanizm (<i>reducir / reducirse</i>); błąd Hiszpana jest przeciwny: pominąć <b>się</b> i powiedzieć *<i>Kołysanie zmniejszyło</i>, co brzmi jak zdanie bez przedmiotu. Wyjaśnienie z pamięci, standardowy opis polszczyzny; <b>NIE sprawdzone w osobnym źródle</b>.</div>
+<p><b>Jak mierzymy zmianę.</b> Trzy ramki, wszystkie z wcześniejszych dni, tu użyte razem:</p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Co mówimy</th><th>Ramka</th><th>Przykład (liczby <b>wymyślone</b>)</th><th>Uwaga</th></tr>
+  <tr><td>o ile</td><td><b>o + Biern.</b> (D19: różnica)</td><td><i>zmniejszyło się o połowę</i> · <i>o dwa stopnie</i> · <i>o pięć stopni</i></td><td>2–4 bez zmiany formy przedmiotu (<i>o dwa stopnie</i>), 5+ → Dop. l.mn. (<i>o pięć stopni</i>); <i>połowa → o połowę</i></td></tr>
+  <tr><td>od … do …</td><td><b>z + Dop. … do + Dop.</b></td><td><i>Wychylenie zmniejszyło się z dwudziestu do pięciu stopni.</i></td><td>oba liczebniki w <b>Dop.</b> (<i>dwudziestu, pięciu</i>; D64); <i>stopień → stopni</i> (D27)</td></tr>
+  <tr><td>ile razy</td><td><b>razy + stopień wyższy</b></td><td><i>dwa razy mniej</i> · <i>trzy razy większy</i></td><td><i>razy</i> to Mian./Dop. zależnie od liczby; <i>mniej</i> (D8) bez odmiany</td></tr>
+</table></div>
+<p><b>Szyk: co jest nowe?</b> W polskim nowe wiadomości stoją <b>na końcu</b> (D68). <i>Kołysanie zmniejszyło się <b>o połowę</b>.</i> (nowe: ile) · <i><b>O połowę</b> zmniejszyło się kołysanie.</i> (przeciwstawienie: „to właśnie o połowę, nie więcej”) · <i>Zmniejszyło się <b>kołysanie</b> o połowę.</i> (nowe: co się zmniejszyło). <b>Klityk <i>się</i></b> trzyma się drugiej pozycji względem czasownika: *<i>Się zmniejszyło kołysanie</i> jest błędne (D68).</p>
+
+<h3>§3B. Pary aspektowe czasowników zmiany: pięć sposobów</h3>
+<div class="scroll"><table class="g tight">
+  <tr><th>Wzór</th><th>Niedokonany</th><th>Dokonany</th><th>Co się zmienia</th></tr>
+  <tr><td>-yć ↔ -ać</td><td>zmniejszać · zwiększać · obniżać · wychylać</td><td>zmniejszyć · zwiększyć · obniżyć · wychylić</td><td>samogłoska tematyczna <b>y/i → a</b>; spółgłoska <b>sz, ż</b> zostaje</td></tr>
+  <tr><td>-nąć ↔ -wać</td><td>wysuwać · wsuwać</td><td>wysunąć · wsunąć</td><td>rdzeń <b>sun- → suw-</b> + <b>-ać</b>; przeszły dk: <b>wysunął, wysunęła, wysunęli</b></td></tr>
+  <tr><td>e ↔ o</td><td>podnosić (podnoszę)</td><td>podnieść (podniosę)</td><td>rdzeń <b>nieś- ↔ nos-</b> (ablaut); <b>s → sz</b> w 1. os. ndk; dk przeszły <b>podniósł</b></td></tr>
+  <tr><td>przedrostek</td><td>tłumić · stabilizować · wahać się</td><td>stłumić · ustabilizować · zawahać się</td><td>dodany <b>s- / u- / za-</b>; czasownik bez zmiany</td></tr>
+  <tr><td>-ować</td><td>stabilizować (stabilizuję)</td><td>ustabilizować (ustabilizuję)</td><td>przyrostek <b>-ować → -uj-</b> w teraźniejszym, ten sam w obu aspektach</td></tr>
+</table></div>
+<div class="rule"><b>Mechanizm.</b> Polski aspekt nie jest cechą rdzenia, tylko <b>częścią słowa</b>, a para powstaje na jeden z pięciu sposobów; pary trzeba uczyć <b>razem</b>, bo przewidzieć je w 100% nie można. Najbardziej regularny typ to <b>-yć ↔ -ać</b>; kiedy widzisz nowy czasownik na <b>-yć</b>, zgadnij parę z <b>-ać</b>. <b>Po co dwa aspekty przy urządzeniu?</b> Opis działania stoi w <b>ndk</b> (teraźniejszy powtarzalny): <i>płetwa się wysuwa, gdy statek płynie, i wsuwa, gdy statek stoi</i>. Pojedyncze zdarzenie to <b>dk</b>: <i>kapitan wysunął płetwy</i>. Teraźniejszy dk znaczy przyszłość: <i>wysunę płetwy</i> = „wysunę (potem)”, nie „wysuwam”. <b>Czas przeszły -nąć:</b> po <b>samogłosce</b> rdzeń zachowuje <i>-ną-</i>, a <b>ą</b> przechodzi w <b>ę</b> poza formą męską (<i>wysunął</i> / <i>wysunęła</i> / <i>wysunęli</i>); po <b>spółgłosce</b> (D65: <i>pęknąć → pękł</i>) <i>-nąć</i> odpada. Wyjaśnienie wzoru z pamięci; <b>NIE sprawdzone w osobnym źródle</b>.</div>
+<p><b>Błąd Hiszpana:</b> mylić <b>podnosić</b> (ndk, trwanie: <i>podnoszę statek dźwigiem</i> — „podnoszę i jeszcze podnoszę”) z <b>podnieść</b> (dk, wynik); w hiszpańskim <i>subir</i> / <i>levantar</i> aspektu nie rozróżnia. Pytanie testowe: <b>czy czynność jest skończona?</b> Tak → dk; nie / powtarzalna → ndk.</p>
+</section>
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Click a sentence for translation and note. <b>Sentences 1–10 follow the facts verified on 2026-10-20</b> (see §1); the dialogue (11–14) is invented, including the figure “half” in line 14. Open risk #5 (unshifted present in reported speech) appears in sentences 10 and 14 and Question 3.</p>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Statek na fali kołysze się na boki; to jest kołysanie boczne, a kiedy dziób idzie w górę, a rufa w dół, to kołysanie wzdłużne.</div>
+      <div class="t">A ship on a wave rocks from side to side; that is rolling, and when the bow goes up and the stern goes down, that is pitching.</div>
+      <div class="n"><b>kołysze się</b> (D15, <i>s → sz</i>); <b>na fali</b> (na + Miejsc.); <b>na boki</b> (na + Biern.: dokąd?); <b>kiedy … to</b> (podrzędne + <i>to</i> wznawiające); <b>w górę / w dół</b> (kierunek, nie miejsce). Definicje to nazwy ruchów z D15; tu po raz pierwszy mają własne hasło (<i>kołysanie boczne / wzdłużne</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Okres kołysania zależy od wysokości metacentrycznej: im większa wysokość, tym krótszy okres i tym mniejszy komfort pasażerów.</div>
+      <div class="t">The roll period depends on the metacentric height: the greater the height, the shorter the period and the lower the comfort of the passengers.</div>
+      <div class="n"><b>zależy od</b> + <b>Dop.</b> (<i>wysokości metacentrycznej</i>: f., Dop. <i>-ej</i>); <b>im … tym</b> (D25) z <b>stopniem wyższym w obu połowach</b> (<i>większa … krótszy … mniejszy</i>); <b>komfort pasażerów</b> (Dop.). Fakt (Wikipedia, „Metacentric height”): duża wysokość metacentryczna daje krótszy okres, co jest niewygodne dla pasażerów.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Dla statku pasażerskiego dobry okres trwa około dwunastu sekund, a dla statku towarowego od sześciu do ośmiu sekund.</div>
+      <div class="t">For a passenger ship a good period lasts about twelve seconds, and for a cargo ship from six to eight seconds.</div>
+      <div class="n"><b>dla</b> + Dop.; <b>około dwunastu sekund</b> (około + Dop.; liczebnik 12 w Dop. <i>dwunastu</i>, D64, D69); <b>od sześciu do ośmiu sekund</b> (od + Dop., do + Dop.: oba liczebniki w Dop.). Fakt (Wikipedia, „Metacentric height”): ok. 12 s dla statku pasażerskiego, 6–8 s dla zbiornikowca lub drobnicowca — pojedyncze źródło, <b>wartości orientacyjne</b>. <i>sekunda</i> — poznane mimochodem.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Gdy okres fali jest równy okresowi własnemu statku, powstaje rezonans i kołysanie gwałtownie rośnie.</div>
+      <div class="t">When the period of the wave equals the natural period of the ship, resonance arises and the rolling grows violently.</div>
+      <div class="n"><b>równy + Cel.</b> (<i>okresowi własnemu</i>: m., Cel. <i>-owi / -emu</i>); <b>powstaje</b> (powstać D68: tu ndk <i>powstawać</i> w teraźniejszym); <b>rezonans</b> (D16); <b>gwałtownie rośnie</b> (D15, D65 <i>rosnąć</i>). Fakt (Wikipedia): nadmierne kołysanie występuje, gdy okres fali pokrywa się z okresem własnym kołysania statku.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Dlatego inżynierowie montują na statkach stabilizatory, które zmniejszają kołysanie boczne.</div>
+      <div class="t">That is why engineers install stabilisers on ships, which reduce the rolling.</div>
+      <div class="n"><b>dlatego</b> (D25); <b>montują na statkach</b> (na + Miejsc. l.mn. <i>statkach</i>; <i>montować</i> — poznane mimochodem); <b>stabilizatory</b> (Biern. l.mn. = Mian., nieosobowe); <b>które zmniejszają kołysanie</b> (zaimek względny l.mn. nieosobowy <i>które</i>; <i>zmniejszać</i> + <b>Biern.</b> <i>kołysanie</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Najprostsze są stępki przechyłowe: nie mają ruchomych części, a opór wody tłumi kołysanie.</div>
+      <div class="t">The simplest are the bilge keels: they have no moving parts, and the resistance of the water damps the rolling.</div>
+      <div class="n"><b>najprostsze</b> (najwyższy, D8; l.mn. nieosobowy); <b>nie mają + Dop.</b> (<i>ruchomych części</i>: dopełniacz po negacji); <b>opór wody</b> (D23; Dop.); <b>tłumi</b> + Biern. Fakt (Wikipedia): stałe płetwy i stępki przechyłowe zmniejszają kołysanie przez opór hydrodynamiczny. <b>Polska nazwa <i>stępki przechyłowe</i> — z pamięci, NIE sprawdzona.</b> <i>stępka</i> z D56.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Aktywne płetwy wysuwają się z burt; czujnik wykrywa przechył, układ steruje kątem płetwy, a siła nośna działa przeciwko kołysaniu.</div>
+      <div class="t">Active fins extend from the sides of the hull; a sensor detects the heel, the system controls the angle of the fin, and the lift acts against the rolling.</div>
+      <div class="n"><b>wysuwają się</b> (ndk; opis działania urządzenia, jak instrukcja D28); <b>z burt</b> (z + Dop. l.mn. <i>burta → burt</i>, zero); <b>wykrywa przechył</b> (D65, D8); <b>steruje kątem</b> (sterować + <b>Narz.</b>, D8); <b>przeciwko kołysaniu</b> (przeciwko + <b>Cel.</b>, D67). Fakt (Wikipedia): układ sterujący zmienia kąt natarcia płetw; płetwy mogą być wysuwane (promy, statki wycieczkowe). Rola <i>czujnika</i> — moje uogólnienie.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Płetwy działają dobrze tylko przy dużej prędkości, więc gdy statek stoi, potrzebny jest inny układ.</div>
+      <div class="t">Fins work well only at high speed, so when the ship is stationary a different system is needed.</div>
+      <div class="n"><b>przy dużej prędkości</b> (przy + Miejsc., f. <i>-ej</i>); <b>tylko</b>; <b>więc</b>; <b>gdy statek stoi</b> (czas teraźniejszy: stan); <b>potrzebny jest + Mian.</b> (<i>inny układ</i>). Fakt (Wikipedia): płetwy są dużo skuteczniejsze przy większej prędkości; istnieją osobne rozwiązania dla postoju.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. W 1917 roku ukończono amerykański okręt USS Henderson, pierwszy duży okręt ze stabilizatorami żyroskopowymi; miał dwa koła zamachowe po dwadzieścia pięć ton.</div>
+      <div class="t">In 1917 the American ship USS Henderson was completed, the first large ship with gyroscopic stabilisers; it had two flywheels of twenty-five tons each.</div>
+      <div class="n"><b>ukończono</b> (bezosobnik <i>-no</i>, D10, D67) + Biern. <i>okręt</i>; <b>W 1917 roku</b> (w + Miejsc.); <b>ze stabilizatorami</b> (z + Narz.; <i>ze</i> przed <i>st-</i>); <b>dwa koła zamachowe</b> (dwa + nijaki l.mn. <i>koła</i>); <b>po dwadzieścia pięć ton</b> (po + Biern. rozdzielczo, D19; 25 + Dop. l.mn. <i>ton</i>, zero). Fakt (Wikipedia, „Stabilizer (ship)”): USS Henderson ukończony 1917, pierwszy duży okręt z żyroskopami; dwa koła po 25 ton, średnica 2,7 m, 1100 obr./min.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Inżynier powiedział, że płetwy zastąpiły żyroskopy, bo są lżejsze.</div>
+      <div class="t">The engineer said that fins replaced gyroscopes because they are lighter.</div>
+      <div class="n"><b>powiedział, że</b> (mowa zależna; <b>czas się nie cofa</b>: <i>są lżejsze</i>, nie *<i>były lżejsze</i>; <b>ryzyko #5</b>); <b>zastąpiły</b> (dk, Biern. <i>żyroskopy</i>; <i>zastąpić</i> — poznane mimochodem); <b>lżejsze</b> (stopień wyższy od <i>lekki</i>, D8). Fakt (Wikipedia): płetwy zastąpiły żyroskopy z powodu mniejszej masy i objętości; zainteresowanie żyroskopami wróciło od lat 90.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. Anna: Dlaczego ten duży statek prawie się nie kołysze?</div>
+      <div class="t">Anna: Why does this big ship hardly roll?</div>
+      <div class="n"><b>prawie się nie kołysze</b> (<i>się</i> przed <i>nie</i>: <i>się nie</i> + czasownik; <i>się</i> nie otwiera zdania, D68); <b>ten duży statek</b> (Mian. m.). Dialog wymyślony.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. Marek: Bo ma płetwy stabilizujące, a kapitan zwiększył prędkość.</div>
+      <div class="t">Marek: Because it has stabilising fins, and the captain has increased the speed.</div>
+      <div class="n"><b>ma płetwy stabilizujące</b> (Biern. l.mn. nieosobowy = Mian.; <b>stabilizujący</b> = imiesłów czynny od <i>stabilizować</i>, jak <i>kołyszący</i> D15); <b>zwiększył prędkość</b> (dk, Biern.; <i>zwiększyć</i> + Biern.). Dialog wymyślony.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. Anna: A co z pasażerami, którzy mają chorobę morską?</div>
+      <div class="t">Anna: And what about the passengers who have seasickness?</div>
+      <div class="n"><b>co z + Narz.</b> (<i>z pasażerami</i>; „co z nimi?”); <b>którzy</b> (zaimek względny l.mn. osobowy męski); <b>mają chorobę morską</b> (Biern. f.: <i>-ę</i> / <i>-ą</i>). Dialog wymyślony.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. Marek: Kapitan powiedział, że płetwy zmniejszają kołysanie o połowę, ale w sztormie komfort jest jeszcze mały.</div>
+      <div class="t">Marek: The captain said that the fins reduce the rolling by half, but in a storm the comfort is still low.</div>
+      <div class="n"><b>powiedział, że … zmniejszają</b> (czas bez zmian, <b>ryzyko #5</b>); <b>o połowę</b> (o + <b>Biern.</b>: różnica, D19; <i>połowa → połowę</i>); <b>w sztormie</b> (Miejsc.); <b>jeszcze</b> = „nadal” (D68). <b>Liczba „połowa” jest wymyślona na potrzeby dialogu.</b> <i>połowa</i> — poznane mimochodem.</div></div>
+    
+  </div>
+</section>
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the answer before revealing it). Click to reveal.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Od czego zależy okres kołysania statku i dlaczego duża wysokość metacentryczna jest niewygodna dla pasażerów?</div>
+    <div class="qh">Sentences 2–4, §1.</div>
+    <div class="a"><span class="pl">Okres kołysania zależy od wysokości metacentrycznej. Im większa wysokość metacentryczna, tym krótszy okres kołysania i tym mniejszy komfort pasażerów.</span> <b>zależy od + Dop.</b> (<i>wysokości</i>, f. Dop. <i>-i</i>); <b>im … tym</b> + stopień wyższy w obu połowach (D25); <b>komfort pasażerów</b> (Dop. l.mn.).</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz dwa zdania o płetwach stabilizujących. Użyj <b>wysuwać się</b>, <b>siła nośna</b> i <b>zmniejszać</b>.</div>
+    <div class="qh">Written. §3A: przechodni vs <i>się</i>; §3B: pary aspektowe; D28: opis działania w ndk.</div>
+    <div class="a"><span class="pl">Płetwy wysuwają się z burt, gdy statek płynie. Ich siła nośna zmniejsza kołysanie boczne.</span> (lub: <span class="pl">Siła nośna płetw zmniejsza kołysanie o połowę.</span>) <b>wysuwają się</b> (ndk, powtarzalne: opis urządzenia); <b>z burt</b> (z + Dop. l.mn.); <b>zmniejsza kołysanie</b> (Biern. przedmiotu, sprawca <i>siła nośna</i>); <b>o połowę</b> (o + Biern., D19). Błąd typowy: *<i>zmniejsza się kołysanie</i> bez sprawcy, gdy pytanie żąda sprawcy; lub brak <b>się</b> przy <i>wysuwają</i>.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co powiedział inżynier o płetwach i żyroskopach?</div>
+    <div class="qh">Sentence 10. Open risk #5.</div>
+    <div class="a"><span class="pl">Inżynier powiedział, że płetwy zastąpiły żyroskopy, bo są lżejsze.</span> <b>powiedział, że</b> + <b>czas oryginalnego zdania</b>: przeszły <i>zastąpiły</i>, teraźniejszy <i>są</i> (nie *<i>były</i>, D68); <b>bo</b> (przyczyna); <b>lżejsze</b> (stopień wyższy, l.mn. nieosobowy).</div></div>
+</section>
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Fourteen entries (about thirty-five words)</b>: <i>stabilizator/stabilizować/ustabilizować, kołysanie boczne/wzdłużne/kiwanie/nurzanie/myszkowanie, żyroskop, wahadło/wahać się, bezwładność, koło zamachowe/zamach, wychylenie/wychylać się/wychylić się, wysuwać/wysunąć/wsuwać/wsunąć, siła nośna/nośny, zmniejszać/zmniejszyć/zwiększać/zwiększyć, podnosić/podnieść/obniżać/obniżyć, tłumić/stłumić, komfort, choroba/choroba morska</i>. <b>One debt closed</b> (kołysanie … myszkowanie, D15). Reused: <i>kołysać się, fala, okres, amplituda, rezonans, tłumienie, przechył, stateczność, metacentrum, płetwa, siłownik, czujnik, opór, wykrywać, sterować</i>.</li>
+    <li><b>Grammar §3A:</b> czasowniki zmiany: <b>przechodni</b> (sprawca w Mian., przedmiot w Bierniku: <i>płetwy zmniejszają kołysanie</i>) vs <b>ze <i>się</i></b> (przedmiot awansuje do Mianownika, sprawcy brak: <i>kołysanie się zmniejsza</i>); <i>dzięki + Cel.</i> / <i>przez + Biern.</i>; miary zmiany: <b>o + Biern.</b>, <b>z + Dop. … do + Dop.</b>, <b>razy + stopień wyższy</b>. <b>§3B:</b> pięć sposobów tworzenia par aspektowych (<i>-yć/-ać</i>, <i>-nąć/-wać</i>, <i>e/o</i>, przedrostek, <i>-ować</i>); <i>wysunął / wysunęła / wysunęli</i>; <i>podniósł</i>. No new Tablica (eleven).</li>
+    <li><b>Facts (verified 2026-10-20):</b> stabiliser types and dates (1917 USS Henderson; 1922 Motora patent; 1932 Conte di Savoia; 1933 first known fins; Denny-Brown over 100 by 1950); fins need speed; GM and roll period (about 12 s / 6–8 s), resonance. <b>Single source (English Wikipedia).</b> <b>Not verified:</b> Polish terms for stabiliser types, all etymologies and the explanation of Polish <i>się</i> and aspect formation (standard accounts from memory); the dialogue and all numbers in §3A are invented.</li>
+    <li><b>Open risk #5</b> (unshifted tense in reported speech) was exercised in sentences 10 and 14 and Question 3.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro &mdash; Dzień 71.</b> First day of the new weighted rotation: <b>Naval / Marine Engineering</b> &mdash; <b>Siłownia elektryczna statku: agregaty prądotwórcze i blackout</b> (the ship's electrical plant, generators, emergency power; verify by search). Sits on D36 (silnik wysokoprężny) and D57 without repeating them. Grammar: a reactivation of the conditional register for “what happens if …” (<i>jeśli … to</i>, D25) with <i>gdyby</i>-free sentences. <b>No quiz</b> tomorrow; the next review quiz is at session 72 (Days 70&ndash;71).</div>
+</section>
+
+</div>
+<script type="application/json" id="lesson-meta">{"day": 70, "level": "A2", "domain": "naval", "topic": "Stabilizatory i kołysanie statku", "new_words": ["stabilizator", "stabilizować", "ustabilizować", "stabilizacja", "kołysanie", "kołysanie boczne", "kołysanie wzdłużne", "kiwanie", "nurzanie", "myszkowanie", "żyroskop", "wahadło", "wahać się", "zawahać się", "bezwładność", "bezwładny", "koło zamachowe", "zamach", "wychylenie", "wychylać się", "wychylić się", "wysuwać", "wysunąć", "wsuwać", "wsunąć", "siła nośna", "nośny", "zmniejszać", "zmniejszyć", "zwiększać", "zwiększyć", "podnosić", "podnieść", "obniżać", "obniżyć", "tłumić", "stłumić", "komfort", "komfortowy", "choroba", "choroba morska"], "recycled_words": ["kołysać się", "fala", "okres", "częstotliwość", "amplituda", "drgania", "rezonans", "tłumienie", "przechył", "stateczność", "metacentryczny", "płetwa", "siłownik", "czujnik", "opór", "wykrywać", "sterować", "układ", "burta", "stępka", "pasażer", "zbiornikowiec", "towar", "sztorm", "gwałtowny", "kapitan", "kąt", "oś", "siła", "moment"], "grammar_topics": ["reflexive", "aspect", "numerals", "word-order", "reported"], "quiz": false}</script>
+
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 47 — Gdynia: budowa portu i miasta z niczego</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 47 — Gdynia: budowa portu i miasta z niczego <span class="en">/ Gdynia: building a port and a city from nothing</span></h1>
+  <div class="meta">Cykl: <b>Polish History (industrial/maritime)</b> · Sesja <b>47</b> · Gramatyka: <b>D18/D33/D40's mowa zależna i cytat reaktywowane czwarty raz</b> · <b>BRAK QUIZU</b> (następny na sesji 48, Dni 46–47)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>D5 already told you the bare skeleton of this story</b> — the Sejm authorised the port on 23
+  September 1922, the engineer Tadeusz Wenda sited and designed it, and by 1938 Gdynia was the Baltic's
+  largest and most modern port. Today does not retell any of that. Instead it fills in the part D5 skipped:
+  the money, the fishing village underneath the port, and the one man whose stubbornness both are usually
+  credited to.</p>
+
+  <div class="rule"><b>WHAT TODAY DOES NOT REPEAT, STATED UP FRONT.</b> Nothing from D6 (the shipyard and its
+  1970/1980 strikes), D13 (Silesian coal and the railway built to reach the coast) or D40 (the postwar
+  Polskie Linie Oceaniczne) is retold — this is the interwar FOUNDING story, the one none of those three
+  days, nor D5's own brief mention, actually tells in full.</p></div>
+
+  <p class="gloss">Genuinely new roots today: <b>falochron</b>, <b>konsorcjum</b>, <b>fundusz</b>,
+  <b>wizja/wizjoner</b>, <b>okno</b>, <b>osiedle</b>, <b>gmina</b>, <b>kamień/węgielny</b>, <b>dworzec</b>,
+  <b>wyprzedzać/wyprzedzić</b>. Three more close standing debts — see the rule box in §2.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Thirteen entries. Three close debts: <b>wieś/wioska</b> and <b>rybak/rybacki</b> were both
+  used unglossed inside D26's own <i>dostęp</i> entry ("dlaczego … zbudowano Gdynię z wioski rybackiej") and
+  <i>rybacki</i> again inside D39's <i>sieć</i> entry ("sieć rybacka"); <b>uparty/upór</b> closes a debt from
+  D23, where <i>upór</i> sat unglossed in <i>opór</i>'s own zero-suffix family list.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wieś / wioska</span><span class="e">a village (met in passing, D26)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>WIEŚ</b> (f., NIEREGULARNA — e znika we WSZYSTKICH przypadkach zależnych): Dop./
+        Cel./Miejsc. <b>WSI</b> · Biern. <b>wieś</b> · Narz. <b>WSIĄ</b> · Nom./Biern. l.mn. <b>WSIE</b> ·
+        Dop. l.mn. <b>WSI</b>. <b>WIOSKA</b> (f., zdrobnienie, TWARDA): Dop. wioski, Cel./Miejsc. wiosce k→c,
+        Biern. wioskę, Narz. wioską.<br>
+        <b>WIEŚ RYBACKA</b> = a fishing village — dokładnie to, czym Gdynia była przed rokiem 1920.</dd>
+        <dt>Rozbiór</dt><dd>MET IN PASSING NA D26's WŁASNYM HAŚLE DOSTĘP: "dlaczego w latach dwudziestych
+        zbudowano Gdynię z wioski rybackiej" — dwadzieścia jeden sesji bez własnej tabeli, zamknięte dziś. ←
+        psł. <b>*vьsь</b> ← bałtosł. <i>*wiśis</i> ← pie. <b>*weyḱ-</b> "osada, ród" — TEN SAM RDZEŃ CO ŁAC.
+        <b>VĪCUS</b> "wieś, dzielnica" → hiszp. <b>VECINO</b> "sąsiad" (← łac. vīcīnus "z tej samej wsi") —
+        DZIEDZICZONY KOGNAT, nie pożyczka, jak D45's dominować/dom; ta sama rodzina dała też ang. VIKING
+        (pierwotnie "człowiek z zatoki/osady").</dd>
+        <dt>Wymowa</dt><dd>wieś [vjɛɕ], wsi [fɕi] w→f przed bezdźwięcznym s.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same root as Spanish "vecino" — a Polish village and a Spanish
+      neighbour are, at the root, the same idea: people who share one settlement.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rybak / rybacki</span><span class="e">a fisherman; fishing (adj., met in passing, D26/D39)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>RYBAK</b> (m. OSOBOWY): Dop./Biern. rybaka, Cel. rybakowi, Narz. rybakiem, Nom.
+        pl. <b>RYBACY</b> k→c virile, Dop./Biern. pl. rybaków. <b>RYBACKI</b> (przym.): m. rybacki, f.
+        rybacka, n. rybackie.</dd>
+        <dt>Rozbiór</dt><dd>MET IN PASSING TWICE: D26's own <i>dostęp</i> entry ("wioski rybackiej") and D39's
+        own <i>sieć</i> entry ("sieć rybacka → sieć energetyczna…") both used <i>rybacki</i> unglossed. ←
+        RYBA "fish" + -AK (sufiks wykonawcy zawodu) — RYBA's własna głębsza etymologia SPORNA (być może od
+        <i>ryć</i> "kopać, drążyć", tabu zastępujące starsze słowo) — kurs jej nie zmyśla, na tej samej
+        zasadzie co D7's czas.</dd>
+        <dt>Wymowa</dt><dd>[ˈrɨ.bak], rybacki [rɨˈbats.ki].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same word this course has already used twice without ever tabling
+      it — proof that a phrase can sit in plain sight in your own notes for twenty sessions before anyone
+      looks it up.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">falochron</span><span class="e">a breakwater</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. <b>falochronu</b> · Cel. falochronowi · Narz. falochronem ·
+        Miejsc. falochronie · Nom./Biern. pl. falochrony · Dop. pl. falochronów.<br>
+        Konsorcjum Francusko-Polskie (§3) sfinansowało budowę falochronów i basenów portowych po kryzysie
+        1924 roku.</dd>
+        <dt>Rozbiór</dt><dd>ZŁOŻENIE CAŁKOWICIE PRZEZROCZYSTE: FALA D15 "wave" + interfiks -o- (D19) +
+        CHRONIĆ "to protect" — dosłownie "coś, co chroni [port] przed falą", tej samej budowy co
+        PIORUNOCHRON "lightning rod" (piorun + chronić); brak kognatu łacińskiego/hiszpańskiego dla samego
+        złożenia, choć chronić ← psł. *xoroniti ma swoje własne, odrębne pochodzenie.</dd>
+        <dt>Wymowa</dt><dd>[falɔˈxrɔn].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same compounding logic as "lightning rod" — a falochron is simply
+      a "wave-guard," built from two pieces you can take apart yourself.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">konsorcjum</span><span class="e">a consortium</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., KLASA NIEODMIENNA W L.POJ. — CZWARTE spotkanie tej klasy po muzeum/liceum D16,
+        D42's metacentrum i D46's moratorium: mian.=dop.=cel.=biern.=narz.=miejsc. = <b>konsorcjum</b>; l.mn.
+        wraca do zwykłej odmiany: <b>konsorcja</b>, dop. pl. <b>konsorcjów</b>.<br>
+        <b>KONSORCJUM FRANCUSKO-POLSKIE</b> = the Franco-Polish Consortium, formed after the 1924 crisis to
+        finance the breakwaters and cargo basins with French capital.</dd>
+        <dt>Rozbiór</dt><dd>← łac. <b>CONSORTIUM</b> ← <i>consors</i> "współuczestnik" (con- + sors "los,
+        udział") — wolny kognat hiszp. <b>consorcio, consorte</b>; ten sam rdzeń SORS daje D-course's own
+        <i>zasób</i> D46 tylko w innej gałęzi znaczeniowej (los/udział → zasób/dola).</dd>
+        <dt>Wymowa</dt><dd>[kɔnˈsɔrtsjum].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same Latin root as "consort" — a consortium is, at bottom, a group
+      that shares one lot, one fate, one risk.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">fundusz</span><span class="e">a fund</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. <b>funduszu</b> · Cel. funduszowi · Narz. funduszem · Miejsc.
+        funduszu · Nom./Biern. pl. fundusze · Dop. pl. funduszy/funduszów.<br>
+        ZDOBYĆ FUNDUSZE NA COŚ = to secure funds for something — exactly Kwiatkowski's own verb, per §4.</dd>
+        <dt>Rozbiór</dt><dd>← łac. <b>FUNDUS</b> "grunt, dno, podstawa" (ten sam rdzeń co D22's dno przez
+        łac. fundus → hiszp. fondo, hondo) — wolny kognat hiszp. <b>fondo</b> w dokładnie tym samym,
+        finansowym sensie; "fundusz" i "fondo" to jedno łacińskie słowo, oba wciąż znaczące "pieniądze
+        odłożone na dnie".</dd>
+        <dt>Wymowa</dt><dd>[ˈfun.duʂ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same root as D22's dno "seabed", through Latin fundus — a fund is,
+      etymologically, a bottom: something solid you can build on.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wizja / wizjoner</span><span class="e">vision; a visionary</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>WIZJA</b> (f., klasa -ja jak D3's tolerancja): Dop./Cel./Miejsc. wizji, Biern.
+        wizję, Narz. wizją. <b>WIZJONER</b> (m. OSOBOWY): Dop./Biern. wizjonera, Nom. pl. wizjonerzy.</dd>
+        <dt>Rozbiór</dt><dd>← łac. <b>VISIO</b> ← <i>vidēre</i> "widzieć" — TEN SAM RDZEŃ CO D14's WIDZIEĆ
+        (pie. *weyd-) — wolny kognat hiszp. <b>visión, ver</b>; wizjoner ← fr. <i>visionnaire</i>, ten sam
+        rdzeń + sufiks osobowy, wolny kognat hiszp. <b>visionario</b>.</dd>
+        <dt>Wymowa</dt><dd>wizja [ˈviz.ja], wizjoner [vizˈjɔ.nɛr].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same root as D14's widzieć "to see" — a wizjoner is, quite
+      literally, someone who sees what is not yet there.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">uparty / upór</span><span class="e">stubborn; stubbornness (met in passing, D23)</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>UPARTY</b> (przym.): m. uparty, f. uparta, n. uparte, r.m.os. lm <b>uparci</b>
+        t→ci; przysł. UPARCIE. <b>UPÓR</b> (m. nieżywotny, rzeczownik odsłowny bezprzyrostkowy): Dop.
+        <b>UPORU</b> ó→o, Narz. uporem.</dd>
+        <dt>Rozbiór</dt><dd>MET IN PASSING NA D23's WŁASNYM HAŚLE OPÓR: "cała rodzina bez sufiksów: napór,
+        odpór, podpora, przypora, zapora, spór, UPÓR, opora" — dwadzieścia cztery sesje bez własnej tabeli.
+        ← u- + -pór ← OPRZEĆ SIĘ ← psł. *perti "naciskać" — TEN SAM RDZEŃ CO D8's WYPÓR i D23's OPÓR:
+        upór to dosłownie "opieranie się", czyli dokładnie to, co robił Kwiatkowski wobec własnego rządu.</dd>
+        <dt>Wymowa</dt><dd>uparty [uˈpar.tɨ], upór [ˈu.pur].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same root as D8's wypór "buoyancy" and D23's opór "resistance" — to
+      be stubborn is, in Polish, to keep pushing back.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">okno</span><span class="e">a window</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N.: Dop. <b>okna</b> · Cel./Miejsc. <b>oknu</b> · Narz. <b>oknem</b> · Nom./Biern.
+        pl. <b>okna</b> · DOP. PL. <b>OKIEN</b> wstawne -ie- jak D21's uszczelek.<br>
+        <b>POLSKIE OKNO NA ŚWIAT</b> = "Poland's window on the world" — the popular nickname for Gdynia
+        itself, distinct from Kwiatkowski's own quoted metaphor (§4), which used OKO "eye", not okno.</dd>
+        <dt>Rozbiór</dt><dd>← D14's OKO "eye" + -NO — okno to historycznie "mały otwór jak oko", ta sama
+        obrazowa logika, którą polszczyzna dziś trzyma osobno od oka jako organu; brak kognatu
+        łacińskiego/hiszpańskiego dla samego -no, choć rdzeń oka (pie. *h₃ekʷ-) jest wspólny z łac. oculus →
+        hiszp. ojo.</dd>
+        <dt>Wymowa</dt><dd>[ˈɔk.nɔ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a window is, at root, just "an eye" in a wall — the same body-part
+      metaphor English makes with "the eye of a needle."</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">osiedle</span><span class="e">a housing estate, a settlement</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., klasa miękka -e: Dop. <b>osiedla</b> · Cel./Miejsc. <b>osiedlu</b> · Narz.
+        <b>osiedlem</b> · Nom./Biern. pl. osiedla · Dop. pl. osiedli.<br>
+        OSIEDLE MIESZKANIOWE = a residential housing estate — the schools and housing blocks that grew up
+        around the port alongside it, per §4's dialogue.</dd>
+        <dt>Rozbiór</dt><dd>← rzeczownik odsłowny od OSIEDLIĆ SIĘ "to settle" ← o- + SIEDLIĆ ← SIEDZIEĆ "to
+        sit" (psł. *sěděti, pie. *sed-) — wolny kognat hiszp. <b>SEDE, sedentario</b>, ang. sit, settle: to
+        settle down is, in both language families, literally to sit down.</dd>
+        <dt>Wymowa</dt><dd>[ɔˈɕɛ.dlɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same root as "sit" — an osiedle is a place where people have,
+      quite literally, sat themselves down for good.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gmina</span><span class="e">a commune, a municipality</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., HARD: Dop. <b>gminy</b> · Cel./Miejsc. <b>gminie</b> n→ni · Biern. gminę ·
+        Narz. gminą · Nom./Biern. pl. gminy · Dop. pl. gmin ZERO.<br>
+        <b>GMINA WIEJSKA GDYNIA</b> = the rural commune of Gdynia — its administrative status BEFORE 4 March
+        1926, per §4; a gmina has no town council or town rights of its own, unlike a MIASTO.</dd>
+        <dt>Rozbiór</dt><dd>← niem. <b>GEMEINDE</b> ← <i>gemein</i> "wspólny" ← pgerm. *gamainiz — wolny
+        kognat łac./hiszp. <b>COMMUNIS</b> → comunidad, común, ang. common: gmina i "commune/community" to
+        w gruncie rzeczy jedna i ta sama germańsko-łacińska idea, przyniesiona do polszczyzny drogą
+        niemiecką zamiast łacińską.</dd>
+        <dt>Wymowa</dt><dd>[ˈɡmi.na].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same idea as "community" — a gmina is, at root, simply "the
+      common thing" a group of people share.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kamień / węgielny</span><span class="e">stone; cornerstone (adj.)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>KAMIEŃ</b> (m. nieżywotny, RUCHOME -ie-): Dop. <b>KAMIENIA</b> · Cel.
+        kamieniowi · Narz. kamieniem · Nom./Biern. pl. <b>KAMIENIE</b> · Dop. pl. <b>KAMIENI</b>.
+        <b>WĘGIELNY</b> (przym., TYLKO w zestawieniach): KAMIEŃ WĘGIELNY = a cornerstone, a foundation
+        stone.</dd>
+        <dt>Rozbiór</dt><dd>UWAGA, PUŁAPKA WEWNĄTRZ POLSZCZYZNY: <b>węgielny</b> NIE pochodzi od WĘGIEL
+        "coal" D13, mimo identycznego wyglądu — pochodzi od WĘGIEŁ "corner, angle" ← psł. *ǫgъlъ ← pie.
+        <b>*h₂eng-</b> "zgięty" — wolny kognat łac. <b>ANGULUS</b> → hiszp. ÁNGULO, ang. angle; węgiel
+        "coal" (D13) idzie zupełnie inną, niepewną drogą. KAMIEŃ ← psł. *kamy/kamene ← pie. <b>*h₂éḱmōn</b>
+        "kamień, ostry kamień" — kognaci: gr. ákmōn "kowadło", sanskr. aśman; brak kognatu
+        łacińskiego/hiszpańskiego (piedra ← petra, inny rdzeń grecki), kolejne "no free ride" słowo.</dd>
+        <dt>Wymowa</dt><dd>kamień [ˈka.mjɛɲ], węgielny [vɛŋˈɡjɛl.nɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> węgielny (corner) and węgiel (coal) look like siblings but are total
+      strangers — the same trap, in reverse, as D43's nadciśnienie's two unrelated senses.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dworzec</span><span class="e">a station</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan., RUCHOME -e-: Dop. <b>DWORCA</b> · Cel. dworcowi · Narz. dworcem ·
+        Miejsc. dworcu · Nom./Biern. pl. dworce · Dop. pl. dworców.<br>
+        DWORZEC KOLEJOWY = a railway station — the one built to link Gdynia's new port with D13's own coal
+        railway from Silesia (§4 dialogue). NAMED BUT NOT TABLED AT D18: that entry's own nabrzeże note
+        mentioned "the Dworzec Morski of 1933" by name, without ever giving dworzec itself a table.</dd>
+        <dt>Rozbiór</dt><dd>← DWÓR "manor, court" (already used informally) + -ZEC — a station is,
+        historically, "a courtyard-place," the spot where travellers and goods gather, the same image as
+        French GARE ← garer "to shelter." Brak kognatu łacińskiego/hiszpańskiego bezpośredniego (estación ←
+        łac. statio idzie od stare "stać", inny obraz zupełnie).</dd>
+        <dt>Wymowa</dt><dd>[ˈdvɔ.ʐɛts], dworca [ˈdvɔr.tsa].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a station is, at root, a courtyard — the place where the journey's
+      goods and people used to gather before ever boarding anything.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wyprzedzać / wyprzedzić</span><span class="e">to overtake</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>wyprzedzać</b> (ndk., klasa III: wyprzedzam/wyprzedzasz) / <b>wyprzedzić</b> (dk.,
+        klasa II: wyprzedzę/wyprzedzisz) + BIERNIK — WYPRZEDZIĆ KOGOŚ POD WZGLĘDEM CZEGOŚ = to overtake sb
+        in respect of sth (Gdynia wyprzedziła Gdańsk pod względem przeładunków, §4).</dd>
+        <dt>Rozbiór</dt><dd>← wy- "out, ahead" + PRZED "in front of" (D9's przyimek, już posiadany) + -zić —
+        dosłownie "wysunąć się przed [kogoś]"; ten sam PRZED co w D45's przystąpić's own rodzina przedrostków
+        na jednym rdzeniu, dziś na innym.</dd>
+        <dt>Wymowa</dt><dd>wyprzedzać [vɨˈpʂɛ.dzatɕ], wyprzedzić [vɨˈpʂɛ.dzitɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> built from "in front of," used exactly as literally as English "get
+      ahead of" — the two languages reached for the same spatial image independently.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new case, tense, form or Tablica today — still eleven, unchanged since D24. D18/D33/D40's mowa
+  zależna i cytat is reactivated a fourth time, today on a real, quotable historical sentence rather than an
+  archival press or court text.</p>
+
+  <h3>§3 — CYTAT PRZECHODZĄCY W MOWĘ ZALEŻNĄ, na własnych słowach Kwiatkowskiego</h3>
+  <p>Reading sentence 5 gives Kwiatkowski's own words as a direct quotation (CYTAT); sentence 6 restates the
+  same content as reported speech (MOWA ZALEŻNA). Because the original was already in the present tense
+  ("Gdańsk JEST dziś okiem"), D18's rule predicts no change of verb at all when it moves inside <i>że</i> —
+  only the punctuation changes, exactly as D45 stated explicitly.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th></th><th>Forma</th><th>Czasownik</th></tr>
+    <tr><td>CYTAT</td><td>Kwiatkowski powtarzał: „Gdańsk <b>jest</b> dziś okiem…"</td><td>teraźniejszy, w cudzysłowie</td></tr>
+    <tr><td>MOWA ZALEŻNA</td><td>Kwiatkowski mówił, że Gdańsk <b>jest</b> tylko jednym okiem…</td><td>TEN SAM teraźniejszy, bez cudzysłowu</td></tr>
+  </table></div>
+
+  <div class="rule"><b>DLACZEGO NIC SIĘ NIE ZMIENIA.</b> Angielski musiałby napisać "Kwiatkowski said that
+  Gdańsk WAS an eye" — cofnięcie czasu, mimo że Gdańsk nadal jest okiem Polski w chwili mówienia o tym.
+  Polski nie ma takiego mechanizmu: <i>że</i> otwiera zdanie podrzędne, ale czasownik w nim opisuje stan
+  świata TAK, JAK ISTNIAŁ WTEDY, niezależnie od czasu czasownika nadrzędnego — dokładnie ta sama zasada,
+  testowana już w D18, D33, D40, D42–D46, dziś po raz pierwszy na zdaniu, które naprawdę padło, a nie zostało
+  skonstruowane dla lekcji.</div>
+
+  <p class="gloss">No new Tablica, no word-order instalment — the syllabus of new structure remains closed
+  since D16, exactly as PLAN-D44-D52.md predicted for this session.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for the cytat/mowa zależna
+  pair (sentences 5–6) and one further unshifted present in reported speech (open risk #5, sentence 8).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Jeszcze na początku dwudziestego wieku Gdynia była małą <span class="sp">wsią</span> <span class="sp">rybacką</span> nad Bałtykiem, a jej mieszkańcy żyli głównie z połowu ryb.</div>
+      <div class="t">As late as the start of the twentieth century, Gdynia was a small fishing village on the Baltic, and its inhabitants lived mainly from fishing.</div>
+      <div class="n">Two closed debts (wieś, rybacki) in one sentence.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Trzynastego sierpnia tysiąc dziewięćset dwudziestego trzeciego roku do gdyńskiego nabrzeża wpłynął pierwszy zagraniczny statek pełnomorski — francuski „Kentucky”.</div>
+      <div class="t">On 13 August 1923 the first foreign seagoing ship — the French "Kentucky" — sailed into Gdynia's quay.</div>
+      <div class="n">D18's nabrzeże reactivated; a genuinely new fact, verified by search.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Rok później światowy <span class="sp">kryzys</span> gospodarczy niemal zatrzymał budowę, dopóki francuski <span class="sp">fundusz</span> — powstałe wtedy <span class="sp">Konsorcjum</span> Francusko-Polskie — nie sfinansował <span class="sp">falochronów</span> i basenów portowych.</div>
+      <div class="t">A year later the global economic crisis nearly halted construction, until a French fund — the Franco-Polish Consortium, formed at that time — financed the breakwaters and cargo basins.</div>
+      <div class="n">D40's kryzys reactivated; three of today's own headwords.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Czwartego marca tysiąc dziewięćset dwudziestego szóstego roku <span class="sp">gmina</span> wiejska Gdynia, licząca wtedy zaledwie dwanaście tysięcy mieszkańców, otrzymała prawa miejskie.</div>
+      <div class="t">On 4 March 1926 the rural commune of Gdynia, then numbering just twelve thousand inhabitants, was granted town rights.</div>
+      <div class="n">A genuinely new date and figure, distinct from D5's own 1922/1939 numbers.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Tego samego roku ministrem przemysłu i handlu został <span class="sp">uparty</span> <span class="sp">wizjoner</span> Eugeniusz Kwiatkowski, który zdobył na budowę portu ogromne fundusze rządowe.</div>
+      <div class="t">That same year the stubborn visionary Eugeniusz Kwiatkowski became Minister of Industry and Trade, and secured enormous government funds for the port's construction.</div>
+      <div class="n">Both halves of today's matched debt-closure (uparty) plus wizjoner.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Kwiatkowski powtarzał: „Wprawdzie Gdańsk jest dziś <span class="sp">okiem</span>, którym Korona Polska na świat patrzy, ale jednym okiem źle się widzi, więc lepiej jest patrzeć na świat dwoma”.</div>
+      <div class="t">Kwiatkowski used to repeat: "Although Gdańsk is today the eye through which the Polish Crown looks upon the world, one sees poorly with one eye, so it is better to look at the world with two."</div>
+      <div class="n"><b>CYTAT</b> — D14's oko reactivated; a real, verified quotation, §3's own worked example.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Kwiatkowski mówił więc, że Gdańsk jest tylko jednym okiem Polski, i dlatego to Gdynię, nie Gdańsk, nazwano wkrótce polskim <span class="sp">oknem</span> na świat.</div>
+      <div class="t">Kwiatkowski would thus say that Gdańsk was only one eye of Poland's, and that is why it was Gdynia, not Gdańsk, that was soon called Poland's window on the world.</div>
+      <div class="n"><b>MOWA ZALEŻNA</b> — §3's own paraphrase of sentence 6; okno built directly on oko.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Pewien historyk napisał, że rok tysiąc dziewięćset trzydziesty trzeci <span class="sp">jest</span> przełomowy, bo Gdynia po raz pierwszy <span class="sp">wyprzedza</span> Gdańsk pod względem przeładunków.</div>
+      <div class="t">A historian wrote that 1933 is a turning point, because Gdynia for the first time overtakes Gdańsk in cargo handling.</div>
+      <div class="n"><b>OPEN RISK #5.</b> napisał past, jest/wyprzedza unshifted present — Polish never backshifts (D18/D33/D40/D42–D46).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Do końca lat trzydziestych port dysponował dwunastoma kilometrami nabrzeży, a tonaż polskiej floty handlowej wzrósł z dziewięciu tysięcy ton w tysiąc dziewięćset dwudziestym siódmym roku do ponad stu tysięcy ton w tysiąc dziewięćset trzydziestym ósmym.</div>
+      <div class="t">By the end of the 1930s the port had twelve kilometres of quays, and the tonnage of the Polish merchant fleet grew from nine thousand tons in 1927 to over a hundred thousand tons in 1938.</div>
+      <div class="n">D40's tonaż reactivated; both figures verified by search.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Dziś mówi się, że jedynym <span class="sp">kamieniem</span> <span class="sp">węgielnym</span> Gdyni była jedna ustawa Sejmu i upór jednego ministra.</div>
+      <div class="t">Today it is said that Gdynia's only cornerstone was a single act of the Sejm and one minister's stubbornness.</div>
+      <div class="n">Closing image; kamień węgielny (new) and upór (today's own debt-closure) reactivated together.</div></div>
+
+    <h4>Dialog — w archiwum miejskim</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Czy w nowej Gdyni budowano tylko port?</div>
+      <div class="t">— Was only the port being built in the new Gdynia?</div>
+      <div class="n">Plain past-progressive-equivalent (impf.).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Nie, równocześnie powstawało całe miasto: <span class="sp">osiedla</span> mieszkaniowe, szkoły i <span class="sp">dworzec</span> kolejowy łączący port z magistralą węglową ze Śląska.</div>
+      <div class="t">— No, a whole city was rising at the same time: housing estates, schools, and a railway station linking the port with the coal railway from Silesia.</div>
+      <div class="n">D13's magistrala reactivated without repeating its own facts; osiedle and dworzec, today's own headwords.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A czym różniła się <span class="sp">gmina</span> wiejska od miasta?</div>
+      <div class="t">— And how did a rural commune differ from a town?</div>
+      <div class="n">Plain question, imperfective past.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Gmina wiejska nie miała własnego zarządu miejskiego ani praw miejskich — Gdynia zyskała je dopiero w tysiąc dziewięćset dwudziestym szóstym roku.</div>
+      <div class="t">— A rural commune had no town council or town rights of its own — Gdynia only gained them in 1926.</div>
+      <div class="n">Reactivates sentence 4's own date as the answer to the dialogue's question.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three comprehension questions in Polish. Click to reveal the model answer.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Co się stało z Gdynią czwartego marca <b>tysiąc dziewięćset dwudziestego szóstego</b> roku?</div>
+    <div class="qh">Sends you back to §4 sentence 4.</div>
+    <div class="a"><span class="pl">Gmina wiejska Gdynia, licząca dwanaście tysięcy mieszkańców, otrzymała
+    prawa miejskie.</span> Data w dopełniaczu, D13's reguła.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Jaką różnicę widział Kwiatkowski między jednym a dwoma <b>okami</b>?</div>
+    <div class="qh">Sends you back to §4 sentence 6.</div>
+    <div class="a"><span class="pl">Jednym okiem widzi się źle, więc Polska potrzebuje drugiego portu obok
+    Gdańska, żeby "patrzeć na świat dwoma" oczami.</span> Cytat reaktywowany.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Przetłumacz, bez cofania czasu: "The engineer said that Gdynia is Poland's window on the world."</div>
+    <div class="qh">Written. Forces production of open risk #5 on a fresh sentence, not just recognition in §4.</div>
+    <div class="a"><span class="pl">Inżynier powiedział, że Gdynia jest polskim oknem na świat.</span>
+    <i>powiedział</i> przeszły, <b>jest</b> nieprzesunięte teraźniejsze — polski nie cofa czasu
+    (D18/D33/D40/D42–D47), niezależnie od tego, kiedy inżynier to powiedział.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Thirteen new headwords, three of them closing standing debts.</b> Wieś/wioska and rybak/rybacki
+    were both used unglossed inside D26's own dostęp entry ("wioski rybackiej") and rybacki again inside
+    D39's sieć entry; uparty/upór closes a twenty-four-session-old debt from D23's own opór family list.</li>
+
+    <li><b>A genuinely new angle on a story D5 only sketched.</b> The 1923 arrival of the "Kentucky", the
+    1924 crisis and the Franco-Polish Consortium's financing, the 4 March 1926 grant of town rights (12,000
+    inhabitants), Kwiatkowski's own tenure and his quoted "two eyes" remark, and the verified fact that
+    Gdynia overtook Gdańsk in cargo handling for the first time in 1933 — none of it repeats D5's own 1922
+    Sejm act, Wenda's design, or the 1938 population figure.</li>
+
+    <li><b>A real quotation used as this course's grammar example for the first time</b> (rather than a
+    constructed sentence): Kwiatkowski's own "one eye sees poorly" remark, given first as CYTAT then as MOWA
+    ZALEŻNA, with no change to the verb — D18's rule demonstrated on genuine historical material.</li>
+
+    <li><b>okno built directly on oko</b> (D14) inside the lesson itself — the popular nickname
+    ("Poland's window on the world") growing out of Kwiatkowski's own metaphor ("one eye is not enough"),
+    the same body-part-to-object image English makes with "the eye of a needle".</li>
+
+    <li><b>Open risk #5 (backshifting) serviced twice</b> (reading sentence 8, Question 3) on two fresh
+    sentences; the next direct quiz retest falls at session 48.</li>
+
+    <li><b>No quiz today</b> (47 is not a multiple of three); the next is due at session 48, covering Days
+    46–47, and should close the standing <i>ruch</i> debt if a natural opening appears.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 48.</b> Review/Mixed — slot 7. Topic per PLAN-D44-D52.md: <b>Blok
+  piąty, pierwsza połowa, na jednej stronie</b> — consolidation across D44 (classification societies), D45
+  (the Hanseatic League), D46 (deep-sea mining) and D47 (Gdynia), with no new vocabulary or grammar. <b>QUIZ
+  IS DUE</b> (48 is a multiple of three, covering Days 46–47) and must retest open risk #5 directly. If a
+  natural opening exists, the standing <i>ruch</i> debt — met in passing four times since D18 without ever
+  getting its own headword — should finally be closed.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

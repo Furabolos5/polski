@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lessons — Five-minute Polish</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap-wide">
+  <header class="page-head">
+    <div class="eyebrow">Lessons</div>
+    <h1>All lessons</h1>
+    <p class="lead" id="lead">Every chapter opens as a short version: five words, one tip and a small conversation. The full lesson is one tap away.</p>
+  </header>
+  <div id="next"></div>
+  <div class="toolbar">
+    <input class="input" id="q" type="search" placeholder="Search lessons (Gdynia, turbocharger, shipyard…)" aria-label="Search lessons">
+    <select class="input" id="status" aria-label="Status"><option value="all">all</option><option value="todo">not finished</option><option value="done">finished</option></select>
+    <button class="btn" type="button" id="sort">Newest first</button>
+  </div>
+  <div class="chips" id="chips" style="margin-bottom:16px" role="group" aria-label="Topic"></div>
+  <div class="count small muted" id="count"></div>
+  <div id="list" class="stack"></div>
+  <p class="small muted" style="margin-top:24px">Detailed notes for every day: <a href="backlog.html">lesson log →</a></p>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E, cat = "all", newest = true;
+  var CATS = { marine: ["Marine engineering", "navy"], mechanical: ["Mechanical", "violet"], general: ["General engineering", ""], maritime: ["Maritime history", "ochre"],
+    geo: ["Geopolitics", "green"], polish: ["Polish history", "red"], review: ["Review", "outline"], reallife: ["Everyday Polish", "green"], other: ["Other", ""] };
+  function status(l) { var r = E.col("lessons")[l.day]; return r && r.status === "done" ? "done" : r && r.pct > 0.05 ? "started" : E.lessonDone(l.day) ? "done" : "todo"; }
+  function render() {
+    var term = PDI.plain($("#q").value.trim()), st = $("#status").value;
+    var rows = E.data.lessons.filter(function (l) {
+      if (cat !== "all" && l.cat !== cat) return false;
+      var s = status(l);
+      if (st === "done" && s !== "done") return false;
+      if (st === "todo" && s === "done") return false;
+      return !term || PDI.plain(l.day + " " + l.pl + " " + l.en + " " + l.cycle).indexOf(term) >= 0;
+    });
+    if (newest) rows = rows.slice().reverse();
+    $("#count").textContent = rows.length + " of " + E.data.lessons.length + " lessons";
+    if (!rows.length) { $("#list").innerHTML = PDI.emptyState("No lessons", "Change the filter or search.", "lessons"); return; }
+    $("#list").innerHTML = '<div class="list">' + rows.map(function (l) {
+      var s = status(l), r = E.col("lessons")[l.day] || {}, c = CATS[l.cat] || CATS.other;
+      var badge = s === "done" ? '<span class="badge green">finished</span>' : s === "started" ? '<span class="badge ochre">' + Math.round(100 * (r.pct || 0)) + "%</span>" : "";
+      return '<a class="li" href="lesson.html?d=' + l.day + '"><span class="num-col">' + l.day + '</span><span class="main-col"><span class="t serif" style="font-size:18px;display:block">' + esc(l.pl) + "</span>" +
+        '<span class="s">' + esc(l.en) + '</span><span class="row" style="gap:6px;margin-top:6px"><span class="badge ' + c[1] + '">' + c[0] + "</span>" +
+        (l.quiz ? '<span class="badge red">quiz</span>' : "") + '<span class="badge outline">' + esc(l.level) + "</span>" + badge + "</span></span>" + PDI.icon("arrow") + "</a>";
+    }).join("") + "</div>";
+  }
+  function chips() {
+    var used = {}; E.data.lessons.forEach(function (l) { used[l.cat] = (used[l.cat] || 0) + 1; });
+    $("#chips").innerHTML = '<button class="chip" type="button" data-c="all" aria-pressed="' + (cat === "all") + '">All</button>' +
+      Object.keys(CATS).filter(function (k) { return used[k]; }).map(function (k) {
+        return '<button class="chip" type="button" data-c="' + k + '" aria-pressed="' + (cat === k) + '">' + CATS[k][0] + " · " + used[k] + "</button>";
+      }).join("");
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    PDI.boot(["light"]).then(function (eng) {
+      E = eng; chips(); render();
+      var n = E.nextLesson(), R = E.col("resume").lesson;
+      if (R && R.pct < 1 && E.data.lByDay[R.day]) n = E.data.lByDay[R.day];
+      if (n) $("#next").innerHTML = '<a class="card li section" style="display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;margin-top:0" href="lesson.html?d=' + n.day + '&resume=1">' +
+        PDI.ring(Math.round(100 * ((E.col("lessons")[n.day] || {}).pct || 0)), 56) + '<span class="main-col"><span class="label">Next lesson</span><span class="t serif" style="display:block;font-size:20px">Day ' + n.day + " — " + esc(n.pl) + '</span><span class="s">' + esc(n.en) + "</span></span>" + PDI.icon("arrow") + "</a>";
+      else if (PDI.meta && PDI.meta.nextTopic) $("#next").innerHTML = '<div class="note section" style="margin-top:0">You are up to date. Next: <b>Day ' + PDI.meta.nextDay + " — " + esc(PDI.meta.nextTopic) + "</b> (coming).</div>";
+      $("#q").addEventListener("input", render); $("#status").onchange = render;
+      $("#chips").onclick = function (e) { var b = e.target.closest("[data-c]"); if (b) { cat = b.getAttribute("data-c"); chips(); render(); } };
+      $("#sort").onclick = function () { newest = !newest; this.textContent = newest ? "Newest first" : "Oldest first"; render(); };
+    }).catch(function (e) { $("#list").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

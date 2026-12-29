@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 77 — Dar Pomorza i Lwów: polskie żaglowce szkolne</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 77 — Dar Pomorza i Lwów: polskie żaglowce szkolne <span class="en">/ Dar Pomorza and Lwów: Poland’s school sailing ships</span></h1>
+  <div class="meta">Cykl: <b>Polish History (industrial/maritime)</b> · Sesja <b>77</b> · Gramatyka: <b>daty, lata i liczebniki porządkowe (w latach…, od … do …, przez …); mowa zależna ze źródłem (według, podaje, że; bez cofania czasu)</b> · Quiz: <b>nie</b> (następny w sesji 78, Dni 76–77)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Today is a <b>Polish history</b> day with a maritime subject: <b>Poland’s two school sailing ships</b>. In 1921 the newly re-created Polish state put the old iron sailing ship <b>Lwów</b> into service as its first training ship; in 1930 a second, <b>Dar Pomorza</b> (“the Gift of Pomerania”), arrived, paid for by a public collection. Together they trained a generation of Polish officers, so the Gdańsk museum can call the second one “the second cradle of Polish navigators”. The story is full of <b>dates</b>, which is why the grammar today is the <b>date and year system</b> of D13, practised on a real timeline, and <b>reported speech with a named source</b>, which is how you write history without claiming more than your source says.</p>
+  <p>Polish: <i>Dzisiaj uczymy się o dwóch polskich żaglowcach szkolnych, „Lwowie” i „Darze Pomorza”. Gramatyka: daty, lata i liczebniki porządkowe oraz mowa zależna ze wskazaniem źródła (według, podaje, że).</i></p>
+  <div class="card"><b>What was verified by search on 2026-11-02, and what was not.</b> Four pages were read by a helper that reported only what the pages state: English Wikipedia <i>Dar Pomorza</i> and <i>Lwów (ship)</i>, the National Maritime Museum in Gdańsk (<i>History of the ship</i>) and Gdynia Maritime University (<i>Dar Pomorza’s Voyage Around the World 1934/35</i>). Result:
+  <ul>
+  <li><b>Dar Pomorza.</b> Built 1909 by Blohm &amp; Voss, Hamburg, as the German training ship <i>Prinzess Eitel Friedrich</i>; bought by the Polish community of Pomerania for <b>£7,000</b> to replace the worn <i>Lwów</i> as the ship of the school in Gdynia; first Polish voyage began December 1929; nickname “White Frigate”. Circumnavigation: left Gdynia <b>16 September 1934</b>, back <b>3 September 1935</b>, <b>352 days</b>, <b>23 ports</b>, <b>38,746 nautical miles</b> (UMG). Decommissioned <b>4 August 1982</b> and replaced by <i>Dar Młodzieży</i>. Museum ship in Gdynia next to <i>Błyskawica</i>.</li>
+  <li><b>Lwów.</b> Built 1868 in Birkenhead as <i>Chinsura</i>; bought by a Polish commission in 1920; commissioned <b>4 September 1921</b>; <b>13 August 1923</b> the first ship under the Polish flag to cross the equator; replaced by <i>Dar Pomorza</i> in 1930; later a hulk; scrapped in Gdynia in 1938 (Wikipedia), though one account says it survived until the start of the war.</li>
+  <li><b>Where the sources disagree (and the lesson says so).</b> <i>Dar Pomorza</i>: launch date 12 October 1909 (Wikipedia, “citation needed”) against 18 September 1909 (museum); purchase year 1929 (museum) against 1930 (Wikipedia infobox); museum transfer 16 November 1982 (museum, to Gdańsk) against 27 May 1983 (Wikipedia, a museum ship in Gdynia); the date of the renaming <i>Colbert</i>. <i>Lwów</i>: scrapped 1938 or at the start of the war; the year she became <i>Lucco</i> (1883 or 1893).</li>
+  <li><b>Not found / recalled only.</b> The <b>Polish wording</b> of the phrase Wikipedia attributes to Karol Olgierd Borchardt (the page gives it in English: “the cradle of navigators of the Polish Navy”); so §3B shows <b>reported speech</b>, not a Polish direct quotation. Roles of Captain Maciejewicz (the UMG page is inconsistent about him), Dar Pomorza’s war years beyond “interned in Stockholm”, all etymologies and all pronunciations.</li>
+  <li><b>Invented:</b> Anna and Marek and everything they say in the dialogue.</li>
+  </ul></div>
+</section>
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen table entries, about twenty-three words: <b>dar · darować / podarować, zbiórka · zbierać / zebrać, nabyć · nabywać, fregata, reja, wachta, kolebka, opłynąć · opływać, ochrzcić · chrzcić, absolwent, wycofać · wycofywać, złomować · zezłomować, hulk, regaty</b>. Click a row to expand. <b>Debt closed (one):</b> <i>dar</i>, which has been on the page since D31 only inside the ship’s name <i>Dar Pomorza</i>. <b>Links:</b> <i>dar</i> ↔ Spanish <i>dar</i>; <i>zbierać</i> beside <i>brać</i>; <i>nabyć</i> beside <i>być</i>; <i>reja</i> beside <i>maszt</i> and <i>żagiel</i> (D66, D4) and not to be mixed up with <i>rejs</i> (D18); <i>kolebka</i> beside <i>kołysać</i> (D15, D70); <i>opłynąć</i> beside <i>płynąć</i> (D4) and <i>przepłynąć</i> (D60); <i>wycofywać</i> beside <i>wydobywać</i> (D74); <i>złomować</i> beside <i>łamać</i>; <i>regaty</i> beside <i>wyścig</i> (D31). Met in passing and <b>not</b> counted: <i>Pomorzanie, pieniądze, komisja, służba, służyć, pełnić, według, zawinąć, mieszkaniec, kwadratowy, setny, dookoła, świat, Wikipedia</i>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dar · darować / podarować</span><span class="e">gift · to give as a gift</span><span class="tag">rzeczownik m. · czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>dar</b> (m. inan.): Mian./Biern. <b>dar</b> · Dop. <b>daru</b> · Cel. <b>darowi</b> · Narz. <b>darem</b> · Miejsc. <b>darze</b> (<b>r → rz</b> before <b>-e</b>) · l.mn. <b>dary</b>, Dop. <b>darów</b>. Verb: <b>darować</b> (ndk.) / <b>podarować</b> (dk.) + Cel. (the person) + Biern. (the thing): <i>podarować coś komuś</i>. Present/future: <b>podaruję, podarujesz, podaruje, podarujemy, podarujecie, podarują</b>; past <b>podarował, podarowała</b>. Class: <b>-ować → -uj-</b>, exactly like <i>budować → buduję</i> (D4). <i>Darować</i> also means “to forgive” (<i>darować karę</i>).</dd><dt>Rozbiór</dt><dd><b>dar</b> + <b>-ow-</b> (the suffix that makes a verb from a noun) + <b>-a-</b> + <b>-ć</b>. The prefix <b>po-</b> makes the perfective partner (the D70 “prefix” method). <b>Dar Pomorza</b> = noun + <b>Dopełniacz</b>: the second noun names the <b>giver</b>, the same pattern as <i>zespół stoczni</i> (D24, D76). <b>Pomorze</b> itself = <b>po</b> “along, by” + <b>morze</b> “sea” + <b>-e</b>: “the land by the sea”; its Dop. is <b>Pomorza</b> (neuter <b>-e → -a</b>).</dd><dt>Wymowa</dt><dd><b>dar</b> [dar]. <b>darze</b> [ˈdaʐɛ]: the written <b>rz</b> here is the alternation r → rz, and it is read as the one sound [ʐ]. <b>podarować</b> [pɔdaˈrɔvaʨ]: <b>w = [v]</b>, stress on the second-to-last syllable (-<b>RO</b>-). <b>Pomorza</b> [pɔˈmɔʐa].</dd><dt>Etymologia</dt><dd><b>dar</b> ← psł. *<i>darъ</i> ← PIE *<i>deh₃-</i> “give” (the root of Lat. <i>dare, donum</i>) — <b>RECALLED</b>. <b>Pomorze</b> ← <i>po</i> + <i>morze</i> — <b>RECALLED</b>. <i>darmo / za darmo</i> “for free” probably belongs to the same root — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>dar</i> = to give — the same root and the same meaning. <i>Dar Pomorza</i> is literally “<i>Don de Pomerania</i>”: the gift that Pomerania made.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zbiórka · zbierać / zebrać</span><span class="e">collection (of money) · to collect, to gather</span><span class="tag">rzeczownik ż. · czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zbiórka</b> (ż.): Dop. <b>zbiórki</b> · Cel./Miejsc. <b>zbiórce</b> (<b>k → c</b> before <b>-e</b>) · Biern. <b>zbiórkę</b> · Narz. <b>zbiórką</b> · l.mn. <b>zbiórki</b>, Dop. <b>zbiórek</b> (fleeting <b>-e-</b>). <i>Zbiórka publiczna</i> = a public fundraising drive. Verb: <b>zbierać</b> (ndk.: zbieram, zbierasz…) / <b>zebrać</b> (dk.: <b>zbiorę, zbierzesz, zbierze, zbierzemy, zbierzecie, zbiorą</b>; past <b>zebrał, zebrała</b>) + Biern.: <i>zebrać pieniądze</i>.</dd><dt>Rozbiór</dt><dd><b>z-</b> “together” + <b>biór-</b> + <b>-ka</b>. The root <b>bier-/bior-/bra-</b> is the one in <i>brać</i> “to take”; the vowel change <b>ie ~ io ~ ó</b> is the familiar root-vowel alternation, so <b>zbiór</b> “a collection” and <b>zbiórka</b> “one collecting act” are two steps of the same family. In the verb the <b>prefix z-/ze-</b> gives the perfective <b>zebrać</b>; the imperfective <b>zbierać</b> is the “stem-change” method of D70 (<b>-bior- → -bier-</b>).</dd><dt>Wymowa</dt><dd><b>zbiórka</b> [ˈzbjurka]: <b>ó = [u]</b>, <b>bi = [bj]</b>; both <b>z</b> and <b>b</b> are voiced, so the cluster is easy: [zb]. Stress on the first syllable: <b>ZBIÓR</b>-ka. Dop. pl. <b>zbiórek</b> [ˈzbjurɛk].</dd><dt>Etymologia</dt><dd><b>zbierać</b> ← psł. *<i>sъbirati</i> / *<i>bьrati</i> ← PIE *<i>bher-</i> “carry, bring” (cf. Lat. <i>ferre</i>) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>colecta</i> / <i>recoger</i>: a <i>colecta pública</i> is a <i>zbiórka publiczna</i>. The pound-by-pound collection by the people of Pomerania bought the ship (§1).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nabyć · nabywać</span><span class="e">to acquire, to purchase (formal)</span><span class="tag">czasownik dk. · ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>nabyć</b> (dk.): <b>nabędę, nabędziesz, nabędzie, nabędziemy, nabędziecie, nabędą</b>; past <b>nabył, nabyła, nabyli</b>. <b>nabywać</b> (ndk.): nabywam, nabywasz… Government: <b>nabyć</b> + Biern. (+ <b>od</b> + Dop. “from whom”): <i>nabyć statek od stoczni</i>. Register: legal and historical; in speech Poles say <i>kupić</i>.</dd><dt>Rozbiór</dt><dd><b>na-</b> “onto, to” + <b>być</b> “to be”. The perfective conjugates exactly like <b>być → będę</b> (the future of <i>być</i>): that is why it is <b>nabędę</b>, not *nabyję. The imperfective is made by inserting <b>-w-</b>/<b>-yw-</b>: <b>nabyć → nabywać</b> (the same pattern as <i>być → bywać</i> “to be (habitually)”), one of the five D70 methods.</dd><dt>Wymowa</dt><dd><b>nabyć</b> [ˈnabɨʨ]: <b>y</b> after a hard <b>b</b>; final <b>ć</b> is the soft [ʨ]. <b>nabywać</b> [naˈbɨvaʨ], stress on <b>-by-</b>; <b>w = [v]</b>.</dd><dt>Etymologia</dt><dd><b>być</b> ← psł. *<i>byti</i> ← PIE *<i>bʰuH-</i> “become, grow” — <b>RECALLED</b>. The meaning “to acquire” (literally “to come to be on / at a thing”) is a <b>PROBABLE</b> reading of the prefix, not a verified history.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>adquirir</i> (same formal register). Think “<b>na-by-ć</b> = it comes to <i>be</i> with me”. The pound sum and the date of the purchase are in the reading (sentence 7).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">fregata</span><span class="e">frigate</span><span class="tag">rzeczownik ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>fregata</b> (ż.): Dop. <b>fregaty</b> · Cel. <b>fregacie</b> · Biern. <b>fregatę</b> · Narz. <b>fregatą</b> · Miejsc. <b>fregacie</b> (<b>t → c</b> before <b>-e</b>) · Woł. <b>fregato</b> · l.mn. <b>fregaty</b>, Dop. <b>fregat</b>. The nickname: <b>Biała Fregata</b> “the White Frigate” (Mian.), Narz. <b>Białą Fregatą</b>.</dd><dt>Rozbiór</dt><dd>One morpheme in Polish. The nickname is poetic: Wikipedia and the Gdańsk museum both give “White Frigate”, but they classify the ship as a <b>full-rigged ship</b>, not a naval frigate. In the sentence <i>nazywali go Białą Fregatą</i> the verb <b>nazywać</b> takes <b>Biernik + Narzędnik</b> (D18, D24): the thing named is in the instrumental because it is a <b>noun predicate</b>.</dd><dt>Wymowa</dt><dd><b>fregata</b> [frɛˈgata]: <b>fr</b> is an easy cluster for a Spanish speaker; <b>g</b> is hard [g]; stress on the second-to-last syllable: fre-<b>GA</b>-ta. <b>fregacie</b> [frɛˈgaʨɛ]: <b>cie = [ʨɛ]</b>.</dd><dt>Etymologia</dt><dd>← wł. <i>fregata</i> — <b>PROBABLE</b> route (Italian, then Polish); the ultimate origin of the Italian word is disputed and is <b>not stated here</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>fragata</i>, English <i>frigate</i> — the same word. The only surprise is that the “White Frigate” was a sailing school ship.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">reja</span><span class="e">yard (the horizontal spar that carries a square sail)</span><span class="tag">rzeczownik ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>reja</b> (ż.): Dop. <b>reji</b> · Cel./Miejsc. <b>reji</b> · Biern. <b>reję</b> · Narz. <b>reją</b> · l.mn. <b>reje</b>, Dop. <b>rej</b> (zero ending, like <i>przyczyna → przyczyn</i>, D24). Typical: <b>żagle na rejach</b> (Miejsc. pl. <b>-ach</b>), <b>maszt i reje</b>.</dd><dt>Rozbiór</dt><dd>One morpheme. A square-rigged ship carries its sails on <b>rejach</b> (yards) hung across the <b>masztach</b> (masts, D66); fore-and-aft sails do not. Do <b>not</b> confuse <b>reja</b> with <b>rejs</b> “voyage” (D18): different words that only sound alike.</dd><dt>Wymowa</dt><dd><b>reja</b> [ˈrɛja]: <b>j = [j]</b>; stress on the first syllable. Gen. pl. <b>rej</b> [rɛj] is the same letters as the first part of <b>rejs</b>; the context tells them apart.</dd><dt>Etymologia</dt><dd>Probably ← Low German / Dutch <i>ra(a)</i>, German <i>Rah(e)</i>, as many Polish sea terms (D4, D20) — <b>PROBABLE</b>, not verified.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>verga</i> (the yard on which the <i>vela</i> hangs). Picture a full-rigged ship: <i>maszt</i> upright, <i>reja</i> across, <i>żagiel</i> below it.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wachta</span><span class="e">watch (a period of duty on board; the group on duty)</span><span class="tag">rzeczownik ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wachta</b> (ż.): Dop. <b>wachty</b> · Cel./Miejsc. <b>wachcie</b> (<b>t → c</b>) · Biern. <b>wachtę</b> · Narz. <b>wachtą</b> · l.mn. <b>wachty</b>, Dop. <b>wacht</b>. Phrases: <b>być na wachcie</b> “to be on watch”, <b>oficer wachtowy</b> “watch officer”, <b>pełnić wachtę</b> “to stand a watch” (<i>pełnić</i> is met in passing, not tabled).</dd><dt>Rozbiór</dt><dd>One morpheme; the adjective <b>wachtowy</b> adds <b>-owy</b>. A ship’s company is divided into watches so that the vessel is never left without a crew awake; a school ship like <i>Dar Pomorza</i> let the cadets stand watches under an officer.</dd><dt>Wymowa</dt><dd><b>wachta</b> [ˈvaxta]: <b>w = [v]</b>; <b>ch = [x]</b>, then <b>t</b>: the cluster <b>cht</b> is [xt], one breath. Stress: <b>WACH</b>-ta. <b>wachcie</b> [ˈvaxʨɛ].</dd><dt>Etymologia</dt><dd>← niem. <i>Wacht</i> (cf. Dutch <i>wacht</i>) ← Germanic *<i>wakhtō</i>, same root as English <i>watch</i> and <i>wake</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> English <i>watch</i> (“the starboard watch”). Spanish <i>guardia</i> is the meaning, but the sound is English/German.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kolebka</span><span class="e">cradle (figurative: the place where something begins)</span><span class="tag">rzeczownik ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kolebka</b> (ż.): Dop. <b>kolebki</b> · Cel./Miejsc. <b>kolebce</b> (<b>k → c</b>) · Biern. <b>kolebkę</b> · Narz. <b>kolebką</b> · l.mn. <b>kolebki</b>, Dop. <b>kolebek</b> (fleeting <b>-e-</b>). Typical: <i>kolebka cywilizacji</i>; <i>nazwać coś kolebką czegoś</i> (Biern. + Narz., D18).</dd><dt>Rozbiór</dt><dd><b>kolebka</b> is probably the same family as <b>kołysać</b> (D15) and <b>kołysanie</b> (D70): a cradle is the thing that <i>rocks</i>. That makes a lovely image for a school ship: the cadets learned their trade on a deck that rocks. In ordinary speech a baby’s cradle is more often <b>kołyska</b>; <b>kolebka</b> is the figurative and literary word — <b>RECALLED</b>.</dd><dt>Wymowa</dt><dd><b>kolebka</b> [kɔˈlɛpka]: <b>b</b> is voiced but is pronounced [p] before <b>k</b> (devoicing before a voiceless consonant). Stress: ko-<b>LEB</b>-ka. Dop. pl. <b>kolebek</b> [kɔˈlɛbɛk]: here <b>b</b> stands before a vowel and stays [b].</dd><dt>Etymologia</dt><dd>← psł. root of <i>kołysać</i> (*<i>kol-</i>, “to swing”) — <b>PROBABLE</b> (the link is explained as a family resemblance, not proved here).</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>cuna</i> — <i>la cuna de la civilización</i> = <i>kolebka cywilizacji</i>. Borchardt’s phrase about <i>Lwów</i> is in §3B and in the reading (sentence 4).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">opłynąć · opływać</span><span class="e">to sail round, to circumnavigate</span><span class="tag">czasownik dk. · ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>opłynąć</b> (dk.): <b>opłynę, opłyniesz, opłynie, opłyniemy, opłyniecie, opłyną</b>; past <b>opłynął, opłynęła, opłynęli</b>. <b>opływać</b> (ndk.): opływam, opływasz… Government: <b>Biernik</b>: <i>opłynąć świat, opłynąć przylądek</i> (D53). The set phrase for the voyage is <b>rejs dookoła świata</b> “voyage round the world” (<i>dookoła</i>, <i>świat</i> met in passing).</dd><dt>Rozbiór</dt><dd><b>o-</b> “around” + <b>płynąć</b> “to sail, flow” (D4). The prefix makes a perfective “round trip” verb: one complete circuit. The imperfective <b>opływać</b> uses the stem-change <b>-ynąć → -ywać</b>, the D70 method (<i>płynąć</i> itself is imperfective and goes <i>popłynąć</i> when perfective). Past forms follow <i>płynąć</i>: <b>płynął, płynęła</b> → <b>opłynął, opłynęła</b>.</dd><dt>Wymowa</dt><dd><b>opłynąć</b> [ɔˈpwɨnɔɲʨ]: <b>ł = [w]</b>; the nasal <b>ą</b> before <b>ć</b> is pronounced as [ɔ] + [ɲ], not as a full vowel. Stress: o-<b>PŁY</b>-nąć. <b>opłynęła</b> [ɔpˈwɨnɛwa]: <b>ę</b> before <b>ł</b> is plain [ɛ].</dd><dt>Etymologia</dt><dd><b>płynąć</b> ← psł. *<i>plyti</i> / *<i>plynǫti</i> “to flow, sail” — <b>RECALLED</b>; <b>o-</b> ← psł. *<i>ob-</i> “around” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>circunnavegar</i> or <i>dar la vuelta al mundo navegando</i>. <b>Dar Pomorza</b> “<i>opłynął świat</i>” in 1934–35 (sentence 9).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ochrzcić · chrzcić</span><span class="e">to baptise, to christen (also a ship)</span><span class="tag">czasownik dk. · ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ochrzcić</b> (dk.): <b>ochrzczę, ochrzcisz, ochrzci, ochrzcimy, ochrzcicie, ochrzczą</b>; past <b>ochrzcił, ochrzciła</b>; passive participle <b>ochrzczony</b> (<b>ć → cz</b> before <b>-ony</b>). <b>chrzcić</b> (ndk.): chrzczę, chrzcisz… Noun: <b>chrzest</b> (m. inan.): Dop. <b>chrztu</b> (fleeting <b>-e-</b>) · Narz. <b>chrztem</b>; <b>matka chrzestna</b> “godmother”. Government: Biern.: <i>ochrzcić statek</i>; impersonal: <b>ochrzczono go</b> (D67 <i>-no/-to</i>).</dd><dt>Rozbiór</dt><dd><b>o-</b> (perfective prefix) + <b>chrzcić</b>. A ship is “christened” with a name exactly as a person is baptised, so Polish uses the same verb: <i>chrzest statku</i> “the christening of a ship”. Wikipedia says <i>Dar Pomorza</i> was christened a <b>second time</b> in October 2009, on her 100th birthday, with the mayor’s wife as godmother.</dd><dt>Wymowa</dt><dd><b>chrzcić</b> [xʂʨiʨ]: three consonants in a row after the vowel-less start. <b>ch = [x]</b>, then <b>rz</b> is devoiced to [ʂ] after the voiceless [x], then <b>c = [ʨ]</b>. Say it slowly: [x] – [ʂ] – [ʨ]. <b>ochrzcić</b> [ɔˈxʂʨiʨ]; stress on the second-to-last syllable: o-<b>CHRZ</b>-cić (three syllables: o-chrz-cić).</dd><dt>Etymologia</dt><dd>← psł. *<i>krьstiti</i> ← *<i>krьstъ</i>, a Slavic <b>borrowing</b> from an early Germanic form of “Christ” (OHG <i>Krist</i>) — <b>RECALLED</b>. That is why Polish <i>chrzest</i> has no <i>-ys-</i>: the learned form <i>Chrystus</i> came later, directly from Latin/Greek — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>bautizar</i> (also used for ships). Pair with <b>dar</b>: the gift that was given a name.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">absolwent</span><span class="e">graduate (of a school or university)</span><span class="tag">rzeczownik m. (osobowy)</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>absolwent</b> (m. os.): Mian. <b>absolwent</b> · Dop./Biern. <b>absolwenta</b> · Cel. <b>absolwentowi</b> · Narz. <b>absolwentem</b> · Miejsc./Woł. <b>absolwencie</b> (<b>t → c</b>) · l.mn. <b>absolwenci</b>, Dop./Biern. <b>absolwentów</b>, Narz. <b>absolwentami</b>. Feminine: <b>absolwentka</b>. Typical: <i>absolwent szkoły morskiej</i>.</dd><dt>Rozbiór</dt><dd><b>absolw-</b> + <b>-ent</b> (agent noun, as in <i>student, prezydent, inżynier-</i> types). It is a masculine-personal noun, so the plural <b>absolwenci</b> takes the virile forms of D13 (<b>dwóch absolwentów</b>, but <b>dwie absolwentki</b>). After the verb the noun in the Dop. names the school: <b>absolwent szkoły</b>, not *absolwent z szkoły.</dd><dt>Wymowa</dt><dd><b>absolwent</b> [apˈsɔlvɛnt]: <b>b → [p]</b> before the voiceless <b>s</b>; <b>w = [v]</b>; final <b>nt</b> stays voiceless. Stress: ab-<b>SOL</b>-went. <b>absolwencie</b> [apsɔlˈvɛnʨɛ].</dd><dt>Etymologia</dt><dd>← łac. <i>absolvens, absolventis</i> (participle of <i>absolvere</i> “to release, to finish”), via German <i>Absolvent</i> — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> English <i>absolve</i>: the school “absolves” you, you are released. Spanish <i>egresado</i> is the meaning, <i>absolver</i> the root.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wycofać · wycofywać</span><span class="e">to withdraw; <i>wycofać ze służby</i> = to decommission</span><span class="tag">czasownik dk. · ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wycofać</b> (dk.): <b>wycofam, wycofasz, wycofa, wycofamy, wycofacie, wycofają</b>; past <b>wycofał</b>. <b>wycofywać</b> (ndk.): <b>wycofuję, wycofujesz, wycofuje, wycofujemy, wycofujecie, wycofują</b>. Government: <b>wycofać</b> + Biern. + <b>z</b> + Dop.: <i>wycofać statek ze służby</i> (<b>ze</b> before <i>służby</i> — two <b>s/z</b> sounds). Passive: <b>został wycofany ze służby</b>; impersonal: <b>wycofano go ze służby</b>. <i>Się</i>: <i>wycofać się</i> “to pull out, back down”.</dd><dt>Rozbiór</dt><dd><b>wy-</b> “out” + <b>cofać</b> “to move back, to reverse”. The imperfective is made with <b>-ywać</b> and the conjugation switches to <b>-uj-</b>: <b>wycofywać → wycofuję</b>, the same pattern as <i>wydobywać</i> (D74). The Polish expression for “decommission” says what happens: the ship is <b>pulled out of service</b>.</dd><dt>Wymowa</dt><dd><b>wycofać</b> [vɨˈʦɔfaʨ]: <b>c = [ts]</b>, <b>f</b> voiceless; stress on <b>-CO-</b> (second-to-last of three syllables: wy-<b>co</b>-fać). <b>wycofywać</b> [vɨʦɔˈfɨvaʨ].</dd><dt>Etymologia</dt><dd><b>cofać</b> — the origin is <b>UNVERIFIED</b> (not stated); <b>wy-</b> ← psł. *<i>vy-</i> “out” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>retirar del servicio</i>. Date in the reading: 4 August 1982 (sentence 10).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">złomować · zezłomować</span><span class="e">to scrap (to break up for scrap metal)</span><span class="tag">czasownik ndk. · dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>złom</b> (m. inan.): Dop. <b>złomu</b> · Narz. <b>złomem</b> · Miejsc. <b>złomie</b>; <i>na złom</i> “for scrap”. Verb: <b>złomować</b> (ndk.): <b>złomuję, złomujesz, złomuje, złomujemy, złomujecie, złomują</b>; <b>zezłomować</b> (dk.): <b>zezłomuję, zezłomujesz…</b>, past <b>zezłomował</b>. Noun: <b>złomowanie</b> (n.). Passive/impersonal: <b>złomowano go</b>, <b>został zezłomowany</b>.</dd><dt>Rozbiór</dt><dd><b>z-</b> “off, apart” + <b>łom</b> “breaking” (← <b>łamać</b> “to break”); <b>złom</b> is “what has been broken off”. The verb is made from the noun with <b>-ować</b> (like <i>dar → darować</i> above). The perfective prefix is <b>z-</b>, which would double up with the <b>z</b> of <i>złom</i>, so the prefix takes the form <b>ze-</b>: <b>ze-złomować</b>.</dd><dt>Wymowa</dt><dd><b>złom</b> [zwɔm]: <b>ł = [w]</b>, so <b>zł</b> sounds like [zw]; final <b>m</b>. <b>złomować</b> [zwɔˈmɔvaʨ], stress on <b>-MO-</b>. <b>zezłomować</b> [zɛzwɔˈmɔvaʨ].</dd><dt>Etymologia</dt><dd><b>złom</b> ← psł. *<i>zъlomъ</i> (*<i>lomiti</i> “to break”) — <b>RECALLED</b>; the verb <i>złomować</i> is a modern derivation — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>desguazar</i> / <i>chatarra</i> (no shared sound). Mnemonic: <b>ZŁOM</b> = “z + łom”: a thing that has been <i>łamany</i>, broken apart. <i>Lwów</i> was scrapped (sentence 5).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">hulk</span><span class="e">hulk (an old hull used as a floating base, not for sailing)</span><span class="tag">rzeczownik m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>hulk</b> (m. inan.): Mian./Biern. <b>hulk</b> · Dop. <b>hulku</b> · Cel. <b>hulkowi</b> · Narz. <b>hulkiem</b> · Miejsc. <b>hulku</b> · l.mn. <b>hulki</b>, Dop. <b>hulków</b>. Typical: <i>służyć jako hulk</i> “to serve as a hulk”; <i>hulk dla załóg okrętów podwodnych</i> (Wikipedia on <i>Lwów</i>).</dd><dt>Rozbiór</dt><dd>One morpheme. In Polish naval language a <b>hulk</b> is (RECALLED) a hull with no engine or sails of its own that is moored and used as a barracks, a depot or a training base. The word also has an older meaning, a type of medieval merchant ship.</dd><dt>Wymowa</dt><dd><b>hulk</b> [xulk]: <b>h = [x]</b>, <b>u</b> short; the final cluster <b>lk</b> has no vowel inside it. Stress on the only syllable. <b>hulkiem</b> [ˈxulkjɛm].</dd><dt>Etymologia</dt><dd>← niem. <i>Hulk</i> / hol. <i>hulk</i> ← późnołac. <i>hulcus</i> ← gr. <i>holkás</i> “towed ship” — <b>RECALLED</b>. The Greek verb meant “to pull”, which is the same <i>meaning</i> as <i>holować</i> (D20, but that one comes from German <i>holen</i>: a coincidence of sense, not a shared root).</dd></dl>
+      <div class="hook"><b>Hook:</b> English <i>hulk</i>; Spanish <i>casco</i> or <i>pontón</i>. Remember: the <i>hulk</i> no longer moves, it is <i>holowany</i> (towed).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">regaty</span><span class="e">regatta (a sailing race)</span><span class="tag">rzeczownik ż. (tylko l.mn.)</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>regaty</b> (<i>plurale tantum</i>): Mian./Biern./Woł. <b>regaty</b> · Dop. <b>regat</b> · Cel. <b>regatom</b> · Narz. <b>regatami</b> · Miejsc. <b>regatach</b>. Always plural in Polish, even for one race: <i>regaty trwają trzy dni</i> (the verb is plural). Typical: <b>w regatach</b>, <b>wygrać regaty</b>, <b>regaty żaglowców</b>.</dd><dt>Rozbiór</dt><dd>One morpheme. A <i>plurale tantum</i> like <i>drzwi</i> or <i>nożyce</i>: Polish thinks of a regatta as a set of races. <b>wyścig</b> (D31) is the neutral word for a single race; <b>regaty</b> is a sailing event with several.</dd><dt>Wymowa</dt><dd><b>regaty</b> [rɛˈgatɨ]: stress on the second-to-last syllable: re-<b>GA</b>-ty; <b>g</b> is hard. Dop. pl. <b>regat</b> [ˈrɛgat].</dd><dt>Etymologia</dt><dd>← wł. <i>regata</i> (Venetian; originally a rowing race) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>regata</i>, English <i>regatta</i>. Wikipedia: <i>Dar Pomorza</i> won her first race in 1972 and the Cutty Sark Trophy in 1980 (sentence 8).</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p class="gloss">No new tense, case or Tablica (still eleven). §3A reactivates <b>D13</b> (dates, years, centuries) and <b>D7</b> (the genitive of time) on a real timeline and adds the frames <i>w latach … / od … do … / przez … / po …</i>. §3B reactivates <b>D33</b> (quotation marks), <b>D18</b> (<i>nazwać</i> + Biernik + Narzędnik), <b>D61</b> (<i>że</i> against <i>żeby</i>) and <b>D67</b> (<i>-no / -to</i>) to write history <b>with a named source</b>.</p>
+
+<h3>§3A. Daty na osi czasu: data, rok, lata, od … do …</h3>
+<p>Spanish writes <i>el 4 de septiembre de 1921</i> and says it with cardinals (<i>mil novecientos veintiuno</i>). Polish writes <b>4 września 1921 roku</b> but says it with <b>ordinal adjectives</b>, and the whole phrase is <b>one big Dopełniacz</b>. Here is the timeline of today’s two ships, with the form you actually say:</p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Zdarzenie</th><th>Zapis</th><th>Jak to powiedzieć (read it aloud)</th></tr>
+  <tr><td>Lwów zbudowano</td><td>w 1868 roku</td><td><b>w tysiąc osiemset sześćdziesiątym ósmym roku</b></td></tr>
+  <tr><td>Dar Pomorza zbudowano</td><td>w 1909 roku</td><td><b>w tysiąc dziewięćset dziewiątym roku</b></td></tr>
+  <tr><td>Lwów wszedł do służby</td><td>4 września 1921 roku</td><td><b>czwartego września tysiąc dziewięćset dwudziestego pierwszego roku</b></td></tr>
+  <tr><td>równik</td><td>13 sierpnia 1923 roku</td><td><b>trzynastego sierpnia tysiąc dziewięćset dwudziestego trzeciego roku</b></td></tr>
+  <tr><td>początek rejsu dookoła świata</td><td>16 września 1934 roku</td><td><b>szesnastego września tysiąc dziewięćset trzydziestego czwartego roku</b></td></tr>
+  <tr><td>powrót do Gdyni</td><td>3 września 1935 roku</td><td><b>trzeciego września tysiąc dziewięćset trzydziestego piątego roku</b></td></tr>
+  <tr><td>wycofanie ze służby</td><td>4 sierpnia 1982 roku</td><td><b>czwartego sierpnia tysiąc dziewięćset osiemdziesiątego drugiego roku</b></td></tr>
+</table></div>
+<h4>Cztery mechanizmy</h4>
+<p><b>(1) Only the last element is an ordinal; the thousands and hundreds are frozen cardinals</b> (D13). <b>tysiąc dziewięćset</b> never changes; only <b>dwudziesty pierwszy</b> (“twenty-first”) declines. For 2000 and later you say <b>dwa tysiące dziewiąty</b>: <i>w dwa tysiące dziewiątym roku</i> (2009).</p>
+<p><b>(2) A full date is entirely Dopełniacz, with no preposition.</b> The ordinals are adjectives, and they agree with a masculine noun that Polish leaves unsaid: <b>(dnia)</b> “of the day”, and then <b>roku</b> “of the year”. So <i>czwartego</i> is <b>Dop. m.</b> (<b>-ego</b>), <i>września</i> is the Dop. of the month, <i>roku</i> is the Dop. of year. The ending <b>-ego</b> is the pronoun ending of <i>jego, tego, mojego</i> carried over onto adjectives (<b>RECALLED</b>), and it is the same ending you already use in <i>dobrego statku</i>. Months in the Dop.: <i>stycznia, lutego, marca, kwietnia, maja, czerwca, lipca, sierpnia, września, października, listopada, grudnia</i>.</p>
+<p><b>(3) A year without a day uses <b>w</b> + Miejscownik</b>: <i>w tysiąc dziewięćset dziewiątym roku</i>. The ordinal agrees with <b>rok</b> in the Miejsc. (<b>-ym / -im</b>, the same ending as <i>w dobrym roku</i>). A <b>month plus year</b> is mixed: the month is in the Miejsc. and the year in the Dop.: <i>w czerwcu tysiąc dziewięćset trzydziestego roku</i> (June 1930, when the museum says the ship first anchored in Gdynia). Why the difference? The month is a <b>container in which something happens</b> (<i>w</i> + Miejsc., D1), whereas the full date answers “on exactly which day” with the old adverbial genitive. There is no further rule; learn the two shapes.</p>
+<p><b>(4) Spans and decades have their own prepositions.</b></p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Pytanie</th><th>Wzór</th><th>Przykład</th></tr>
+  <tr><td>od kiedy do kiedy?</td><td><b>od</b> + Dop. <b>do</b> + Dop.</td><td><i>od tysiąc dziewięćset dwudziestego pierwszego do tysiąc dziewięćset dwudziestego dziewiątego roku</i> (1921–1929); <i>od szesnastego września do trzeciego września następnego roku</i></td></tr>
+  <tr><td>w której dekadzie?</td><td><b>w latach</b> + porządkowy w Miejsc. l.mn. (<b>-ych</b>)</td><td><i>w latach dwudziestych</i> (the twenties); <i>w latach siedemdziesiątych</i>; <i>w latach trzydziestych</i></td></tr>
+  <tr><td>jak długo?</td><td><b>przez</b> + Biernik</td><td><i>przez trzysta pięćdziesiąt dwa dni</i>; <i>przez pięćdziesiąt jeden lat</i></td></tr>
+  <tr><td>po czym?</td><td><b>po</b> + Miejsc.</td><td><i>po wojnie</i>; <i>po tysiąc dziewięćset trzydziestym roku</i> (“after 1930”)</td></tr>
+</table></div>
+<div class="rule"><b>Lata, not roki.</b> The plural of <b>rok</b> is irregular: <b>lata</b> (Mian.), Dop. <b>lat</b> (<i>przez pięćdziesiąt jeden lat</i> — the numeral ending in 1 takes the Dop. pl.). <b>w latach</b> is the Miejsc. pl. <b>Dni</b> is the plural of <b>dzień</b> (<i>trzysta pięćdziesiąt dwa dni</i>: after a number ending in 2, 3, 4 the noun stays in the nominative plural, D5).</div>
+<h4>Dlaczego kolejność jest taka, a nie inna</h4>
+<p>The order inside the date is <b>small to large</b> (day, month, year), as in Spanish, and the whole phrase is Dop. throughout, so only <b>position</b> tells the reader which item is the day. <i>Dwudziestego marca</i> and <i>marca dwudziestego</i> would both be genitive; that is why Polish fixes the order here (D13: “where the endings stop distinguishing, the word order stops being free”).</p>
+<p>The <b>date as a whole</b> can move, and moving it changes <b>what is news</b>. Compare:</p>
+<p>(a) <b>W 1909 roku</b> stocznia w Hamburgu zbudowała żaglowiec. — the year is the <b>frame</b> (the topic); the new information is “a shipyard built a sailing ship”.<br>
+(b) Stocznia w Hamburgu zbudowała żaglowiec <b>w 1909 roku</b>. — the year comes last, where Polish puts the <b>focus</b>: this answers the question <i>Kiedy zbudowano ten żaglowiec?</i> Polish word order is information-structured, not free: the end of the clause is the place for the new item.</p>
+<p>Ship names also decline, on their <b>first</b> word: <b>Dar Pomorza</b> → Dop. <b>Daru Pomorza</b>, Cel. <b>Darowi Pomorza</b>, Narz. <b>Darem Pomorza</b>, Miejsc. <b>Darze Pomorza</b> (<i>na pokładzie Daru Pomorza</i>); <b>Pomorza</b> stays, because it is a Dop. inside the name. <b>Lwów</b> shows the <b>ó ~ o</b> alternation (D24): Dop. <b>Lwowa</b>, Narz. <b>Lwowem</b>, Miejsc. <b>Lwowie</b>.</p>
+
+<h3>§3B. Mowa zależna i źródła: pisać historię, nie przesadzając</h3>
+<p>You cannot put words into a person’s mouth that you did not verify. Polish gives you three tools. The first is the <b>reported statement</b> introduced by <b>że</b>. The rule that surprises a Spanish speaker: <b>Polish does not shift tenses</b> (open risk #5).</p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Co powiedziano</th><th>Polski (no backshift)</th><th>Hiszpański</th></tr>
+  <tr><td>present</td><td>Wikipedia podaje, że „Dar Pomorza” <b>jest</b> statkiem-muzeum.</td><td><i>Wikipedia dice que es / dijo que era</i></td></tr>
+  <tr><td>past</td><td>Muzeum napisało, że statek <b>wycofano</b> w 1982 roku.</td><td><i>escribió que fue retirado</i></td></tr>
+  <tr><td>future</td><td>Kapitan powiedział, że żaglowiec <b>wypłynie</b> we wrześniu.</td><td><i>dijo que saldría</i> (conditional!)</td></tr>
+  <tr><td>person</td><td>Powiedział: „Jestem kapitanem” → Powiedział, że <b>jest</b> kapitanem.</td><td><i>dijo que era capitán</i></td></tr>
+</table></div>
+<p><b>Why.</b> The verb in the <i>że</i> clause keeps the tense of the <b>original speaker’s</b> moment; only the <b>person</b> changes (<i>jestem → jest</i>). A Polish speaker does not need a conditional for “would leave”, because the tense of the main verb (<i>powiedział</i>, past) and the tense of the <i>że</i> clause (<i>wypłynie</i>, future) are independent clocks. (D61: <b>że</b> reports a fact, <b>żeby</b> + <i>-ł-</i> form reports a wish or order: <i>Kapitan kazał, żeby kadeci weszli na reje.</i>)</p>
+<p>The second tool is the <b>naming verb</b> (D18, D24): <b>nazwać</b> + Biernik + Narzędnik. <i>Borchardt nazwał „Lwów” kolebką nawigatorów</i>. This is a <b>reported</b> judgment without quotation marks: the lesson does not claim his exact Polish words, because the Wikipedia page gives only an English phrase attributed to him. <b>Quotation marks (D33) are for exact words; do not use them for your own rendering.</b></p>
+<p>The third tool names the <b>source</b>, and shows that sources differ:</p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Frame</th><th>Example</th><th>Note</th></tr>
+  <tr><td><b>według</b> + Dop.</td><td><i>Według Wikipedii statek nabyto w 1930 roku, a według muzeum w 1929.</i></td><td>No verb of speaking, so <b>no <i>że</i></b>; <b>Wikipedia → Wikipedii</b> (<b>-ia → -ii</b>); <b>muzeum</b> does not change in the singular.</td></tr>
+  <tr><td><b>X podaje / pisze, że</b></td><td><i>Muzeum podaje, że wycofano go ze służby 4 sierpnia 1982 roku.</i></td><td>Mian. source + verb + <b>że</b> + unshifted tense.</td></tr>
+  <tr><td><b>źródła się różnią</b></td><td><i>Źródła podają różne daty.</i></td><td><b>różne</b> + Biern. pl. (daty); <b>się</b> D2.</td></tr>
+</table></div>
+<h4>-no / -to: history without a doer (D67)</h4>
+<p>Textbooks of history use the <b>impersonal past in -no / -to</b>: <b>zbudowano, nabyto, wycofano, zezłomowano, ochrzczono</b> (from <i>zbudowany, nabyty, wycofany, zezłomowany, ochrzczony</i>: replace <b>-ny / -ty</b> with <b>-no / -to</b>). The object stays in the <b>Biernik</b> (<i>zbudowano żaglowiec</i>), which is the difference from the passive <i>żaglowiec został zbudowany</i> (Mian.). You use it when the builder or buyer is unknown or irrelevant, or the sources do not name one.</p>
+</section>
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Click a sentence for translation and note. <b>The facts in sentences 1–10 follow the four pages read on 2026-11-02</b>; where the sources disagree the sentence says so or leaves the detail out. <b>Dialogue 11–14 is invented</b> (Anna, Marek, what the cadets remember); the sail area is the Wikipedia figure. Open risk #5 (unshifted present in reported speech) appears in sentences 10 and 12 and in Question 3.</p>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Żaglowiec „Lwów” zbudowano w 1868 roku w Birkenhead w Anglii jako brytyjski statek „Chinsura”.</div>
+      <div class="t">The sailing ship Lwów was built in 1868 in Birkenhead in England as the British ship Chinsura.</div>
+      <div class="n"><b>zbudowano</b>: <b>-no</b> (D67); <b>żaglowiec</b> (D31) in the Biernik (= Mian. for an inanimate masculine); <b>w 1868 roku</b>: <b>w</b> + Miejsc. (read: <i>w tysiąc osiemset sześćdziesiątym ósmym roku</i>); <b>w Anglii</b>: Miejsc., <b>-ia → -ii</b>; <b>Birkenhead</b>: English place name, indeclinable; <b>jako</b> + noun in the same case as the thing described (here Biern. = Mian.). Wikipedia gives the launch as <b>25 April 1868</b>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. W 1920 roku polska komisja nabyła go w Holandii, a czwartego września tysiąc dziewięćset dwudziestego pierwszego roku „Lwów” wszedł do służby jako pierwszy polski żaglowiec szkolny.</div>
+      <div class="t">In 1920 a Polish commission acquired it in Holland, and on 4 September 1921 Lwów entered service as the first Polish school sailing ship.</div>
+      <div class="n"><b>nabyła go</b>: <b>nabyć</b> (new), past f. (<b>komisja</b>, f.; met in passing); <b>go</b> = Biern. of <b>on</b> (żaglowiec, inan.); <b>w Holandii</b> Miejsc. (D59); the page says she lay at Vlaardingen and the commission arranged the purchase; <b>czwartego września … roku</b>: the whole date in the Dop. (§3A); <b>wszedł do służby</b>: <b>wejść</b> (D17, D67) + <b>do</b> + Dop. (<b>służba</b>, met in passing); <b>jako pierwszy … żaglowiec szkolny</b>: ordinal + adjective + noun in the Mian. (D31: <b>szkolny</b>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Trzynastego sierpnia tysiąc dziewięćset dwudziestego trzeciego roku „Lwów” jako pierwszy statek pod polską banderą przekroczył równik.</div>
+      <div class="t">On 13 August 1923 Lwów became the first ship under the Polish flag to cross the equator.</div>
+      <div class="n"><b>trzynastego sierpnia … roku</b>: date in the Dop., no preposition (§3A); <b>jako pierwszy statek</b>: <b>jako</b> + Mian.; <b>pod polską banderą</b>: <b>pod</b> + Narz. = “under” (position, D18: <b>bandera</b>); <b>przekroczył</b>: dk. past (D75); <b>równik</b> (D52) in the Biernik (inan. = Mian.). The page says this happened on a cruise to Brazil.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Kapitan i pisarz morski Karol Olgierd Borchardt nazwał go kolebką nawigatorów polskiej Marynarki Wojennej.</div>
+      <div class="t">Captain and sea writer Karol Olgierd Borchardt called it the cradle of navigators of the Polish Navy.</div>
+      <div class="n"><b>nazwał go kolebką</b>: <b>nazwać</b> + Biern. (<b>go</b>) + Narz. (<b>kolebką</b>, D18, D24); <b>kolebka</b> (new); <b>nawigatorów</b>: Dop. pl. (<b>nawigator</b> met in passing; <b>nawigacja</b> D52); <b>polskiej Marynarki Wojennej</b>: Dop. f. <b>-ej</b> (<b>marynarka</b> D38). <b>Reported speech, no quotation marks</b>: the Wikipedia page gives the phrase in English and attributes it to Borchardt; the Polish wording above is <b>my rendering</b> and the original Polish was not found.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Po 1930 roku „Lwów” służył marynarce wojennej jako hulk, a w 1938 roku zezłomowano go w Gdyni; według innego źródła Niemcy zezłomowali go dopiero na początku wojny.</div>
+      <div class="t">After 1930 Lwów served the navy as a hulk, and in 1938 she was scrapped in Gdynia; according to another source the Germans did not scrap her until the beginning of the war.</div>
+      <div class="n"><b>po 1930 roku</b>: <b>po</b> + Miejsc.; <b>służył marynarce wojennej</b>: <b>służyć</b> (met in passing) + Cel. (<b>marynarka → marynarce</b>, <b>k → c</b>); <b>hulk</b> (new); <b>zezłomowano go</b>: <b>-no</b> + Biern.; <b>Niemcy zezłomowali go</b>: virile past <b>-li</b> (D5); <b>według innego źródła</b>: <b>według</b> + Dop. (§3B); <b>na początku wojny</b>: <b>początek → początku</b> (Miejsc., fleeting <b>-e-</b>), <b>wojna → wojny</b> (D4). Sources disagree: Wikipedia’s text says scrapped in May 1938 in Gdynia but mentions the other account.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. „Dar Pomorza” zbudowano w 1909 roku w stoczni Blohm & Voss w Hamburgu jako niemiecki żaglowiec szkolny „Prinzess Eitel Friedrich”.</div>
+      <div class="t">Dar Pomorza was built in 1909 in the Blohm & Voss shipyard in Hamburg as the German school sailing ship Prinzess Eitel Friedrich.</div>
+      <div class="n"><b>w stoczni</b>: Miejsc. (<b>stocznia</b> D6, <b>-nia → -ni</b>); <b>w Hamburgu</b>: Miejsc. m. <b>-u</b>; <b>niemiecki</b> (D54); the day of launch is deliberately omitted: <b>12 October</b> (Wikipedia) against <b>18 September</b> (museum). Both agree on the year.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Pomorzanie nabyli go za siedem tysięcy funtów, bo zebrali pieniądze w zbiórce; muzeum podaje rok 1929, a Wikipedia rok 1930.</div>
+      <div class="t">The people of Pomerania acquired it for seven thousand pounds because they had collected the money in a public collection; the museum gives the year 1929 and Wikipedia the year 1930.</div>
+      <div class="n"><b>Pomorzanie</b> (virile pl. of <i>Pomorzanin</i>; met in passing) <b>nabyli</b> (<b>-li</b>); <b>za siedem tysięcy funtów</b>: <b>za</b> + Biern. (price), then <b>siedem</b> takes the <b>Dop. pl.</b> (<b>tysięcy funtów</b>, D5); <b>zebrali</b> (<b>zebrać</b>, new) <b>pieniądze</b> (met in passing) <b>w zbiórce</b> (<b>zbiórka → zbiórce</b>, <b>k → c</b>); <b>muzeum podaje</b>; <b>rok 1929</b>: apposition (the year is the name of the date).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Nazwano go „Dar Pomorza”, bo mieszkańcy Pomorza podarowali go szkole morskiej; nazywano go też Białą Fregatą, a w 1972 roku wygrał swoje pierwsze regaty.</div>
+      <div class="t">It was named “Dar Pomorza” because the inhabitants of Pomerania gave it to the maritime school; it was also called the White Frigate, and in 1972 it won its first regatta.</div>
+      <div class="n"><b>nazwano go „Dar Pomorza”</b>: the name stays in the Mian., in quotation marks (D33); <b>podarowali go szkole morskiej</b>: <b>podarować</b> + Biern. (<b>go</b>) + Cel. (<b>szkoła → szkole</b>, <b>ł → l</b> before <b>-e</b>); <b>mieszkańcy</b> (<b>mieszkać</b> D54) <b>Pomorza</b> Dop. (§3A); <b>nazywano go Białą Fregatą</b>: <b>-no</b> + Biern. + <b>Narz.</b> (D18); <b>w 1972 roku</b> (<i>w tysiąc dziewięćset siedemdziesiątym drugim roku</i>); <b>regaty</b> (new, plural-only): <b>swoje pierwsze regaty</b>. Wikipedia lists a first race won in 1972.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Od szesnastego września tysiąc dziewięćset trzydziestego czwartego roku do trzeciego września następnego roku „Dar Pomorza” opłynął świat: przepłynął trzydzieści osiem tysięcy siedemset czterdzieści sześć mil morskich i zawinął do dwudziestu trzech portów.</div>
+      <div class="t">From 16 September 1934 to 3 September of the following year Dar Pomorza sailed round the world: she covered 38,746 nautical miles and called at twenty-three ports.</div>
+      <div class="n"><b>od … do</b> + Dop. (§3A); <b>następnego roku</b>: Dop. m. <b>-ego</b>; <b>opłynął świat</b>: <b>opłynąć</b> (new) + Biern.; <b>przepłynął</b> (D60) + Biern.; <b>trzydzieści osiem tysięcy … sześć mil</b>: a number ending in 6 takes the <b>Dop. pl.</b> (<b>mila → mil</b>, zero ending); <b>zawinął do dwudziestu trzech portów</b>: <b>zawinąć</b> (“to call at”, met in passing) + <b>do</b> + Dop.; numeral in the <b>Dop.</b> <b>dwudziestu trzech</b> (D64). Figures from the UMG page: 352 days, 23 ports, 38,746 NM.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Czwartego sierpnia tysiąc dziewięćset osiemdziesiątego drugiego roku wycofano go ze służby, a dziś Wikipedia podaje, że „Dar Pomorza” jest statkiem-muzeum w Gdyni obok okrętu „Błyskawica”.</div>
+      <div class="t">On 4 August 1982 it was withdrawn from service, and today Wikipedia says that Dar Pomorza is a museum ship in Gdynia next to the ship Błyskawica.</div>
+      <div class="n"><b>wycofano go ze służby</b>: <b>wycofać</b> (new): <b>-no</b> + Biern. + <b>z</b> + Dop. (<b>ze</b> before <i>służby</i>); <b>Wikipedia podaje, że … jest</b>: <b>unshifted present</b> in reported speech (open risk #5); <b>jest statkiem-muzeum</b>: Narz. after <b>być</b> for a noun predicate (D18); <b>w Gdyni</b>: Miejsc.; <b>obok okrętu</b> + Dop.; the name <b>„Błyskawica”</b> stays in the Mian. as an apposition. The museum-transfer date differs between sources, so it is left out.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. <span class="sp">Anna:</span> Zobacz, Marku: to są maszty, a to reje. Ile żagli ma ten żaglowiec?</div>
+      <div class="t">Anna: Look, Marek: those are the masts and those are the yards. How many sails does this sailing ship have?</div>
+      <div class="n"><b>to są maszty, a to reje</b>: <b>to</b> as a pointing pronoun (D1); <b>reje</b> Mian. pl. (new); <b>Marku</b> = Woł. (D7, <b>-ek → -ku</b>); <b>ile żagli</b>: <b>ile</b> + Dop. pl. (<b>żagiel → żagli</b>, D4). Dialog wymyślony.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. <span class="sp">Marek:</span> Wikipedia pisze, że powierzchnia żagli wynosi około dwóch tysięcy metrów kwadratowych.</div>
+      <div class="t">Marek: Wikipedia says that the sail area is about two thousand square metres.</div>
+      <div class="n"><b>Wikipedia pisze, że wynosi</b>: unshifted present in a <b>że</b> clause; <b>wynosić</b> (D73); <b>powierzchnia</b> (D10); <b>około dwóch tysięcy metrów</b>: <b>około</b> + Dop., numeral in the Dop. (D64); <b>kwadratowy</b> met in passing. The page gives “1900 or 2100 square metres”, so “about two thousand” is faithful. The conversation is invented, the figure is from Wikipedia.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. <span class="sp">Anna:</span> A kto pełnił tu wachtę?</div>
+      <div class="t">Anna: And who stood the watch here?</div>
+      <div class="n"><b>kto pełnił</b>: <b>kto</b> takes the masculine past form ; <b>pełnić</b> (met in passing); <b>wachtę</b> Biern. f. (<b>-a → -ę</b>, new word <b>wachta</b>). Dialog wymyślony.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. <span class="sp">Marek:</span> Kadeci, a każdy absolwent szkoły morskiej dobrze pamięta swoją wachtę.</div>
+      <div class="t">Marek: The cadets, and every graduate of the maritime school remembers his watch well.</div>
+      <div class="n"><b>kadeci</b> (D31); <b>każdy absolwent</b> (new) + Mian. sg.; <b>szkoły morskiej</b>: Dop. after the noun (<b>absolwent szkoły</b>), <b>morski</b> from <i>morze</i>; <b>swoją wachtę</b>: reflexive possessive <b>swój</b> (D8) in the Biern. f. Dialog wymyślony.</div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three sentences before revealing the answer). Click to reveal.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Kiedy zbudowano „Dar Pomorza” i kiedy ochrzczono go po raz drugi?</div>
+    <div class="qh">Sentence 6 and the christening note. §3A years with <b>w</b> + Miejsc.</div>
+    <div class="a"><span class="pl">„Dar Pomorza” zbudowano w 1909 roku, a po raz drugi ochrzczono go w 2009 roku, w setną rocznicę.</span> <b>w tysiąc dziewięćset dziewiątym roku</b>; <b>w dwa tysiące dziewiątym roku</b>; <b>ochrzczono</b> (<b>-no</b>, D67, new <b>ochrzcić</b>); <b>w setną rocznicę</b>: <b>w</b> + Biern. (“on the occasion of”), <b>setny</b> is an ordinal (met in passing), <b>rocznica</b> D67. Wikipedia: October 2009, her 100th birthday, with the mayor’s wife as godmother.</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz trzy zdania o „Lwowie”: kiedy go zbudowano, kiedy wszedł do służby i co się stało trzynastego sierpnia 1923 roku. Użyj: <b>zbudowano</b>, <b>wszedł do służby</b>, <b>przekroczył równik</b>.</div>
+    <div class="qh">Written. §3A full dates in the Dop.; <b>-no</b>.</div>
+    <div class="a"><span class="pl">„Lwów” zbudowano w 1868 roku w Anglii. Czwartego września tysiąc dziewięćset dwudziestego pierwszego roku wszedł do służby. Trzynastego sierpnia tysiąc dziewięćset dwudziestego trzeciego roku przekroczył równik.</span> Dates: <b>czwartego września … roku</b>, <b>trzynastego sierpnia … roku</b> (Dop. throughout, §3A); <b>w 1868 roku</b> (<b>w</b> + Miejsc.); <b>zbudowano</b> (<b>-no</b>); <b>wszedł do służby</b> (<b>wejść do</b> + Dop.); <b>przekroczył równik</b> (dk., Biern.). Write the dates with digits if you like (<i>4 września 1921 roku</i>), but practise saying them in words.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co Wikipedia podaje o dzisiejszym miejscu „Daru Pomorza”?</div>
+    <div class="qh">Sentence 10. Unshifted present after <b>podaje, że</b> (open risk #5); declension of the ship’s name.</div>
+    <div class="a"><span class="pl">Wikipedia podaje, że „Dar Pomorza” jest dziś statkiem-muzeum w Gdyni.</span> <b>podaje, że</b> + <b>jest</b>: the tense is the present of the fact, no backshift (§3B); <b>statkiem-muzeum</b>: Narz. after <b>być</b>; <b>miejsce Daru Pomorza</b>: the ship’s name in the Dop. after a noun, the <b>first word declines</b> (<b>Dar → Daru</b>), <b>Pomorza</b> is fixed (§3A); <b>dziś</b> adverb; <b>w Gdyni</b> Miejsc.</div></div>
+</section>
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Fourteen entries (about twenty-three words)</b>: <i>dar · darować / podarować, zbiórka · zbierać / zebrać, nabyć · nabywać, fregata, reja, wachta, kolebka, opłynąć · opływać, ochrzcić · chrzcić, absolwent, wycofać · wycofywać, złomować · zezłomować, hulk, regaty</i>. <b>Debt closed:</b> <i>dar</i> (D31). Links: <i>dar</i> = Spanish <i>dar</i>; <i>kolebka</i> ↔ <i>kołysać</i> (D15, D70); <i>nabyć</i> ← <i>być</i>; <i>zbierać</i> ← <i>brać</i>; <i>opłynąć</i> ← <i>płynąć</i>; <i>złomować</i> ← <i>łom / łamać</i>.</li>
+    <li><b>Grammar §3A:</b> <b>dates and years on a timeline</b>: full date = all Dopełniacz, no preposition (<i>czwartego września tysiąc dziewięćset dwudziestego pierwszego roku</i>); year = <b>w</b> + Miejsc. (<i>w tysiąc dziewięćset dziewiątym roku</i>); month + year = Miejsc. + Dop.; <b>w latach dwudziestych</b>, <b>od … do …</b> (both Dop.), <b>przez</b> + Biern., <b>po</b> + Miejsc.; <b>lata / lat</b>; the date moves between frame and focus; ship names decline on the first word (<i>Daru Pomorza</i>, <i>Lwowa</i>). <b>§3B:</b> reported speech with <b>no change of tense</b> (<i>podaje, że jest</i>); <b>nazwać</b> + Biern. + Narz.; <b>według</b> + Dop. to name a source; <b>-no / -to</b> for history without a doer. No new Tablica (eleven).</li>
+    <li><b>Facts (verified 2026-11-02 on four pages):</b> <i>Lwów</i>: built 1868 Birkenhead (<i>Chinsura</i>), commission 4 Sept 1921, equator 13 Aug 1923, replaced 1930, scrapped 1938 (or at the start of the war). <i>Dar Pomorza</i>: built 1909 Hamburg, £7,000 by the people of Pomerania, circumnavigation 16 Sept 1934 – 3 Sept 1935 (352 days, 23 ports, 38,746 NM), decommissioned 4 Aug 1982, museum ship in Gdynia. <b>Sources disagree</b> on the launch date, the purchase year (1929 / 1930), the museum-transfer date (16 Nov 1982 / 27 May 1983) and Lwów’s end; the lesson says so. <b>Not found:</b> the Polish wording of Borchardt’s phrase. <b>Invented:</b> Anna, Marek and the dialogue.</li>
+    <li><b>Difficulty (predicted):</b> (1) the <b>Loc / Gen split</b> (<i>w … roku</i> against <i>czwartego września … roku</i>); (2) long ordinals (<i>osiemdziesiątego drugiego</i>); (3) <b>Dop. after seven, twenty-three</b> (<i>siedem tysięcy funtów, dwudziestu trzech portów</i>); (4) <b>no backshift</b> in <i>podaje, że jest</i> (the Spanish habit is to shift); (5) the <b>chrzc</b> cluster; (6) stem-change pairs (<i>zebrać / zbierać</i>, <i>nabyć / nabywać</i>); (7) the plural-only <b>regaty</b>. Reading held at ten sentences plus a four-line dialogue; one written question (Q2).</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro &mdash; Dzień 78.</b> <b>Mechanical / General Engineering</b> &mdash; <b>Korozja i anody protektorowe</b>: galvanic corrosion and the zinc anodes on a ship’s hull (every claim to be verified by search). Grammar: <b>cause and effect connectors</b> (<i>dlatego</i>, <i>ponieważ</i>, <i>w wyniku</i>). Tomorrow is session 78, so a <b>review quiz</b> opens the lesson (Days 76&ndash;77: written address and requests, dates and reported speech).</div>
+</section>
+<script type="application/json" id="lesson-meta">{"day": 77, "level": "A2", "domain": "history", "topic": "Dar Pomorza i Lwów: polskie żaglowce szkolne", "new_words": ["dar", "darować", "podarować", "zbiórka", "zbierać", "zebrać", "nabyć", "nabywać", "fregata", "reja", "wachta", "kolebka", "opłynąć", "opływać", "ochrzcić", "chrzcić", "absolwent", "wycofać", "wycofywać", "złomować", "zezłomować", "hulk", "regaty"], "recycled_words": ["żaglowiec", "maszt", "żagiel", "kadet", "bandera", "równik", "przylądek", "szkolny", "rejs", "kapitan", "załoga", "statek", "stocznia", "zbudować", "muzeum", "wyścig", "płynąć", "przepłynąć", "kołysać", "przekroczyć", "wynosić", "rocznica", "okręt", "marynarka", "wojna", "Bałtyk", "wejść", "powierzchnia", "wydobywać", "Niemcy", "Holandia"], "grammar_topics": ["numerals", "case-gen", "case-loc", "reported", "word-order", "aspect"], "quiz": false}</script>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

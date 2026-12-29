@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 32 — Porty i konkurencja bałtycka</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 32 — Porty i konkurencja bałtycka <span class="en">/ Baltic ports and competition</span></h1>
+  <div class="meta">Cykl: <b>Geopolitics (sea-focused)</b> · Sesja <b>32</b> · Gramatyka: <b>porównanie i zestawienie</b></div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>Four ports, one hinterland, and a border that a train cannot simply roll across.</b> Day 26 gave
+  you <i>dostęp do morza</i>, "access to the sea", as the most loaded phrase in modern Polish geopolitics —
+  what the Treaty of Versailles gave Poland in 1919 and what Gdynia was built to use. Today asks the
+  question that sits one level down: once four countries on the same short stretch of coast each HAVE
+  access to the sea, what do they actually compete over? Not the sea itself — the sea is free to everyone
+  who reaches it. They compete over the <b>zaplecze</b>, the land behind the port, the hinterland whose
+  cargo the port exists to move — and over the infrastructure, measured in <b>przeładunek</b> and
+  <b>rozstaw</b>, that decides how cheaply that cargo can reach the quay.</p>
+
+  <p>The four ports could not be more differently placed. <b>Gdańsk</b> closed 2025 with its container
+  terminal, Baltic Hub, handling roughly <b>2.8 million TEU</b> — up 23% on the year — and the whole port's
+  total throughput at <b>80.4 million tonnes</b>, itself up almost 4% on 2024's own record of 77.4 million
+  tonnes. <b>Gdynia</b>, its older neighbour twenty kilometres up the coast, is approaching a symbolic
+  <b>one million TEU</b> of its own. Both sit on Poland's own rail network, built to the same
+  <b>1435 mm</b> gauge as the rest of continental Europe — no <b>rozstaw</b> problem at all. <b>Klaipėda</b>,
+  Lithuania's only major seaport and usually ice-free, sits at the end of a line still built to the
+  <b>1520 mm</b> gauge the Soviet Union laid across the whole region — a memorandum has now been signed to
+  extend the European standard gauge that far, precisely because the old gauge is a competitive handicap,
+  not a neutral fact. And <b>Kaliningrad</b>, the Russian <b>eksklawa</b> squeezed between Poland and
+  Lithuania since 1991, depends on that same 1520 mm line running THROUGH Lithuanian and therefore EU
+  territory for anything that does not come by sea — which is exactly what made a single Lithuanian customs
+  decision in June 2022 a matter of open threats between two states.</p>
+
+  <div class="rule"><b>THE ONE IDEA THE WHOLE LESSON HANGS ON.</b> A port's real competitor is never really
+  the sea lane — it is the port one <b>rozstaw</b> and one border away, fighting for the same
+  <b>zaplecze</b>. <b>The register for arguing that, in Polish, is not new vocabulary about ships — it is
+  new machinery for holding two or more things up against each other in a single sentence</b>: <i>w
+  porównaniu z, w przeciwieństwie do, natomiast, podczas gdy, o ile … o tyle, odpowiednio</i>. This is the
+  language of an analytical report, the fourth and last register this block set out to teach, after D22's
+  orders, D26's legal prose and D28's operating manual.</div></p>
+
+  <p><b>Thirteen entries.</b> <b>przeładunek</b> and its verb <b>ładować/załadować</b> name the port's core
+  action. <b>kontener</b>, <b>tranzyt</b>, <b>przepustowość</b> and <b>inwestycja</b> are the vocabulary of
+  the report itself. <b>rozstaw</b> and <b>tor</b> — a matched pair, taught together — name the physical
+  fact behind the whole Baltic/EU railway divide, and both are zero-suffix deverbal nouns, extending
+  D23/D30/D31's family to a second pair inside one lesson. <b>eksklawa</b>, <b>konkurencja</b>,
+  <b>konkurować</b> and <b>sankcje</b> carry today's politics.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Thirteen entries. <b>rozstaw</b> and <b>tor</b> are taught as a matched pair — track
+  gauge is, transparently, "the spacing of the tracks" — and both extend D23/D30/D31's zero-suffix
+  deverbal-noun family. <b>konkurencja</b> and <b>konkurować</b> share one Latin root but arrived by
+  different roads. <b>sankcje</b> is not a true plurale tantum (the singular <i>sankcja</i> exists in law)
+  but is used almost exclusively in the plural in this political sense.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przeładunek</span><span class="e">cargo handling, transshipment</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate, fleeting <b>-e-</b> (the <i>chłopiec</i>/<i>żaglowiec</i>
+        pattern, D31): Mian./Biern. <b>przeładunek</b> · <b>DOP. PRZEŁADUNKU</b> (the <i>e</i> drops the
+        moment a vowel ending is added) · Cel. <b>przeładunkowi</b> · Narz. <b>przeładunkiem</b> · Miejsc.
+        <b>przeładunku</b> · Nom./Biern. pl. <b>przeładunki</b> · Dop. pl. <b>przeładunków</b>. Adj.
+        <b>przeładunkowy</b>: <b>terminal przeładunkowy</b> "a handling terminal", <b>moc
+        przeładunkowa</b> "handling capacity" — the exact figure quoted for Gdańsk's 80.4 million tonnes.</dd>
+        <dt>Rozbiór</dt><dd><b>prze-</b> "across, through" + <b>ładować</b> "to load" (below) + <b>-unek</b>,
+        a deverbal-noun suffix of Germanic-influenced pattern (cf. <i>rysunek</i> ← <i>rysować</i>,
+        <i>meldunek</i> ← <i>meldować</i>, <i>rachunek</i> ← <i>rachować</i>) — structurally close to German
+        <i>-ung</i>, though the suffix itself is a Polish formation, not a borrowed morpheme. <b>przeładunek</b>
+        is transparently "the act of loading [something] across/through" — from one vessel or vehicle to
+        another, never simply "loading" (that is plain <i>ładowanie</i>).</dd>
+        <dt>Wymowa</dt><dd>[pʂɛwaˈdu.nɛk]. <b>prze=[pʂɛ]</b>, <b>ł=[w]</b>, exactly as in every earlier
+        <i>prze-</i>/<i>ł</i> word this course has given you.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a container doesn't just get loaded — it gets loaded ACROSS, from
+      ship to rail wagon or the reverse, and that "across" is sitting right inside the prefix.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ładować / załadować</span><span class="e">to load → przeładunek</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>ładować</b> (ndk., conj. III: <i>ładuję, ładujesz, ładuje, ładujemy, ładujecie,
+        ładują</i>) / <b>załadować</b> (dk., same paradigm shifted to future: <i>załaduję,
+        załadujesz…</i>). Past: <i>ładował/ładowała/ładowali</i>. Imperative: <b>ładuj!/załaduj!</b></dd>
+        <dt>Aspekt</dt><dd>Sposób 1 z Tablicy 9: pusty prefiks <b>za-</b> na podstawie niedokonanej — exactly
+        D22's <i>cumować/zacumować</i> pattern, the empty perfectivising prefix with no added meaning of its
+        own.</dd>
+        <dt>Rząd</dt><dd><b>ładować coś NA + biernik</b> (onto a vehicle: <i>ładować kontener na statek</i>)
+        or <b>DO + dopełniacz</b> (into a space: <i>ładować towar do wagonu</i>) — the same
+        gdzie?/dokąd? logic D4 built the case system around, applied here to cargo rather than people.</dd>
+        <dt>Rozbiór</dt><dd>← Ger. <b>laden</b> ← MHG <b>laden</b> ← OHG <b>hladan</b> ← PGmc
+        <span class="mono">*hlaþaną</span> — the SAME Germanic root as English <i>load</i> and <i>lade</i>
+        (as in "laden"). <span class="gloss">No Spanish cognate at all: Spanish <i>cargar</i> descends from
+        Latin <i>carrus</i> "cart" instead — a completely different image (a cart vs. a load), so this is
+        one to learn as new rather than lean on a Romance handle.</span></dd>
+        <dt>Wymowa</dt><dd>[waˈdɔ.vatɕ]. <b>ł=[w]</b>. Perfective <b>załadować</b> [zawaˈdɔ.vatɕ], the
+        prefix taking no stress of its own, exactly as D22 noted for <i>zacumować</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> English "laden" (as in "heavily laden ship") and Polish
+      <i>ładować</i> are literally the same Germanic word — no translation needed, only the spelling
+      changes.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kontener</span><span class="e">container</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>kontenera</b> · Cel. <b>kontenerowi</b> · Narz.
+        <b>kontenerem</b> · <b>MIEJSC. KONTENERZE</b> (r→rz) · Nom./Biern. pl. <b>kontenery</b> · Dop. pl.
+        <b>kontenerów</b>. Adj. <b>kontenerowy</b>: <b>statek kontenerowy</b>, <b>terminal
+        kontenerowy</b>, <b>przewóz kontenerowy</b> (D5's <i>przewozić</i>, reactivated). Unit: <b>TEU</b>
+        (Twenty-foot Equivalent Unit), the figure quoted for every port in §1.</dd>
+        <dt>Rozbiór</dt><dd>← Eng. <b>container</b> ← Lat. <b>continēre</b> ← <b>con-</b> "together" +
+        <b>tenēre</b> "to hold" — a free cognate: Sp. <b>contener, continente, tener</b> are all the same
+        Latin verb. A container is, transparently, "the thing that holds [everything] together".</dd>
+        <dt>Wymowa</dt><dd>[kɔnˈtɛ.nɛr]. Locative <b>kontenerze</b> [kɔntɛˈnɛ.ʐɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>contener</i> "to contain" and Polish <i>kontener</i> "a
+      container" are the same Latin verb, one still working as a verb, one frozen into a noun.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zaplecze</span><span class="e">hinterland, support base → plecy</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Neuter, soft <b>-e</b> class: Dop. <b>zaplecza</b> · Cel./Miejsc. <b>zapleczu</b> ·
+        Narz. <b>zapleczem</b>. Plural exists (<b>zaplecza</b>, dop. pl. <b>zapleczy</b>) but is rare in
+        this economic sense, which is normally treated as a mass abstraction, singular only.
+        <b>zaplecze gospodarcze/przemysłowe</b> = economic/industrial hinterland; <b>mieć szerokie
+        zaplecze</b> = "to have a wide hinterland [to draw cargo from]".</dd>
+        <dt>Rozbiór</dt><dd><b>za-</b> "behind" + <b>plecy</b> "back, shoulders" (a plural-form body-part
+        noun) + <b>-e</b> — the SAME circumfix pattern as D5's <b>wybrzeże</b> (<i>wy-brzeg-e</i>) and D22's
+        <b>nadburcie</b> (<i>nad-burt-e</i>), now a third data point: prefix + noun root + <i>-e</i> builds a
+        place-name-like abstraction. <span class="gloss"><b>zaplecze</b> is literally "the area behind the
+        back/shoulders" — the support territory a port stands with its back to, exactly as a soldier's
+        <i>zaplecze</i> is the supply line behind the front.</span></dd>
+        <dt>Etymologia głębsza</dt><dd><b>plecy</b> ← PSl <span class="mono">*pletje</span>, historically a
+        singular neuter <i>plece</i> re-analysed as a plural — related to Lithuanian <i>petys</i> "shoulder"
+        and, further back, to the same PIE family as Greek <b>platýs</b> "broad, flat", the root behind Late
+        Latin <i>platea</i> "broad street" → Sp. <b>plaza</b>, and English <i>place, plateau, plaza</i>. A
+        back is, at the root, simply "the broad part".</dd>
+        <dt>Wymowa</dt><dd>[zaˈplɛ.tʂɛ]. cz=[tʂ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>plaza</i> and Polish <i>plecy</i> ("back", inside
+      <i>zaplecze</i>) trace to the same ancient word for "broad, wide" — a city square and a human back
+      are, four thousand years back, the same idea of flat open space.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rozstaw</span><span class="e">gauge, spacing → rozstawiać</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>rozstawu</b> · Cel. <b>rozstawowi</b> · Narz.
+        <b>rozstawem</b> · <b>MIEJSC. ROZSTAWIE</b> (w→wi, D6's labial palatalisation) · Nom./Biern. pl.
+        <b>rozstawy</b> · Dop. pl. <b>rozstawów</b>. <b>rozstaw torów/szyn</b> = track/rail gauge (today's
+        collocation, pairing this entry directly with the next); <b>rozstaw kół</b> = wheel track, an
+        automotive sense of the same word.</dd>
+        <dt>Rozbiór</dt><dd>A <b>zero-suffix deverbal noun</b> — D23's category (<i>obrót, opór, spór</i>),
+        D30's (<i>otwór, przedział</i>) and D31's (<i>wyścig</i>) — from <b>rozstawiać/rozstawić</b> "to
+        space out, to set apart", itself <b>roz-</b> "apart" + <b>stawiać</b> "to place, to set" ← <b>stać</b>
+        "to stand" (D1's own root, inside <i>statek</i>). <span class="gloss">A gauge is, transparently, "an
+        apart-setting" — the fixed distance the rails are STOOD apart from each other.</span></dd>
+        <dt>Wymowa</dt><dd>[ˈrɔz.staf]. Final <b>w devoiced to [f]</b> before the word boundary, D2's rule.
+        Locative <b>rozstawie</b> [rɔˈzsta.vjɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>rozstaw</i> shares its root with D1's own <i>statek</i> — both come
+      from "to stand" — a ship stands on water, and a gauge is the distance two rails are made to stand
+      apart.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tor</span><span class="e">track, rail → torować</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>toru</b> · Cel. <b>torowi</b> · Narz. <b>torem</b> ·
+        <b>MIEJSC. TORZE</b> (r→rz) · Nom./Biern. pl. <b>tory</b> · Dop. pl. <b>torów</b>. Adj.
+        <b>torowy</b>; verb <b>torować/wytorować</b> "to clear a path, to pave the way" (met here only in
+        passing, as the transparent derivation). <b>tor kolejowy</b> = railway track, reactivating D13's
+        <b>kolej</b>; <b>tor szeroki/wąski</b> = broad-/narrow-gauge track; <b>tor wodny</b> = a shipping
+        channel.</dd>
+        <dt>Rozbiór</dt><dd>ANOTHER zero-suffix deverbal noun — the second one in this single lesson,
+        alongside <i>rozstaw</i> above — from Proto-Slavic <span class="mono">*terti</span> "to rub, to
+        tread" (ablaut e→o, the same vowel-grade shift D23's <i>obrót</i> family runs on). <span class="gloss">A
+        <i>tor</i> is, at the root, simply "a worn path" — the same PIE root <span class="mono">*terh₁-</span>
+        "to rub, to turn" that gives Latin <i>terere</i> "to wear away" → Sp. <b>triturar, detrito</b>, and
+        (by a separate Germanic branch) English <i>throw</i>.</span></dd>
+        <dt>Wymowa</dt><dd>[tɔr]. Locative <b>torze</b> [ˈtɔ.ʐɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>rozstaw torów</i>, "the spacing of the tracks", is two zero-suffix
+      nouns back to back — "an apart-setting" of "a worn path" — and that whole phrase is the single fact
+      that separates Poland's railways from Kaliningrad's.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">eksklawa</span><span class="e">exclave → enklawa</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, hard stem: Dop. <b>eksklawy</b> · Cel./Miejsc. <b>eksklawie</b> (w→wi) ·
+        Biern. <b>eksklawę</b> · Narz. <b>eksklawą</b> · Dop. pl. <b>eksklaw</b> (zero). <b>eksklawa
+        rosyjska</b> = the standard descriptor for Kaliningrad in Polish press.</dd>
+        <dt>Rozbiór</dt><dd>A 19th-century back-formation from <b>enklawa</b> "enclave", replacing the
+        prefix <b>en-</b> "in" with <b>eks-</b> "out" — the underlying word is Fr. <b>enclave</b> ← Vulgar
+        Lat. <span class="mono">*inclavare</span> "to shut in with a key" ← <b>in-</b> + <b>clāvis</b>
+        "key". A free cognate is buried here: Sp. <b>clave, llave</b> both descend from the identical Latin
+        <i>clāvis</i>. <span class="gloss">An enclave is territory LOCKED IN by a foreign key; an exclave is
+        the same territory seen from the other side of that same lock — Kaliningrad is Russia's exclave
+        precisely because it is Lithuania's and Poland's enclave.</span></dd>
+        <dt>Wymowa</dt><dd>[ɛksˈkla.va].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>llave</i> "key" and the <i>-clave</i> in <i>eksklawa</i> are
+      the same Latin word — an exclave is, at the root, a piece of land whose key belongs to someone
+      else.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">konkurencja</span><span class="e">competition → konkurować</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, <b>-cja</b> class (regular, like every earlier <i>-cja</i> noun): Dop./
+        Cel./Miejsc. <b>konkurencji</b> · Biern. <b>konkurencję</b> · Narz. <b>konkurencją</b> · Dop. pl.
+        <b>konkurencji</b>. <b>konkurencja portów</b> = port competition (today's own title phrase);
+        <b>przewaga konkurencyjna</b> = competitive advantage.</dd>
+        <dt>Rozbiór</dt><dd>← Lat. <b>concurrentia</b> ← <b>concurrere</b> "to run together, to clash"
+        (<b>con-</b> "together" + <b>currere</b> "to run"). A free cognate: Sp. <b>concurrencia,
+        concurrir, correr</b> are the identical Latin family.</dd>
+        <dt>Wymowa</dt><dd>[kɔŋkuˈrɛn.tsja]. <b>n before k</b> assimilates to [ŋ], as in D23's <i>ciąg</i>
+        [tɕɔŋk].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>correr</i>, "to run", is hiding inside
+      <i>konkurencja</i> — competition is, literally, several parties running together toward the same
+      cargo.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">konkurować</span><span class="e">to compete (z + narz., o + biern.)</span><span class="tag v">ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Conj. III: <b>konkuruję, konkurujesz, konkuruje, konkurujemy, konkurujecie,
+        konkurują</b>. No common perfective partner in ordinary use — a TENTH member of the
+        aspectually-defective list this course has tracked since D21 (<i>sterować, musieć, mieć, kosztować,
+        zależeć, wyglądać</i>; D22 <i>dryfować</i>; D26 <i>obowiązywać, przysługiwać</i>; D30
+        <i>pasować</i>).</dd>
+        <dt>Rząd</dt><dd><b>konkurować Z + narzędnik</b> (with whom/what) <b>O + biernik</b> (for what):
+        <i>Gdynia konkuruje z Gdańskiem o kontenery</i>, "Gdynia competes with Gdańsk for containers".</dd>
+        <dt>Rozbiór</dt><dd>Same Latin root as <b>konkurencja</b> above, borrowed as a verb directly rather
+        than derived natively inside Polish. <span class="gloss">A genuinely useful cross-check: Spanish has
+        TWO separate verbs here that Polish keeps apart from each other too — <i>concurrir</i> (← Lat.
+        <i>concurrere</i>, "to run together", the root behind <i>konkurować</i>) and <i>competir</i> (← Lat.
+        <i>competere</i>, "to seek together, to be fit", <b>com-</b> + <b>petere</b> "to seek/strive" — an
+        UNRELATED Latin verb). Polish <i>konkurować</i> descends only from the first family; there is no
+        Polish reflex of <i>competere</i> at all.</span></dd>
+        <dt>Wymowa</dt><dd>[kɔŋkuˈrɔ.vatɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish speakers assume <i>competir</i> is the cognate of
+      <i>konkurować</i> — it is not. The real cognate is the less obvious <i>concurrir</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">inwestycja</span><span class="e">investment</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, <b>-cja</b> class: Dop./Cel./Miejsc. <b>inwestycji</b> · Biern.
+        <b>inwestycję</b> · Narz. <b>inwestycją</b> · Dop. pl. <b>inwestycji</b>. Verb: <b>inwestować</b>
+        (ndk.) / <b>zainwestować</b> (dk.), same Sposób-1 <i>za-</i> pattern as today's own
+        <i>ładować/załadować</i>. <b>inwestycja infrastrukturalna</b> = infrastructure investment.</dd>
+        <dt>Rozbiór</dt><dd>← Lat. <b>investīre</b> ← <b>in-</b> "into" + <b>vestīre</b> "to clothe" ←
+        <b>vestis</b> "garment". A free cognate: Sp. <b>inversión, invertir, vestir, vestido</b> are all the
+        same Latin family. <span class="gloss">To invest is, at the root, to "dress" money in the form of
+        an asset — an old commercial metaphor that both languages inherited from the same Latin verb
+        without either one noticing it anymore.</span></dd>
+        <dt>Wymowa</dt><dd>[invɛsˈtɨ.tsja].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>vestido</i>, "a dress", and Polish <i>inwestycja</i>,
+      "an investment", share one Latin root — money that has been "dressed" in a new form.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tranzyt</span><span class="e">transit</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>tranzytu</b> · Cel. <b>tranzytowi</b> · Narz.
+        <b>tranzytem</b> · <b>MIEJSC. TRANZYCIE</b> (t→ci) · Nom./Biern. pl. <b>tranzyty</b> · Dop. pl.
+        <b>tranzytów</b>. Adj. <b>tranzytowy</b>: <b>ruch tranzytowy</b> "transit traffic", <b>towary
+        tranzytowe</b> "goods in transit" — today's own subject.</dd>
+        <dt>Rozbiór</dt><dd>← Lat. <b>trānsitus</b> ← <b>trāns-</b> "across" + <b>īre</b> "to go" (past
+        participle stem <i>it-</i>). A free cognate: Sp. <b>tránsito, transitar, ir</b> are the same Latin
+        verb.</dd>
+        <dt>Wymowa</dt><dd>[ˈtran.zɨt]. Locative <b>tranzycie</b> [tranˈzɨ.tɕɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>ir</i>, "to go", is the bare verb sitting inside
+      <i>tranzyt</i> — Kaliningrad's goods don't stay in Lithuania, they only "go across" it.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przepustowość</span><span class="e">throughput capacity → przepuszczać</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, <b>-ość</b> class (D2/D24/D30's <i>jakość/chropowatość</i> pattern): Dop./
+        Cel./Miejsc. <b>przepustowości</b> · Narz. <b>przepustowością</b>. <b>przepustowość portu</b> =
+        the port's handling capacity, measured in tonnes or TEU per year; <b>przepustowość toru</b> = track
+        capacity, measured in trains per hour — a direct pairing with today's own <i>tor</i>.</dd>
+        <dt>Rozbiór</dt><dd>← <b>przepustowy</b> ← <b>przepuszczać</b> "to let through, to allow passage"
+        (<b>prze-</b> "through" + <b>puszczać</b> "to let go, to release") + <b>-ość</b>. <span class="gloss">
+        <b>puszczać</b> shares its Proto-Slavic root <span class="mono">*pustiti</span> "to make empty"
+        with <b>pusty</b> "empty" — the same root, with the prefix <i>puszcza</i> "primeval forest" also
+        built on it, literally "an emptied/abandoned place". A port's throughput capacity is, at the root,
+        how much it can "empty out" toward the sea per year.</span></dd>
+        <dt>Wymowa</dt><dd>[pʂɛpustɔˈvɔɕtɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> "throughput" and <i>przepustowość</i> share the same image in two
+      unrelated languages — something being let THROUGH, at a measured rate.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sankcje</span><span class="e">sanctions (usually pl.)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>The singular <b>sankcja</b> exists (gen. <i>sankcji</i>, e.g. <i>sankcja
+        karna</i> "a penal sanction"), but the political/economic sense is used almost only in the plural:
+        Nom./Biern. pl. <b>sankcje</b> · Dop. pl. <b>sankcji</b> · Cel. pl. <b>sankcjom</b> · Narz. pl.
+        <b>sankcjami</b> · Miejsc. pl. <b>sankcjach</b>. <b>nałożyć sankcje NA + biernik</b> (to impose
+        sanctions on); <b>objąć COŚ sankcjami</b> (for something to be covered by sanctions, +
+        narzędnik).</dd>
+        <dt>Rozbiór</dt><dd>← Lat. <b>sanctiō</b> ← <b>sancīre</b> "to make sacred, to ratify by solemn
+        law" — the same root as <b>sanctus</b> "holy" → Sp. <b>santo</b>. A free cognate: Sp.
+        <b>sanción</b> is the identical word. <span class="gloss">A sanction is, at the root, something
+        RATIFIED and made binding — legally "sacred" — long before it narrowed to its modern punitive
+        sense.</span></dd>
+        <dt>Wymowa</dt><dd>[ˈsaŋk.tsjɛ]. <b>n before k</b> → [ŋ], as in <i>konkurencja</i> above.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>santo</i>, "saint", and Polish <i>sankcje</i>,
+      "sanctions", share one Latin root — a sanction was originally something made sacred by law, the exact
+      opposite of its modern, punitive feel.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — PORÓWNANIE I ZESTAWIENIE (comparison and contrast at length)</h3>
+  <p>No new case, no new tense, no new Tablica — exactly as this block's structural note predicted for
+  everything after Day 16. What today teaches is a small closed set of connectors that let a sentence, or a
+  whole paragraph, hold TWO things up against each other on purpose — the single most common move in any
+  analytical report, and the one this course has so far let happen only by accident (two sentences placed
+  next to each other, with the reader left to infer the comparison).</p>
+
+  <div class="rule"><b>THE SET.</b>
+  <table class="g tight">
+    <tr><th>Wyrażenie</th><th>Rząd</th><th>Funkcja</th></tr>
+    <tr><td>w porównaniu z</td><td>+ narzędnik</td><td>"in comparison with" — puts two things side by side</td></tr>
+    <tr><td>w przeciwieństwie do</td><td>+ dopełniacz</td><td>"in contrast to, unlike" — sharper, opposition rather than mere difference</td></tr>
+    <tr><td>natomiast</td><td>no case (coordinating)</td><td>"whereas, on the other hand" — links two independent clauses</td></tr>
+    <tr><td>podczas gdy</td><td>no case (subordinating)</td><td>"while" — one clause frames the other</td></tr>
+    <tr><td>o ile … o tyle</td><td>+ biernik of ile/tyle (fixed)</td><td>correlative: "to the extent that … to that extent"</td></tr>
+    <tr><td>odpowiednio</td><td>adverb, no government</td><td>"respectively" — maps two parallel lists onto each other</td></tr>
+  </table></div>
+
+  <p><b>Why the cases fall where they do.</b> <b>w porównaniu z</b> takes the instrumental for the same
+  reason D9's and D22's other "z + narzędnik" phrases do: this is the COMITATIVE <i>z</i>, "together with",
+  and a comparison is conceived as standing two things together, side by side, rather than moving toward
+  one of them. <b>w przeciwieństwie do</b> takes the genitive because <b>do</b> is D3's family of
+  genitive-governing prepositions of direction — <i>przeciwieństwo</i>, "opposite-ness"
+  (<b>przeciw</b> "against" + <b>-ieństwo</b>), frames a contrast as an ORIENTATION toward the opposite
+  pole, not a simple accompaniment, which is exactly the semantic difference between the two connectors:
+  <i>w porównaniu z</i> is neutral, <i>w przeciwieństwie do</i> already implies opposition.</p>
+
+  <p><b>natomiast</b>, unusually for this course, is not built from a case-governing preposition at all —
+  it is a fossilised Old Polish phrase, <span class="mono">na to miasto</span>, literally "in that place",
+  from an older sense of <i>miasto</i> meaning simply "place" rather than "city" (D4's sense). That older
+  sense survives today only inside frozen words: <b>natomiast</b> and <b>zamiast</b> "instead of" (both,
+  transparently, "in place of"). <b>podczas gdy</b> is built the same fossilising way from a phrase still
+  half-alive: <b>podczas</b> itself is <b>po-</b> + the genitive of D7's own <b>czas</b>, "along the course
+  of time", now used only as one frozen preposition (+ genitive) meaning "during"; adding <b>gdy</b>,
+  "when", turns it into a full subordinating conjunction, "during [the time] when" = "while".</p>
+
+  <p><b>o ile … o tyle</b> is a true correlative pair, structurally identical to Latin <i>quantum … tantum</i>
+  or English "the more … the more": <b>ile</b> and <b>tyle</b> are both indeclinable quantifier words you
+  have met before in isolation (D5's numeral system), here locked into a fixed frame with <b>o</b> +
+  biernik on each side, used in formal register to state a QUALIFIED or proportional comparison rather than
+  a flat one. <b>odpowiednio</b> is the adverb of <b>odpowiedni</b> "corresponding, appropriate" ←
+  <b>odpowiadać</b> "to correspond, to answer" — met here for the first time — and its job is purely to map
+  two ordered lists onto each other without repeating which item goes with which.</p>
+
+  <div class="card"><table class="g">
+    <tr><th>Polski</th><th>Przykład z dzisiejszego tekstu</th></tr>
+    <tr><td>w porównaniu z + narz.</td><td>Gdynia jest mniejsza <b>w porównaniu z Gdańskiem</b></td></tr>
+    <tr><td>w przeciwieństwie do + dop.</td><td>Klaipėda leży <b>w przeciwieństwie do Gdańska</b> na torze o rozstawie 1520 mm</td></tr>
+    <tr><td>natomiast</td><td>Gdańsk rośnie, Kaliningrad <b>natomiast</b> zależy od jednej linii</td></tr>
+    <tr><td>podczas gdy</td><td>Polska ma dostęp do sieci europejskiej, <b>podczas gdy</b> Kaliningrad nie</td></tr>
+    <tr><td>o ile … o tyle</td><td><b>o ile</b> port zależy od morza, <b>o tyle</b> zaplecze zależy od kolei</td></tr>
+    <tr><td>odpowiednio</td><td>Gdańsk i Gdynia przeładowały <b>odpowiednio</b> 2,8 i prawie 1 mln TEU</td></tr>
+  </table></div>
+
+  <p class="gloss">No word-order instalment, consistent with D22 onward: the register point IS the word
+  order here (comparison connectors open or join clauses, they do not move inside them), so nothing new
+  needed naming separately.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for: every connector from
+  §3A used at least once; one unshifted present inside reported speech (sentence 8 — open risk #5); and
+  <i>proszę</i> + bezokolicznik in the dialogue's first line (open risk #11).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Cztery <span class="sp">porty</span> — Gdańsk, Gdynia, Kłajpeda i Kaliningrad — leżą na tym samym krótkim wybrzeżu i <span class="sp">konkurują</span> ze sobą o to samo <span class="sp">zaplecze</span>.</div>
+      <div class="t">Four ports — Gdańsk, Gdynia, Klaipėda and Kaliningrad — lie on the same short stretch of coast and compete with each other for the same hinterland.</div>
+      <div class="n"><b>konkurują ze sobą</b> — <i>konkurować z</i> + narz., here reflexive-pronoun
+      <i>sobą</i> "each other".<br>
+      <b>wybrzeże</b> — D5's word, reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. W dwa tysiące dwudziestym piątym roku Gdańsk <span class="sp">przeładował</span> prawie dwa i osiem dziesiątych miliona <span class="sp">kontenerów</span> — o dwadzieścia trzy procent więcej niż rok wcześniej.</div>
+      <div class="t">In 2025 Gdańsk handled almost 2.8 million containers — 23 percent more than the year before.</div>
+      <div class="n"><b>przeładował</b> — perfective past of a verb built directly on today's own
+      <i>przeładunek</i>, WYDARZENIE (D31's category, reactivated): one measured year's result.<br>
+      <b>dwa i osiem dziesiątych</b> — D30's decimal-reading convention, reactivated on a real 2025
+      figure.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Gdynia, <span class="sp">w porównaniu z</span> Gdańskiem, jest mniejsza i zbliża się dopiero do miliona TEU, ale ma własną, dobrze rozwiniętą <span class="sp">infrastrukturę</span> kolejową.</div>
+      <div class="t">Gdynia, in comparison with Gdańsk, is smaller and is only now approaching a million TEU, but has its own well-developed rail infrastructure.</div>
+      <div class="n"><b>w porównaniu z</b> + narz. — §3A's first connector, live.<br>
+      <b>zbliża się do</b> + dop. — "to approach", D3's genitive-governing family, reactivated on a new
+      verb.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Oba polskie porty leżą na <span class="sp">torach</span> o <span class="sp">rozstawie</span> tysiąc czterysta trzydzieści pięć milimetrów — tym samym, którego używa cała reszta Europy.</div>
+      <div class="t">Both Polish ports lie on tracks with a gauge of 1,435 millimetres — the same one the rest of Europe uses.</div>
+      <div class="n"><b>torach, rozstawie</b> — today's matched pair, reactivated together, locative case
+      after <i>o</i> "about, with [a certain property]".<br>
+      <b>tysiąc czterysta trzydzieści pięć</b> — D5's numeral system, a genuinely large cardinal produced in
+      full for the first time.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Kłajpeda, <span class="sp">w przeciwieństwie do</span> Gdańska, wciąż leży na <span class="sp">torze</span> radzieckim o <span class="sp">rozstawie</span> tysiąc pięćset dwadzieścia milimetrów, choć podpisano już memorandum w sprawie budowy linii europejskiej.</div>
+      <div class="t">Klaipėda, in contrast to Gdańsk, still lies on a Soviet-gauge track of 1,520 millimetres, although a memorandum on building a European-gauge line has already been signed.</div>
+      <div class="n"><b>w przeciwieństwie do</b> + dop. — §3A's second connector, the sharper one, chosen here
+      deliberately because 1520 mm is not merely different from 1435 mm, it is the opposing standard.<br>
+      <b>podpisano</b> — impersonal -no (D10), reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Kaliningrad jest rosyjską <span class="sp">eksklawą</span> — od tysiąc dziewięćset dziewięćdziesiątego pierwszego roku odciętą od reszty Rosji przez terytorium Polski i Litwy.</div>
+      <div class="t">Kaliningrad is a Russian exclave — since 1991, cut off from the rest of Russia by the territory of Poland and Lithuania.</div>
+      <div class="n"><b>eksklawą</b> — today's headword, instrumental after <i>być</i> (D3's copula
+      guardrail, reactivated).<br>
+      <b>odciętą</b> — passive participle, "cut off", agreeing with <i>eksklawą</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Tranzyt</span> towarów do Kaliningradu zależy w całości od jednej linii kolejowej przez Litwę, <span class="sp">podczas gdy</span> Gdańsk i Gdynia mają <span class="sp">dostęp</span> do całej sieci europejskiej.</div>
+      <div class="t">Transit of goods to Kaliningrad depends entirely on one rail line through Lithuania, while Gdańsk and Gdynia have access to the whole European network.</div>
+      <div class="n"><b>podczas gdy</b> — §3A's third connector, joining two independent clauses, one
+      dependency against one abundance.<br>
+      <b>dostęp</b> — D26's headword, reactivated in its own governing frame, <i>dostęp do</i> + dop.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. W czerwcu dwa tysiące dwudziestego drugiego roku Litwa ogłosiła, że nie <span class="sp">przepuszcza</span> koleją towarów objętych unijnymi <span class="sp">sankcjami</span>, co Rosja od razu nazwała blokadą.</div>
+      <div class="t">In June 2022 Lithuania announced that it was not letting sanctioned EU goods through by rail, which Russia immediately called a blockade.</div>
+      <div class="n"><b>przepuszcza</b> — PRESENT, unshifted, even though <i>ogłosiła</i> is past (open risk
+      #5): Polish reported speech never backshifts.<br>
+      <b>sankcjami</b> — today's headword, instrumental after <i>objęte</i> "covered by".</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Miesiąc później Komisja Europejska wyjaśniła, że zakaz dotyczy tylko transportu drogowego, <span class="sp">natomiast</span> tranzyt kolejowy towarów objętych sankcjami — poza bronią — musi być dozwolony.</div>
+      <div class="t">A month later the European Commission clarified that the ban applied only to road transport, whereas rail transit of sanctioned goods — apart from weapons — had to remain permitted.</div>
+      <div class="n"><b>natomiast</b> — §3A's fourth connector, contrasting the two transport modes inside one
+      sentence.<br>
+      <b>musi być dozwolony</b> — modal <i>musieć</i> (D21's aspectually-defective list) + passive
+      infinitive.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. <span class="sp">O ile</span> <span class="sp">przepustowość</span> portu zależy od dźwigów i nabrzeża, <span class="sp">o tyle</span> jego prawdziwa konkurencyjność zależy, przede wszystkim, od kolei za granicą portu — Gdańsk, Gdynia, Kłajpeda i Kaliningrad mają, <span class="sp">odpowiednio</span>, coraz lepszy, dobry, słaby i bardzo słaby dostęp do własnego zaplecza.</div>
+      <div class="t">Insofar as a port's throughput capacity depends on its cranes and its quay, its real competitiveness depends, above all, on the railway beyond the port's gate — Gdańsk, Gdynia, Klaipėda and Kaliningrad have, respectively, ever-better, good, weak, and very weak access to their own hinterland.</div>
+      <div class="n"><b>o ile … o tyle</b> — §3A's correlative pair, closing the lesson's central claim.<br>
+      <b>odpowiednio</b> — §3A's mapping adverb, matching four ports to four judgements in order.<br>
+      <b>dźwig</b> — D6's word, reactivated; <b>nabrzeże</b> — D18's word, reactivated.</div></div>
+
+    <h4>Dialog — na spotkaniu operatorów portowych</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Proszę porównać</span> nasz <span class="sp">przeładunek</span> z zeszłym rokiem i <span class="sp">proszę nie zaokrąglać</span> liczb w górę.</div>
+      <div class="t">— Please compare our handling figures with last year's, and please don't round the numbers up.</div>
+      <div class="n"><b>proszę + bezokolicznik, twice, the second negated</b> — the standard default when
+      addressing a person (open risk #11), unbroken since Day 24.<br>
+      <b>zaokrąglać</b> — D30's verb, reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— W porównaniu z Gdynią nasza <span class="sp">konkurencyjność</span> rośnie, ale wciąż <span class="sp">konkurujemy</span> z Gdańskiem o te same statki.</div>
+      <div class="t">— In comparison with Gdynia our competitiveness is growing, but we still compete with Gdańsk for the same ships.</div>
+      <div class="n"><b>konkurujemy z</b> + narz. — today's verb, first person plural, reactivating the
+      rządu box from §2.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A co z <span class="sp">rozstawem</span> torów za wschodnią granicą?</div>
+      <div class="t">— And what about the gauge beyond the eastern border?</div>
+      <div class="n"><b>rozstaw torów</b> — today's collocation, in the genitive after <i>co z</i> "what
+      about".</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— To jest, i pozostanie, nasza główna <span class="sp">przewaga</span> — o ile granica pozostaje granicą Unii, o tyle każdy <span class="sp">kontener</span> z Azji woli przesiąść się na nasz tor, a nie zmieniać rozstaw dwa razy.</div>
+      <div class="t">— That is, and will remain, our main advantage — as long as the border stays an EU border, every container from Asia would rather change onto our track than change gauge twice.</div>
+      <div class="n"><b>o ile … o tyle</b> — §3A's correlative pair, closing the dialogue in the same
+      register the lesson opened with.<br>
+      <b>przewaga</b> — met in passing only, from §3A's example table (<i>przewaga konkurencyjna</i>).</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <p class="gloss">Three questions. Q1 sends you back through §3A's six connectors. Q2 runs Procedure 1 on
+  today's own zero-suffix pair. <b>Q3 is written</b> and forces two comparison connectors into one original
+  sentence.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Jaka jest różnica między <b>w porównaniu z</b> a <b>w przeciwieństwie do</b> — i jakiego przypadka wymaga każde z nich?</div>
+    <div class="qh">Sends you back through §3A's explanation of why the cases fall where they do.</div>
+    <div class="a"><span class="pl"><b>w porównaniu z</b> + narzędnik jest neutralne — stawia dwie rzeczy
+    obok siebie, jak <i>z</i> towarzyszące z D9/D22. <b>w przeciwieństwie do</b> + dopełniacz jest ostrzejsze
+    — zakłada opozycję, nie tylko różnicę, bo <i>do</i> jest przyimkiem kierunkowym (D3), a
+    <i>przeciwieństwo</i> to dosłownie "bycie naprzeciw".</span><br>
+    <b>Grammar in the answer:</b> reactivates D3's genitive-of-direction family and D9/D22's comitative
+    <i>z</i> + instrumental, both now applied to an abstract rather than physical relationship.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Rozłóż na morfemy <b>rozstaw</b> i <b>tor</b> (Procedura 1) i wyjaśnij, dlaczego oba są rzeczownikami odsłownymi bezprzyrostkowymi.</div>
+    <div class="qh">The decomposition is in §2, but do it yourself first.</div>
+    <div class="a"><b>rozstaw</b> = <b>roz-</b> "apart" + rdzeń <b>staw-</b> (od <i>stawiać</i> ← <i>stać</i>)
+    + zero. <b>tor</b> = rdzeń <b>*ter-/*tor-</b> (od psł. <i>*terti</i> "trzeć") + zero, w stopniu
+    o-.<br>
+    <b>Oba są bezprzyrostkowe</b>, bo nie mają żadnego jawnego sufiksu między rdzeniem a końcówką — samo
+    przesunięcie samogłoski rdzenia (przegłos/ablaut) wystarcza, by czasownik stał się rzeczownikiem,
+    dokładnie jak w <i>obrót, opór, otwór, przedział, wyścig</i> z D23, D30 i D31.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Translate into Polish, using both <i>o ile … o tyle</i> and <i>natomiast</i> in one original sentence about the four ports.</div>
+    <div class="qh">Written. Forces two of §3A's six connectors into a single sentence you construct
+    yourself, not copied from the reading.</div>
+    <div class="a"><span class="pl">Przykładowa odpowiedź: <b>O ile</b> Gdańsk i Gdynia leżą na torze
+    europejskim, <b>o tyle</b> Kaliningrad zależy od toru radzieckiego; Gdańsk <b>natomiast</b> rośnie
+    najszybciej ze wszystkich czterech portów.</span><br>
+    Any grammatically correct sentence using both connectors with their correct case government (or none,
+    for <i>natomiast</i>) counts as correct — the content is secondary to producing the frame.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The register series closes at four.</b> D22 gave orders, D26 legal prose, D28 the operating
+    manual, and today the analytical report's comparison machinery — <i>w porównaniu z, w przeciwieństwie
+    do, natomiast, podczas gdy, o ile … o tyle, odpowiednio</i> — together covering essentially everything
+    you will read professionally in Polish.</li>
+
+    <li><b>No new form — six new connectors and their case government.</b> Two take a case (<i>z</i> +
+    narz., <i>do</i> + dop.), two take none (<i>natomiast, podczas gdy</i>), and two are a fixed correlative
+    pair (<i>o ile … o tyle</i>) plus one bare adverb (<i>odpowiednio</i>).</li>
+
+    <li><b>Real 2025 figures, verified.</b> Gdańsk's Baltic Hub handled roughly <b>2.8 million TEU</b> in
+    2025 (+23% y/y); the whole port's throughput reached <b>80.4 million tonnes</b> (+~4% on 2024's 77.4
+    Mt record); Gdynia is approaching <b>1 million TEU</b>.</li>
+
+    <li><b>One gauge, two political facts.</b> Poland's own network runs the European standard <b>1435
+    mm</b>; Klaipėda and Kaliningrad still run the Soviet-legacy <b>1520 mm</b>, though a memorandum for a
+    European-gauge line to Klaipėda has been signed. In <b>June 2022</b> Lithuania banned rail transit of
+    EU-sanctioned goods to Kaliningrad; the European Commission clarified in <b>July 2022</b> that only ROAD
+    transit of sanctioned goods was prohibited, and rail transit (weapons excepted) had to remain open —
+    Lithuania complied.</li>
+
+    <li><b>Two zero-suffix nouns in one lesson.</b> <b>rozstaw</b> (← <i>rozstawiać</i>, D1's own <i>stać</i>
+    inside it) and <b>tor</b> (← PSl <i>*terti</i>, distantly cognate with Lat. <i>terere</i> → Sp.
+    <i>triturar</i>) extend D23/D30/D31's family to a fourth and fifth member — and their collocation,
+    <i>rozstaw torów</i>, is the exact technical term for "track gauge".</li>
+
+    <li><b>A genuine false-friend caught before it could form.</b> Spanish <i>competir</i> is NOT the
+    cognate of <i>konkurować</i> — Polish never borrowed the Latin <i>competere</i> family at all; the real
+    cognate is <i>concurrir</i>, from a wholly separate Latin verb.</li>
+
+    <li><b>Still no submitted answers — thirty-two sessions now.</b> Today carried one written item (Q3)
+    rather than a full quiz, since the next quiz is due at session 33, covering Days 31–32.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 33: Stocznia Gdańska 1970–1989.</b> Slot 6, Polish History
+  (industrial/maritime). Topic: December 1970 and August 1980, the twenty-one demands, and what a shipyard
+  is politically — sitting on D6's <i>stocznia</i>, D23's Cegielski 1956 and D22's <i>Polska Walcząca</i>.
+  Grammar takes <b>mowa zależna i cytat w tekście historycznym</b> — reactivating D18 at length: reporting,
+  attributing, hedging (<i>rzekomo, podobno, według</i>), and the difference between quoting and reporting.
+  <b>REVIEW QUIZ IS DUE</b> — session 33 is a multiple of three, covering Days 31–32, and per this block's
+  standing instruction should carry at least one item that cannot be scored honestly without writing.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

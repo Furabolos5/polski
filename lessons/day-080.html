@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 80 — Blok ósmy na jednej stronie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 80 — Blok ósmy na jednej stronie <span class="en">/ The eighth block on a single page</span></h1>
+  <div class="meta">Cykl: <b>Review/Mixed</b> · Sesja <b>80</b> · Gramatyka: <b>rodziny przedrostków (łącz-, prowadz-, leż-, wiąz-, by-) · ramy zdania bloku: warunek, przyczyna, liczba, data, rejestr</b> · Quiz: <b>nie</b> (następny: sesja 81, Dni 79–80)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Nine lessons built the eighth block, and they look like nine different worlds: <b>D71</b> the ship's <b>electrical plant</b> and the blackout; <b>D72</b> <b>renting a flat</b>; <b>D73</b> <b>lubrication and viscosity</b>; <b>D74</b> the warship <b>Vasa</b>; <b>D75</b> <b>offshore wind farms</b> in the Baltic; <b>D76</b> the <b>team meeting and the technical e-mail</b>; <b>D77</b> the school ships <b>Dar Pomorza and Lwów</b>; <b>D78</b> <b>corrosion and sacrificial anodes</b>; <b>D79</b> <b>Piraeus and the New Silk Road</b>. Underneath, they share one toolkit. The same five verb roots kept coming back with different prefixes (<i>łącz-, prowadz-, leż-, wiąz-, by-</i>), and the same five sentence frames carried the content: a <b>condition</b>, a <b>cause and its effect</b>, a <b>number with a unit</b>, a <b>date</b>, and the <b>formal register</b>. Today you see both on one page.</p>
+  <p>Polish: <i>Dziewięć lekcji, jeden zestaw narzędzi. Dziś łączymy rodziny słów i ramy zdania z całego bloku. Nowych słów jest tylko dwa: <b>leżeć</b> i <b>według</b>.</i></p>
+  <p>Per the standing plan for review days there is <b>no full vocabulary table</b> — only <b>two debts</b> are closed. <b><i>Leżeć</i></b> (to lie, to be situated) is the root under <i>należeć, zależeć, uzależnić</i> (D12, D79) and was never tabled itself. <b><i>Według</i></b> + Dopełniacz (according to) was used in D69, D77 and D79 and never tabled. Everything else in the reading is recycled.</p>
+
+  <h3>Jedna strona / The one-page sheet</h3>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Dzień</th><th>Temat</th><th>Trzy słowa</th><th>Gramatyka dnia</th></tr>
+    <tr><td>D71</td><td>Siłownia elektryczna, blackout</td><td><i>napięcie, rozdzielnica, zwarcie</i></td><td><b>jeśli</b> + dk (= przyszły) · rodzina <b>łączyć</b></td></tr>
+    <tr><td>D72</td><td>Wynajem mieszkania</td><td><i>czynsz, kaucja, wypowiedzenie</i></td><td>drabina grzeczności · łańcuchy modalne</td></tr>
+    <tr><td>D73</td><td>Smarowanie i lepkość</td><td><i>lepkość, film olejowy, opiłki</i></td><td>liczba + jednostka w przypadkach zależnych · <b>im … tym</b></td></tr>
+    <tr><td>D74</td><td>Okręt Wasa (1628)</td><td><i>wrak, nurek, szczątki</i></td><td>siedem testów dk/ndk · <b>-no/-to</b>, strona bierna</td></tr>
+    <tr><td>D75</td><td>Morskie farmy wiatrowe</td><td><i>fundament, monopal, wynosić</i></td><td><b>o</b> + Biern., <b>razy</b> · <b>X z Y</b>, ułamek + Dop.</td></tr>
+    <tr><td>D76</td><td>Spotkanie i e-mail</td><td><i>termin, załącznik, potwierdzić</i></td><td><b>Szanowny Panie</b> (wołacz) · <b>proszę o</b> + Biern.</td></tr>
+    <tr><td>D77</td><td>Dar Pomorza i Lwów</td><td><i>fregata, wachta, opłynąć</i></td><td>daty (Dop. / <b>w</b> + Miejsc.) · mowa zależna ze źródłem</td></tr>
+    <tr><td>D78</td><td>Korozja i anody</td><td><i>anoda, cynk, ulegać</i></td><td>przyczyna i skutek: spójnik vs przyimek · <b>powodować, chronić przed</b></td></tr>
+    <tr><td>D79</td><td>Pireus i Jedwabny Szlak</td><td><i>posiadać, dzierżawa, warunek</i></td><td><b>posiadać</b> vs <b>należeć do</b> · <b>pod warunkiem, że</b></td></tr>
+  </table></div>
+  <div class="card"><b>Facts.</b> Every fact on this page repeats <b>only</b> what D71–D79 already verified by search (their log entries list the sources): the emergency generator must start and take the load within <b>45 s</b> (D71); an ordinary deposit is returned <b>within a month</b> after the tenant leaves (D72); higher viscosity gives a <b>thicker oil film</b> (D73); <b>Vasa</b> sank in <b>1628</b> at <b>32 m</b>, with a centre of gravity too high, and was raised in <b>1961</b> (D74); <b>Baltic Power</b> sent its first power to the grid on <b>10 July 2026</b> with <b>54 of 76</b> turbines installed (D75); <b>Dar Pomorza</b> sailed round the world in <b>1934–35</b> and is a museum ship in <b>Gdynia</b> (D77); zinc anodes corrode <b>instead of</b> the steel hull (D78); <b>COSCO</b> holds <b>67 %</b> of the Piraeus port authority and leases two piers for <b>35 years</b> (D79). <b>No new facts were searched today.</b> <b>Invented:</b> Marek, Anna, the flat, the rent figure (as in D72), the monthly oil sample, the shipyard e-mail and its two-week delivery.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Two table entries, both <b>debts closed</b>: <i>leżeć</i> (root of <i>należeć</i> D79 and <i>zależeć</i> D12; never tabled) and <i>według</i> + Dop. (used in D69, D77 §3B and D79, never tabled). <b>Links:</b> <i>leżeć</i> → <i>należeć, zależeć, uzależnić</i>; <i>według</i> ↔ <i>wzdłużny</i> (D56) and <i>kołysanie wzdłużne</i> (D70), same root <i>dług-</i> “length”. Click a row to expand.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">leżeć</span><span class="e">to lie; to be situated</span><span class="tag">czasownik ndk. · dług zamknięty</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>leżę, leżysz, leży, leżymy, leżycie, leżą</b> — conjugation <b>-ę / -ysz</b>, exactly like <i>należeć</i> (D79): verbs in <b>-eć</b> after <b>ż, sz, cz, rz</b> write <b>-y-</b>, not <i>-i-</i> (<i>leżysz</i>, never *<i>leżisz</i>). Past: <b>leżał, leżała, leżało, leżeli, leżały</b> (the <i>-e-</i> of the infinitive becomes <i>-a-</i> before <i>-ł</i>, as in <i>należał</i>, <i>widział</i>). Location after it: <b>na / w + Miejscownik</b> (<i>leży na dnie, leży w porcie</i>), <b>nad + Narzędnik</b> for water (<i>leży nad morzem, nad zatoką</i>), <b>koło + Dop.</b> (<i>koło Aten</i>, D79). <b>Aspect:</b> a <b>state</b>, so imperfective with no true partner. <i>Poleżeć</i> (dk) only means “to lie for a while”. The <b>action</b> of getting into the lying position is a different verb: <i>kłaść się / położyć się</i> (to lie down), and putting something flat is <i>kłaść / położyć</i> (to lay) — named here so you recognise them, <b>not counted</b>.</dd>
+      <dt>Użycie</dt><dd>Two meanings, both useful for an engineer. <b>(1) physical position, flat:</b> <i>Wrak leżał na dnie przez ponad trzysta lat.</i> <b>(2) geographical location</b> (Spanish <i>estar situado</i>): <i>Gdynia leży nad Zatoką Gdańską.</i> <b>Positional trio:</b> Polish chooses the verb by the object's shape and position — <b>stać</b> (upright: a ship afloat <i>stoi w porcie</i>, a turbine <i>stoi</i>), <b>leżeć</b> (flat: a wreck <i>leży na dnie</i>, a cable <i>leży</i> on the seabed), <b>wisieć</b> (hanging). Spanish usually says <i>está</i> for all three; Polish does not. A ship in port <b>stoi</b> — never *<i>leży</i>, unless it has capsized.</dd>
+      <dt>Rodzina</dt><dd><b>leżeć</b> → <b>na-leżeć do</b> (“to lie on” → to belong to, D79) · <b>za-leżeć od</b> (“to lie behind” → to depend on, D12) · <b>zależność</b> (D12) · <b>u-zależnić od</b> (to make dependent, D79). The <b>prefix + stative -eć</b> pattern is today's §3A mechanism: prefixing a <b>state</b> verb makes a new <b>imperfective state</b> verb, not a perfective.</dd>
+      <dt>Wymowa</dt><dd><b>LE-żeć</b> [ˈlɛʐɛt͡ɕ]: <b>ż</b> = [ʐ], hard, like <i>rz</i>; final <b>-ć</b> [t͡ɕ]. <b>leżą</b> [ˈlɛʐɔ̃] with nasal <b>ą</b> (often [ɔ] in fast speech). Stress always on the penultimate: <b>le-ŻY-my</b>, <b>le-ŻA-ła</b>.</dd>
+      <dt>Etymologia</dt><dd>← psł. <b>*ležati</b> ← PIE <b>*legʰ-</b> “to lie”. Same root as English <b>lie</b>, German <b>liegen</b>, Greek <i>λέχος</i> “bed” and Latin <b>lectus</b> “bed” → Spanish <b>lecho</b>. RECALLED (standard, not searched today).</dd></dl>
+      <div class="hook"><b>Hook:</b> a bed is where you <b>lie</b>: Latin <b>lectus</b> → Spanish <b>lecho</b> (also the <i>lecho marino</i>, the seabed). The wreck of Vasa <b>leżał na lecho marino</b> — <i>leżał na dnie</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">według + Dop.</span><span class="e">according to</span><span class="tag">przyimek · dług zamknięty</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>A preposition: it <b>does not decline</b> and <b>governs the Dopełniacz</b>: <b>według umowy</b> (<i>umowa</i>), <b>według Wikipedii</b>, <b>według muzeum</b> (neuter in <i>-um</i>, indeclinable in the singular, D74), <b>według planu</b>, <b>według ORLEN-u</b> (acronym declined with a hyphen), <b>według krytyków</b> (Dop. pl.). With pronouns: <b>według mnie</b> (in my opinion), <b>według niego / niej / nich</b> (after a preposition the pronoun takes the <i>n-</i> form, as in <i>do niego, od niej</i>). Archaic/stylistic variant: <i>wedle</i>.</dd>
+      <dt>Użycie</dt><dd><b>(1) source of a claim</b> (D77 §3B): <i>Według Wikipedii statek opłynął świat w latach 1934–1935.</i> <b>(2) rule or document followed</b>: <i>według umowy, według instrukcji, według normy</i>. <b>No <i>że</i> after it.</b> <i>Według</i> introduces a <b>noun</b>, not a clause: *<i>Według Wikipedii, że statek…</i> is wrong. If you want a clause, use a verb of saying: <i>Wikipedia podaje, że…</i> (D77). Spanish <i>según</i> can do both (<i>según el contrato</i> / <i>según dice Ana</i>); Polish <i>według</i> only the first. For “as Anna says” use <b>jak mówi Anna</b>. No comma is needed after a short <i>według</i>-phrase at the start of a sentence.</dd>
+      <dt>Rozbiór</dt><dd><b>w</b> (in, along) + <b>-edług</b> ← the root <b>dług-</b> “length” (as in <i>długi</i> long, <i>długość</i> length, <i>wzdłuż</i> along, <i>wzdłużny</i> D56). Original meaning: “along the length of” → “following” → “according to”. The <i>-e-</i> is a fill vowel between <i>w</i> and the cluster. PROBABLE (recalled from the standard etymological dictionaries; the exact route of the <i>-e-</i> not verified).</dd>
+      <dt>Wymowa</dt><dd><b>WE-dług</b> [ˈvɛdwuk]: <b>w</b> = [v]; <b>ł</b> = [w]; final <b>g</b> is <b>devoiced</b> to [k] at the end of the word — but in <i>według umowy</i>, said in one breath, many speakers keep [g] before the vowel. Stress on the first syllable (penultimate of two).</dd>
+      <dt>Etymologia</dt><dd>← psł. <b>*dьlgъ</b> “long” (Polish <i>długi</i>, Russian <i>долгий</i>) ← PIE <b>*dl̥h₁gʰós</b> “long” (Sanskrit <i>dīrghá</i>, Greek <i>dolikhós</i>). RECALLED. Latin <b>longus</b> and English <b>long</b> are often linked to the same root, but that link is <b>disputed</b> — not claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <b>según</b> ← Latin <b>secundum</b> “following, along” (from <i>sequī</i>, to follow). Polish <b>według</b> = “along the length of”. Both languages turned “walking along a line” into “according to”. Think: <i>według umowy</i> = you follow the contract along its length.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p class="gloss">No new tense, case or Tablica (still eleven). §3A puts the five prefix families of the block on one grid (D33, D56, D59, D71, D72, D76–D79). §3B puts the five sentence frames of the block on one grid (D71, D72, D73, D75, D76, D77, D78, D79).</p>
+
+<h3>§3A. Pięć rodzin: przedrostek wybiera znaczenie, przyimek i aspekt</h3>
+<p>In nine lessons you met five roots, each wearing several prefixes. The prefix does three jobs at once: it <b>changes the meaning</b> along a spatial picture, it <b>calls a preposition</b> that echoes it, and (on an <b>action</b> root) it makes the verb <b>perfective</b>.</p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Rdzeń</th><th>Przedrostek → czasownik</th><th>Rząd (przypadek)</th><th>Przykład z bloku</th></tr>
+  <tr><td>łącz- (join)</td><td><b>w-</b>łączyć · <b>wy-</b>łączyć · <b>pod-</b>łączyć · <b>od-</b>łączyć · <b>prze-</b>łączyć · <b>za-</b>łącznik</td><td>+ Biern.; pod- … <b>do</b> + Dop.; od- … <b>od</b> + Dop.; prze- … <b>na</b> + Biern.; <b>w</b> załączniku</td><td><i>Odłącz pompę od rozdzielnicy</i> (D71) · <i>przesyłam w załączniku</i> (D76)</td></tr>
+  <tr><td>prowadz- (lead)</td><td><b>w-</b>prowadzić · <b>w-</b>prowadzić się · <b>wy-</b>prowadzić się · <b>do-</b>prowadzić</td><td>+ Biern.; się … <b>do</b> + Dop. / <b>z</b> + Dop.; do- … <b>do</b> + Dop.</td><td><i>wprowadzić się do mieszkania</i> (D72) · <i>korozja doprowadziła do awarii</i> (D78)</td></tr>
+  <tr><td>leż- (lie)</td><td>leżeć · <b>na-</b>leżeć · <b>za-</b>leżeć · <b>u-</b>zależnić</td><td>na/w + Miejsc.; <b>do</b> + Dop.; <b>od</b> + Dop.; + Biern. + <b>od</b> + Dop.</td><td><i>Port należy do spółki COSCO</i> (D79) · <i>lepkość zależy od temperatury</i> (D12, D73)</td></tr>
+  <tr><td>wiąz- (tie)</td><td><b>z-</b>wiązać · <b>roz-</b>wiązać · <b>zo-</b>bowiązać się · <b>o-</b>bowiązek</td><td>+ Biern.; + Biern.; <b>do</b> + Dop.</td><td><i>rozwiązać umowę</i> (D59) · <i>zobowiązała się do rozbudowy portu</i> (D79)</td></tr>
+  <tr><td>by- (be / get)</td><td><b>na-</b>być · <b>u-</b>bywać · (<b>do-</b>stać is another root)</td><td>+ Biern. (+ <b>od</b> + Dop.); bezosobowo + Dop.</td><td><i>Pomorzanie nabyli statek</i> (D77) · <i>z anody ubywa metalu</i> (D78)</td></tr>
+</table></div>
+<h4>Mechanizm</h4>
+<p><b>(1) The prefix echoes the preposition</b> (D17). <i>Do-</i> “towards, up to” calls <b>do</b> + Dop. (<i>doprowadzić <b>do</b> awarii</i>, <i>podłączyć <b>do</b> sieci</i>). <i>Od-</i> “away from” calls <b>od</b> (<i>odłączyć <b>od</b></i>). <i>Wy-</i> “out of” calls <b>z</b> (<i>wyprowadzić się <b>z</b> mieszkania</i>). <i>W-</i> “into” calls <b>do</b> (<i>wprowadzić się <b>do</b></i>; Polish has no separate “into” preposition, so <i>do</i> does the job). Once you know the spatial picture of the prefix, you can usually guess the preposition — and the preposition decides the case. That is why almost every row above ends in a <b>Dopełniacz</b>: <i>do, od, z</i> all take it.</p>
+<p><b>(2) Action root + prefix = perfective; state root + prefix = new imperfective.</b> <i>Łączyć</i> and <i>prowadzić</i> are actions; <i>włączyć, doprowadzić</i> are therefore <b>perfective</b>, and the language builds a new imperfective by a suffix: <i>włącz<b>a</b>ć, doprowadz<b>a</b>ć, zobowiąz<b>yw</b>ać, nab<b>yw</b>ać</i> (the five ways of D70). <i>Leżeć</i> is a <b>state</b>. A state has no end-point for the prefix to “complete”, so <i>należeć</i> and <i>zależeć</i> come out as <b>imperfective</b> verbs with a new meaning and no perfective partner. Same with <i>posiadać</i> (D79). Check: you cannot say *<i>port zanależał</i>; the moment of becoming the owner is a different, perfective verb (<i>nabyć, kupić, przejąć</i>).</p>
+<p><b>(3) The figurative meaning keeps the spatial picture.</b> <i>Należeć do</i> = “lie on / towards” somebody's pile; <i>zależeć od</i> = “lie behind, coming from” something; <i>zobowiązać się do</i> = “tie oneself towards” a goal (= Latin <i>ob-ligāre</i> → Spanish <i>obligarse a</i>). Spanish has the same logic in <i>depender de</i> (“hang from”) and <i>pertenecer a</i>.</p>
+<h4>Szyk: co jest nowością?</h4>
+<p>The prefix family does not change the word-order rule: <b>known first, new last</b>. <i>Port należy do spółki COSCO</i> answers “who owns the port?” (owner = new, at the end). <i>Do spółki COSCO należy port i dwa nabrzeża</i> answers “what does COSCO own?” — the owner is now the topic and goes first, the owned things become the news. The verb stays in the middle in both; the case (<i>do</i> + Dop.) keeps the roles clear whatever the order.</p>
+
+<h3>§3B. Pięć ram zdania z całego bloku</h3>
+<p>The content of D71–D79 travelled in five frames. Each has a fixed slot that a Spanish speaker tends to fill wrongly. Here they are side by side, with the case or form each one requires.</p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Rama</th><th>Wzór</th><th>Przykład z bloku</th><th>Pułapka Hiszpana</th></tr>
+  <tr><td>Warunek</td><td><b>jeśli</b> + dk (kształt teraźniejszy = przyszły) · <b>pod warunkiem, że</b> + dk przyszły · <b>w razie</b> + Dop.</td><td><i>Jeśli agregat się wyłączy, …</i> (D71) · <i>pod warunkiem, że zrealizuje inwestycje</i> (D79) · <i>w razie awarii</i> (D20)</td><td>subjuntivo (<i>si se apaga / siempre que realice</i>) → Polish has none: <b>indicative + aspect</b></td></tr>
+  <tr><td>Przyczyna / skutek</td><td><b>ponieważ, bo</b> + zdanie · <b>dlatego, więc</b> + zdanie · <b>z powodu, w wyniku</b> + Dop. · <b>przez</b> + Biern. · <b>dzięki</b> + Cel.</td><td><i>Ponieważ słona woda powoduje korozję, …</i> · <i>w wyniku korozji</i> (D78)</td><td><i>por</i> covers both → Polish splits <b>clause vs noun</b>, and <i>przez</i> blames, <i>dzięki</i> thanks</td></tr>
+  <tr><td>Liczba + jednostka</td><td>2–4 → Mian. l.mn. · 5+ i 12–14 → Dop. l.mn. · ułamek → Dop. l.poj. · <b>w ciągu</b> / <b>około</b> + Dop. · <b>o</b> + Biern. (różnica)</td><td><i>54 z 76 turbin</i>, <i>1,14 gigawata</i> (D75) · <i>w temperaturze czterdziestu stopni</i> (D73) · <i>w ciągu czterdziestu pięciu sekund</i> (D71)</td><td>leaving the number in the nominative inside a phrase (*<i>w ciągu czterdzieści pięć sekund</i>)</td></tr>
+  <tr><td>Data</td><td>pełna data = cały <b>Dop.</b> · rok = <b>w</b> + Miejsc. · <b>od … do</b> + Dop. · <b>przez</b> + Biern. (trwanie)</td><td><i>dziesiątego lipca dwa tysiące dwudziestego szóstego roku</i> · <i>w tysiąc sześćset dwudziestym ósmym roku</i> (D74, D77)</td><td>a preposition before the full date (*<i>en el 10 de julio</i> → *<i>w dziesiąty lipca</i>)</td></tr>
+  <tr><td>Rejestr formalny</td><td><b>Szanowny Panie</b> (wołacz) + przecinek + mała litera · <b>proszę o</b> + Biern. (rzecz. odsłowny + Dop.) · <b>czy mógłby Pan</b> + bezokolicznik</td><td><i>Szanowny Panie, uprzejmie proszę o przesłanie oferty.</i> (D76) · <i>czy mógłby pan obniżyć czynsz?</i> (D72)</td><td>*<i>Szanowny Pan</i> (nominative) · *<i>proszę o przesłać</i> (infinitive after <i>o</i>)</td></tr>
+</table></div>
+<h4>Mechanizm</h4>
+<p><b>(1) Aspect is the hidden switch in three frames.</b> In the <b>condition</b>, the perfective in present shape is the only way to say “if it <i>will</i> switch off” (one event): <i>jeśli się wyłączy</i>; the imperfective <i>jeśli się wyłącza</i> means “whenever it switches off” (a standing rule). In <b>dates and narration</b>, the perfective carries the event (<i>okręt zatonął w 1628 roku</i>), the imperfective the background state (<i>wrak leżał na dnie</i>). In the <b>formal request</b>, the verbal noun is perfective for one act (<i>o przesłanie</i>) and imperfective for a process (<i>o przesyłanie raportów co miesiąc</i>). One switch, three frames.</p>
+<p><b>(2) Prepositions are the case-machine.</b> Count the Dopełniacz in the table: <i>w razie, z powodu, w wyniku, w ciągu, około, od … do, według</i>, and the full date itself. The Dopełniacz is the default case of Polish <b>relational</b> phrases (“of, from, during, according to”), historically because it absorbed the old ablative (“from”) — RECALLED, as in D69. The Biernik appears where there is <b>movement towards a measure or a target</b>: <i>o połowę, przez trzysta lat, na trzydzieści pięć lat, proszę o ofertę</i>. If you know which picture a preposition draws — <b>source/relation</b> or <b>target/extent</b> — you know its case.</p>
+<p><b>(3) One word-order rule for all five frames: frame first, focus last.</b> A condition, a cause, a date or a source at the <b>start</b> is background; at the <b>end</b> it is the news.</p>
+<div class="rule"><i>Według umowy czynsz wynosi dwa tysiące czterysta złotych.</i> — the contract is the frame; the news is the price.<br>
+<i>Czynsz wynosi dwa tysiące czterysta złotych według umowy.</i> — the price is known; the news is <b>where</b> it comes from (perhaps the landlord now asks for more).<br>
+<i>W 1628 roku zatonął okręt Wasa.</i> — the year is the frame; the news is <b>which</b> ship. · <i>Okręt Wasa zatonął w 1628 roku.</i> — the ship is known; the news is <b>when</b>.</div>
+<p>Spanish does the same with intonation and commas; Polish does it with <b>position</b>, because the cases already keep the roles straight. That is the whole reason Polish order is “free”: it is not free, it is <b>information-structured</b>.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences and a four-line dialogue that walk through all nine lessons of the block with one character, Marek, an officer on a ship who lives in Gdynia. <b>Every fact repeats D71–D79's verified lists</b>; Marek, Anna, the flat, the rent, the monthly sample and the shipyard's e-mail are <b>invented</b>. Click a sentence to see the translation and the grammar note. Red = today's two words.</p>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Marek jest oficerem na statku i od marca wynajmuje mieszkanie w Gdyni, która <span class="sp">leży</span> nad Zatoką Gdańską.</div>
+      <div class="t">Marek is an officer on a ship and since March he has been renting a flat in Gdynia, which lies on the Bay of Gdańsk.</div>
+      <div class="n"><b>jest oficerem</b>: <i>być</i> + Narzędnik (D6). <b>od marca wynajmuje</b>: <b>present tense</b> for a state that began in the past and still lasts (D79 sentence 4; Spanish <i>desde marzo alquila</i>); <i>wynajmować</i> (D72). <b>która leży nad Zatoką</b>: <i>który</i> agrees with <i>Gdynia</i> (f.); <b>leży</b> = geographical location; <b>nad</b> + Narzędnik for a shore (<i>Zatoka → Zatoką</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. <span class="sp">Według</span> umowy czynsz wynosi dwa tysiące czterysta złotych, a kaucję właściciel odda w ciągu miesiąca po wyprowadzce.</div>
+      <div class="t">According to the contract the rent is two thousand four hundred zloty, and the landlord will return the deposit within a month after moving out.</div>
+      <div class="n"><b>Według umowy</b>: <i>według</i> + Dop. (<i>umowa → umowy</i>), no <i>że</i>, frame at the start. <b>wynosi</b> + Biernik (D73, D75); <b>dwa tysiące</b> (2–4 → <i>tysiące</i>) <b>czterysta złotych</b> (5+ → Dop. pl.). <b>kaucję właściciel odda</b>: OVS order — the deposit is the topic (known from the contract), the landlord and the action are the news; <i>kaucję</i> is visibly Biernik, so the roles stay clear. <b>odda</b>: dk present shape = future. <b>w ciągu miesiąca</b> + Dop.; <b>po wyprowadzce</b>: <i>po</i> + Miejsc. (D72; <i>-ka → -ce</i>). The one-month rule: D72's verified fact.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Z okna widać nabrzeże, przy którym stoi „Dar Pomorza” — fregata, która w latach trzydziestych opłynęła świat.</div>
+      <div class="t">From the window you can see the quay where the “Dar Pomorza” is moored — a frigate that sailed round the world in the thirties.</div>
+      <div class="n"><b>widać</b> + Biernik (impersonal, D37). <b>przy którym stoi</b>: a ship afloat <b>stoi</b>, it does not <i>leży</i> (today's positional trio). <b>„Dar Pomorza”</b>: in a nominative slot the name does not change; in other cases only the first word declines (<i>na „Darze Pomorza”</i>, D77). <b>fregata, która</b>: the apposition sets the gender of the relative pronoun. <b>w latach trzydziestych</b>: <i>w</i> + Miejsc. pl. (D77). <b>opłynęła</b> (dk, D77) — one completed voyage (1934–35, verified D77).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Na statku Marek odpowiada za siłownię: jeśli główne agregaty się wyłączą, agregat awaryjny musi się włączyć i przejąć obciążenie w ciągu czterdziestu pięciu sekund.</div>
+      <div class="t">On the ship Marek is responsible for the power plant: if the main generator sets switch off, the emergency set must switch on and take over the load within forty-five seconds.</div>
+      <div class="n"><b>odpowiadać za</b> + Biernik (responsible for; met in passing, not counted). <b>jeśli … się wyłączą</b>: dk in present shape = future, one event (D71 §3A); <i>się</i> because the machine acts by itself. <b>musi się włączyć i przejąć</b>: modal chain, only <i>musi</i> inflects, both infinitives dk = one act each (D72 §3B). <b>w ciągu czterdziestu pięciu sekund</b>: <i>w ciągu</i> + Dop., the whole numeral declines (D64, D71). 45 s: D71's verified SOLAS figure.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Co miesiąc pobiera próbkę oleju, bo wie, że im wyższa lepkość, tym grubszy film olejowy w łożysku.</div>
+      <div class="t">Every month he takes an oil sample, because he knows that the higher the viscosity, the thicker the oil film in the bearing.</div>
+      <div class="n"><b>co miesiąc</b>: <i>co</i> + Biern. (D73; the monthly interval is invented). <b>pobiera próbkę oleju</b>: ndk for a habit; <i>próbkę</i> Biern., <i>oleju</i> Dop. (D73). <b>bo wie, że</b>: cause clause with <i>bo</i> (D78) — never at the start of a written sentence. <b>im wyższa …, tym grubszy</b>: comparatives agreeing with <i>lepkość</i> (f.) and <i>film</i> (m.), no verb needed (D73 §3B). <b>w łożysku</b>: Miejsc. (D2).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Ponieważ słona woda powoduje korozję, na kadłubie są anody z cynku: to one ulegają korozji zamiast stali.</div>
+      <div class="t">Because salt water causes corrosion, there are zinc anodes on the hull: it is they that corrode instead of the steel.</div>
+      <div class="n"><b>Ponieważ</b> can open a written sentence (<i>bo</i> cannot), comma before the main clause (D78 §3A). <b>powoduje korozję</b>: <i>powodować</i> + Biern. (D78 §3B). <b>na kadłubie</b>: Miejsc. (<i>-b → -bie</i>). <b>anody z cynku</b>: <i>z</i> + Dop. for material. <b>to one ulegają korozji</b>: <i>to</i> + pronoun = emphasis (“it is they”); <i>ulegać</i> + Celownik (<i>korozja → korozji</i>, Cel. = Dop. for this noun). <b>zamiast stali</b>: <i>zamiast</i> + Dop. (D78).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Wczoraj Marek napisał do stoczni: „Szanowny Panie, uprzejmie proszę o przesłanie oferty na nowe anody protektorowe”.</div>
+      <div class="t">Yesterday Marek wrote to the shipyard: “Dear Sir, I kindly ask you to send an offer for new sacrificial anodes.”</div>
+      <div class="n"><b>napisał do stoczni</b>: <i>do</i> + Dop. (<i>stocznia → stoczni</i>, D6). <b>Szanowny Panie,</b>: wołacz of <i>pan</i>, comma, then lowercase (D76 §3A). <b>proszę o przesłanie</b>: <i>o</i> + Biernik of a verbal noun (neuter, Biern. = Mian.), dk for one act (D76 §3B); <b>oferty</b> Dop. hanging on the verbal noun; <b>na</b> + Biern. = “for” (the purpose of the offer). Closing: the quote ends with the full stop <b>outside</b> the Polish quotation marks.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Tego samego dnia stocznia odpisała, że oferta jest w załączniku i że anody dostarczy w ciągu dwóch tygodni.</div>
+      <div class="t">The same day the shipyard wrote back that the offer is in the attachment and that it will deliver the anodes within two weeks.</div>
+      <div class="n"><b>Tego samego dnia</b>: time in the Dopełniacz without a preposition (like a full date, D77). <b>odpisała</b>: <i>od-</i> “back” + <i>pisać</i> (answer in writing), f. because <i>stocznia</i> is f. <b>Open risk #5:</b> after <b>odpisała, że</b> the tense stays as the shipyard said it — <b>jest</b> (present) and <b>dostarczy</b> (future dk, D12) — <b>no backshift</b> (Spanish would say <i>estaba … entregaría</i>). <b>w załączniku</b>: Miejsc. (D76). <b>dwóch tygodni</b>: Dop. after <i>w ciągu</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. <span class="sp">Według</span> ORLEN-u pierwszy prąd z farmy Baltic Power popłynął do sieci dziesiątego lipca dwa tysiące dwudziestego szóstego roku, gdy na morzu stały już pięćdziesiąt cztery z siedemdziesięciu sześciu turbin.</div>
+      <div class="t">According to ORLEN, the first power from the Baltic Power farm flowed into the grid on 10 July 2026, when fifty-four of the seventy-six turbines were already standing at sea.</div>
+      <div class="n"><b>Według ORLEN-u</b>: acronym declined with a hyphen, Dop. <b>prąd … popłynął</b>: current “flows” in Polish too (<i>płynąć</i>, D4; D71). <b>dziesiątego lipca … roku</b>: the full date, every word in the Dop., no preposition (D77 §3A). <b>stały … pięćdziesiąt cztery … turbin</b>: the head is <i>pięćdziesiąt cztery</i> (ends in 4 → plural verb <i>stały</i>, non-personal), and <b>z siedemdziesięciu sześciu turbin</b> = <i>z</i> + Dop. “out of” (D75 §3B). Turbines <b>stoją</b> (upright). Facts: D75's verified ORLEN release.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Wieczorem obejrzał film o Wasie: okręt zatonął w 1628 roku, bo jego środek ciężkości był za wysoko, a wrak <span class="sp">leżał</span> na dnie, na głębokości trzydziestu dwóch metrów, przez ponad trzysta lat.</div>
+      <div class="t">In the evening he watched a film about the Vasa: the ship sank in 1628 because its centre of gravity was too high, and the wreck lay on the bottom, at a depth of thirty-two metres, for more than three hundred years.</div>
+      <div class="n"><b>obejrzał</b> (dk, D72) — one finished viewing. <b>o Wasie</b>: <i>o</i> + Miejsc.; feminine-pattern name <i>Wasa → Wasie</i> (D74). <b>zatonął</b> (dk) = the event; <b>leżał</b> (ndk) = the long background state — test 2 of D74 §3A. <b>w 1628 roku</b> = <i>w tysiąc sześćset dwudziestym ósmym roku</i> (w + Miejsc.). <b>środek ciężkości</b> (D8). <b>na głębokości trzydziestu dwóch metrów</b>: Dop. of measure hanging on a noun (D73 §3A). <b>przez ponad trzysta lat</b>: <i>przez</i> + Biern. (duration, D77), <i>ponad</i> leaves the numeral unchanged (D75). 1628–1961: D74's verified dates.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. Anna: — Czytałeś, do kogo należy port w Pireusie?</div>
+      <div class="t">Anna: — Have you read who the port in Piraeus belongs to?</div>
+      <div class="n"><b>Czytałeś</b>: ndk past for experience (“have you read (about it)?”, D74 test 7). <b>do kogo należy</b>: the indirect question keeps <i>do</i> + Dop. of <i>kto → kogo</i>; tense unshifted. <b>w Pireusie</b>: Miejsc. (D79).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. Marek: — Tak. <span class="sp">Według</span> Wikipedii większość akcji, sześćdziesiąt siedem procent, należy do spółki COSCO.</div>
+      <div class="t">Marek: — Yes. According to Wikipedia most of the shares, sixty-seven percent, belong to the COSCO company.</div>
+      <div class="n"><b>Według Wikipedii</b>: Dop. of <i>Wikipedia</i> (<i>-ia → -ii</i>). <b>większość akcji … należy</b>: the verb is <b>singular</b> because the subject is <i>większość</i> (D69 §3B, D79). <b>sześćdziesiąt siedem procent</b>: apposition, <i>procent</i> unchanged after 5+. <b>do spółki COSCO</b>: the declinable head <i>spółka</i> carries the case; the acronym does not decline. Fact: D79's verified 67 %.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. Anna: — A ja słyszałam, że COSCO dzierżawi tam dwa nabrzeża na trzydzieści pięć lat.</div>
+      <div class="t">Anna: — And I heard that COSCO leases two piers there for thirty-five years.</div>
+      <div class="n"><b>słyszałam</b>: feminine past (Anna). <b>Open risk #5 again:</b> <i>że COSCO <b>dzierżawi</b></i> stays present after a past verb of hearing. <b>dzierżawi</b> + Biern. (D79). <b>na trzydzieści pięć lat</b>: <i>na</i> + Biern. = planned period of a contract (D79 §3B), not <i>przez</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. Marek: — Zgadza się. Ale <span class="sp">według</span> krytyków to strategiczna infrastruktura, która powinna być w greckich rękach.</div>
+      <div class="t">Marek: — That's right. But according to critics it is strategic infrastructure, which should be in Greek hands.</div>
+      <div class="n"><b>Zgadza się</b>: fixed phrase “that's right” (root <i>zgoda</i>, D19). <b>według krytyków</b>: Dop. pl. of <i>krytyk</i> (met in passing D79). <b>to</b> + Mianownik: the copula of definitions (D79 sentence 2). <b>która powinna być</b>: <i>powinien</i> agrees with the antecedent (f., D26). <b>w greckich rękach</b>: <i>być w rękach</i> + adjective, Miejsc. pl. (D79 §3A). The critics' view is a summary, as in D79.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three sentences before revealing the answer). Click to reveal.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Gdzie i jak długo leżał wrak Wasy i dlaczego okręt zatonął?</div>
+    <div class="qh">Sentence 10. Today's <i>leżeć</i> + Miejsc.; Dop. of measure; <i>przez</i> + Biern.; cause clause with <i>ponieważ / bo</i>.</div>
+    <div class="a"><span class="pl">Wrak leżał na dnie, na głębokości trzydziestu dwóch metrów, przez ponad trzysta lat. Okręt zatonął, ponieważ jego środek ciężkości był za wysoko.</span> <b>leżał</b> (ndk, state) vs <b>zatonął</b> (dk, event). <b>na dnie</b>: <i>na</i> + Miejsc. (<i>dno → dnie</i>). <b>trzydziestu dwóch metrów</b>: the whole numeral and the noun in the Dop. Variant with a preposition-phrase cause: <i>Okręt zatonął z powodu złej stateczności</i> (<i>z powodu</i> + Dop., D78). Błąd: *<i>wrak stał na dnie</i> (a wreck lies flat) and *<i>leżał przez ponad trzystu lat</i> (<i>ponad</i> does not change the numeral).</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz trzy zdania o swoim statku albo o swojej pracy. Użyj: (a) <b>jeśli</b> + czasownik dk, (b) <b>ponieważ</b> albo <b>dlatego</b>, (c) <b>według</b> + Dopełniacz.</div>
+    <div class="qh">§3B frames 1, 2 and today's <i>według</i>. Watch the aspect after <i>jeśli</i> and the comma before <i>ponieważ / dlatego</i>.</div>
+    <div class="a"><span class="pl">(a) Jeśli pompa się zepsuje, mechanik odłączy ją od rozdzielnicy. (b) Olej był za rzadki, dlatego wymieniliśmy filtr i pobraliśmy nową próbkę. (c) Według instrukcji agregat awaryjny trzeba sprawdzać regularnie.</span> (a) <b>zepsuje się</b>, <b>odłączy</b>: dk in present shape = future, one event (D71); <i>odłączyć</i> + Biern. + <b>od</b> + Dop. (§3A). (b) <b>, dlatego</b> with a comma; it points back to the cause (D78). (c) <b>według instrukcji</b>: Dop. (<i>instrukcja → instrukcji</i>), no <i>że</i>; <b>trzeba</b> + ndk infinitive for a general rule (D72). Model answers are examples only: any three correct sentences count. Błędy typowe: *<i>jeśli pompa się psuje</i> for a one-off event; *<i>Według instrukcji, że …</i>.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co odpisała stocznia?</div>
+    <div class="qh">Sentence 8. Open risk #5: unshifted tense after <b>odpisała, że</b>.</div>
+    <div class="a"><span class="pl">Stocznia odpisała, że oferta jest w załączniku i że dostarczy anody w ciągu dwóch tygodni.</span> <b>jest</b> stays present and <b>dostarczy</b> stays future after the past <i>odpisała</i> — Polish reports the words as they were written (D18, D77). Błąd: *<i>że oferta była w załączniku</i> (that would mean it no longer is) and *<i>że dostarczyłaby</i> (a Spanish conditional <i>entregaría</i> has no place here).</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Two entries, both debts closed:</b> <i>leżeć</i> (to lie, to be situated; root of <i>należeć, zależeć, uzależnić</i>; positional trio <i>stać / leżeć / wisieć</i>) and <i>według</i> + Dop. (according to; never followed by <i>że</i>; root <i>dług-</i> as in <i>wzdłużny</i>). The <i>leżeć</i> family is now complete with its own root.</li>
+    <li><b>Grammar §3A:</b> five prefix families on one grid (<i>łącz-, prowadz-, leż-, wiąz-, by-</i>): the prefix echoes the preposition (<i>do-…do, od-…od, wy-…z, w-…do</i>), the preposition decides the case (mostly Dop.); action root + prefix = perfective with a suffixed imperfective partner, state root + prefix = a new imperfective (<i>należeć, zależeć</i>). <b>§3B:</b> the five sentence frames of the block (condition, cause/effect, number + unit, date, formal register) with their cases and the Spanish trap of each; aspect as the hidden switch in three of them; Dop. = relation/source, Biern. = target/extent; frame first, focus last. No new Tablica (eleven).</li>
+    <li><b>Facts:</b> none new; all repeated from D71–D79's verified lists. <b>Invented:</b> Marek, Anna, the flat, the rent, the monthly sample, the shipyard e-mail.</li>
+    <li><b>Difficulty (predicted):</b> (1) <b>risk #5</b> — <i>odpisała, że … jest / dostarczy</i> (sentence 8, 13, Q3); (2) <b>aspect after <i>jeśli</i></b> (Q2a); (3) <b>numerals inside phrases</b> (<i>w ciągu czterdziestu pięciu sekund, trzydziestu dwóch metrów</i>; <i>ponad</i> leaves them unchanged); (4) <b><i>stać</i> vs <i>leżeć</i></b> for ships and wrecks; (5) <b>według + że</b> (Spanish <i>según dice</i> reflex); (6) the long full date in the Dop.; (7) final devoicing in <i>według</i> [ˈvɛdwuk] and the two-sound <b>rż</b> in <i>dzierżawi</i>. Reading held at ten sentences plus a four-line dialogue; one written question (Q2).</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 81, Naval / Marine Engineering):</b> <i>Echosonda i sonar: pomiar głębokości</i> — how a ship measures the depth of water under its keel. A pulse of sound goes down, bounces off the bottom and comes back; the time of the echo gives the depth. This sits on <i>fala</i> (D15), <i>dno</i> (D22) and today's <i>leżeć</i> (what lies on the bottom), and it reactivates the grammar of <b>speed, time and distance</b>: numbers with units in every case (D73, D75), <i>w ciągu</i> + Dop., <i>o</i> + Biern. Every technical figure will be checked by search first. Tomorrow is also session 81, so the lesson opens with a <b>review quiz on Days 79–80</b>: ownership (<i>posiadać / należeć do</i>), the language of a contract, and today's two grids.</div>
+</section>
+<script type="application/json" id="lesson-meta">{"day": 80, "level": "A2", "domain": "review", "topic": "Blok ósmy na jednej stronie", "new_words": ["leżeć", "według"], "recycled_words": ["należeć", "zależeć", "uzależnić", "posiadać", "dzierżawić", "większość", "włączyć", "wyłączyć", "odłączyć", "podłączyć", "załącznik", "wprowadzić się", "doprowadzić", "powodować", "zobowiązać się", "nabyć", "ubywać", "wynajmować", "czynsz", "kaucja", "wynosić", "wyprowadzka", "fregata", "opłynąć", "agregat", "obciążenie", "przejąć", "próbka", "lepkość", "film olejowy", "łożysko", "korozja", "anoda", "cynk", "kadłub", "ulegać", "zamiast", "ponieważ", "dlatego", "stocznia", "oferta", "przesłać", "turbina", "farma wiatrowa", "wrak", "zatonąć", "dno", "głębokość", "środek ciężkości", "obejrzeć", "port", "nabrzeże", "akcja", "spółka", "infrastruktura", "strategiczny", "oficer", "zatoka", "w ciągu", "czyli"], "grammar_topics": ["prepositions", "aspect", "case-gen", "case-acc", "case-voc", "numerals", "clauses", "word-order", "reported"], "quiz": false}</script>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

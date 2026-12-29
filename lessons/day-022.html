@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 22 — Kotwica i cumowanie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 22 — Kotwica i cumowanie <span class="en">/ The anchor and mooring</span></h1>
+  <div class="meta">Cykl: <b>Technika morska</b> · Sesja <b>22</b> · Gramatyka: <b>rejestr — komendy i instrukcje</b> · <b>bez quizu</b> (następny w sesji 24, Dni 22–23)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Back to marine engineering after a week away, and to the one part of a modern ship that a Roman
+  sailor would recognise on sight. Everything else on board has been replaced twice over — Day 1's
+  <i>silnik</i>, Day 8's <i>ster</i>, the electronics — but the <b>kotwica</b> is a heavy iron hook on
+  the end of a chain, and it works today for exactly the reason it worked two thousand years ago.</p>
+  <p><b>The engineering, and it is counter-intuitive.</b> An anchor does not hold a ship by its weight.
+  A 6-tonne anchor holding a 50,000-tonne ship in a gale would be absurd if weight were the mechanism.
+  What holds is <b>geometry</b>: you pay out five to seven times the depth of water in
+  <b>łańcuch</b>, most of that chain lies flat on the <b>dno</b>, and its own weight drags the pull at
+  the anchor down to <b>horizontal</b>. A horizontal pull makes the flukes bite in; the moment the pull
+  lifts, the anchor breaks out and the ship drags. So the chain is not a connector — <b>the chain is
+  the anchoring system</b>, and the anchor is only the part that stops it sliding. That ratio of chain
+  to depth has a name in every language, and it is the first number anyone asks for.</p>
+  <p><b>The history is short and recent.</b> For most of the age of sail an anchor had a
+  <i>stock</i> — a crossbar at right angles to the flukes, which rolled the anchor until one fluke dug
+  in. It held well and it was a nightmare to stow. The <b>stockless anchor</b> was patented in England
+  in <b>1821</b> by Richard Francis Hawkins; the Royal Navy began serious comparative trials in
+  <b>1885</b>, <b>Hall's stockless anchor</b> appeared in <b>1886</b>, and stockless anchors were
+  adopted generally by the Navy in <b>1903</b>. That is why the anchor on the bow of every ship you
+  have ever seen pulls straight up into a pipe in the hull — the <b>kluza</b> — and sits flush. Two
+  thousand years of iron hook, and then eighty years in which the whole thing was redesigned for
+  <i>stowage</i>.</p>
+  <p><b>And one Polish fact that is not about ships at all.</b> In early 1942 the small-sabotage
+  organisation <b>Wawer</b>, under the AK's Bureau of Information and Propaganda, ran a competition for
+  a symbol for occupied Poland. In <b>March 1942</b> a design was chosen from among <b>27</b> entries:
+  the letters <b>P</b> and <b>W</b> drawn as an <b>anchor</b>. It was first painted on the walls of
+  Warsaw on <b>20 March 1942</b>. The initials first stood for <i>Pomścimy Wawer</i> — "we shall avenge
+  Wawer", after the massacre of December 1939 — and then for <b>Polska Walcząca</b>, Fighting Poland.
+  Its author was <b>Anna Smoleńska</b>, "Hania", a twenty-two-year-old art-history student of the
+  clandestine University of Warsaw and an instructor in the Grey Ranks. She was arrested with her
+  family on <b>3 November 1942</b>, and died in Auschwitz on <b>19 March 1943</b>. The word you are
+  learning today as a piece of deck equipment is, in Poland, also that.</p>
+  <div class="rule"><b>Grammar today: rejestr — jak wydać polecenie.</b> Polish has <b>four</b> ways of
+  telling someone to do something, and choosing wrongly among them is <b>not a grammatical error — it
+  is a social one</b>, which is worse, because nobody will correct you and everybody will notice.
+  Spanish has the same inventory (<i>¡Cierra! · Cerrar la válvula · Se ruega cerrar · Favor de
+  cerrar</i>) but distributes it differently, so the forms will transfer and the <i>register</i> will
+  not. §3A takes the four devices and the one mechanism that explains all of them; §3B takes real ship
+  commands, where the register is stripped down to its bones and half the sentences have no verb at
+  all. <span class="gloss">There is <b>no word-order instalment twenty-two</b>: that thread closed
+  yesterday with the whole doctrine on one card. Commands are the one place where it is overridden, and
+  §3B says how.</span></div>
+  <div class="rule"><b>What is recycled.</b> Of today's fourteen entries, <b>three are built from
+  material you own and are marked as such</b>: <b>wciągarka</b> is <i>w-</i> + <i>ciągnąć</i> +
+  Tablica 7's machine suffix <b>-arka</b> — the same shape as <i>kruszarka</i>, which you took apart in
+  the Day 18 quiz; <b>wybierać/wybrać</b> is <i>wy-</i> + <b>brać</b>, straight out of yesterday's
+  suppletion table; and <b>ogniwo</b> is transparently built on <i>ogień</i>. Two more are half-owned:
+  <b>kluza</b> is the <i>same Latin verb</i> as Day 20's <b>śluza</b>, and <b>rzucać/rzucić</b> gives
+  you <i>rzut</i>, the word for a projection in the technical drawings of Day 10.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Fourteen entries, all of them things you can point at on a forecastle. Two of them
+  — <b>łańcuch</b> and <b>cuma</b> — turn out to come from the <i>same PIE root as Spanish</i>
+  <i>conducir</i>, which is not a coincidence and is explained in the second entry. And
+  <b>kotwica</b> is, on the standard account, a <b>cat</b>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kotwica</span><span class="e">anchor</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>kotwica</b> · Dop. sg. <b>kotwicy</b> · <b>Cel./Miejsc. sg. kotwicy</b> — and note that a stem in <b>-c-</b> is already soft, so there is <b>no palatalisation</b> and three cases fall together in <i>-y</i> · Biern. sg. <b>kotwicę</b> · Narz. sg. <b>kotwicą</b> · Woł. <b>kotwico</b> · Nom./Biern. pl. <b>kotwice</b> · <b>Dop. pl. kotwic</b> (zero) · Narz. pl. <b>kotwicami</b> · Miejsc. pl. <b>kotwicach</b><br>Verb: <b>kotwiczyć / zakotwiczyć</b>; adjective <b>kotwiczny</b> (<i>winda kotwiczna</i>, <i>łańcuch kotwiczny</i>).</dd>
+        <dt>Etymologia</dt><dd>Old Polish <b>kotew / kotwa</b>, from Proto-Slavic <span class="mono">*koty</span>, gen. <span class="mono">*kotъve</span>. The standard account (WSJP, Brückner) connects it to <b>kot "a cat"</b>: the anchor <b>grips the bottom with claws</b>, and the flukes are a cat's paw. German did exactly the same thing — <i>Katze</i> and <i>Anker</i> are compared in the old dictionaries for the same reason — and Polish still has <b>kotew</b> as the word for a <b>masonry anchor or wall tie</b>, the iron claw that holds a building together.<br><b>And this is a "no free ride" word.</b> Spanish <i>ancla / áncora</i> is Latin <i>ancora</i> ← Greek <i>ánkyra</i> "a hook" (the same root as English <i>angle</i>), and Polish took <b>none</b> of it. So <i>kotwica</i> joins <i>czas</i> (D7), <i>siła</i> (D8), <i>węgiel</i>, <i>żelazo</i> (D17) and <i>lód</i> (D19) in the closed set of words where your Spanish gives you nothing at all.</dd>
+        <dt>Uwaga</dt><dd>The frames are all verb + biernik: <b>rzucić kotwicę</b> (to let go / drop the anchor), <b>podnieść kotwicę</b> or <b>wybrać kotwicę</b> (to weigh anchor), <b>stać na kotwicy</b> (to lie at anchor — <i>na</i> + miejscownik, a state), <b>kotwicowisko</b> (an anchorage, with the place suffix <i>-isko</i>).<br>Parts, all of them owned words: <b>trzon</b> (shank), <b>łapa</b> (fluke, literally "a paw" — the cat again), <b>pazur</b> (claw). <b>Kotwica pływająca</b> is a sea anchor. <b>Kotwica Polski Walczącej</b> is the 1942 emblem of §1, and if you write the word on a wall in Warsaw that is what people will read.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[kɔˈtfi.tsa]</span> — two traps. <b>tw</b> is pronounced <span class="mono">[tf]</span>, because the voiceless <i>t</i> devoices the <i>w</i> (D3's cluster rule: the whole cluster agrees, and the <b>last</b> consonant does not always win — here it is regressive the other way, a voiceless stop devoicing what follows). And <b>c is always [ts]</b>, never [s] and never [k]: <i>ko-TFI-tsa</i>, stress on the penultimate.</dd>
+      </dl><div class="hook"><b>Hook:</b> a <b>cat's claw</b> in the seabed. Spanish <i>ancla</i> gives you nothing — this is a "no free ride" word. And <b>kotew</b>, the same word, is the iron tie in a wall.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">łańcuch</span><span class="e">chain</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>łańcuch</b> · <b>Dop. sg. łańcucha</b> (the concrete-object <i>-a</i>, D2) · Cel. sg. <b>łańcuchowi</b> · Narz. sg. <b>łańcuchem</b> · <b>Miejsc. sg. łańcuchu</b> — <i>ch</i> takes <b>-u</b> in the locative, like all velars (compare <i>doku</i>, D21) · Nom./Biern. pl. <b>łańcuchy</b> · Dop. pl. <b>łańcuchów</b> · Miejsc. pl. <b>łańcuchach</b><br>Diminutive <b>łańcuszek</b> (a neck chain); adjective <b>łańcuchowy</b> — <i>reakcja łańcuchowa</i>, a chain reaction.</dd>
+        <dt>Etymologia</dt><dd><b>A compound German loan, and it repays taking apart.</b> Middle High German <span class="mono">lanne-zug</span>, through Old Czech <i>lancúh</i>: <b>lanne</b> "a chain, a band" (Czech <i>lano</i> "a rope" belongs here) + <b>zug</b> "a pull, a draw" ← <i>ziehen</i> "to pull". So the word is literally <b>"chain-pull"</b>, and Polish reshaped the second half into what looks like the native suffix <i>-uch</i>.<br><b>Now the payoff, and it is worth reading twice.</b> German <i>Zug</i> is from Proto-Germanic <span class="mono">*teuhaną</span> "to pull" ← PIE <span class="mono">*dewk-</span>. That is the identical root as Latin <b>dūcere</b> "to lead, to draw" — so Spanish <b>conducir, ducto, duque, aducir</b> are cousins of the second syllable of <i>łańcuch</i>. Today's <b>cuma</b> (below) comes from the same Germanic root by another road. Two mooring words, one PIE verb meaning "pull", and your own language has it as <i>conducir</i>.</dd>
+        <dt>Uwaga</dt><dd>On a ship the anchor chain is <b>łańcuch kotwiczny</b>, and it is measured in <b>szekle</b> or <b>przęsła</b> — shackles, of 27,5 m each — which is why anchoring orders are given as "four shackles in the water" rather than in metres. <b>Wydać łańcuch</b> = to pay out chain; <b>wybrać łańcuch</b> = to heave it in (today's verb).<br>General Polish: <b>łańcuch górski</b> (a mountain range), <b>łańcuch dostaw</b> (a supply chain — with D2's <i>dostawa</i>), <b>reakcja łańcuchowa</b>, <b>łańcuch pokarmowy</b> (a food chain). The word is everywhere.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈwaɲ.tsux]</span> — and it is a small catalogue of Polish sounds in one word: <b>ł = [w]</b> (English <i>w</i>), <b>ń = [ɲ]</b> (Spanish <i>ñ</i>), <b>c = [ts]</b>, <b>ch = [x]</b> (Spanish <i>jota</i>). Say it as <i>wań-tsuj</i> with the Spanish <i>j</i> at the end. Stress on <b>ŁAŃ</b>.</dd>
+      </dl><div class="hook"><b>Hook:</b> German <i>lanne-zug</i> = "chain-pull", and <i>-zug</i> is PIE <b>*dewk-</b> = Latin <i>dūcere</i> = <b>conducir</b>. Four Polish sounds in one word: ł, ń, c, ch.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ogniwo</span><span class="e">link (of a chain); cell (electrical)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>ogniwo</b> · Dop. sg. <b>ogniwa</b> · Cel. sg. <b>ogniwu</b> · Narz. sg. <b>ogniwem</b> · <b>Miejsc. sg. ogniwie</b> (w → wi, D6) · Nom./Biern. pl. <b>ogniwa</b> · <b>Dop. pl. ogniw</b> (zero, D5) · Miejsc. pl. <b>ogniwach</b>. A perfectly regular neuter, declining exactly like Day 10's <i>zjawisko</i>-shaped nouns.</dd>
+        <dt>Etymologia</dt><dd><b>The best story of the lesson.</b> Proto-Slavic <span class="mono">*ognivo</span> did not mean "a link" at all — it meant <b>the steel you strike against flint to make sparks</b>, a fire-striker, from <span class="mono">*ogniti</span> "to make fire" ← <b>ogień</b>. Fifteenth-century Polish still uses <i>ogniwo</i> in that sense, alongside <i>krzesiwo</i> (and note the <b>-iwo</b> suffix, which you met on Day 17 in <i>żeliwo</i>, <i>paliwo</i>, <i>tworzywo</i> — a material or instrument suffix). The fire-striker was a small closed iron loop; a chain link is the same shape; and the name transferred. Brückner records the proverb <i>ogniwo do ogniwa wiązać, łańcuch będzie</i> — "tie link to link and you will have a chain".<br><b>Then it transferred again.</b> Modern Polish <b>ogniwo galwaniczne</b> = a galvanic cell, <b>ogniwo paliwowe</b> = a fuel cell, <b>ogniwo słoneczne</b> = a solar cell. So the Polish word for the thing in your battery is, at bottom, <b>the fire-striker</b> — and Spanish, which uses <i>eslabón</i> for the chain link and the unrelated <i>pila</i> for the cell, cannot see the connection at all.</dd>
+        <dt>Uwaga</dt><dd>Figurative use is very common and worth having: <b>ogniwo łączące</b> (a connecting link), <b>najsłabsze ogniwo</b> (the weakest link — the phrase exists in Polish exactly as in English and Spanish), <b>ogniwo w łańcuchu dowodzenia</b> (a link in the chain of command, with D11's <i>dowodzić</i>).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ɔɡˈɲi.vɔ]</span> — <b>gni = [ɡɲi]</b>, so the middle is Spanish <i>ñ</i> again. Stress <b>GNI</b>. Do not let the <i>o-</i> at the front take the stress: it is <i>og-NI-wo</i>, not <i>Ó-gniwo</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>ogień</b> + <b>-iwo</b> (D17's material suffix) = the <b>fire-striker</b> → a chain link (same shape) → a battery cell. One word, three technologies, three thousand years.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kluza</span><span class="e">hawsepipe, hawsehole</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>kluza</b> · Dop. sg. <b>kluzy</b> · <b>Cel./Miejsc. sg. kluzie</b> (z → zi — <b>identical to Day 20's <i>śluza → śluzie</i></b>) · Biern. sg. <b>kluzę</b> · Narz. sg. <b>kluzą</b> · Nom./Biern. pl. <b>kluzy</b> · <b>Dop. pl. kluz</b> (zero) · Miejsc. pl. <b>kluzach</b></dd>
+        <dt>Etymologia</dt><dd>German <span class="mono">Klüse</span> ← Dutch <i>kluis</i> ← Medieval Latin <span class="mono">clūsa</span> "an enclosed place, a narrow passage" ← <b>claudere</b> "to shut". <b>Which is the same Latin verb as Day 20's <i>śluza</i></b> — that one from <i>ex-clūsa</i>, "water shut out", and this one from plain <i>clūsa</i>. Two words in this course, one Latin verb, and Spanish holds both ends of it: <b>esclusa</b>, <b>clausura</b>, <b>excluir</b>, <b>concluir</b>, <b>llave</b>.<br><span class="gloss">Note the shape of the borrowing chain, which is now familiar: Latin → Dutch/German → Polish. The nautical vocabulary of Polish is a Low German and Dutch layer sitting on a Latin foundation, and <i>dok</i> (D21) and <i>holować</i> (D20) came by the same road.</span></dd>
+        <dt>Uwaga</dt><dd>The <b>kluza kotwiczna</b> is the pipe through which the chain leaves the hull and into which a stockless anchor pulls flush — the whole reason §1's redesign happened. <b>Kluza cumownicza</b> or <b>przelotowa</b> is the fairlead through which a mooring line passes, and <b>kluza panamska</b> is the enclosed type required for the Panama Canal.<br>Adjacent deck fittings, all worth recognising: <b>stoper łańcuchowy</b> (chain stopper), <b>zaciskacz</b>, <b>bęben</b> (a drum), <b>kabestan</b> (a capstan — Latin again, via French).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈklu.za]</span> — trivially easy for a Spanish speaker, and the only thing to watch is the locative <b>w kluzie</b> <span class="mono">[fˈklu.ʑɛ]</span>, where <b>zi = [ʑ]</b>, the soft voiced fricative — not [z], not [ʐ]. Compare <i>w śluzie</i>: the same ending, and you have already practised it.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>kluza</b> and Day 20's <b>śluza</b> are the same Latin verb <i>claudere</i> = <b>esclusa / clausura</b>. Both take <i>-zie</i> in the locative.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">cuma</span><span class="e">mooring line</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>cuma</b> · Dop. sg. <b>cumy</b> · <b>Cel./Miejsc. sg. cumie</b> (m → mi, D6) · Biern. sg. <b>cumę</b> · Narz. sg. <b>cumą</b> · Nom./Biern. pl. <b>cumy</b> · <b>Dop. pl. cum</b> (zero) · Cel. pl. <b>cumom</b> · Miejsc. pl. <b>cumach</b>. Perfectly regular, the <i>brama/godzina</i> class of D6.</dd>
+        <dt>Etymologia</dt><dd>Middle High German <span class="mono">zôm</span> "a rein, a strap" — modern German <b>Zaum</b>, "a bridle". A mooring line is a bridle, which is exactly the right idea: it does not hold the ship, it <i>restrains</i> her.<br><b>Two things follow.</b> (1) The sound substitution is the one you have already seen: German <b>z</b> is pronounced <span class="mono">[ts]</span>, and Polish writes that sound <b>c</b> — which is why Day 5's <b>cło</b> came from MHG <i>zol</i> and today's <b>cuma</b> from <i>zôm</i>. Same rule, two centuries apart. (2) German <i>Zaum</i> is Proto-Germanic <span class="mono">*taumaz</span> ← <span class="mono">*teuhaną</span> "to pull" — <b>the same root as the <i>-zug</i> of <i>łańcuch</i></b>, and therefore the same PIE <span class="mono">*dewk-</span> as Latin <i>dūcere</i> and Spanish <b>conducir</b>. The chain and the mooring line are the same word twice.</dd>
+        <dt>Uwaga</dt><dd>The formal term is <b>lina cumownicza</b>; <i>cuma</i> is what is actually said. The named lines, and you can now read all of them: <b>cuma dziobowa</b> (head line, from D1's <i>dziób</i>), <b>cuma rufowa</b> (stern line, from D15's <i>rufa</i>), <b>szpring</b> (a spring — a borrowed word, holding the ship against fore-and-aft movement), <b>brest</b> or <b>cuma poprzeczna</b> (a breast line).<br>Frames: <b>podać cumę</b> (to pass a line), <b>założyć cumę na poler</b> (to put it on the bollard), <b>oddać cumy</b> (to let go — literally "to give back the lines", the order that starts every departure), <b>rzutka</b> (a heaving line, from today's <i>rzucić</i>).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈtsu.ma]</span> — <b>c = [ts]</b>, so the word begins like Italian <i>pizza</i> and not like Spanish <i>cuma</i>. This is the single most reliable spelling-to-sound rule in Polish and it has now appeared in <i>cena</i>, <i>cło</i>, <i>kotwica</i> and <i>cuma</i>: <b>c is never [k] and never [s]</b>.</dd>
+      </dl><div class="hook"><b>Hook:</b> a mooring line is a <b>bridle</b> (German <i>Zaum</i>), and German <i>z-</i> becomes Polish <i>c-</i>, exactly as in <i>cło</i> ← <i>zol</i>. Say <b>TSU-ma</b>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">cumować / zacumować</span><span class="e">to moor</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>cumować</b> ndk. / <b>zacumować</b> dk. — <b>device 1</b> of yesterday's Tablica 9: an <b>empty prefix</b> <i>za-</i> added to an imperfective base, contributing nothing but completion. The base is the noun <i>cuma</i> + D2's <b>-ować</b>, so the whole word is built inside Polish from a German noun.<br>Also <b>odcumować</b> (to cast off) and <b>przycumować</b> (to make fast alongside) — but those prefixes <b>do</b> change the meaning, so by yesterday's engine each of them is perfective and needs its own suffixed imperfective: <b>odcumowywać</b>, <b>przycumowywać</b>, with <b>-ywa-</b>, device 3. You can now derive that instead of learning it.</dd>
+        <dt>Odmiana</dt><dd>The <b>-ować → -uję</b> class (D2): <b>cumuję · cumujesz · cumuje · cumujemy · cumujecie · cumują</b>. Past: cumował / cumowała / cumowali. Perfective <b>zacumuję</b> = <b>I will moor</b> (future, because it is perfective). Imperative <b>cumuj!</b> / <b>zacumuj!</b>, and the impersonal <b>zacumowano</b> (D10).</dd>
+        <dt>Uwaga</dt><dd><b>The government is the point of this entry.</b> Where do you moor? <b>przy</b> + <b>miejscownik</b> — <i>zacumować <b>przy nabrzeżu</b></i> (D18's <i>nabrzeże</i>) — or <b>do</b> + <b>dopełniacz</b> for making fast <i>to</i> something: <i>przycumować <b>do polera</b></i>. Alongside another ship is <b>burta w burtę</b>, an idiom using today's <i>burta</i> twice in the bare accusative.<br>Related nouns: <b>cumowanie</b> (the operation, D2's verbal noun), <b>cumownik</b> (the man on the quay who takes your line, with D6's agent suffix <i>-nik</i>), <b>manewry cumownicze</b> (mooring manoeuvres).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[tsuˈmɔ.vatɕ]</span> / <span class="mono">[za.tsuˈmɔ.vatɕ]</span>. Stress penultimate and it <b>moves</b> as the prefix is added: <i>tsu-MO-vatɕ</i> → <i>za-tsu-MO-vatɕ</i> — the prefix does not attract stress, so both words stress the same syllable of the stem. That is true of every prefixed verb in Polish and it is why the language sounds so even.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>cuma</i> + <b>-ować</b>. <b>za-</b> is empty (device 1); <b>od-</b> and <b>przy-</b> change the meaning and therefore need <b>-ywa-</b> to get an imperfective back. Yesterday's engine, working today.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">poler</span><span class="e">bollard</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>poler</b> · <b>Dop. sg. polera</b> (concrete object, <i>-a</i>) · Cel. sg. <b>polerowi</b> · Narz. sg. <b>polerem</b> · <b>Miejsc. sg. polerze</b> (<b>r → rz</b>, D5's alternation, exactly as <i>towar → towarze</i>) · Nom./Biern. pl. <b>polery</b> · Dop. pl. <b>polerów</b> · Miejsc. pl. <b>polerach</b></dd>
+        <dt>Etymologia</dt><dd>German <span class="mono">Poller</span>, from Low German / Dutch <i>bolder</i> — the same word as English <b>bollard</b>, and part of the same Dutch–Low German deck-fittings layer as <i>kluza</i> above. Spanish uses <b>bolardo</b> (borrowed from English) and <b>bita</b>, so the family resemblance is visible but the words are not shared.<br><span class="gloss"><b>False friend warning:</b> <i>poler</i> has nothing to do with <b>polerować</b> "to polish" (← Ger. <i>polieren</i> ← Lat. <i>polīre</i> → Sp. <i>pulir</i>). Two unrelated words that look identical, and one of them is on the quay.</span></dd>
+        <dt>Uwaga</dt><dd>The native Polish term, used in standards and by the Navy, is <b>pachoł</b> or <b>pachołek cumowniczy</b> — and <i>pachoł</i> originally means <b>"a lad, a servant"</b>, so in Polish a bollard is a little man standing on the quay holding your rope. (The same metaphor gives <i>pachołek drogowy</i>, a traffic cone.) In practice port workers say <b>poler</b>.<br>On deck rather than ashore the fitting is a <b>knaga</b> (a cleat, ← Ger. <i>Knagge</i>) or a <b>krzyżak</b>. Frames: <b>założyć cumę na poler</b>, <b>zdjąć cumę z polera</b> (<i>z</i> + dopełniacz).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈpɔ.lɛr]</span> — stress on <b>PO</b>, and the <i>r</i> rolled. Every vowel is short and open, so it is one of the very few Polish words a Spanish speaker can say correctly on the first attempt. The locative <b>na polerze</b> <span class="mono">[na pɔˈlɛ.ʐɛ]</span> is where it gets interesting: <b>rz = [ʐ]</b>, one sound, and the stress moves.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>poller / bollard / bolardo</b> — one Dutch word, three languages. Not <i>polerować</i> "to polish". The native word <b>pachoł</b> means "a lad": a little man on the quay.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wciągarka</span><span class="e">winch; (winda kotwiczna) windlass</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>wciągarka</b> · Dop. sg. <b>wciągarki</b> · <b>Cel./Miejsc. sg. wciągarce</b> (k → c) · Biern. sg. <b>wciągarkę</b> · Narz. sg. <b>wciągarką</b> · Nom./Biern. pl. <b>wciągarki</b> · <b>Dop. pl. wciągarek</b> (fleeting <i>-e-</i>, as <i>uszczelek</i> D21) · Miejsc. pl. <b>wciągarkach</b></dd>
+        <dt>Rozbiór</dt><dd><b>You should be able to do this one yourself, and that is why it is here.</b> <b>w-</b> ("in") + <b>-ciąg-</b> (<i>ciągnąć</i> "to pull") + <b>-arka</b>, Tablica 7's <b>machine suffix</b> — the same suffix you took apart in the Day 18 quiz in <i>kruszarka</i> (a crusher), and the same one in <i>tokarka</i> (a lathe, D6), <i>frezarka</i>, <i>wiertarka</i>, <i>drukarka</i> (a printer). Literally: <b>the in-pulling machine</b>.<br>The root <i>ciąg-</i> is one of the biggest families in the language and you now own several members by accident: <b>pociąg</b> (a train — "the thing pulled"), <b>ciąg</b> (a draught, and in engineering <b>thrust</b>), <b>ciągnik</b> (a tractor), <b>wyciąg</b> (an extract or a ski lift), <b>ciągły</b> (continuous). <span class="gloss">Latin does the identical thing with <i>trahere</i> → <i>tractor</i>, <i>extracto</i>, <i>contracto</i>, so the whole Spanish <i>tra-</i> family maps onto the Polish <i>ciąg-</i> family morpheme for morpheme.</span></dd>
+        <dt>Uwaga</dt><dd>Terminology, and it is worth being exact: the machine that works the <b>anchor</b> is a <b>winda kotwiczna</b> (a windlass, horizontal shaft, the chain running over a gypsy); a general deck winch for ropes is a <b>wciągarka</b> or <b>winch</b>; a mooring winch is a <b>wciągarka cumownicza</b>; a vertical one is a <b>kabestan</b>. Note that <b>winda</b> on its own means <b>a lift/elevator</b> in everyday Polish — the German <i>Winde</i> naturalised — so <i>winda kotwiczna</i> is literally "the anchor lift".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ftɕɔŋˈɡar.ka]</span> — the hardest word of the lesson, and it is worth slowing down. <b>w</b> before the voiceless <i>ć</i> becomes <b>[f]</b>; <b>ci = [tɕ]</b>; <b>ą before g = [ɔŋ]</b>, the velar nasal of Spanish <i>tengo</i>, <b>not</b> a nasal vowel (D3's table of <i>ą</i> realisations: [ɔm] before b/p, [ɔn] before dentals, <b>[ɔŋ] before k/g</b>). So: <i>f-tchong-GAR-ka</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>w- + ciąg- + -arka</b> = the in-pulling machine, exactly as <i>kruszarka</i> is the crushing machine. And <i>ciąg-</i> = Latin <i>trahere</i>: <b>pociąg</b> is a train because a train is pulled.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">burta</span><span class="e">ship's side, gunwale</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>burta</b> · Dop. sg. <b>burty</b> · <b>Cel./Miejsc. sg. burcie</b> (<b>t → ci</b>, as <i>remoncie</i> D21) · Biern. sg. <b>burtę</b> · Narz. sg. <b>burtą</b> · Nom./Biern. pl. <b>burty</b> · <b>Dop. pl. burt</b> (zero) · Miejsc. pl. <b>burtach</b><br>Adjective <b>burtowy</b>; <b>nadburcie</b> (the bulwark — <i>nad-</i> + <i>burt-</i> + <i>-e</i>, the same circumfix as <i>wybrzeże</i> D5 and <i>nabrzeże</i> D18).</dd>
+        <dt>Etymologia</dt><dd>German <span class="mono">Bord</span> / Dutch <i>boord</i> "a ship's side, a plank edge" = English <b>board</b> (as in <i>aboard</i>, <i>overboard</i>, <i>starboard</i>) — and <b>Spanish has the whole family</b>: <b>borda</b>, <b>a bordo</b>, <b>abordar</b>, <b>bordo</b>. So this is a free word.<br><b>And here is the part worth the entry.</b> Spanish <b>babor</b> and <b>estribor</b> are Dutch <i>bakboord</i> and <i>stuurboord</i> — "back-board" and <b>"steer-board"</b>, the side the steering oar hung on before rudders. <i>Stuur</i> is the Dutch word for a helm — and <b>Polish <i>ster</i> (Day 8) is that same Germanic word</b>. So <i>estribor</i> and <i>ster</i> are relatives, and you have owned half of this etymology since Day 8 without knowing it.</dd>
+        <dt>Uwaga</dt><dd>Polish does <b>not</b> use the <i>babor/estribor</i> pair. It says <b>lewa burta</b> (port) and <b>prawa burta</b> (starboard) — plain left and right, which is easier than Spanish and easier than English. The essential phrases: <b>za burtą</b> (overboard — <i>za</i> + narzędnik, a position), <b>człowiek za burtą!</b> (man overboard, the standard cry), <b>lewo na burtę!</b> (hard to port, a helm order — §3B), <b>burta w burtę</b> (side by side, alongside), <b>wolna burta</b> (freeboard — the distance from the waterline to the deck, and a term of the Load Line Convention).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈbur.ta]</span> — trivial; the <i>u</i> is a pure Spanish <i>u</i> and the <i>r</i> is rolled. The only work is the locative <b>na burcie</b> <span class="mono">[na ˈbur.tɕɛ]</span>, where <b>t → ć</b>. Contrast <i>na burcie</i> (on the side) with <i>za burtą</i> (over the side): different case, different preposition, completely different situation.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>burta = borda = board</b>. And <i>estribor</i> ← <i>stuurboord</i> = "steer-board", so Spanish <i>estribor</i> contains Day 8's <b>ster</b>. Polish just says <b>lewa / prawa burta</b>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dno</span><span class="e">bottom; seabed</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>dno</b> · Dop. sg. <b>dna</b> · Cel. sg. <b>dnu</b> · Narz. sg. <b>dnem</b> · <b>Miejsc. sg. dnie</b> (n → ni) · Nom./Biern. pl. <b>dna</b> · <b>Dop. pl. den</b> — with a <b>fleeting -e-</b> inserted, exactly like <i>bitew</i> (D11) and <i>uszczelek</i> (D21) · Miejsc. pl. <b>dnach</b><br><b>Do not confuse <i>dnie</i> (locative of <i>dno</i>) with <i>dni</i> (plural of <i>dzień</i>, D1)</b> — <i>na dnie morza</i> against <i>w ciągu trzech dni</i>.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*dъno</span>, from PIE <span class="mono">*dʰub-no-</span> / <span class="mono">*bʰudʰ-no-</span> "bottom, depth" — the same root as Latin <b>fundus</b>, and therefore Spanish <b>fondo, hondo, profundo, fundar, fundamento</b>, plus English <b>bottom</b> and German <i>Boden</i>. The Slavic and Latin forms differ by a metathesis of the two consonants, which is why they look nothing alike; but <i>dno</i> and <i>fondo</i> are the same word, and so are <i>bezdenny</i> and <i>sin fondo</i>.<br>Family: <b>bezdenny</b> (bottomless — <i>bez-</i> + <i>den-</i> + <i>-ny</i>), <b>denny</b> (bottom-, benthic), <b>dennica</b> (a floor plate in a hull), <b>do dna!</b> ("bottoms up").</dd>
+        <dt>Uwaga</dt><dd>Marine frames: <b>dno morskie</b> (the seabed), <b>na dnie</b> (on the bottom — miejscownik, a state), <b>osiąść na dnie</b> or <b>osiąść na mieliźnie</b> (to run aground), <b>rodzaj dna</b> (the nature of the bottom: <i>piasek</i> sand, <i>muł</i> mud, <i>skała</i> rock — and the chart tells you, because an anchor that holds in mud will skate across rock).<br>Ship structure: <b>dno podwójne</b> (the double bottom — the tanks between the outer hull and the tank top, and one of the great safety inventions of the nineteenth century).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[dnɔ]</span> — one syllable, and like Day 21's <i>rdza</i> it begins with a cluster Spanish forbids. <b>Do not insert a vowel</b>: not <i>*deno</i>, not <i>*edno</i>. Say the <i>d</i> and the <i>n</i> with no gap. The genitive <b>dna</b> [dna] is the same problem again, and the plural genitive <b>den</b> [dɛn] is the easy one.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>dno = fondo</b>, the same PIE root as <i>profundo</i> and <i>fundar</i>, with the consonants swapped. One syllable, no helping vowel.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">luz</span><span class="e">slack; clearance, backlash</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>luz</b> · <b>Dop. sg. luzu</b> (abstract <i>-u</i>, D2) · Narz. sg. <b>luzem</b> · <b>Miejsc. sg. luzie</b> (z → zi, as <i>kluzie</i> above) · Nom./Biern. pl. <b>luzy</b> · Dop. pl. <b>luzów</b><br>Verb: <b>luzować / poluzować</b> (to slacken, to ease) — device 1 again, an empty <i>po-</i>. Also <b>rozluźnić</b>, <b>popuścić</b>.</dd>
+        <dt>Etymologia</dt><dd>German <span class="mono">los</span> "loose, free, slack" — the adjective in <i>loslassen</i> "to let go" and the shout <i>Los!</i> "Go!". English <b>loose</b> and <b>-less</b> belong to the same Germanic root. Spanish has no cognate here: <b>holgura</b>, <b>juego</b>, <b>flojo</b> are all unrelated, so the word must simply be learnt — but it is short and it is everywhere.</dd>
+        <dt>Uwaga</dt><dd><b>Three uses, and an engineer needs all three.</b> (1) <b>Nautical:</b> <i>luz na cumie</i> — slack in a mooring line; the order is <b>Luzuj!</b> (ease away) against <b>Wybieraj!</b> (heave in), and those two words are the whole of line handling. (2) <b>Mechanical:</b> <i>luz</i> is <b>clearance or backlash</b> — <b>luz międzyzębny</b> is gear backlash (with D3's <i>ząb / zębaty</i>), <b>luz osiowy</b> is axial play, <b>luz łożyska</b> is bearing clearance (D2's <i>łożysko</i>), and the value is given as a tolerance, which is Day 3's <i>tolerancja</i> doing real work. (3) <b>Everyday:</b> <b>na luzie</b> means "relaxed, taking it easy", and <b>bieg jałowy / luz</b> is <b>neutral</b> in a gearbox. If you say <i>jestem na luzie</i> in Poland you will sound like a native and mean "I'm chilled".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[lus]</span> — one syllable, and the final <b>z devoices to [s]</b> (D1's final devoicing, exactly as <i>gaz</i> = [ɡas], D12). But the genitive <b>luzu</b> is <span class="mono">[ˈlu.zu]</span> with a real [z], and the locative <b>w luzie</b> is <span class="mono">[ˈvlu.ʑɛ]</span> with the soft [ʑ]. Three forms, three different sounds for one letter — and that is the whole of Polish final devoicing in a single word.</dd>
+      </dl><div class="hook"><b>Hook:</b> German <b>los</b> = loose. <b>Luzuj!</b> (ease) against <b>Wybieraj!</b> (heave). And in a gearbox <i>luz</i> is <b>backlash</b> — and also <b>neutral</b>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wybierać / wybrać</span><span class="e">to heave in, haul in; to choose</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>wybierać</b> ndk. / <b>wybrać</b> dk. — and this entry exists because of what it teaches about yesterday's Tablica 9. The base verb is <b>brać</b>, whose partner is the <b>suppletive wziąć</b>. But <b>the suppletion does not survive prefixation</b>: once you put a prefix on it, the pair becomes <b>-bierać / -brać</b> and <i>wziąć</i> disappears. <i>*wywziąć</i> does not exist.<br>The same happens with every prefix: <b>zabierać/zabrać</b>, <b>odbierać/odebrać</b>, <b>przebierać/przebrać</b>, <b>wybierać/wybrać</b>, <b>dobierać/dobrać</b>. <b>Five pairs from one rule</b>, and yesterday's engine explains the shape: the prefixed perfective is the short <i>-brać</i>, and the imperfective is derived from it by the <i>-ie-</i> stem grade. Device 2.</dd>
+        <dt>Odmiana</dt><dd><b>wybierać</b> (III, <i>-am/-asz</i>): wybieram · wybierasz · wybiera · wybieramy · wybieracie · wybierają. Imperative <b>wybieraj!</b><br><b>wybrać</b> (I, and irregular in the way <i>brać</i> is): <b>wybiorę · wybierzesz · wybierze · wybierzemy · wybierzecie · wybiorą</b> — note the <b>o/e</b> alternation between the 1st person and the rest, and the <b>r → rz</b> before the front vowel. All of these are <b>future</b>, since the verb is perfective. Past: wybrał / wybrała / wybrali. Imperative <b>wybierz!</b></dd>
+        <dt>Uwaga</dt><dd><b>Nautical:</b> <i>wybierać linę / cumę / łańcuch / kotwicę</i> — to haul in, to heave. The order is simply <b>Wybieraj!</b>, imperfective because it is a process to be continued (D8's aspect rule for commands), against <b>Wybierz cumę!</b>, perfective, "get that line in".<br><b>Everyday:</b> the same verb is "to choose" — <i>wybrać zawód</i>, and hence <b>wybór</b> (a choice), <b>wybory</b> (elections), <b>wybrany</b> (chosen), <b>wybitny</b> ("outstanding" — literally "beaten out", a different root, mentioned only so you do not merge them). The link is real: to choose is to pick out.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[vɨˈbjɛ.ratɕ]</span> / <span class="mono">[ˈvɨ.bratɕ]</span> — and notice that the <b>stress falls on a different syllable in the two aspects</b>, because they have different numbers of syllables: <i>vy-BIE-ratɕ</i> against <i>VY-bratɕ</i>. In <i>wybrać</i>, a two-syllable word, the penultimate is the first. This is the commonest place a learner's stress goes wrong.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>brać/wziąć</b> is suppletive, but <b>prefixed <i>brać</i> is not</b>: <i>wybierać/wybrać</i>, and five more pairs from the same rule. <b>Wybieraj!</b> = heave in.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rzucać / rzucić</span><span class="e">to throw; to let go (an anchor)</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>rzucać</b> ndk. / <b>rzucić</b> dk. — <b>device 2</b>: the perfective is the base and the imperfective is derived with <b>-a-</b> (<i>rzuc-i-ć</i> → <i>rzuc-a-ć</i>), the same shape as <i>naprawić/naprawiać</i> and <i>wymienić/wymieniać</i> from yesterday. There is also the semelfactive <b>rzucić</b> against the iterative <i>rzucać</i>, which is what "throw once" against "keep throwing" means in practice.</dd>
+        <dt>Odmiana</dt><dd><b>rzucać</b> (III): rzucam · rzucasz · rzuca · rzucamy · rzucacie · rzucają. Imperative <b>rzucaj!</b><br><b>rzucić</b> (II, <i>-ę/-isz</i>): <b>rzucę · rzucisz · rzuci · rzucimy · rzucicie · rzucą</b>, all <b>future</b>. Past: rzucił / rzuciła / rzucili. Imperative <b>rzuć!</b> — note the softening <i>c → ć</i> in the imperative, from the 3rd plural <i>rzucą</i> (D8's derivation).</dd>
+        <dt>Rozbiór</dt><dd>Proto-Slavic <span class="mono">*rjutiti</span>; the deeper origin is not securely established, and this course does not invent one. What matters is the <b>family</b>, which is large and technical: <b>rzut</b> (a throw — and in engineering drawing a <b>projection</b>: <i>rzut poziomy</i> a plan, <i>rzut pionowy</i> an elevation, sitting beside D5's <i>przekrój</i> a section); <b>odrzut</b> (recoil; and in a jet engine, <b>thrust</b> — hence <b>odrzutowiec</b>, a jet aircraft, and <b>silnik odrzutowy</b>); <b>zarzut</b> (an accusation, "a thing thrown at you"); <b>wyrzut</b> (a reproach; <i>wyrzuty sumienia</i> = remorse); <b>rzutka</b> (a heaving line, the light line thrown ashore before the mooring line follows).</dd>
+        <dt>Uwaga</dt><dd><b>rzucić kotwicę</b> is the standard phrase for letting go the anchor, with the biernik. Under negation it goes to the dopełniacz: <b>nie rzucaj kotwicy!</b> — and note that the <b>negative command is imperfective</b>, which is not optional (D8). Both of the day's rules are in that one short sentence.<br>Figurative and very common: <b>rzucić okiem</b> (to glance — instrumental!), <b>rzucić palenie</b> (to give up smoking), <b>rzucić pracę</b> (to quit a job).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈʐu.tsatɕ]</span> / <span class="mono">[ˈʐu.tɕitɕ]</span> — <b>rz = [ʐ]</b>, a single sound, and this is a real digraph, unlike the <i>marznąć</i> set of Day 19. Then <b>c = [ts]</b> in <i>rzucać</i> but <b>ci = [tɕ]</b> in <i>rzucić</i>: the two aspects differ audibly in the consonant as well as the vowel. The imperative <b>rzuć</b> <span class="mono">[ʐutɕ]</span> is one syllable.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>rzucić kotwicę</b>. And the family is worth more than the verb: <b>rzut</b> = a projection in a drawing, <b>odrzut</b> = thrust, <b>odrzutowiec</b> = a jet.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dryfować</span><span class="e">to drift</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>dryfować</b> — <b>niedokonany, and it has no everyday perfective partner</b>, which puts it in yesterday's list of <b>aspectually defective</b> verbs beside <i>sterować</i> (D8), <i>musieć</i> and <i>kosztować</i>. That is not an accident: drifting is a <b>state</b>, and states resist completion. If you need a result you change the verb — <i>zdryfować z kursu</i>, or simply <i>zejść z kursu</i>.</dd>
+        <dt>Odmiana</dt><dd>The <b>-ować → -uję</b> class (D2), so you already know it: <b>dryfuję · dryfujesz · dryfuje · dryfujemy · dryfujecie · dryfują</b>. Past: dryfował / dryfowała / dryfowali. Compound future: <b>będzie dryfować</b> or <b>będzie dryfował</b> — and since there is no perfective, the compound future is the <b>only</b> future available, which is a neat illustration of why the aspect grid matters.</dd>
+        <dt>Etymologia</dt><dd>German <span class="mono">driften</span> / Dutch <i>drijven</i> "to float, to be driven" ← Proto-Germanic <span class="mono">*drībaną</span>, which is English <b>drive</b> and <b>drift</b>. Spanish borrowed the same word from French as <b>derivar / a la deriva</b> — but from a different source (Latin <i>dērīvāre</i>, "to lead water away from a river", <i>rīvus</i>), so the two are lookalikes that are not related. <span class="gloss">Polish also has <b>dryf</b> (the noun) and <b>dryfkotwa</b> — a drift-anchor, i.e. a sea anchor, a compound of today's two words with the interfix you met in <i>lodołamacz</i> and <i>wododział</i>.</span></dd>
+        <dt>Uwaga</dt><dd><b>The distinction the lesson needs.</b> A ship <b>dryfuje</b> when she is carried by wind and current with no way on. An anchor that will not hold does not "drift" in Polish — the chain <b>pełznie</b> ("crawls") or you say <b>kotwica nie trzyma</b>, "the anchor is not holding", which is the phrase you would actually shout. <i>Trzymać</i> here is intransitive and takes no object at all.<br>Also: <b>kąt dryfu</b> (the drift angle), <b>dryf lodowy</b>, and figuratively <i>rozmowa dryfuje</i>, exactly as in English.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[drɨˈfɔ.vatɕ]</span> — the <b>y = [ɨ]</b> again, and the <i>r</i> rolled. Stress <b>FO</b> in the infinitive, <b>FU</b> in the present (<i>dry-FU-je</i>): penultimate, always, and it moves.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>drift / drive / driften</b>. Spanish <i>a la deriva</i> looks related and is not. And the anchor does not drift — <b>kotwica nie trzyma</b>.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — Rejestr: cztery sposoby wydania polecenia / Four ways to give an order</h3>
+  <p>You have had the imperative since Day 8 and the impersonals since Day 10 and Day 15. What you have
+  never had is <b>the rule for choosing between them</b> — and that is the whole of today, because the
+  choice is not grammatical. All four forms below are correct Polish. Using the wrong one is like
+  wearing a dinner jacket to a building site: nothing is <i>ungrammatical</i>, and everybody notices.</p>
+
+  <div class="scroll"><table class="g">
+    <tr><th>forma</th><th>przykład</th><th>gdzie</th><th>hiszpański odpowiednik</th></tr>
+    <tr><td><b>1. Tryb rozkazujący</b><br><span class="gloss">D8</span></td><td><b>Zamknij zawór!</b><br><b>Rzuć kotwicę!</b></td><td>Face to face, to a named person, now. Also to friends and family, and downward in a hierarchy.</td><td><b>¡Cierra la válvula!</b></td></tr>
+    <tr><td><b>2. Bezokolicznik</b><br><span class="gloss">nowe dziś</span></td><td><b>Zamknąć zawór.</b><br><b>Nie wychylać się.</b></td><td>Written instructions, manuals, procedures, signs, recipes, military orders. <b>No addressee.</b></td><td><b>Cerrar la válvula</b> · <i>No asomarse</i></td></tr>
+    <tr><td><b>3. Bezosobowo</b><br><span class="gloss">D10, D15, D20</span></td><td><b>Należy zamknąć zawór.</b><br><b>Zawór zamyka się ręcznie.</b><br><b>Nie wolno palić.</b></td><td>Regulations, specifications, notices, official prose. Impersonal and neutral.</td><td><b>Se debe cerrar</b> · <i>Se cierra a mano</i> · <i>Prohibido fumar</i></td></tr>
+    <tr><td><b>4. Proszę + bezokolicznik</b><br><span class="gloss">nowe dziś</span></td><td><b>Proszę zamknąć zawór.</b></td><td>The everyday polite order: to strangers, colleagues, customers, anyone you address as <i>pan / pani</i>.</td><td><b>Cierre usted…</b> / <i>haga el favor de cerrar</i></td></tr>
+  </table></div>
+
+  <div class="rule"><b>THE MECHANISM, and it explains all four rows at once.</b><br>
+  <b>The imperative has a person.</b> <i>Zamknij</i> is second person singular; <i>zamknijcie</i> is
+  second person plural. A form with a person has an <b>addressee</b>, and an addressee is somebody you
+  are entitled to address that way. That is why the imperative is warm between friends and offensive to
+  a stranger — it presumes a relationship.<br>
+  <b>The infinitive has no person at all.</b> It cannot say <i>who</i>, so it addresses <b>nobody in
+  particular and therefore everybody</b>. That is exactly what a sign, a manual and a military order
+  need: the instruction holds regardless of who is reading it. It is also why using the infinitive to a
+  colleague standing beside you sounds <b>military or contemptuous</b> — you have addressed him as if
+  he were a category of person rather than a person.<br>
+  <b>The impersonals go one step further</b> and delete the doer from the grammar altogether
+  (<i>zamyka się</i>, <i>należy</i>, <i>nie wolno</i>), which is why they are the voice of regulations:
+  a rule that names nobody applies to everyone and blames no one.<br>
+  <b>And <i>proszę</i> restores a person without restoring the intimacy</b> — literally "I ask", so
+  the sentence is about the speaker's request, not about the hearer's obligation. This is the single
+  most useful pattern in this section: <b>with <i>proszę</i> + infinitive you can give any instruction
+  to any Pole, at any level of hierarchy, and never be rude.</b> Learn this one first.</div>
+
+  <h4>Aspekt w poleceniach — Day 8's rule, extended</h4>
+  <p>Day 8 gave the sharpest aspect rule in the language. Here it is again with the pieces that were
+  left out:</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>sytuacja</th><th>aspekt</th><th>przykład</th><th>dlaczego</th></tr>
+    <tr><td>Do it, once, now</td><td><b>DOKONANY</b></td><td><b>Rzuć kotwicę!</b> · <b>Podaj cumę!</b></td><td>You want the result, not the activity</td></tr>
+    <tr><td>Carry on doing it</td><td><b>NIEDOKONANY</b></td><td><b>Wybieraj!</b> · <b>Luzuj!</b></td><td>A process to be sustained</td></tr>
+    <tr><td>Invitation, offer</td><td><b>NIEDOKONANY</b></td><td><b>Siadaj. Wchodź.</b></td><td>Perfective here sounds like an order</td></tr>
+    <tr><td><b>Any prohibition</b></td><td><b>NIEDOKONANY — obowiązkowo</b></td><td><b>Nie rzucaj kotwicy!</b><br><i>*Nie rzuć kotwicy</i> ✗</td><td>Not a style choice: the perfective is simply ungrammatical under <i>nie</i></td></tr>
+  </table></div>
+  <p>And note what happens to the object in that last row: <b>rzuć kotwic<u>ę</u></b> (biernik) becomes
+  <b>nie rzucaj kotwic<u>y</u></b> (dopełniacz), because negation converts the accusative — D16's
+  genitive of negation, in the middle of a shouted order.</p>
+
+  <h4>Zakazy — how Polish forbids things</h4>
+  <p>Signs are where the infinitive lives, and they come in a small number of shapes worth recognising
+  on sight:</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>szyld</th><th>budowa</th><th>uwaga</th></tr>
+    <tr><td><b>Nie wychylać się</b></td><td><i>nie</i> + bezokolicznik</td><td>The classic Polish train window. <i>nie</i> is <b>osobno</b> — it is with a verb (D16)</td></tr>
+    <tr><td><b>Zakaz palenia</b></td><td>rzeczownik + <b>DOPEŁNIACZ</b> of a verbal noun</td><td><i>palić</i> → <i>palenie</i> → <i>palenia</i>. Exactly D20's <i>w celu</i> machine: a noun slot demands a noun</td></tr>
+    <tr><td><b>Zabrania się wchodzenia</b></td><td>impersonal <i>się</i> + dopełniacz</td><td>The most formal. <i>wchodzić</i> → <i>wchodzenie</i> → <i>wchodzenia</i></td></tr>
+    <tr><td><b>Nie wolno palić</b></td><td>D15's predicative + bezokolicznik</td><td>"It is not permitted" — and remember D15's trap: <b>nie wolno</b> = mustn't, <b>nie trzeba</b> = needn't</td></tr>
+    <tr><td><b>Wstęp wzbroniony</b></td><td>rzeczownik + imiesłów bierny</td><td>D9's passive participle, D10's passive voice, no verb of being needed</td></tr>
+  </table></div>
+  <p class="gloss">Three of those five require you to turn a verb into a noun before you can say them.
+  That conversion — <i>palić → palenie → palenia</i> — is the same operation Day 20 made you do after
+  <i>w celu</i>, and it is now the most frequently required production skill in the course.</p>
+
+  <h3>§3B — Komendy morskie: rejestr obcięty do kości / Ship commands</h3>
+  <p>On deck, register is stripped to nothing and something interesting happens to the syntax: <b>the
+  most urgent Polish commands have no verb at all.</b></p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>komenda</th><th>po angielsku</th><th>forma</th></tr>
+    <tr><td><b>Lewo na burtę!</b> · <b>Prawo na burtę!</b></td><td>Hard to port / starboard</td><td><b>No verb.</b> Direction + <i>na</i> + biernik</td></tr>
+    <tr><td><b>Ster prosto!</b> · <b>Zero!</b></td><td>Midships</td><td>No verb</td></tr>
+    <tr><td><b>Tak trzymać!</b></td><td>Steady as she goes</td><td><b>Bezokolicznik</b> — the manual register, shouted</td></tr>
+    <tr><td><b>Cała naprzód!</b> · <b>Cała wstecz!</b> · <b>Stop maszyna!</b></td><td>Full ahead / astern / stop engine</td><td>No verb; <i>cała</i> agrees with an unspoken <i>szybkość</i></td></tr>
+    <tr><td><b>Rzuć kotwicę!</b> · <b>Wybieraj kotwicę!</b></td><td>Let go / heave up the anchor</td><td>Imperative, perfective then imperfective</td></tr>
+    <tr><td><b>Podaj cumę!</b> · <b>Rzuć rzutkę!</b></td><td>Pass the line / throw the heaving line</td><td>Imperative, perfective</td></tr>
+    <tr><td><b>Wybieraj!</b> · <b>Luzuj!</b> · <b>Stop wybierać!</b></td><td>Heave / ease / stop heaving</td><td>Imperfective, because they are processes</td></tr>
+    <tr><td><b>Oddać cumy!</b></td><td>Let go all lines</td><td><b>Bezokolicznik</b> — the order that begins every departure</td></tr>
+  </table></div>
+  <div class="rule"><b>Why the verb disappears, and the one place word order is overridden.</b>
+  Yesterday's instalment twenty-one said Polish puts <b>known information first and new last</b>. A
+  command inverts that for a simple reason: <b>the new information is the direction or the object, and
+  the verb is entirely predictable</b>. Everyone on the bridge knows what is to be done to the helm;
+  the only news is <i>which way</i>. So the news goes first and the verb is not said at all —
+  <i>Lewo na burtę!</i> Spanish does exactly the same thing (<i>¡Todo a babor!</i>, <i>¡Avante a
+  toda!</i>), and for the same reason. <b>Ellipsis is not sloppiness; it is information structure under
+  time pressure.</b><br>
+  Note also that these commands are <b>repeated back</b> by the helmsman word for word — that is a
+  safety procedure, not politeness, and it means the shape of the sentence has to be short enough to
+  echo. Every real command language in the world converges on the same design.</div>
+  <div class="rule"><b>Reading a Polish manual, in one paragraph.</b> Put the pieces together and the
+  house style of a technical instruction becomes predictable: <b>infinitive for the step</b>, an
+  <b>impersonal for the description</b>, and <b>compound preposition + verbal noun</b> (D20) for the
+  reason. <span class="mono">W celu zacumowania statku należy podać cumę dziobową, założyć ją na poler i
+  wybrać luz. Nie wolno stać w pętli liny. Cumy oddaje się na komendę kapitana.</span> — five
+  constructions from four different days, and not one of them is new today.</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss"><b>Ten sentences from today, up from eight</b> — the growth scheduled since Day 17 —
+  plus a four-line exchange on the forecastle. Watch for the four registers of §3A used side by side,
+  the aspect rule for commands in sentence 8, and <b>two unshifted presents inside <i>że</i>-clauses</b>
+  (sentence 7 and the last line of the dialogue). Read each sentence aloud before revealing it.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. <span class="sp">Kotwica</span> nie trzyma statku swoim ciężarem — trzyma go <span class="sp">łańcuch</span>, który leży na <span class="sp">dnie</span>.</div>
+      <div class="t">An anchor does not hold a ship by its weight — what holds her is the chain, which lies on the bottom.</div>
+      <div class="n"><b>nie trzyma statku</b> — the object is in the <b>dopełniacz</b>, because negation converted the biernik (D16). The affirmative half of the sentence shows you the contrast directly: <b>trzyma <u>go</u></b>, accusative clitic, no negation. Two clauses, one object, two cases.<br><b>swoim ciężarem</b> — the <b>bare instrumental of means</b> (D3), no preposition, and <i>swój</i> is the reflexive possessive: it refers back to the subject, so "its own weight". Using <i>jego</i> here would mean somebody else's weight.<br><b>na dnie</b> — miejscownik of <i>dno</i>, and do not confuse it with <i>dni</i>, the plural of <i>dzień</i>. <span class="gloss">Met in passing, not counted: <b>trzymać</b>, used here transitively; in the dialogue below it appears intransitively, with no object at all.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Dlatego wydaje <span class="sp">się</span> pięć albo siedem razy więcej łańcucha, niż wynosi głębokość wody.</div>
+      <div class="t">That is why five to seven times more chain is paid out than the depth of the water.</div>
+      <div class="n"><b>wydaje się</b> — the <b>impersonal <i>się</i></b> of §3A row 3: no subject, nobody named, the present-tense counterpart of D10's <i>-no</i>. Note that the object <b>łańcucha</b> is in the <b>dopełniacz</b> here not because of negation but because <b>więcej</b> is a quantity word, and quantity words take the genitive (D19). <b>pięć albo siedem razy więcej</b> — <i>razy</i> for multiples, the <b>Ile razy?</b> question of D19. <b>niż</b> introduces the comparison (D8), and <b>wynosi</b> is the standard verb for "amounts to, is" with a measured value — the third of D19's three frames for stating a measurement. <span class="gloss">Met in passing: <b>głębokość</b> = <i>głęboki</i> + D2's <i>-ość</i>, which you could have built.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Kiedy ciąg łańcucha staje się poziomy, łapy kotwicy wchodzą w <span class="sp">dno</span>; kiedy tylko się podnosi, kotwica puszcza i statek <span class="sp">dryfuje</span>.</div>
+      <div class="t">When the pull of the chain becomes horizontal, the flukes of the anchor bite into the bottom; the moment it lifts, the anchor lets go and the ship drifts.</div>
+      <div class="n"><b>staje się poziomy</b> — <i>stawać się</i> takes the <b>narzędnik</b> with a noun (<i>stał się szlakiem</i>, D20) but leaves an <b>adjective in the mianownik</b>: <i>poziomy</i>, not <i>*poziomym</i>. That is the same boundary as <i>być</i>, and this is the only place today it appears. <b>wchodzą w dno</b> — <i>w</i> + <b>biernik</b> because it is <b>motion into</b>, against <i>na dnie</i> + miejscownik in sentence 1 for <b>position</b>: Tablica 8's one opposition, twice in three sentences. <b>kiedy tylko</b> = "as soon as". <b>dryfuje</b> — imperfective, and there is no perfective to reach for.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Na dziobie kotwica wchodzi do <span class="sp">kluzy</span>, a łańcuch wybiera <span class="sp">winda kotwiczna</span>.</div>
+      <div class="t">At the bow the anchor pulls up into the hawsepipe, and the windlass heaves in the chain.</div>
+      <div class="n"><b>The word-order sentence, and it is a trap for a Spanish speaker.</b> <i>łańcuch wybiera winda kotwiczna</i> looks like "the chain heaves the windlass". It is not, and the endings say so: <b>winda</b> is nominative (the subject), <b>łańcuch</b> is masculine inanimate so its accusative is identical to its nominative — but <i>winda</i> could only be a subject, and therefore <i>łańcuch</i> can only be the object. Polish puts <b>łańcuch</b> first because the chain is what the paragraph is about; the machine is the new information and goes last (instalment twenty-one). Spanish cannot do this and must say <i>el molinete vira la cadena</i>.<br><b>wchodzi do</b> — prefix and preposition agreeing (D17). <b>Na dziobie</b> — D1's <i>dziób</i> in the miejscownik.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Kotwica bez poprzeczki, opatentowana w Anglii w tysiąc osiemset dwudziestym pierwszym roku, dała się schować do <span class="sp">kluzy</span> — i właśnie dlatego dziś wygląda tak, jak wygląda.</div>
+      <div class="t">The stockless anchor, patented in England in 1821, could be stowed into the hawsepipe — and that is exactly why it looks today the way it does.</div>
+      <div class="n"><b>opatentowana</b> — D9's <b>passive participle</b> in <i>-na</i>, agreeing with <i>kotwica</i>, and set off by commas as a reduced relative clause: "which was patented". It <b>follows</b> its noun because it carries baggage (D9's instalment nine). <b>bez poprzeczki</b> — <i>bez</i> + dopełniacz (D2); <i>poprzeczka</i> is <i>po-</i> + <i>przecz-</i> + <i>-ka</i>, "the little crosswise thing", which is a Tablica 10 decomposition you can do at sight. <b>dała się schować</b> — <i>dać się</i> + infinitive = "could be, lent itself to being", a subjectless construction beside D15's <i>można</i>. <b>tak, jak wygląda</b> — the <i>tak… jak…</i> frame, and Polish requires the comma.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. <span class="sp">W celu zacumowania</span> statku podaje się najpierw rzutkę, a potem <span class="sp">cumę</span> dziobową.</div>
+      <div class="t">In order to moor the ship, the heaving line is passed first and then the head line.</div>
+      <div class="n"><b>The register sentence, and it is built from three different days.</b> <b>w celu</b> + <b>DOPEŁNIACZ</b> (D20), and since an infinitive has no genitive the verb had to become a noun: <i>zacumować</i> → <b>zacumowanie</b> → <i>zacumowania</i>. <i>*w celu zacumować</i> is not Polish, and this is the third time the course has made you produce that conversion. <b>podaje się</b> — impersonal <i>się</i> again; the objects <i>rzutkę</i> and <i>cumę</i> stay in the <b>biernik</b>, which is exactly how you tell the impersonal from an ordinary reflexive. <b>cumę dziobową</b> — the classifying adjective <b>follows</b> (D2), and it is built on D1's <i>dziób</i>. <span class="gloss">Met in passing: <b>rzutka</b>, from today's <i>rzucić</i> — the light line thrown ashore first, because a mooring rope is too heavy to throw.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Bosman powiedział mi wczoraj, że lewa <span class="sp">cuma</span> <span class="sp">jest</span> już za krótka, więc dziś wymieniamy ją na nową.</div>
+      <div class="t">The bosun told me yesterday that the port line was already too short, so today we are replacing it with a new one.</div>
+      <div class="n"><b>The unshifted present, and by now you should expect it.</b> <i>powiedział wczoraj, że cuma <b>jest</b> za krótka</i> — the line is still too short today, and Polish says so with a present tense under a past reporting verb (D18). <i>…że cuma <b>była</b> za krótka</i> would report a state that has since ended. <b>powiedzieć + CELOWNIK</b> of the person told: <i>mi</i>.<br><b>wymieniamy ją NA nową</b> — yesterday's verb in its second construction: <b>wymienić coś NA coś</b> + biernik = to exchange one thing for another, against plain <i>wymienić coś</i> = to replace it. <b>za krótka</b> — <i>za</i> + adjective = "too", a fifth job for D5 and D7's busiest preposition. <b>lewa</b> — Polish says <i>lewa / prawa burta</i> and therefore <i>lewa cuma</i>, with no <i>babor</i> to remember.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Ze względu na silny wiatr kapitan kazał <span class="sp">rzucić</span> drugą kotwicę i krzyknął: „<span class="sp">Wybierajcie</span> <span class="sp">luz</span> na cumach! Nie <span class="sp">rzucajcie</span> rzutki pod wiatr!"</div>
+      <div class="t">In view of the strong wind the master ordered a second anchor let go and shouted: "Take up the slack on the mooring lines! Don't throw the heaving line into the wind!"</div>
+      <div class="n"><b>The aspect rule for commands, in one shout.</b> <b>Wybierajcie</b> is <b>imperfective</b> — a process to be sustained, and plural because he is addressing a crew (D8). <b>Nie rzucajcie</b> is <b>imperfective because it is a prohibition</b>, and there is no choice about it: <i>*nie rzućcie</i> is not Polish. And look at the object: the affirmative <i>rzucić <b>drugą kotwicę</b></i> is biernik, while the negated <i>nie rzucajcie <b>rzutki</b></i> is dopełniacz — D16's genitive of negation, inside an order.<br><b>kazał rzucić</b> — <i>kazać</i> is D18's biaspectual verb, and it takes the <b>celownik</b> of the person commanded (unstated here) and a bare infinitive for the act. <b>ze względu na</b> + biernik (D20). <b>pod wiatr</b> — <i>pod</i> + biernik, "against the wind".</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. W marcu tysiąc dziewięćset czterdziestego drugiego roku dwudziestodwuletnia studentka Anna Smoleńska narysowała litery P i W jako <span class="sp">kotwicę</span>, a dwudziestego marca znak ten namalowano po raz pierwszy na murach Warszawy.</div>
+      <div class="t">In March 1942 a twenty-two-year-old student, Anna Smoleńska, drew the letters P and W as an anchor, and on 20 March that sign was painted for the first time on the walls of Warsaw.</div>
+      <div class="n"><b>jako + MIANOWNIK… except here.</b> <i>jako</i> normally leaves its noun in the nominative (D18), but when the phrase is the <b>object</b> of the verb — "drew them <i>as</i> an anchor" — it takes the case of that object, so <b>kotwicę</b> is accusative. Compare <i>walczył jako generał</i> (D20), nominative, because there is no object there to agree with.<br><b>dwudziestodwuletnia</b> — a compound adjective with the interfix <b>-o-</b>: <i>dwudziest-o-dwu-letn-ia</i>, "twenty-two-year-old", the same joining vowel as <i>lodołamacz</i> and <i>wododział</i>. <b>namalowano</b> — D10's impersonal past, the right voice because the point is that it appeared, not who held the brush. <b>dwudziestego marca</b> — the genitive of date (D7, D13). <b>znak ten</b> rather than <i>ten znak</i>: postposing the demonstrative is a formal, written order — a small register signal of exactly the kind §3A is about.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. <span class="sp">Kotwica</span> przestała więc być tylko narzędziem — w Polsce jest przede wszystkim znakiem Polski Walczącej.</div>
+      <div class="t">So the anchor stopped being merely a tool — in Poland it is above all the sign of Fighting Poland.</div>
+      <div class="n"><b>przestała być</b> — <b>przestać</b> is one of the three verbs from yesterday's rule (2) that take <b>only the imperfective</b>: <i>przestać być</i>, never <i>*przestać zostać</i>. <b>narzędziem</b> and <b>znakiem</b> are both <b>narzędnik</b>, because <i>być</i> with a noun predicate takes the instrumental — the guardrail of Days 1 to 18, here used twice without comment, which is how it should be by now. <b>znakiem Polski Walczącej</b> — <i>Polski</i> is the genitive of <i>Polska</i>, and <i>Walczącej</i> is D9's <b>active participle</b> agreeing with it in the genitive feminine: literally "of fighting Poland". <span class="gloss">The name of the symbol is therefore a participle you learned to build on Day 9.</span></div></div>
+
+  </div>
+
+  <h4>Dialog na dziobie / On the forecastle</h4>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Uwaga na dziobie! <span class="sp">Kotwica</span> gotowa do rzucenia?</div>
+      <div class="t">— Attention on the forecastle! Is the anchor ready to let go?</div>
+      <div class="n"><b>gotowy do</b> + <b>DOPEŁNIACZ</b> of a verbal noun — <i>rzucić</i> → <b>rzucenie</b> → <i>rzucenia</i>. The same conversion as <i>w celu zacumowania</i> two minutes ago, this time forced by a different word. <b>Uwaga!</b> is a bare noun used as a command — "attention" — and it is the sign on every Polish hazard as well.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Gotowa. Stoper zdjęty, hamulec <span class="sp">luzuję</span>.</div>
+      <div class="t">— Ready. The stopper is off, I'm easing the brake.</div>
+      <div class="n"><b>Gotowa</b>, feminine, agreeing with the unspoken <i>kotwica</i> — the whole answer is one adjective, which is normal in Polish and impossible in English. <b>Stoper zdjęty</b> — D9's passive participle with <b>no verb of being at all</b>, which is the terse register of a report: "stopper — removed". <b>luzuję</b> — present tense of today's verb, imperfective, describing an action in progress right now, which is exactly what a perfective could not do.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Rzuć kotwicę!</span> Cztery szekle do wody, potem stop <span class="sp">wybierać</span>.</div>
+      <div class="t">— Let go the anchor! Four shackles in the water, then stop heaving.</div>
+      <div class="n"><b>Rzuć</b> — imperative, <b>perfective</b>, because a single completed act is wanted (§3A). <b>Cztery szekle do wody</b> has <b>no verb</b>: the elliptical command of §3B, and <i>cztery szekle</i> is 2–4, so it takes the nominative plural (D5). <b>stop wybierać</b> — the borrowed <i>stop</i> plus a bare <b>infinitive</b>, the manual register shouted, and imperfective because it is the process that is being stopped.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Jest. Kapitan powiedział przez radio, że dno tutaj <span class="sp">jest</span> piaszczyste, więc kotwica powinna dobrze trzymać.</div>
+      <div class="t">— Aye. The master said over the radio that the bottom here was sandy, so the anchor ought to hold well.</div>
+      <div class="n"><b>The second unshifted present.</b> <i>powiedział, że dno <b>jest</b> piaszczyste</i> — the bottom is still sandy, so the present stands (D18). <b>Jest.</b> on its own is the standard Polish acknowledgement of an order — literally "it is", i.e. "aye, done".<br><b>powinna</b> — the defective verb <i>powinien / powinna / powinno</i> "ought to", which has <b>no infinitive and no future</b> and takes a bare infinitive after it: <i>powinna trzymać</i>. <b>trzymać</b> here is <b>intransitive</b> — no object, "to hold" in the sense of gripping — against sentence 1, where it took an accusative. <b>przez radio</b> — <i>przez</i> + biernik for a medium, alongside its spatial and causal jobs (D4).</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <p class="gloss">Three questions. The first is technical and makes you use the impersonal; the second
+  is a <b>register conversion</b> — the same order in all four forms of §3A, which is the skill the
+  lesson exists to teach; the third is a <b>written</b> production task combining the negative command,
+  the genitive of negation and one compound preposition. Answer aloud in full sentences first.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Dlaczego wydaje się tak dużo łańcucha? Co trzyma statek na kotwicy?</div>
+    <div class="qh">Two sentences. Use an impersonal and then <i>trzeba</i>.</div>
+    <div class="a"><span class="pl">Statku nie trzyma ciężar kotwicy, tylko łańcuch, który leży na dnie. Trzeba wydać pięć albo siedem razy więcej łańcucha, niż wynosi głębokość, żeby ciąg był poziomy — bo tylko poziomy ciąg wciska łapy kotwicy w dno.</span><br>
+    <b>Statku nie trzyma ciężar</b> — the object fronted and in the <b>dopełniacz</b> because of the negation, with the subject <i>ciężar</i> after the verb. Both are possible orders; this one makes the sentence <i>about the ship</i>, which is what the question asked.<br>
+    <b>nie… tylko…</b> = "not X but Y" — the standard Polish frame, and note that <i>tylko</i> here is not "only".<br>
+    <b>żeby ciąg był poziomy</b> — D12's purpose clause with a <b>different subject</b>, so <i>żeby</i> + the <b>past-tense form</b> <i>był</i>, not the infinitive. If the subject were the same you would say <i>żeby wydać</i>. This is the single distinction that makes <i>żeby</i> work.<br>
+    <b>w dno</b> — biernik, motion in. <span class="gloss">The physics in one clause: <i>tylko poziomy ciąg wciska łapy w dno</i>. Everything else about anchoring follows from that sentence.</span></div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Powiedz „close the hawsepipe cover" na <b>cztery sposoby</b>: do kolegi na pokładzie, w instrukcji, na tabliczce ostrzegawczej i grzecznie do bosmana.</div>
+    <div class="qh">One order, four registers. This is the whole of §3A in one answer.</div>
+    <div class="a"><b>1. Do kolegi (tryb rozkazujący):</b> <span class="pl">Zamknij pokrywę kluzy!</span> — second person singular, an addressee, a relationship. Perfective, because you want it shut, not shutting.<br>
+    <b>2. W instrukcji (bezokolicznik):</b> <span class="pl">Zamknąć pokrywę kluzy.</span> — no person, therefore no addressee, therefore everyone. This is the voice of every Polish manual and it takes a full stop, not an exclamation mark.<br>
+    <b>3. Na tabliczce (zakaz / bezosobowo):</b> <span class="pl">Nie zostawiać kluzy otwartej.</span> or <span class="pl">Pokrywę kluzy należy zamykać.</span> — and note the aspect flip: <b>należy zamykać</b>, imperfective, because a standing rule describes a repeated action, whereas <i>zamknij</i> was about one moment.<br>
+    <b>4. Grzecznie (proszę + bezokolicznik):</b> <span class="pl">Proszę zamknąć pokrywę kluzy.</span> — the safest sentence in Polish. It works upward, downward and sideways, to strangers and to superiors, and it is the pattern to reach for whenever you are unsure.<br>
+    <span class="gloss">All four are correct Polish. Saying number 2 to the colleague beside you would sound military; saying number 1 to the bosun would sound like an order from someone not entitled to give one. <b>Nothing here is grammar.</b></span></div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. <b>ZAPISZ</b> po polsku: "Because of the strong wind the master ordered the second anchor to be let go. Don't throw the heaving line into the wind, and don't stand in the bight of the rope."</div>
+    <div class="qh">Two prohibitions, and the case of both objects changes. Write it out longhand.</div>
+    <div class="a"><span class="pl">Ze względu na silny wiatr kapitan kazał rzucić drugą kotwicę. Nie rzucajcie rzutki pod wiatr i nie stójcie w pętli liny.</span><br>
+    <b>ze względu na</b> ends in a preposition → <b>BIERNIK</b>: <i>silny wiatr</i>. (Alternatives, all correct: <i>z powodu silnego wiatru</i> + dopełniacz, D4; <i>na skutek silnego wiatru</i>, two words, D20; <i>wskutek</i>, one word.)<br>
+    <b>kazał rzucić</b> — <i>kazać</i> + bare infinitive for the act, and the celownik for the person ordered if you name him: <i>kazał <b>bosmanowi</b> rzucić</i>.<br>
+    <b>Nie rzucajcie</b> — <b>imperfective, obligatorily</b>, because it is a prohibition; <i>*nie rzućcie</i> is not a Polish sentence. Same for <b>nie stójcie</b> (from <i>stać</i>, whose imperative is <i>stój!</i>).<br>
+    <b>rzutki</b>, not <i>rzutkę</i> — the <b>genitive of negation</b> (D16) converting the accusative, inside an order. This is the pairing to remember: <b>a negative command changes the aspect of the verb AND the case of the object</b>, and it does both every single time.<br>
+    <span class="gloss">If you are giving the order to one person rather than a crew, both verbs drop the <i>-cie</i>: <b>Nie rzucaj… i nie stój…</b> And if you want it polite: <b>Proszę nie stawać w pętli liny</b> — note that <i>proszę</i> + <i>nie</i> also takes the imperfective infinitive.</span></div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Four ways to give an order, and the choice is social, not grammatical.</b> The
+    <b>imperative</b> has a person and therefore an addressee — it presumes a relationship. The
+    <b>infinitive</b> has no person and therefore addresses everyone, which is why it is the voice of
+    manuals, signs and military orders, and why it sounds contemptuous said to a colleague. The
+    <b>impersonals</b> delete the doer entirely and are the voice of regulations. And
+    <b>proszę + bezokolicznik</b> restores a person without restoring the intimacy — learn that one
+    first, because it is never wrong.</li>
+    <li><b>Commands take aspect seriously.</b> Perfective for one act now (<i>Rzuć kotwicę!</i>),
+    imperfective for a process to sustain (<i>Wybieraj!</i>), and imperfective <b>obligatorily</b> in
+    any prohibition — where the object also moves from biernik to dopełniacz. <i>Nie rzucaj
+    kotwicy!</i> carries two rules in three words.</li>
+    <li><b>On deck the verb disappears.</b> <i>Lewo na burtę! · Cała naprzód! · Cztery szekle do
+    wody!</i> — the direction is the news and the verb is predictable, so only the news is said. That
+    is yesterday's information-structure doctrine under time pressure, and Spanish does exactly the
+    same thing with <i>¡Todo a babor!</i></li>
+    <li><b>The etymology of the day is a pair.</b> <b>łańcuch</b> is German <i>lanne-zug</i>,
+    "chain-pull", and <b>cuma</b> is German <i>Zaum</i>, "a bridle" — and both second elements go back
+    to PIE <span class="mono">*dewk-</span> "to pull", which is Latin <i>dūcere</i> and Spanish
+    <b>conducir</b>. Beside them: <b>kotwica</b> is a <b>cat's claw</b> and gives you nothing from
+    Spanish; <b>ogniwo</b> was a <b>fire-striker</b> before it was a chain link and is now the word for
+    a battery cell; <b>kluza</b> and Day 20's <b>śluza</b> are one Latin verb, <i>claudere</i>; and
+    <b>dno</b> is <b>fondo</b> with the consonants swapped.</li>
+    <li><b>The engineering in one line.</b> The anchor does not hold — <b>the chain holds</b>. Pay out
+    five to seven times the depth, let most of it lie on the bottom, and its weight pulls the shank
+    horizontal so the flukes bite. Lift that pull and the anchor breaks out. Everything else, including
+    why the stockless anchor was invented at all, is stowage.</li>
+    <li><b>The history in one line.</b> The stock came off the anchor in <b>1821</b> (Hawkins), the
+    Royal Navy tested the new patterns from <b>1885</b>, Hall's stockless appeared in <b>1886</b> and
+    the type was adopted generally in <b>1903</b> — which is why anchors now sit flush in a
+    <i>kluza</i>. And in <b>March 1942</b> Anna Smoleńska won a competition with 27 entries by drawing
+    <b>P</b> and <b>W</b> as an anchor; it went up on Warsaw's walls on <b>20 March 1942</b>, first as
+    <i>Pomścimy Wawer</i> and then as <b>Polska Walcząca</b>. She died in Auschwitz on 19 March 1943,
+    aged 22.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 23: Przekładnia i napęd / Gearbox and propulsion.</b>
+  Slot 2 of the rotation, mechanical engineering, and the lesson that finally pays off a debt from
+  <b>Day 2</b>, where <i>przekładnia</i> was named in passing and never explained: the reduction gear,
+  the ratio, the shaft line from engine to propeller, and the <b>thrust bearing</b> — the one bearing
+  in the ship that actually pushes her forward, which sits on Day 2's <i>łożysko</i> and today's
+  <i>ciąg</i>. The grammar takes <b>kolokacje techniczne</b>: the verb–noun combinations Polish insists
+  on and will not let you build freely — <i>ulec awarii</i> (to suffer a breakdown), <i>dokonać
+  pomiaru</i> (to take a measurement), <i>poddać próbie</i> (to subject to a test). These are
+  <b>light-verb constructions</b>: the noun carries the meaning and the verb carries only the
+  grammar, exactly as Spanish does with <i>llevar a cabo, tomar una medida, someter a prueba</i>. The
+  danger is that the Spanish and Polish sets do not match, so a word-for-word translation produces
+  sentences that are grammatical and wrong.
+  <span class="gloss">Tonight: take five orders you gave or received at work this week and write each
+  one four times — imperative, infinitive, <i>proszę</i> + infinitive, and <i>należy</i> + infinitive.
+  Then read all twenty aloud and notice which ones you would never actually say. That flinch is the
+  register, and it is the only part of this you cannot learn from a table.</span></div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

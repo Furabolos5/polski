@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 39 — Kable podmorskie i infrastruktura krytyczna</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 39 — Kable podmorskie i infrastruktura krytyczna <span class="en">/ Submarine cables and critical infrastructure</span></h1>
+  <div class="meta">Cykl: <b>Geopolitics (sea-focused)</b> · Sesja <b>39</b> · Gramatyka: <b>konsolidacja — porównanie i zestawienie (D32) · usuwanie sprawcy (D10/D26)</b> · <b>QUIZ: Dni 37–38</b></div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz — powtórka Dni 37–38</h2>
+  <div class="quizbox">
+  <p class="gloss">Due this session (39 is a multiple of three). Eight items, <b>five marked NAPISZ</b> —
+  write the answer down before revealing it. Item 4 is the standing every-third-session retest of
+  <b>open risk #5</b> (no backshifting in reported speech) on a sentence you have not seen, and item 5
+  retests D38's <i>przez</i> + biernik boundary case with a different verb and a different duration, so
+  neither can be answered by copying yesterday's example. Standing rule: more than three clear failures
+  → re-read D37 §3 and D38 §3 tonight before D40.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q0','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">1. D37 — uzupełnij i nazwij przypadek: «Część znajduje się ______ obserwatorem ______ rzutnią.»</div>
+    <div class="qh">Recall + production. The syntax that D37 predicted would be the day's first source of friction.</div>
+    <div class="a"><span class="pl">Część znajduje się <b>między</b> obserwatorem <b>a</b> rzutnią.</span>
+    <b>NARZĘDNIK</b> on both nouns (location, not destination), and the second slot is <b>a</b>, never
+    <i>i</i>. That Spanish <i>entre … y …</i> pushes you toward <i>i</i> is exactly why D37 gave it its own
+    box. Bonus, and the whole of D37's engineering in one line: swap the two nouns —
+    <i>rzutnia znajduje się między obserwatorem a częścią</i> — and you have changed European first-angle
+    projection into American third-angle.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> D37 — napisz dwa zdania z <b>rzutnią</b>: jedno z biernikiem, jedno z miejscownikiem. Wyjaśnij różnicę jednym zdaniem.</div>
+    <div class="qh">Written. The one-letter minimal pair D37 called the test of whether the case system has started doing real work.</div>
+    <div class="a"><span class="pl">(a) Rzutujemy część <b>na rzutnię</b>.</span> Biernik — <b>kierunek</b>,
+    the projection travels onto the plane. <span class="pl">(b) Rzut leży <b>na rzutni</b>.</span>
+    Miejscownik — <b>położenie</b>, the view is already there and is not moving. One letter, two cases, and
+    no other cue in the sentence; this is D19's <i>o</i> + miejsc./biern. payoff repeated on a second
+    preposition.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">3. D37 — czym różni się <b>widok</b> od <b>przekroju</b>?</div>
+    <div class="qh">Recall of a formal opposition, not a pair of loose synonyms.</div>
+    <div class="a"><span class="pl">Widok</span> pokazuje to, co widać z zewnątrz — powierzchnię przedmiotu.
+    <span class="pl">Przekrój</span> (D10) pokazuje to, czego z zewnątrz nie widać, bo przedmiot został
+    przecięty płaszczyzną; miejsce cięcia oznacza się <b>kreskowaniem</b> pod kątem 45°. A drawing carries
+    both, and they answer two different questions.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">4. <b>NAPISZ — OTWARTE RYZYKO #5.</b> Przetłumacz bez cofania czasu: „The escort commander reported that the convoy is changing course."</div>
+    <div class="qh">Written. The direct retest due every third session. New sentence, D38's vocabulary, same rule.</div>
+    <div class="a"><span class="pl">Dowódca eskorty zameldował, że konwój <b>zmienia</b> kurs.</span>
+    <b>Czas teraźniejszy, nieprzesunięty.</b> Polish does not backshift (D18): what was present in the
+    original stays present in the report, no matter how far in the past the reporting verb is.
+    <span class="mono">*…zameldował, że konwój zmieniał kurs</span> would mean the convoy <i>had been</i>
+    changing course earlier — a different claim. Note also <b>dowódca eskorty</b>: the objective genitive
+    (D24) sitting quietly inside a two-word phrase.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">5. <b>NAPISZ.</b> D38 — przetłumacz: „The destroyer escorted the convoy for three days." Nazwij aspekt i powiedz dlaczego.</div>
+    <div class="qh">Written. D38's one genuinely new observation, retested with a different verb and a different span so the frame cannot be copied.</div>
+    <div class="a"><span class="pl">Niszczyciel <b>eskortował</b> konwój <b>przez trzy dni</b>.</span>
+    <b>Niedokonany, obowiązkowo.</b> <i>przez</i> + BIERNIK of a time-span measures the stretch; a perfective
+    would assert the endpoint, and Polish will not assert both at once. So
+    <span class="mono">*eskortował → *odeskortował przez trzy dni</span> is not available. Spanish takes the
+    preterite here (<i>escoltó durante tres días</i>), which is precisely the transfer error D38 was written
+    to catch.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">6. D38 — uzupełnij: «<i>Grom</i> ________, bo bomba go ________.» Nazwij oba czasowniki.</div>
+    <div class="qh">Recall of D38's most important entry — the causative pair completed after thirty-seven days.</div>
+    <div class="a"><span class="pl">Grom <b>zatonął</b>, bo bomba go <b>zatopiła</b>.</span>
+    <b>zatonąć</b> = nieprzechodni (intransitive), the ship goes down and no cause is named.
+    <b>zatopić</b> = przechodni (transitive) + BIERNIK, something sends it down. One Proto-Slavic root
+    (<span class="mono">*tonǫti</span> beside <span class="mono">*topiti</span>), two vowel grades, two
+    argument structures. English says "sank" for both; Spanish hides the difference in <i>se</i>.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">7. <b>NAPISZ.</b> D37 + D38 — rozłóż <b>prostopadły</b> i <b>przeciwlotniczy</b>. Który ma interfiks, a który nie, i dlaczego?</div>
+    <div class="qh">Written. Two days in one item, and the point is the mechanism rather than the two words.</div>
+    <div class="a"><span class="pl">prostopadły = <i>prosto-</i> + interfiks <b>-o-</b> (D19) + <i>padły</i></span>
+    ("straight-falling"). <span class="pl">przeciwlotniczy = <i>przeciw</i> + <i>lot</i> + <i>-niczy</i>,
+    BEZ interfiksu.</span> The rule: an interfix joins two <b>stems</b>; when the first element is a
+    <b>preposition</b> it attaches directly, with nothing between. Same structure as D38's <i>podwodny</i>
+    (<i>pod</i> + <i>wod</i> + <i>-ny</i>) and, from today, <b>światłowód</b> takes the interfix
+    (<i>światł-</i> + <b>-o-</b> + <i>-wód</i>) because both halves are stems.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">8. <b>NAPISZ.</b> D38 — napisz jedno zdanie o wyjściu okrętów z Gdyni w <b>czasie teraźniejszym historycznym</b>, a potem to samo zdanie normalnie.</div>
+    <div class="qh">Written. D38 §3B as production, not recognition — the register, not the morphology.</div>
+    <div class="a"><span class="pl">Historycznie: Dwudziestego dziewiątego sierpnia trzy niszczyciele
+    <b>wychodzą</b> z Gdyni i <b>kierują się</b> na zachód.</span><br>
+    <span class="pl">Normalnie: Dwudziestego dziewiątego sierpnia trzy niszczyciele <b>wyszły</b> z Gdyni i
+    <b>skierowały się</b> na zachód.</span><br>
+    Any grammatical pair counts. The rule that makes the device work: the historic present is reserved for
+    the <b>event</b> and never for the background — a paragraph entirely in the present loses the contrast
+    that gives it its force.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>Start with the engineering baseline, because it is the thing most reporting on this subject leaves
+  out.</b> Roughly <b>99% of intercontinental data traffic</b> travels on submarine fibre — about
+  <b>574 commercial cables</b> covering some <b>1.42 million kilometres</b> of seabed — and those cables
+  break constantly. The International Cable Protection Committee counts <b>150 to 200 faults a year</b>
+  worldwide, and the commonest cause by a wide margin is a <b>ship's anchor or fishing gear</b> in water
+  shallower than 200 metres. A broken cable is, in the ordinary case, not an attack. It is Tuesday.</p>
+
+  <p><b>Which is exactly what makes the Baltic hard.</b> It is shallow, narrow, crowded with traffic, and
+  its floor is densely written over with cables and pipelines. Every one of the anchor-drag incidents since
+  2022 has therefore been deniable in principle, and the deniability is the point: <b>Nord Stream</b>
+  (26 September 2022, three of four pipes destroyed by underwater explosions, no attribution to this day),
+  <b>Balticconnector</b> (8 October 2023, the Finland–Estonia gas pipeline and two telecom cables, an anchor
+  from the <i>Newnew Polar Bear</i> found on the seabed), the <b>C-Lion1 and BCS East-West</b> cuts of
+  17–18 November 2024, and the <b>Eagle S</b> on Christmas Day 2024.</p>
+
+  <p><b>The organising fact of today's lesson is a courtroom, not a seabed.</b> The <i>Eagle S</i> — a
+  Cook Islands-flagged tanker with a Georgian and Indian crew — dragged its anchor about
+  <b>90 kilometres</b> across the Gulf of Finland and damaged <b>five cables</b>, including the Estlink 2
+  power link, which stayed out of service for over seven months. In <b>early October 2025</b> the Helsinki
+  District Court dismissed all charges: the damage happened in Finland's <b>exclusive economic zone</b>,
+  which is not Finnish territory, and under UNCLOS the court treated the anchor drag as an
+  "incident of navigation" whose prosecution belongs to the <b>flag state</b>. On
+  <b>27 August 2026 — twelve days ago —</b> the Helsinki Court of Appeal overturned that ruling and sent
+  the case back down, holding that Finland does have jurisdiction because the consequences struck Finland
+  directly. The decision is not final. <b>That is the whole topic in one sentence: the moment a cable stops
+  being an engineering problem, it becomes a jurisdiction problem, and nobody is sure whose.</b></p>
+
+  <div class="rule"><b>THREE OF TODAY'S THIRTEEN WORDS WERE MET IN PASSING AND SAY SO, AS ALWAYS.</b>
+  <b>uszkodzenie</b> has appeared twice with a gloss — once inside D23's <i>ulec uszkodzeniu</i> collocation
+  list, once in D28's terminological boundary box (<i>awaria</i> vs <i>uszkodzenie</i> vs <i>usterka</i>) —
+  but was never declined or given an entry. <b>sieć</b> appeared twice as a bare collocation
+  (<i>oka sieci</i> in D5's dual-fossil note, <i>zasilać sieć</i> in a government list). <b>kotwiczyć /
+  zakotwiczyć</b> was <i>named</i> in D22, inside <i>kotwica</i>'s own entry, with no forms at all. All
+  three get real entries today. This is the <b>fifth consecutive session</b> in which the pre-writing check
+  against the master index has caught something (D33 <i>podziemie</i>, D36 <i>szybkoobrotowy</i>,
+  D37 <i>rzut/kąt/równoległy</i>, D38 <i>niszczyciel/konwój/podwodny</i>).</div>
+
+  <div class="rule"><b>ONE WORD WAS CUT FROM TODAY'S LIST BEFORE IT WAS WRITTEN, AND THE CUT IS WORTH
+  RECORDING.</b> <b>strefa</b> was drafted as a headword — <i>wyłączna strefa ekonomiczna</i> is the phrase
+  this lesson needs most. The index check showed that <b>D26 taught exactly that phrase as its
+  "phrase of the day"</b> and declined <i>strefy</i> through its own reading. So <i>strefa</i> is not new,
+  is not counted, and is simply used below. <b>dowód</b> took its place — which turned out better anyway,
+  because it shares its <b>-wód</b> morpheme with today's <i>światłowód</i>.</div>
+
+  <p class="gloss">Already owned and merely reactivated today: <b>rurociąg, gaz, bezpieczeństwo,
+  suwerenność, jurysdykcja, konwencja, prawo, przepis, śledztwo, sankcje, tranzyt, dno, kotwica, głębokość
+  (← głęboki), zatoka, przepływ, przepustowość, zasilać, umowa, sojusznik, straty, podwodny, okręt.</b>
+  D12 (gas and pipelines), D19 (the Arctic route), D26 (law of the sea) and D32 (Baltic ports) are all
+  behind today's page; none of their specific facts is repeated.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Thirteen entries. Three (<b>uszkodzenie</b>, <b>sieć</b>, <b>kotwiczyć</b>) were met in
+  passing and say so. The day's spine is a single morpheme: <b>-wód</b> "that which leads", in
+  <b>światłowód</b> (leads light) and <b>dowód</b> (leads to a conclusion) — and <i>dowód</i> then hands you
+  the sharpest case fact in the lesson, because <b>dowodzić</b> means two different things depending on
+  which case follows it.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kabel</span><span class="e">cable</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan., <b>ruchome -e-</b>: Biern.=Mian. <b>kabel</b> · Dop. <b>kabla</b>
+        (the <b>-e-</b> disappears the moment an ending arrives) · Cel. <b>kablowi</b> · Narz. <b>kablem</b>
+        · Miejsc./Woł. <b>kablu</b> · Mian./Biern. l.mn. <b>kable</b> · Dop. l.mn. <b>kabli</b> · Narz. l.mn.
+        <b>kablami</b>. Exactly D13's <b>węgiel → węgla</b>. Przym. <b>kablowy</b> (<i>statek kablowy</i> =
+        a cable ship, of which the world has roughly sixty).<br>
+        <b>kabel podmorski</b> · <b>kabel podwodny</b> (D38's <i>podwodny</i>, back one day later) ·
+        <b>kabel zasilający</b> · <b>kabel energetyczny</b>.</dd>
+        <dt>Rozbiór</dt><dd>← niem. <b>Kabel</b> ← nid. <i>kabel</i> ← st.fr. <i>câble</i> ← późn.łac.
+        <b>capulum</b> "halter, rope" ← <b>capere</b> "to seize". So Sp. <b>cable</b> is the same Latin word
+        arriving by a different road — Polish took the German route, as it did with <i>korba</i> ←
+        <i>Kurbel</i> (D36), <i>rys</i> ← <i>Riß</i> (D37) and <i>sztorm</i> ← <i>Sturm</i> (D18).
+        <b>German is the standing donor of Polish technical vocabulary</b>, and this is now the twelfth
+        such loan in the course.</dd>
+        <dt>Wymowa</dt><dd>[ˈka-bɛl] — stress on the first syllable of a two-syllable word, i.e. still
+        penultimate. Dop. <b>kabla</b> [ˈka-bla] — one syllable shorter, stress unmoved, because the vowel
+        that vanished was the one carrying it. Final <b>-l</b> is a clear [l], never [w]; that is
+        <b>ł</b>'s job.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish gives you <i>cable</i> for nothing. Polish charges you one
+      vowel: <i>kabel</i>, but <b>kabla</b>, <b>kablem</b>, <b>kable</b> — the <b>e</b> only exists when
+      nothing follows it.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">światłowód</span><span class="e">optical fibre → światło + -o- + -wód</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan.: Biern.=Mian. <b>światłowód</b> · Dop. <b>światłowodu</b>
+        (<span class="mono">ó→o</span>, D2's alternation, exactly <i>obrót/obrotu</i>) · Cel.
+        <b>światłowodowi</b> · Narz. <b>światłowodem</b> · Miejsc. <b>światłowodzie</b>
+        (<span class="mono">d→dzi</span>) · l.mn. <b>światłowody</b> · Dop. l.mn. <b>światłowodów</b>.
+        Przym. <b>światłowodowy</b> (<i>kabel światłowodowy</i>, <i>sieć światłowodowa</i>).</dd>
+        <dt>Rozbiór</dt><dd><b>światł-</b> (← <i>światło</i> "light") + <b>interfiks -o-</b> (D19) +
+        <b>-wód</b> ← <i>wieść / wodzić</i> "to lead" ← psł. <span class="mono">*vesti / *voditi</span> ←
+        PIE <span class="mono">*wedʰ-</span> "to lead". Literally <b>"light-leader"</b>.<br>
+        <b>The morpheme -wód is worth more than the word.</b> It is a zero-suffix deverbal noun (the family
+        D23 named and D38 took to sixteen members), and it builds: <b>przewód</b> "conduit, wire; also
+        court proceedings", <b>powód</b> "reason; also the plaintiff — the one who leads the case",
+        <b>wywód</b> "line of argument", and today's <b>dowód</b> "proof". Five words, one morpheme, all
+        about leading.<br>
+        Latin has no cognate of <span class="mono">*wedʰ-</span>, so this is <b>not</b> a Spanish freebie —
+        but the metaphor is identical: <i>con-DUCIR</i>, <i>con-DUCTO</i>, Lat. <b>ducere</b> "to lead" does
+        in Spanish exactly what <i>-wód</i> does in Polish. Same idea, different root.</dd>
+        <dt>Wymowa</dt><dd><b>The hardest word in the lesson, and it is worth taking apart.</b>
+        [ɕfja-ˈtwɔ-vut]. Four separate rules fire at once: (1) <b>św</b> = <b>[ɕf]</b> — the <i>w</i>
+        devoices to [f] after the voiceless [ɕ]; (2) <b>tł</b> is a legal cluster where <b>ł = [w]</b>;
+        (3) stress is penultimate <b>of the whole compound</b>, so it lands on <i>-tło-</i>:
+        <b>świa-TŁO-wód</b>, and emphatically not on the <i>-wód</i> that carries the meaning —
+        Polish stress ignores morphology completely; (4) final <b>-ód</b>
+        devoices to <b>[ut]</b>. Then Dop. <b>światłowodu</b> [ɕfja-two-ˈvɔ-du] — the <i>ó</i> becomes
+        <i>o</i>, the <i>d</i> is audibly voiced again, and the stress moves. Say the two forms back to back
+        and you can <i>hear</i> final devoicing being switched off.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>światło</i> + "leads" = the thing that leads light. And its brother
+      is in this same lesson: <b>do-wód</b>, the thing that leads you to a conclusion. Learn them as a pair
+      and you have the morpheme for life.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sieć</span><span class="e">net; network (met in passing ×2)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F. spółgłoskowa, miękka — <b>the <i>część</i> class of D2</b>, and unusually
+        economical: Mian./Biern. <b>sieć</b> · <b>Dop./Cel./Miejsc. sieci</b> (three cases, one form) ·
+        Narz. <b>siecią</b> · Woł. sieci · Mian./Biern. l.mn. <b>sieci</b> · <b>Dop. l.mn. sieci</b> · Cel.
+        l.mn. sieciom · Narz. l.mn. sieciami · Miejsc. l.mn. sieciach.<br>
+        <b>Count them: seven of the fourteen slots are the bare form <i>sieci</i>.</b> Only
+        <b>siecią</b> and the plural oblique forms are distinctive. When a word is this syncretic, word
+        order and prepositions carry the load — D5's own point, in miniature.</dd>
+        <dt>Rozbiór</dt><dd>psł. <span class="mono">*sětь</span>, with cognates right across Slavic
+        (ros. <i>сеть</i>, cz. <i>síť</i>). <b>The deeper origin is disputed and this lesson does not pick a
+        side</b> — same posture as D38 took on <i>stado</i> and D36 on <i>ssać</i>.<br>
+        <b>The semantic range is the useful part:</b> fishing net → <b>sieć rybacka</b>; then anything
+        net-shaped — <b>sieć energetyczna</b> (the power grid), <b>sieć telekomunikacyjna</b>, <b>sieć
+        kolejowa</b>; and finally <b>sieć</b> alone = the internet, with <b>w sieci</b> = "online".<br>
+        <b>Met in passing, twice, and never taught:</b> <i>oka sieci</i> "the meshes of a net" (inside D5's
+        note on the dual-number fossil <i>oczy/oka</i>) and <i>zasilać sieć</i> (in <i>zasilać</i>'s
+        government list).</dd>
+        <dt>Wymowa</dt><dd>[ɕɛtɕ] — one syllable, two different soft consonants: <b>si</b> = <b>[ɕ]</b> at
+        the front, <b>ć</b> = <b>[tɕ]</b> at the back. Narz. <b>siecią</b> [ˈɕɛ-tɕɔ̃] — word-final
+        <b>ą</b> keeps its full nasality, unlike the <i>ą</i> before a stop, which becomes [ɔn]/[ɔm].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>red</i> does the identical triple duty — fishing net,
+      electrical grid, the internet. Two unrelated languages walked the same metaphor from the sea to the
+      server room.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">łącze</span><span class="e">link, connection (telecom)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., temat miękki na <b>-e</b> — the <b>morze</b> class you have owned since D1:
+        Mian./Biern. <b>łącze</b> · Dop. <b>łącza</b> · Cel./Miejsc. <b>łączu</b> · Narz. <b>łączem</b> ·
+        Mian./Biern. l.mn. <b>łącza</b> · Dop. l.mn. <b>łączy</b> · Narz. l.mn. łączami.<br>
+        <b>łącze światłowodowe · łącze zapasowe</b> (a backup link) · <b>stracić łącze</b> = to lose the
+        link.</dd>
+        <dt>Rozbiór</dt><dd>← <b>łączyć</b> (ndk.) / <b>połączyć</b> (dk.) "to join, to connect" ← psł.
+        <span class="mono">*lǫčiti</span>.<br>
+        <b>The root has two opposite meanings and Polish kept both.</b> PSl <span class="mono">*lǫčiti</span>
+        meant "to join" <i>and</i> "to separate" (Russian <i>разлучить</i> = to part), and modern Polish
+        still runs both: <b>łączyć</b> = join, <b>rozłączyć</b> = disconnect, <b>rozłąka</b> = separation.
+        One morpheme, opposite jobs, disambiguated entirely by prefix.<br>
+        <b>And you already own its brother.</b> D24 taught <b>złącze</b> = a welded <i>joint</i>. Same word
+        with <i>z-</i>. So: <i>złącze</i> is where two plates are joined, <i>łącze</i> is where two networks
+        are, and <b>połączenie</b> is a connection in the abstract (a phone call, a train connection). Three
+        nouns from one verb, not synonyms — the shape D23 named.</dd>
+        <dt>Wymowa</dt><dd>[ˈwɔn-tʂɛ] — <b>ł</b> = [w], and <b>ą</b> before the affricate <i>cz</i> becomes
+        <b>[ɔn]</b>, not a nasal vowel (D3's table). <b>The pair to hear:</b> <i>łącze</i> [ˈwɔn-tʂɛ] "a
+        link" against <i>łączę</i> [ˈwɔn-tʂɛ̃] "I connect" — the final <b>ę</b> is where nasality
+        survives.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Sp. <b>enlace</b> ← <i>lazo</i>, "a tie". Polish and Spanish both call
+      a link a tying. Remember the family by its three siblings: <b>złącze</b> (weld), <b>łącze</b>
+      (network), <b>połączenie</b> (call).</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przesył</span><span class="e">transmission (of power, of data)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan.: Biern.=Mian. <b>przesył</b> · Dop. <b>przesyłu</b> · Cel. przesyłowi ·
+        Narz. <b>przesyłem</b> · <b>Miejsc. przesyle</b> — note <span class="mono">ł → l</span> before the
+        locative <b>-e</b>, the same softening as <i>dział → dziale</i> · l.mn. przesyły. Przym.
+        <b>przesyłowy</b> (<i>zdolność przesyłowa</i> = transmission capacity).<br>
+        <b>przesył energii · przesył danych</b> (today's <i>dane</i>, in the genitive).</dd>
+        <dt>Rozbiór</dt><dd><b>prze-</b> "across, through" (D3's prefix inventory) + <b>-sył</b> ←
+        <i>słać / posyłać</i> "to send". <b>The seventeenth zero-suffix deverbal noun of the course</b>,
+        after D38's <i>pościg</i> and <i>wybuch</i> took the count to sixteen.<br>
+        <b>Aspect, and the direction of derivation (Tablica 9, D21):</b> the pair is <b>przesyłać</b> (ndk.)
+        / <b>przesłać</b> (dk.), and the <b>perfective is the base</b> — the imperfective is built <i>from</i>
+        it by lengthening the root <span class="mono">sł → sył</span>. That is the harder direction, and it
+        is the third instance in two days: D37's <i>przerwać → przerywać</i>, today's <i>zerwać → zrywać</i>
+        below, and this one.<br>
+        <b>Boundary, three words for one pipeline:</b> <b>przesył</b> = the sending of energy or data
+        through infrastructure · <b>przepływ</b> (D-owned) = the physical flow · <b>przepustowość</b> (D32)
+        = the maximum the link can carry. An engineer who swaps them writes nonsense.</dd>
+        <dt>Wymowa</dt><dd>[ˈpʂɛ-sɨw] — <b>prz</b> = [pʂ] (never [pr]+[z]), <b>y</b> = [ɨ], final <b>ł</b> =
+        [w], so the word ends in a vowel-like glide. Miejsc. <b>przesyle</b> [pʂɛ-ˈsɨ-lɛ]: the [w] becomes a
+        real [l] and the stress moves right. Two things change at once — worth saying aloud twice.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>prze-</i> (through) + <i>sył</i> (send) = "send-through". If you can
+      see <b>przesyłka</b> "a parcel" inside it, you have the root: what the post office does to a package
+      is what the grid does to electricity.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dane</span><span class="e">data (plurale tantum, declines as an adjective)</span><span class="tag n">l. mnoga</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>Mian./Biern. dane</b> · <b>Dop. danych</b> · Cel. <b>danym</b> · Narz.
+        <b>danymi</b> · Miejsc. <b>danych</b>.<br>
+        <b>Look at those endings: they are adjective endings, not noun endings</b> — <i>danych, danym,
+        danymi</i> exactly like <i>nowych, nowym, nowymi</i>. That is because <i>dane</i> <b>is</b> an
+        adjective: it is the past passive participle of <b>dać</b> (D6's athematic verb) frozen in the
+        non-virile plural. "The given things."<br>
+        <b>Plurale tantum</b> in this sense — no singular (<i>dana</i> survives only as a mathematician's
+        "a given"). Compare D32's <i>sankcje</i>, which was flagged as <b>not</b> a true plurale tantum
+        because <i>sankcja</i> exists in law. The course now owns one of each kind.<br>
+        <b>baza danych</b> (database) · <b>przesył danych</b> · <b>ochrona danych</b> · <b>utrata danych</b>
+        · <b>dane techniczne</b> (a spec sheet).</dd>
+        <dt>Rozbiór</dt><dd><b>da-</b> (← <i>dać</i> ← psł. <span class="mono">*dati</span> ← PIE
+        <span class="mono">*deh₃-</span> "to give") + <b>-ne</b>, the participial ending of D9.<br>
+        <b>And this one really is a cognate, not a parallel.</b> Latin <i>dare</i> and Slavic
+        <span class="mono">*dati</span> both continue PIE <span class="mono">*deh₃-</span>. Spanish
+        <b>los datos</b> is Latin <i>data</i>, "the given things" — the identical participle of the
+        identical root. <i>dane</i> and <i>datos</i> are the same word twice, inherited down two branches
+        and then both pressed into service for computing in the twentieth century.</dd>
+        <dt>Wymowa</dt><dd>[ˈda-nɛ]. Dop. <b>danych</b> [ˈda-nɨx] — <b>ch</b> = <b>[x]</b>, the sound
+        Spanish writes <i>j</i> in <i>jamón</i>; and <b>-ych</b> is simply the adjectival genitive plural
+        you have had since D5.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>dane</i> = <i>datos</i> = "the given". If you ever forget the
+      endings, remember that it is not a noun at all — decline it like <i>nowe</i> and you will be right
+      every time.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dowód</span><span class="e">proof, evidence → do- + -wód</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan.: Biern.=Mian. <b>dowód</b> · Dop. <b>dowodu</b>
+        (<span class="mono">ó→o</span>) · Cel. dowodowi · Narz. <b>dowodem</b> · Miejsc. <b>dowodzie</b>
+        (<span class="mono">d→dzi</span>) · Mian. l.mn. <b>dowody</b> · Dop. l.mn. <b>dowodów</b>. Przym.
+        <b>dowodowy</b> (<i>materiał dowodowy</i> = the evidence in a case).<br>
+        <b>Rząd — dopełniacz przedmiotowy (D24):</b> <b>dowód sabotażu</b> "proof of sabotage",
+        <b>dowód winy</b> "proof of guilt", <b>bez dowodu</b> "without proof" (and <i>bez</i> + dop. since
+        D2).</dd>
+        <dt>Rozbiór</dt><dd><b>do-</b> "to, up to" + <b>-wód</b> ← <i>wieść/wodzić</i> "to lead" — literally
+        <b>"that which leads you to it"</b>. Same morpheme as today's <i>światłowód</i>; and the whole
+        family, again: <i>przewód, powód, wywód, dowód</i>.<br>
+        <b>NOW THE SHARPEST CASE FACT IN THE LESSON, AND IT IS FREE, BECAUSE YOU ALREADY OWN HALF OF IT.</b>
+        The verb <b>dowodzić</b> means <i>both</i> "to command" (D11: <i>dowodzić flotą</i>) and "to prove".
+        Polish does not disambiguate them by word, by prefix or by aspect. <b>It disambiguates them by
+        case:</b><br>
+        <b>dowodzić + NARZĘDNIK</b> = to command · <i>Unrug dowodził flotą.</i><br>
+        <b>dowodzić + DOPEŁNIACZ</b> (or <i>że…</i>) = to prove · <i>Ślad kotwicy dowodzi winy.</i><br>
+        This is Tablica 11 (D24) doing exactly the work it was built for: the case is not decoration, it is
+        the disambiguator. <b>dowódca</b> "commander" belongs to the first sense; <b>dowód</b> to the
+        second.</dd>
+        <dt>Wymowa</dt><dd>[ˈdɔ-vut] — final <b>-d</b> devoices to [t] and <b>ó</b> = [u], so the word
+        sounds like <i>dowut</i>. Dop. <b>dowodu</b> [dɔ-ˈvɔ-du]: the <b>d</b> comes back voiced, the
+        <b>ó</b> becomes a plain <b>o</b>, and the stress shifts. A second clean demonstration of final
+        devoicing in the same lesson, after <i>światłowód</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>prueba</i> is Latin "a test"; Polish <i>dowód</i> is "a
+      leading-to". But Spanish keeps the Polish metaphor alive anyway — <i>esto nos <b>conduce</b> a la
+      conclusión</i>. Same picture, different verb.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">uszkodzenie</span><span class="e">damage (met in passing ×2)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N. na <b>-nie</b> (D2's verbal-noun suffix): Mian./Biern. <b>uszkodzenie</b> ·
+        Dop. <b>uszkodzenia</b> · Cel./Miejsc. <b>uszkodzeniu</b> · Narz. <b>uszkodzeniem</b> ·
+        Mian./Biern. l.mn. <b>uszkodzenia</b> · <b>Dop. l.mn. uszkodzeń</b> (zero ending, and the stem-final
+        consonant surfaces as <b>ń</b>).<br>
+        <b>Rząd:</b> <b>uszkodzenie</b> + DOPEŁNIACZ — <i>uszkodzenie kabla</i>, <i>uszkodzenie
+        rurociągu</i>. And D23's light verb: <b>ulec uszkodzeniu</b> + CELOWNIK = "to sustain damage" —
+        a complete sentence with no agent in it at all, which is precisely §3B's business today.</dd>
+        <dt>Rozbiór</dt><dd><b>u-</b> (perfectivising prefix) + <b>szkodz-</b> + <b>-enie</b>. The full
+        chain, and every link is either owned or transparent: <b>szkoda</b> (D-owned, "damage; a pity") →
+        <b>szkodzić</b> "to harm" (<span class="mono">d → dz</span>, the first palatalisation before the
+        verb suffix, D7) → <b>uszkodzić</b> (dk.) / <b>uszkadzać</b> (ndk.) → <b>uszkodzenie</b>.<br>
+        <b>Met in passing twice, with a gloss each time, and never declined:</b> in D23's <i>ulec</i>
+        collocation list, and in D28's boundary box.<br>
+        <b>That boundary, restated in one line because the news register lives on it:</b> <b>awaria</b> =
+        a breakdown, an <i>event</i> · <b>uszkodzenie</b> = damage to a specific part, inflicted from
+        outside · <b>usterka</b> = a minor fault · <b>wypadek</b> = an accident involving people ·
+        <b>zniszczenie</b> = destruction. Every headline about the Baltic uses the second one, and it is
+        chosen deliberately: it says what happened without saying who.</dd>
+        <dt>Wymowa</dt><dd>[u-ʂkɔ-ˈdzɛ-ɲɛ] — <b>sz</b> = [ʂ]; <b>dz</b> is <b>one</b> affricate [dz], not
+        Spanish [d]+[s]; <b>ni</b> = [ɲ], the Spanish <i>ñ</i>. Dop. l.mn. <b>uszkodzeń</b> [uʂ-ˈkɔ-dzɛɲ]
+        ends on that [ɲ] with nothing after it, which Spanish never does.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>szkoda</i> → <i>uszkodzenie</i>. And keep <b>szkoda!</b> on its
+      own: it means "what a pity!" and is one of the most useful single words in spoken Polish.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zrywać / zerwać</span><span class="e">to tear off, to sever, to break off</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>zrywać</b> (ndk., klasa <b>-am/-asz</b>): zrywam, zrywasz, zrywa, zrywamy,
+        zrywacie, <b>zrywają</b>; przeszły zrywał / zrywała / <b>zrywali</b>.<br>
+        <b>zerwać</b> (dk., klasa <b>-ę/-esz</b>): <b>zerwę, zerwiesz, zerwie</b>, zerwiemy, zerwiecie,
+        <b>zerwą</b>; przeszły zerwał / zerwała / zerwali; rozkaz <b>zerwij</b>.<br>
+        <b>Rząd:</b> + BIERNIK — <i>zerwać kabel</i>, <i>zerwać rozmowy</i>, <i>zerwać umowę</i> (D6's
+        <i>umowa</i>). Also <b>zerwać z kimś</b> + narzędnik = to break with someone.</dd>
+        <dt>Rozbiór</dt><dd>Root <b>rw-</b>, base verb <b>rwać</b> "to tear" (rwę, rwiesz) ← psł.
+        <span class="mono">*rъvati</span>.<br>
+        <b>Look at the two aspects side by side: z<u>ry</u>wać against z<u>er</u>wać.</b> The vowel is in a
+        different place in each. This is not irregularity — it is the same lengthening machine as
+        <i>przesyłać</i> above: the <b>perfective <i>zerwać</i> is the base</b>, and the imperfective is
+        built from it by stretching the root <span class="mono">rw → ryw</span>. Tablica 9 (D21), the
+        harder direction, <b>third instance in two days</b>.<br>
+        <b>You already own two of its siblings.</b> D37's <b>przerywany</b> "intermittent" (<i>prze-</i> +
+        <i>-rywany</i>) and D12/D33's <b>przerwać</b> "to interrupt, to cut off supplies". One root, three
+        prefixes: <i>prze-</i> cuts <i>through</i>, <i>ze-</i> tears <i>off</i>.</dd>
+        <dt>Wymowa</dt><dd><b>zerwać</b> [ˈzɛr-vatɕ] is easy; <b>zrywać</b> [ˈzrɨ-vatɕ] is not, because it
+        opens with <b>zr-</b>, a cluster Spanish never allows word-initially. Do not insert a vowel:
+        it is <i>zry-</i>, never <i>*ezry-</i>. Infinitive <b>-ać</b> ends in [tɕ], a soft affricate, not
+        [k].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish makes you choose between <i>romper</i> and <i>arrancar</i>;
+      Polish makes you choose between <b>zrywali</b> (they were tearing at it) and <b>zerwali</b> (they tore
+      it off). The aspect carries what Spanish carries in the verb.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kotwiczyć / zakotwiczyć</span><span class="e">to anchor, lie at anchor (met in passing)</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>kotwiczyć</b> (ndk., koniugacja II <b>-ę/-ysz</b> — <b>-ysz</b> and not
+        <b>-isz</b> because <i>y</i>, never <i>i</i>, follows <b>cz</b>, D3's spelling rule): kotwiczę,
+        <b>kotwiczysz</b>, kotwiczy, kotwiczymy, kotwiczycie, <b>kotwiczą</b>; przeszły kotwiczył /
+        kotwiczyła / kotwiczyli.<br>
+        <b>zakotwiczyć</b> (dk.): zakotwiczę, zakotwiczysz, zakotwiczy…; przeszły zakotwiczył.<br>
+        Usually intransitive: <i>Statek kotwiczy w zatoce.</i> "The ship is lying at anchor in the bay."</dd>
+        <dt>Rozbiór</dt><dd><b>kotwica</b> (D22) + <b>-yć</b>, with <span class="mono">c → cz</span> — the
+        <b>first palatalisation</b> (D7), the same step as D37's <i>znak → oznaczenie</i>. A denominal verb:
+        the noun existed, the verb was built from it.<br>
+        <b>Met in passing at D22:</b> the entry for <i>kotwica</i> listed "Verb: kotwiczyć / zakotwiczyć;
+        adjective kotwiczny" and gave no forms at all. Today it gets its conjugation.<br>
+        <b>But the phrase this lesson actually needs is a different one, and it is worth memorising whole:</b>
+        <b>wlec kotwicę po dnie</b> = to drag the anchor along the bottom (D-owned <i>dno</i> in the
+        locative), and <b>ślad wleczonej kotwicy</b> = the drag mark. <i>wlec</i> is met here, not counted —
+        it is the verb in every report of every Baltic incident since 2023.</dd>
+        <dt>Wymowa</dt><dd>[kɔ-ˈtfi-tʂɨtɕ] — and note <b>tw = [tf]</b>: <i>w</i> devoices after the
+        voiceless <i>t</i>, exactly as in <i>twój</i> [tfuj]. <b>That is the second appearance of this rule
+        today</b>, after <b>św</b> = [ɕf] in <i>światłowód</i>. Learn it once: <b>w after a voiceless
+        consonant is [f]</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>kotwica → kotwiczyć</i> is Spanish <i>ancla → anclar</i> exactly.
+      The only thing to remember is the consonant change: <b>c</b> becomes <b>cz</b> the moment the verb
+      suffix arrives.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sabotaż</span><span class="e">sabotage</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan., temat miękki na <b>-ż</b>: Biern.=Mian. <b>sabotaż</b> · Dop.
+        <b>sabotażu</b> (regular <b>-u</b> for this class — worth contrasting with D37's <b>arkusz →
+        arkusza</b>, which takes the irregular <b>-a</b>) · Cel. sabotażowi · Narz. <b>sabotażem</b> ·
+        Miejsc./Woł. <b>sabotażu</b> · l.mn. sabotaże · Dop. l.mn. sabotaży. Przym. <b>sabotażowy</b>
+        (<i>akt sabotażowy</i>). Osoba: <b>sabotażysta</b>.</dd>
+        <dt>Rozbiór</dt><dd>← fr. <b>sabotage</b> ← <i>saboter</i> ← <b>sabot</b> "a wooden clog". Sp.
+        <b>sabotaje</b> comes from the same French word, so the word itself is free.<br>
+        <b>One popular story flagged as folk etymology rather than repeated:</b> the tale that workers threw
+        wooden shoes into machines is <b>not</b> the attested origin. The attested sense of <i>saboter</i>
+        is "to work clumsily or noisily, as one does in clogs". Same posture as D38 took on <i>Jestem
+        Polakiem</i>: the better story is not automatically the true one.</dd>
+        <dt>Wymowa</dt><dd>[sa-ˈbɔ-taʂ] — <b>the final ż devoices to [ʂ]</b>, so spoken <i>sabotaż</i> and a
+        hypothetical <i>sabotasz</i> are indistinguishable. Add an ending and the letter proves itself:
+        <b>sabotażu</b> [sa-bɔ-ˈta-ʐu], voiced [ʐ]. <b>This is the cleanest demonstration of final devoicing
+        since D4's <i>żuraw / żurawia</i></b>, and today it happens three times over — here, in
+        <i>światłowód</i> and in <i>dowód</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the word is a <b>shoe</b>. And the spelling rule that comes with it:
+      if you cannot hear whether it ends in <b>ż</b> or <b>sz</b>, put it in the genitive and listen
+      again.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podejrzenie</span><span class="e">suspicion → pod- + "to look"</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N. na <b>-nie</b>: Mian./Biern. <b>podejrzenie</b> · Dop. <b>podejrzenia</b> ·
+        Cel./Miejsc. <b>podejrzeniu</b> · Narz. <b>podejrzeniem</b> · l.mn. podejrzenia · Dop. l.mn.
+        <b>podejrzeń</b>.<br>
+        Verb: <b>podejrzewać</b> (ndk.: podejrzewam, podejrzewasz…) "to suspect"; adjective/noun
+        <b>podejrzany</b> "suspicious / a suspect".<br>
+        <b>Aspectually awkward, and this is worth knowing rather than guessing:</b> in the "suspect" sense
+        <i>podejrzewać</i> behaves as imperfective-only in ordinary use. The form <i>podejrzeć</i> exists
+        but is a <b>different verb</b> — "to catch a glimpse of, to peek at". Filed beside D8's
+        <i>sterować</i> and D28's <i>musieć</i> in the aspectually defective list.<br>
+        <b>Rząd:</b> <b>podejrzenie</b> + DOPEŁNIACZ (objective genitive, D24) — <i>podejrzenie
+        sabotażu</i>; and <b>podejrzewać kogoś o coś</b> (biernik + <i>o</i> + biernik).</dd>
+        <dt>Rozbiór</dt><dd><b>pod-</b> "under" (D3) + <b>-jrz-</b> ← psł. <span class="mono">*zьrěti</span>
+        "to look" + <b>-enie</b>. Literally <b>"an under-looking"</b>.<br>
+        The <i>-jrz-</i> family, and it is a large one: <b>spojrzeć</b> "to look at", <b>ujrzeć</b> "to
+        catch sight of", <b>wejrzenie</b> (<i>miłość od pierwszego wejrzenia</i> = love at first sight),
+        <b>źrenica</b> "the pupil of the eye".<br>
+        <b>The metaphor is the hook, and it is exact.</b> Latin <b>sus-picere</b> = "to look up from
+        under" → Sp. <b>sospecha</b>, Eng. <i>suspicion</i>. Polish assembled the identical picture from
+        native parts: <i>pod-</i> = <i>sus-</i>, <i>-jrzeć</i> = <i>-picere</i>. Two languages, no contact,
+        one idea about what suspicion physically is.</dd>
+        <dt>Wymowa</dt><dd>[pɔ-dɛj-ˈʐɛ-ɲɛ] — <b>rz</b> = <b>[ʐ]</b>, a single sound, never [r]+[z]; the
+        letter sequence <b>-jrz-</b> is three letters for two sounds [jʐ]. Do not let the morpheme boundary
+        mislead you: it is <i>pod-ej-rze-nie</i> historically, but you say it as four smooth syllables.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>sospecha</i> = looking from below = <b>podejrzenie</b>. If you can
+      see <i>sub</i> in <i>sus-pecha</i>, you can see <b>pod</b> in <b>pod-ejrzenie</b>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">czujnik</span><span class="e">sensor → czuć + -nik</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan.: Biern.=Mian. <b>czujnik</b> · <b>Dop. czujnika</b> — <b>-a, not -u</b>,
+        because tools and instruments take <i>-a</i> (D2's split, and the same choice as <i>wskaźnik</i>,
+        <i>silnik</i>, <i>tłok</i>) · Cel. czujnikowi · Narz. <b>czujnikiem</b> (<b>-iem</b> after
+        <b>k</b>, D3's velar rule) · Miejsc./Woł. <b>czujniku</b> · l.mn. <b>czujniki</b> · Dop. l.mn.
+        czujników.<br>
+        <b>czujnik ciśnienia · czujnik temperatury · czujnik drgań</b> (D-owned <i>drgania</i>, in the
+        genitive plural) · <b>czujnik światłowodowy</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>czu-</b> (← <b>czuć</b> "to feel, to sense": czuję, czujesz — the
+        <i>-uję</i> class of D2) + <b>-j-</b> + <b>-nik</b>, the agent-and-instrument suffix on Tablica 7,
+        opened at D6 and extended ever since. The count keeps climbing: <i>wskaźnik, tłumik, silnik, wirnik,
+        siłownik</i>, and now <i>czujnik</i>. <b>This suffix is by now one of the most productive things you
+        own</b> — given a verb, you can usually build the device that does it.<br>
+        Relatives: <b>czujny</b> "vigilant, alert", <b>czujność</b> "vigilance" (the <i>-ość</i> suffix of
+        D2), <b>przeczucie</b> "a premonition".</dd>
+        <dt>Wymowa</dt><dd>[ˈtʂuj-ɲik] — <b>cz</b> = [tʂ], hard, made further back than Spanish <i>ch</i>;
+        then <b>ni</b> = [ɲ]. Narz. <b>czujnikiem</b>: the <b>k</b> softens before <b>-iem</b>, which is why
+        the ending is <i>-iem</i> and not <i>-em</i> in the first place — the spelling is recording a sound
+        change, not decorating it.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>czuć</i> "to feel" → <b>czujnik</b> "the feeler". Spanish
+      <i>sensor</i> ← <i>sentir</i> is built on exactly the same logic; Polish just used its own root and
+      its own suffix.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — PORÓWNANIE I ZESTAWIENIE, D32 reaktywowane na materiale bieżącym</h3>
+  <p>No new connector and no new form. D32 gave six expressions for putting two things side by side, and
+  the only thing that ever goes wrong with them is <b>government</b> — which case, or none. Here they are
+  again, unchanged, with today's material in the examples instead of D32's ports.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Wyrażenie</th><th>Rząd</th><th>Przykład z dzisiejszego tematu</th></tr>
+    <tr><td>w porównaniu z</td><td>+ <b>narzędnik</b></td><td>W porównaniu <b>z oceanem</b> Bałtyk jest płytki.</td></tr>
+    <tr><td>w przeciwieństwie do</td><td>+ <b>dopełniacz</b></td><td>W przeciwieństwie <b>do satelity</b> kabel ma ogromną przepustowość.</td></tr>
+    <tr><td>natomiast</td><td>bez przypadka</td><td>Satelita jest wolny, <b>natomiast</b> światłowód jest szybki.</td></tr>
+    <tr><td>podczas gdy</td><td>bez przypadka</td><td><b>Podczas gdy</b> sąd badał dowody, kabel wciąż leżał zerwany.</td></tr>
+    <tr><td>o ile … o tyle</td><td>forma stała</td><td><b>O ile</b> naprawa trwa tygodnie, <b>o tyle</b> uszkodzenie trwa sekundę.</td></tr>
+    <tr><td>odpowiednio</td><td>przysłówek</td><td>Estlink 2 i C-Lion1 zerwano w grudniu i w listopadzie — <b>odpowiednio</b>.</td></tr>
+  </table></div>
+
+  <div class="rule"><b>THE ONE THING TO GET RIGHT, AND IT IS A CASE, NOT A MEANING.</b>
+  <b>w porównaniu <u>z</u></b> takes the <b>NARZĘDNIK</b> because <i>z</i> in the "with" sense always has
+  (D3). <b>w przeciwieństwie <u>do</u></b> takes the <b>DOPEŁNIACZ</b> because <i>do</i> always has (D2).
+  You do not have to memorise the two phrases as units at all — <b>look at the last word</b> and the
+  preposition tells you the case. That is D20's own one-line rule for compound prepositions
+  (<i>patrz na ostatni wyraz</i>), still doing its job nineteen sessions later.</div>
+
+  <h3>§3B — KIEDY NIE WIADOMO, KTO: CZTERY SPOSOBY NA ZDANIE BEZ SPRAWCY</h3>
+  <p><b>And here the grammar and the geopolitics turn out to be the same problem</b> — which happened once
+  before, at D37, and is not something this course arranges on purpose. The legal difficulty in every
+  Baltic incident is that nobody can be named. Polish has, as it happens, four separate ways of reporting
+  an event while naming nobody, all of them owned since D10, D23 and D26. Today they are simply lined up
+  on one sentence.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Zdanie</th><th>Przypadek na „kablu"</th><th>Konstrukcja</th><th>Rejestr</th></tr>
+    <tr><td><b>Uszkodzono kabel.</b></td><td><b>BIERNIK</b> (kabel = dopełnienie)</td><td>bezosobnik <b>-no/-to</b> (D10)</td><td>prasa, raport, historia</td></tr>
+    <tr><td><b>Kabel został uszkodzony.</b></td><td><b>MIANOWNIK</b> (kabel = podmiot)</td><td>strona bierna (D10)</td><td>oficjalny, prawniczy</td></tr>
+    <tr><td><b>Kabel uległ uszkodzeniu.</b></td><td>MIAN. + <b>CELOWNIK</b> na rzeczowniku</td><td>czasownik podporowy <i>ulec</i> (D23)</td><td>techniczny, protokół</td></tr>
+    <tr><td><b>Doszło do uszkodzenia kabla.</b></td><td><b>DOPEŁNIACZ</b> (kabla)</td><td><i>dojść do</i> + dop., zdarzenie bez sprawcy</td><td>najbardziej wymijający</td></tr>
+  </table></div>
+
+  <div class="rule"><b>THE DIAGNOSTIC, WHICH IS D26'S AND STILL THE FASTEST TEST IN THE LANGUAGE: LOOK AT
+  THE CASE OF THE NOUN.</b> If the thing damaged stays in the <b>biernik</b>, you are in the impersonal
+  <i>-no/-to</i> — the sentence still has a hidden human subject, it simply refuses to name him. If it has
+  moved to the <b>mianownik</b>, you are in the passive, and an agent could be added with <i>przez</i> +
+  biernik if anyone knew it. If it is in the <b>dopełniacz</b> after <i>doszło do</i>, the event has been
+  turned into a noun and there is no longer any grammatical slot for a culprit at all.<br><br>
+  <b>And that is exactly what the Helsinki courts have been arguing about.</b> The District Court's October
+  2025 ruling says, in effect, <i>doszło do uszkodzenia</i> — an incident of navigation, no actor within
+  Finnish reach. The Court of Appeal, on 27 August 2026, says <i>ktoś uszkodził</i> — there is an actor,
+  the consequences landed in Finland, and Finland may therefore try him. <b>Four grammatical constructions,
+  two legal positions, one seabed.</b></div>
+
+  <p class="gloss">No new case, tense, form, Tablica (numbering stays closed at eleven) or word-order
+  instalment — that thread has given nothing since D21 and gives nothing today. Nothing in this lesson
+  comes near D26's <i>powinien</i> standard for admitting a new form, and this is stated rather than passed
+  over. Open risk #5 (backshifting) was retested directly in this morning's quiz, item 4, and is serviced
+  twice more in the reading below, in sentences 7 and 10.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for: <b>two of D32's
+  comparison connectors</b> in sentence 3; the <b>-no/-to impersonal</b> in sentences 2, 5 and 9;
+  <b>tło/wydarzenie</b> (D31, D38) across sentence 4; and <b>two unshifted presents in reported speech</b>,
+  in sentences 7 and 10. Every date and number below was verified before it was written.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Dziewięćdziesiąt dziewięć procent ruchu <span class="sp">danych</span> między kontynentami idzie <span class="sp">kablami</span> podmorskimi, a nie satelitami — na dnie mórz leży dziś około miliona czterystu tysięcy kilometrów <span class="sp">światłowodów</span>.</div>
+      <div class="t">Ninety-nine per cent of intercontinental data traffic goes by submarine cable, not by satellite — about 1.4 million kilometres of fibre lie on the sea floor today.</div>
+      <div class="n"><b>Fact, verified</b> (≈99%, ≈1.42 mln km, ≈574 cables). Grammar: <b>kablami</b> and
+      <b>satelitami</b> — the bare <b>narzędnik</b> of means, no preposition (D3). <b>danych</b> — today's
+      adjective-shaped genitive plural. <b>około</b> + dopełniacz and the whole numeral phrase are D19's
+      <i>ilość i miara</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Kable rwą się stale: co roku <span class="sp">notuje się</span> od stu pięćdziesięciu do dwustu <span class="sp">uszkodzeń</span>, a większość z nich powodują kotwice i <span class="sp">sieci</span> rybackie na głębokości mniejszej niż dwieście metrów.</div>
+      <div class="t">Cables break all the time: 150 to 200 faults are recorded a year, and most of them are caused by anchors and fishing nets at depths of less than 200 metres.</div>
+      <div class="n"><b>Fact, verified</b> (ICPC fault database). Grammar: <b>notuje się</b> — the reflexive
+      impersonal, D26's third way of removing an agent. <b>uszkodzeń</b> — genitive plural after a numeral
+      (D5's 5+ bracket). <b>mniejszej niż</b> — D8's comparative with <i>niż</i> + the same case.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. <span class="sp">W przeciwieństwie do</span> oceanu Bałtyk jest płytki, wąski i bardzo zatłoczony, <span class="sp">natomiast</span> jego dno jest gęsto zapisane kablami i rurociągami — dlatego właśnie tam każde uszkodzenie od razu wygląda <span class="sp">podejrzanie</span>.</div>
+      <div class="t">Unlike the ocean, the Baltic is shallow, narrow and very crowded, whereas its floor is densely written over with cables and pipelines — which is why any damage there looks suspicious immediately.</div>
+      <div class="n">§3A in one sentence: <b>w przeciwieństwie do</b> + <b>oceanu</b> (dopełniacz, because
+      <i>do</i>), then <b>natomiast</b> joining two independent clauses with no case demand at all.
+      <b>podejrzanie</b> is the adverb of today's <i>podejrzany</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. W grudniu dwa tysiące dwudziestego czwartego roku tankowiec <i>Eagle S</i> <span class="sp">wlókł</span> kotwicę po dnie Zatoki Fińskiej przez dziewięćdziesiąt kilometrów i <span class="sp">zerwał</span> pięć kabli, w tym połączenie energetyczne Estlink 2.</div>
+      <div class="t">In December 2024 the tanker Eagle S dragged its anchor along the floor of the Gulf of Finland for ninety kilometres and severed five cables, including the Estlink 2 power link.</div>
+      <div class="n"><b>Fact, verified.</b> Grammar: <b>wlókł</b> (ndk.) = TŁO, the process that went on;
+      <b>zerwał</b> (dk.) = WYDARZENIE, the closed act — D31 and D38's alternation inside a single sentence.
+      Note <b>przez dziewięćdziesiąt kilometrów</b> is D4's <b>spatial</b> <i>przez</i>, an extent in space,
+      so D38's duration rule does not apply here and the perfective is free to stand.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. <span class="sp">Uszkodzono</span> kabel w wyłącznej strefie ekonomicznej Finlandii — i w tym momencie sprawa przestała być inżynierska, a stała się prawna.</div>
+      <div class="t">The cable was damaged in Finland's exclusive economic zone — and at that moment the matter stopped being an engineering one and became a legal one.</div>
+      <div class="n">§3B row one: <b>Uszkodzono</b> + <b>kabel</b> in the <b>BIERNIK</b>. The subject is
+      unnamed but grammatically present. <b>wyłączna strefa ekonomiczna</b> is D26's own phrase, reactivated,
+      not re-taught. <b>przestała być / stała się</b> + narzędnik — D22's <i>stawać się</i> +
+      przymiotnik.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Sąd rejonowy w Helsinkach uznał bowiem, że <span class="sp">nie ma</span> jurysdykcji, ponieważ zdarzenie miało miejsce poza wodami terytorialnymi, i w październiku dwa tysiące dwudziestego piątego roku umorzył sprawę.</div>
+      <div class="t">The Helsinki District Court held that it had no jurisdiction, because the event took place outside territorial waters, and in October 2025 it dismissed the case.</div>
+      <div class="n"><b>Fact, verified.</b> Grammar: <b>nie ma jurysdykcji</b> — the impersonal negative
+      existential + DOPEŁNIACZ (D6, D16), one of the tightest rules in the language. <b>bowiem</b> is a
+      formal <i>ponieważ</i> and always sits in second position, never first.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Dwudziestego siódmego sierpnia dwa tysiące dwudziestego szóstego roku sąd apelacyjny uchylił tamto orzeczenie i <span class="sp">orzekł, że Finlandia jednak ma jurysdykcję</span>, ponieważ skutki uderzyły bezpośrednio w to państwo.</div>
+      <div class="t">On 27 August 2026 the court of appeal overturned that ruling and held that Finland does have jurisdiction after all, because the consequences struck that state directly.</div>
+      <div class="n"><b>OPEN RISK #5, first serving.</b> <i>orzekł</i> is past, <b>ma</b> is present, and it
+      stays present: Polish does not backshift (D18). Spanish would offer <i>tenía</i>; Polish will not.
+      <b>uderzyć w</b> + biernik = to strike against something — D20's biernik-of-direction after a
+      two-case preposition.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. <span class="sp">W porównaniu z</span> rokiem dwa tysiące dwudziestym drugim reakcja jest dziś znacznie szybsza: NATO uruchomiło w styczniu dwa tysiące dwudziestego piątego roku misję <i>Baltic Sentry</i>, w której fregaty, samoloty patrolowe i drony morskie pilnują kabli i rurociągów.</div>
+      <div class="t">Compared with 2022 the response today is far faster: in January 2025 NATO launched the Baltic Sentry mission, in which frigates, maritime patrol aircraft and naval drones guard the cables and pipelines.</div>
+      <div class="n"><b>Fact, verified.</b> §3A again: <b>w porównaniu z</b> + <b>rokiem</b> —
+      <b>NARZĘDNIK</b>, and the ordinal year agrees with it (<i>dwa tysiące dwudziestym drugim</i>, D13's
+      rule that only the last element inflects). <b>pilnować</b> + dopełniacz — another verb that never
+      takes the accusative.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Polska z kolei postawiła na okręty podwodne: dwudziestego dziewiątego czerwca dwa tysiące dwudziestego szóstego roku <span class="sp">podpisano</span> w Gdyni umowę na trzy szwedzkie okręty typu A26, warte około czterdziestu siedmiu miliardów koron.</div>
+      <div class="t">Poland for its part has bet on submarines: on 29 June 2026 a contract was signed in Gdynia for three Swedish A26 submarines, worth about 47 billion kronor.</div>
+      <div class="n"><b>Fact, verified</b> (programme <i>Orka</i>; ≈SEK 47 bn ≈ USD 4.8 bn; deliveries to
+      2038). Grammar: <b>podpisano</b> — §3B row one again, and note that a signing has an obvious agent
+      whom the sentence still declines to name. That is the register, not evasion. <b>Gdynia</b> returns
+      from D38, eighty-seven years later.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Inżynierowie <span class="sp">mówią, że najlepszym czujnikiem kabla jest sam kabel</span>: światłowód <span class="sp">rejestruje</span> drgania dna i <span class="sp">potrafi</span> wykryć kotwicę wleczoną kilka kilometrów dalej.</div>
+      <div class="t">Engineers say that a cable's best sensor is the cable itself: the fibre registers vibrations of the seabed and can detect an anchor being dragged several kilometres away.</div>
+      <div class="n"><b>OPEN RISK #5, second serving — and this one has three unshifted presents in a row</b>
+      (<i>jest, rejestruje, potrafi</i>) under a present reporting verb, which is the easy case; reread
+      sentence 7 for the hard one. <b>najlepszym czujnikiem … jest</b> — the predicative NARZĘDNIK (D3).
+      <b>wleczoną</b> is the passive participle of <i>wlec</i> (D9), agreeing with <i>kotwicę</i> in the
+      accusative.</div></div>
+
+  </div>
+
+  <h4>Dialog — centrum monitoringu sieci / Network operations centre</h4>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Straciliśmy <span class="sp">łącze</span> do Sztokholmu. <span class="sp">Przesył</span> spadł do zera o trzeciej czternaście.</div>
+      <div class="t">— We've lost the link to Stockholm. Transmission dropped to zero at 03:14.</div>
+      <div class="n"><b>stracić</b> + biernik; <b>do zera</b> — dopełniacz after <i>do</i>; the time is D7's
+      genitive-of-time construction.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Uszkodzenie</span> czy <span class="sp">sabotaż</span>?</div>
+      <div class="t">— Damage or sabotage?</div>
+      <div class="n">Two bare nominatives — Polish needs no verb here at all, and adding <i>jest to</i>
+      would make it stiffer, not better.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Na razie mówimy „uszkodzenie". Bez <span class="sp">dowodu</span> nie wolno powiedzieć nic więcej.</div>
+      <div class="t">— For now we say "damage". Without proof we mustn't say anything more.</div>
+      <div class="n"><b>bez dowodu</b> — dopełniacz after <i>bez</i> (D2). <b>nie wolno</b> +
+      bezokolicznik = "must not" (D15's box: <i>nie wolno</i> ≠ <i>nie trzeba</i>). <b>nic więcej</b> —
+      obligatory multiple negation, D16.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Proszę zapisać <span class="sp">dane</span> z <span class="sp">czujników</span> i sprawdzić, jaki statek <span class="sp">kotwiczył</span> wtedy nad kablem.</div>
+      <div class="t">— Please save the sensor data and check which ship was anchored over the cable at the time.</div>
+      <div class="n"><b>proszę</b> + bezokolicznik, twice, used naturally and no longer flagged (closed at
+      D33). <b>kotwiczył</b> — imperfective past for a state, not an act. <b>nad kablem</b> — NARZĘDNIK for
+      position, which is D37's whole §3A: had the ship been moving <i>to</i> that spot it would be
+      <i>nad kabel</i>.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Dlaczego zerwanie kabla w wyłącznej strefie ekonomicznej jest problemem prawnym, a nie tylko technicznym?</div>
+    <div class="qh">Comprehension. The answer has to give the mechanism, and it should use at least one of §3A's connectors.</div>
+    <div class="a"><span class="pl">Bo wyłączna strefa ekonomiczna nie jest terytorium państwa.
+    W przeciwieństwie do wód terytorialnych państwo nadbrzeżne ma tam prawa gospodarcze, natomiast
+    jurysdykcja karna należy zwykle do państwa bandery. Kabel leży więc na dnie, które nie jest niczyje —
+    i dlatego sąd musi najpierw rozstrzygnąć, czy w ogóle może sądzić, zanim zapyta, kto zerwał
+    kabel.</span><br>
+    <b>Gramatyka:</b> <i>w przeciwieństwie do</i> + dopełniacz and <i>natomiast</i> with no case — §3A's
+    two commonest connectors in one answer. <i>nie jest terytorium</i> — narzędnik after negated
+    <i>być</i>, unchanged (D16's boundary: negation moves the biernik, not the narzędnik).</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Opisz to samo zdarzenie na cztery sposoby, nie podając sprawcy. Nazwij przypadek słowa <i>kabel</i> w każdym zdaniu.</div>
+    <div class="qh">Written. §3B as production. Four constructions, four cases, one fact — and the case is the diagnostic.</div>
+    <div class="a"><span class="pl">(1) <b>Uszkodzono kabel.</b> — BIERNIK; bezosobnik -no/-to (D10).<br>
+    (2) <b>Kabel został uszkodzony.</b> — MIANOWNIK; strona bierna.<br>
+    (3) <b>Kabel uległ uszkodzeniu.</b> — mianownik na kablu, CELOWNIK na <i>uszkodzeniu</i>; czasownik
+    podporowy <i>ulec</i> (D23).<br>
+    (4) <b>Doszło do uszkodzenia kabla.</b> — DOPEŁNIACZ; zdarzenie zamienione w rzeczownik.</span><br>
+    <b>Gramatyka:</b> the ladder runs from most agentive to least. In (1) a human subject is still there,
+    merely unnamed; by (4) there is no grammatical slot for one at all — which is why (4) is the sentence
+    a court reaches for when it does not intend to name anybody.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Przetłumacz oba zdania i wyjaśnij, dlaczego czasownik jest ten sam: „Unrug commanded the fleet." · „The anchor mark proves the ship's guilt."</div>
+    <div class="qh">Written. The lesson's sharpest case fact, forced as production — one verb, two meanings, and only the case tells them apart.</div>
+    <div class="a"><span class="pl">(a) Unrug <b>dowodził flotą</b>. — <b>dowodzić + NARZĘDNIK</b> =
+    to command (D11's government note, beside <i>sterować</i> and <i>kierować</i>).<br>
+    (b) Ślad kotwicy <b>dowodzi winy</b> statku. — <b>dowodzić + DOPEŁNIACZ</b> = to prove.</span><br>
+    <b>Gramatyka:</b> the verb is identical in both; Polish does not disambiguate by word, prefix or
+    aspect but <b>by case</b>. This is Tablica 11 (D24) doing precisely what it was built for, and it is
+    also why <b>dowódca</b> (commander) and <b>dowód</b> (proof) look like the same word: they are, and the
+    case is what split them.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>One morpheme carried the day.</b> <b>-wód</b> ← <i>wieść/wodzić</i> "to lead" gave you
+    <b>światłowód</b> (leads light) and <b>dowód</b> (leads to a conclusion), with <i>przewód, powód,
+    wywód</i> thrown in free. Latin has no cognate, but <i>con-DUCIR</i> is the same picture in another
+    root.</li>
+
+    <li><b>The sharpest fact in the lesson is a case, not a word.</b> <b>dowodzić + narzędnik</b> = to
+    command; <b>dowodzić + dopełniacz</b> = to prove. Same verb, same aspect, no prefix — the case is the
+    only thing separating a fleet from an argument. If one thing from today should survive the week, it is
+    this.</li>
+
+    <li><b>The grammar and the geopolitics were the same problem, for the second time.</b> §3B lined up
+    <b>four ways of reporting an event with no agent</b> — <i>uszkodzono kabel</i> (biernik) ·
+    <i>kabel został uszkodzony</i> (mianownik) · <i>kabel uległ uszkodzeniu</i> (celownik) ·
+    <i>doszło do uszkodzenia kabla</i> (dopełniacz) — and the two Helsinki rulings are, almost literally, an
+    argument about which of those four sentences is true. D37 produced the same coincidence with projection
+    planes; it is starting to look less like a coincidence.</li>
+
+    <li><b>Three instances of one derivational machine in two days.</b> <i>przerwać → przerywać</i> (D37),
+    <i>zerwać → zrywać</i> and <i>przesłać → przesyłać</i> (today): the perfective is the base and the
+    imperfective is built from it by stretching the root vowel. That is Tablica 9's harder direction, and
+    you have now seen it three times running.</li>
+
+    <li><b>Zero-suffix deverbal noun number seventeen.</b> <b>przesył</b>, after D38's <i>pościg</i> and
+    <i>wybuch</i> made sixteen. And the boundary that keeps it usable: <b>przesył</b> (the sending) ·
+    <b>przepływ</b> (the flow) · <b>przepustowość</b> (the capacity).</li>
+
+    <li><b>One phonetic rule met twice in one lesson.</b> <b>w after a voiceless consonant is [f]</b> —
+    <i>św</i> = [ɕf] in <b>światłowód</b>, <i>tw</i> = [tf] in <b>kotwiczyć</b>. And final devoicing was
+    demonstrated three times over (<i>światłowód, dowód, sabotaż</i>), each time with the genitive supplied
+    as the proof.</li>
+
+    <li><b>Three passing mentions converted into real entries, and one word cut for being already
+    owned.</b> <b>uszkodzenie</b> (D23, D28), <b>sieć</b> (D5 and a government list), <b>kotwiczyć</b>
+    (named in D22 with no forms). And <b>strefa</b> was struck from the list once the index showed D26 had
+    taught <i>wyłączna strefa ekonomiczna</i> as its phrase of the day — <b>dowód</b> replaced it, which is
+    why the <i>-wód</i> pair exists at all.</li>
+
+    <li><b>The verified facts, in order.</b> ≈<b>99%</b> of intercontinental data on ≈<b>574</b> cables and
+    ≈<b>1.42 million km</b> of fibre; <b>150–200</b> faults a year, most from anchors and fishing gear in
+    under 200 m. <b>Nord Stream</b>, 26 Sept 2022, three of four pipes destroyed, still unattributed.
+    <b>Balticconnector</b>, 8 Oct 2023, an anchor from the <i>Newnew Polar Bear</i> recovered from the
+    seabed. <b>C-Lion1 and BCS East-West</b>, 17–18 Nov 2024. <b>Eagle S</b>, 25 Dec 2024: ≈90 km of anchor
+    drag, five cables, Estlink 2 out of service for over seven months. <b>Helsinki District Court</b>,
+    early Oct 2025: no jurisdiction, case dismissed. <b>Helsinki Court of Appeal, 27 Aug 2026</b>: overturned
+    — Finland does have jurisdiction, case reopened, decision not final. <b>Baltic Sentry</b> launched
+    Jan 2025. <b>Poland</b>: three Saab A26 submarines contracted at Gdynia, 29 June 2026, ≈SEK 47 bn,
+    final deliveries expected 2038.</li>
+
+    <li><b>One popular story flagged as folk etymology rather than repeated.</b> <i>Sabotage</i> is not
+    from workers throwing clogs into machines; the attested sense of <i>saboter</i> is "to work clumsily,
+    as in clogs". Same posture as D38 took on <i>Jestem Polakiem</i>.</li>
+
+    <li><b>Nothing new admitted structurally.</b> No new case, tense, form, Tablica (still eleven) or
+    word-order instalment. Open risk #5 was retested directly in this morning's quiz item 4 and serviced
+    twice more, in reading sentences 7 and 10.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 40: Polska Marynarka Handlowa po 1945 — PLO i odbudowa floty.</b>
+  Slot 6, Polish History, and the natural sequel to two days ago: D38 was the navy's war, tomorrow is the
+  merchant fleet's peace. Polskie Linie Oceaniczne, founded in 1951, and the rebuilding of a merchant marine
+  that the war had almost entirely destroyed — the shipyard's <i>customer</i> rather than the shipyard
+  itself, so none of D6 (the yard and the strike), D13 (coal and Silesia), D20 (the Augustów Canal) or D33
+  (martial law) is repeated. Today's <b>przesył</b> and <b>dane</b> will not be back, but <b>sieć</b> will,
+  in a different sense entirely: <i>sieć połączeń</i>, a network of shipping routes. Grammar: D33's
+  <b>mowa zależna i cytat</b> reactivated on archival material — D18's system exercised a third time, no
+  new form. <b>No quiz tomorrow</b>; the next falls on session 42, covering Days 40–41.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

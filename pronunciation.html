@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wymowa i akcent — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap" data-search="page">
+  <header class="page-head">
+    <div class="eyebrow">Materiały · Wymowa</div>
+    <h1>Akcent, rytm i trudne słowa</h1>
+    <p class="lead">Polskie głoski już znasz. Tutaj chodzi o to, co sprawia, że brzmisz naturalnie: akcent wyrazowy, rytm zdania, mowa ciągła i długie słowa techniczne. Kliknij każde słowo, aby je usłyszeć; mikrofonem sprawdzisz, czy rozpoznawanie mowy Cię rozumie.</p>
+  </header>
+  <div class="prose">
+  <section id="stress">
+    <h2><span class="num">1</span>Akcent: przedostatnia sylaba</h2>
+    <p>Prawie zawsze akcent pada na <b>przedostatnią sylabę</b>. Gdy końcówka dodaje sylabę, akcent się przesuwa. Pogrubiona sylaba = akcent.</p>
+    <div class="tablewrap"><table><tr><th>Forma podstawowa</th><th>Z końcówką</th><th>Uwaga</th></tr>
+      <tr><td class="say">STA-tek</td><td class="say">sta-TKU · sta-TKA-mi</td><td>akcent „wędruje” za końcówką</td></tr>
+      <tr><td class="say">in-ŻY-nier</td><td class="say">in-ży-NIE-ra · in-ży-nie-RO-wie</td><td>długie słowo — jeden akcent</td></tr>
+      <tr><td class="say">STOCZ-nia</td><td class="say">stocz-NIA-mi</td><td>„ni” przed samogłoską to jedna głoska [ɲ]</td></tr>
+      <tr><td class="say">pro-JEK-tu-ję</td><td class="say">pro-jek-TU-je-my</td><td>w czasownikach też</td></tr>
+    </table></div>
+    <div class="note ochre"><b>Wyjątki warte zapamiętania:</b> czas przeszły z <b>-liśmy / -liście</b> (<i>by-LI-śmy, ro-BI-li-ście</i>), tryb przypuszczający (<i>ZRO-bił-bym, zro-BI-li-by-śmy</i>) i niektóre słowa greckie/łacińskie w starannej wymowie (<i>ma-te-MA-ty-ka, fi-ZY-ka, TE-chni-ka</i> — w mowie potocznej często przedostatnia).</div>
+  </section>
+
+  <section id="rhythm">
+    <h2><span class="num">2</span>Rytm i intonacja zdania</h2>
+    <p>Polski rytm jest równy: sylaby mają podobną długość, samogłosek nieakcentowanych <b>nie</b> redukujemy (inaczej niż w angielskim — podobnie jak w hiszpańskim). Słowa jednosylabowe bez akcentu (<i>się, mi, go, w, z, nie</i>) łączą się z sąsiednim słowem.</p>
+    <div class="tablewrap"><table><tr><th>Zdanie</th><th>Intonacja</th></tr>
+      <tr><td class="say">Statek wpłynął do portu.</td><td>oznajmujące — melodia opada na końcu</td></tr>
+      <tr><td class="say">Statek wpłynął do portu?</td><td>pytanie bez „czy” — melodia rośnie na końcu</td></tr>
+      <tr><td class="say">Czy statek wpłynął do portu?</td><td>z „czy” — wzrost mniejszy, „czy” sygnalizuje pytanie</td></tr>
+      <tr><td class="say">Gdzie jest maszynownia?</td><td>pytanie z „gdzie/kiedy/dlaczego” — melodia zwykle opada</td></tr>
+    </table></div>
+  </section>
+
+  <section id="connected">
+    <h2><span class="num">3</span>Mowa ciągła: jak słowa się łączą</h2>
+    <ul>
+      <li><b>Przyimek + słowo = jedno słowo fonetyczne:</b> <span class="say">w domu</span> [vdomu], <span class="say">z kolegą</span> [skolegɔ̃], <span class="say">nad morzem</span>. Przed bezdźwięczną <b>w → [f]</b>, <b>z → [s]</b>: <span class="say">w porcie</span> [fpɔrt͡ɕɛ], <span class="say">z Polski</span> [spɔlski].</li>
+      <li><b>Ubezdźwięcznienie na końcu wyrazu</b> zostaje w mowie ciągłej przed spółgłoską bezdźwięczną: <span class="say">chleb kosztuje</span> [xlɛp].</li>
+      <li><b>Zbitki spółgłoskowe</b> wymawiaj w całości, bez dodawania samogłosek: <span class="say">wszystko</span>, <span class="say">pierwszy</span>, <span class="say">bezwzględny</span>, <span class="say">Szczecin</span>.</li>
+      <li><b>-ą, -ę na końcu</b> w szybkiej mowie: <span class="say">idą</span> często [idɔm], <span class="say">idę</span> prawie [idɛ].</li>
+    </ul>
+  </section>
+
+  <section id="technical">
+    <h2><span class="num">4</span>Trudne słowa techniczne</h2>
+    <p>Posłuchaj, powtórz trzy razy i sprawdź mikrofonem. Podział na sylaby z akcentem pomaga przy długich słowach.</p>
+    <div id="hard" class="list"></div>
+    <p class="small muted" style="margin-top:8px">Rozpoznawanie mowy nie jest fonetykiem — jeśli zrozumiało słowo, Twoja wymowa jest zrozumiała. Jeśli nie, porównaj akcent i zbitki spółgłosek.</p>
+  </section>
+
+  <section id="practice">
+    <h2><span class="num">5</span>Wymowa w mówieniu</h2>
+    <p>Najlepsze ćwiczenie to <b>shadowing</b>: słuchasz zdania i natychmiast je powtarzasz, naśladując rytm. Zrób to w <a href="speaking.html">Mówienie → Powtarzanie</a> — zdania pochodzą z Twoich lekcji, a rozpoznawanie mowy pokazuje słowa, które trzeba poprawić.</p>
+  </section>
+
+  <section id="sounds">
+    <h2><span class="num">6</span>Szybkie przypomnienie głosek</h2>
+    <details class="more"><summary>Pokaż tabelę głosek (dla przypomnienia)</summary>
+    <div class="tablewrap" style="margin-top:10px"><table>
+      <tr><th>Pisownia</th><th>Wymowa</th><th>Przykład</th></tr>
+      <tr><td>w / ł</td><td>[v] / [w]</td><td class="say">woda · łódź</td></tr>
+      <tr><td>cz / sz / ż, rz</td><td>[tʂ] / [ʂ] / [ʐ]</td><td class="say">czas · szkoła · rzeka</td></tr>
+      <tr><td>ć, ci / ś, si / ź, zi / ń, ni</td><td>[tɕ] / [ɕ] / [ʑ] / [ɲ]</td><td class="say">ciało · siła · zima · nie</td></tr>
+      <tr><td>c / dz / dź / dż</td><td>[ts] / [dz] / [dʑ] / [dʐ]</td><td class="say">cło · dzwon · dźwig · dżungla</td></tr>
+      <tr><td>ch, h / y</td><td>[x] / [ɨ]</td><td class="say">chleb · ryba</td></tr>
+      <tr><td>ą / ę</td><td>nosowe; przed p/b → om/em, przed t/d → on/en</td><td class="say">ząb · będę · wąski</td></tr>
+    </table></div></details>
+  </section>
+  </div>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, esc = PDI.esc;
+  var HARD = [["wytrzymałość", "wy-trzy-MA-łość", "strength"], ["przekładnia", "prze-KŁAD-nia", "gearbox"], ["ciśnienie", "ciś-NIE-nie", "pressure"],
+    ["turbosprężarka", "tur-bo-sprę-ŻAR-ka", "turbocharger"], ["wymiennik ciepła", "wy-MIEN-nik CIEP-ła", "heat exchanger"], ["przegłębienie", "prze-głę-BIE-nie", "trim"],
+    ["szczelność", "SZCZEL-ność", "tightness"], ["zbiornikowiec", "zbior-ni-KO-wiec", "tanker"], ["odkształcenie", "od-kształ-CE-nie", "deformation"],
+    ["chropowatość", "chro-po-WA-tość", "roughness"], ["wodoszczelny", "wo-do-SZCZEL-ny", "watertight"], ["zespół prądotwórczy", "ZE-spół prą-do-TWÓR-czy", "generator set"]];
+  function mark(syl) { return esc(syl).replace(/([A-ZĄĆĘŁŃÓŚŹŻ]{2,})/g, "<b style='color:var(--red)'>$1</b>").toLowerCase().replace(/<b style='color:var\(--red\)'>/g, "<b style='color:var(--red)'>"); }
+  document.addEventListener("DOMContentLoaded", function () {
+    PDI.$$(".say").forEach(function (el) {
+      el.classList.add("speakable"); el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); el.title = "Kliknij, aby usłyszeć";
+      var text = el.textContent.replace(/\[[^\]]*\]/g, "").replace(/-/g, "").replace(/·/g, ",").toLowerCase().trim();
+      var go = function () { PDI.speech.speak(text); };
+      el.onclick = go; el.onkeydown = function (e) { if (e.key === "Enter") go(); };
+    });
+    var box = document.getElementById("hard");
+    box.innerHTML = HARD.map(function (h, i) {
+      return '<div class="li" style="flex-wrap:wrap"><div class="main-col"><div class="serif" style="font-size:19px">' + esc(h[0]) + '</div><div class="small"><span class="mono">' + mark(h[1]) + '</span> · <span class="muted">' + esc(h[2]) + "</span></div></div>" +
+        PDI.sayButton(h[0], "") + (PDI.speech.canListen() ? '<button class="btn small" type="button" data-try="' + i + '">' + PDI.icon("mic") + "Sprawdź</button>" : "") + '<div data-res="' + i + '" style="flex-basis:100%"></div></div>';
+    }).join("");
+    box.onclick = function (e) {
+      var b = e.target.closest("[data-try]"); if (!b) return;
+      var i = +b.getAttribute("data-try"), out = box.querySelector('[data-res="' + i + '"]');
+      out.innerHTML = '<span class="small muted">Słucham… powiedz: ' + esc(HARD[i][0]) + "</span>";
+      var rec = PDI.speech.recognizer({
+        onText: function () {}, onError: function (m) { out.innerHTML = '<span class="small" style="color:var(--red)">' + esc(m) + "</span>"; },
+        onEnd: function (t) {
+          var ok = PDI.plain(t).indexOf(PDI.plain(HARD[i][0])) >= 0;
+          out.innerHTML = '<span class="badge ' + (ok ? "green" : "ochre") + '">' + (ok ? "✓ zrozumiane" : "usłyszano: „" + esc(t || "—") + "”") + "</span>";
+        } });
+      rec.start(); setTimeout(function () { rec.stop(); }, 3500);
+    };
+  });
+})();
+</script>
+</body>
+</html>

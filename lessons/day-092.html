@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 92 — Podróż pociągiem: bilet, peron, przesiadka i opóźnienie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 92 — Podróż pociągiem: bilet, peron, przesiadka i opóźnienie <span class="en">/ A train journey: ticket, platform, change and delay</span></h1>
+  <div class="meta">Cykl: <b>Real-life Polish</b> · Sesja <b>92</b> · Gramatyka: <b>godzina zegarowa — <i>Która godzina? O której? o siódmej piętnaście, wpół do ósmej, kwadrans po siódmej, za kwadrans ósma</i> + przyimki czasu z liczebnikiem porządkowym (D7, D19, D38, D77 reaktywowane); czasowniki ruchu w pociągu — <i>wsiąść / wysiąść / przesiąść się</i>, <i>przyjechać / odjechać / wjechać / dojechać</i>, <i>pociągiem / do pociągu / na pociąg</i>, rozkład = ndk., komunikat = dk. (D4, D17, D60, D88 reaktywowane)</b> · Quiz: <b>nie</b> (następny na sesji 93, Dni 91–92)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+<p>Off the ship and onto a Polish train. After a contract at sea, an engineer goes home by rail: he buys a <b>ticket</b> (<i>bilet</i>) at the <b>ticket office</b> (<i>kasa biletowa</i>), finds the <b>platform</b> (<i>peron</i>) and the track (<i>tor</i>, D32), <b>gets on</b>, <b>changes trains</b> in Warsaw (<i>przesiadka</i>) — and hears over the loudspeaker that his train is twenty minutes <b>late</b>. Everything today is language you will actually need on a Polish station, including the real wording of the announcements.</p>
+<p>Two pieces of grammar make this possible. §3A is something the course has never taught in 91 days: <b>telling the time</b> — <i>Która godzina?</i>, <i>O której odjeżdża pociąg?</i>, the 24-hour time of the timetable and the 12-hour time of conversation (<i>wpół do ósmej</i>, <i>kwadrans po siódmej</i>). §3B puts the <b>motion verbs with prefixes</b> (D17, D60, D88) to work on a train, with one new root, <i>-siąść / -siadać</i> “sit”, which Polish uses where Spanish says <i>subir</i> and <i>bajar</i>.</p>
+<p>Polish: <i>Marek jedzie pociągiem z Gdyni do Krakowa. W Warszawie ma przesiadkę. Pociąg do Warszawy przyjeżdża z opóźnieniem dwudziestu minut, ale Marek zdąży na pociąg do Krakowa.</i></p>
+<div class="card"><b>What is verified and what is invented.</b> <b>Verified by search on 2026-12-03:</b> (1) the station announcements follow models published by the Polish rail infrastructure manager <b>PKP Polskie Linie Kolejowe</b> (“Wytyczne w sprawie komunikatów megafonowych i wzory komunikatów”): a train “<i>wjedzie na tor … przy peronie …</i>” (arrival) or “<i>odjedzie z toru … przy peronie …</i>” (departure); a delay is announced as “<i>Uwaga! … przyjedzie z opóźnieniem około … minut. Opóźnienie może ulec zmianie. Za utrudnienia w podróży przepraszamy.</i>”; the safety line is “<i>Prosimy zachować ostrożność i nie zbliżać się do krawędzi peronu.</i>”; departure announcements end with “<i>Życzymy Państwu przyjemnej podróży.</i>” (2) <b>PKP Intercity</b> gives students up to the age of 26 a <b>51% discount</b> (<i>ulga</i>) on domestic trains in all its categories (EIP, EIC, IC, TLK). <b>Recalled, not checked today:</b> timetables and announcements use the 24-hour clock while conversation often uses the 12-hour clock; the station names Gdynia Główna, Warszawa Centralna, Kraków Główny; the habit of saying a label number after the noun (<i>tor drugi, peron czwarty</i>). <b>Invented:</b> Marek’s journey, its times, the cashier and the passenger. Etymologies are marked per entry as <b>RECALLED</b>, <b>PROBABLE</b> or <b>UNVERIFIED</b>.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen table entries (about thirty words). <b>Three debts closed:</b> <i>czekać</i> and <i>minuta</i> (met in passing on D82, at the doctor’s), <i>spóźniać się</i> (seen inside the D52 entry <i>zegar spóźnia się</i>). Links to old material: <i>ciąg</i> D23, <i>rurociąg</i> D12 → <i>pociąg</i>; <i>osiąść</i> (na mieliźnie) → <i>wsiąść, wysiąść, przesiąść się</i>; <i>jechać/jeździć</i> D5, D17 → <i>odjazd, przyjazd, jazda</i>; <i>opóźnienie</i> D50 → <i>spóźnić się</i> (same root <i>późn-</i>); <i>powrót, z powrotem</i> D88 → <i>powrotny</i>; <i>norma</i> D10 → <i>bilet normalny</i>; <i>zegar</i> D52, <i>godzina</i> D7, <i>sekunda</i> → <i>minuta, kwadrans</i>. Already tabled and reused, <b>not</b> new: <i>dworzec</i> D47, <i>wagon, kolej</i> D13, <i>tor</i> D32, <i>pasażer, podróż</i> D18, <i>kierunek</i> D49, <i>okno</i> D47, <i>miejsce</i> D14, <i>opóźnienie</i> D50, <i>stacja</i> D75. Met in passing, <b>not</b> counted: <i>biletomat, kasjerka, miejscówka, maszynista, kierowca, siadać, biec, spieszyć się, planowo, krawędź, ulec zmianie, utrudnienie</i>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pociąg</span><span class="e">train</span><span class="tag">rzecz. m. nieżyw.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>pociąg</b>: Dop. <b>pociągu</b> · Cel. pociągowi · Biern. pociąg · Narz. <b>pociągiem</b> · Miejsc. <b>w pociągu</b> (stems ending in k/g/ch take <b>-u</b> in the Miejsc., with no softening — as <i>na brzegu</i>) · l.mn. <b>pociągi</b> (g + i), Dop. l.mn. <b>pociągów</b>. Five frames you will use every day: <i>jechać <b>pociągiem</b></i> (Narz., means), <i>wsiąść <b>do pociągu</b></i> (Dop., into), <i>wysiąść <b>z pociągu</b></i> (Dop., out of), <i>siedzieć <b>w pociągu</b></i> (Miejsc., location), <i>spóźnić się <b>na pociąg</b></i> (Biern., the train as a goal) — all explained in §3B. <i>pociąg pospieszny, pociąg dalekobieżny</i> (long-distance), <i>pociąg towarowy</i> (freight, <i>towar</i> D5).</dd><dt>Rozbiór</dt><dd><b>po-</b> + <b>ciąg</b> (D23 “thrust”, from <i>ciągnąć</i> “to pull, draw”). A <i>pociąg</i> was first “a pulling, a draught” and then “a line of wagons pulled by a locomotive”. The same root sits in <i>rurociąg</i> (D12, pipeline: a “pipe-pull”) and <i>wyciąg</i> (a lift, an extract). Nasal <b>ą</b> stays in every form, because it is followed by a consonant in every form.</dd><dt>Wymowa</dt><dd>[ˈpɔt͡ɕɔŋk] — PO-ciąg: <b>ą before g = [ɔŋ]</b>, and the final <b>g is devoiced to [k]</b>. <i>pociągu</i> [pɔˈt͡ɕɔŋɡu] — stress moves to -CIĄ-, the new penultimate. <i>pociągiem</i> [pɔˈt͡ɕɔŋɟɛm] — g softened before i.</dd><dt>Etymologia</dt><dd><i>ciągnąć</i> ← psł. <i>*tęgnǫti</i> “to pull” — <b>RECALLED</b>; the meaning “railway train” is a 19th-century development inside Polish — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> English <b>train</b> and Spanish <b>tren</b> also mean “the thing that is pulled” — from Old French <i>trahiner</i> “to drag”, ultimately Latin <b><i>trahere</i></b> “to pull” (RECALLED). Polish built the same idea from its own root: <b>po-CIĄG</b>, the pulled thing. In everyday Polish <i>mieć pociąg do czegoś</i> means “to feel drawn to something” — the same pull.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">bilet · w jedną stronę · powrotny</span><span class="e">ticket · one-way · return</span><span class="tag">rzecz. m. nieżyw. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>bilet</b>: Dop. <b>biletu</b> · Cel. biletowi · Biern. bilet · Narz. <b>biletem</b> · Miejsc. <b>bilecie</b> (t → ci before -e, as <i>w kontrakcie</i>) · l.mn. <b>bilety</b>, Dop. l.mn. <b>biletów</b>. <b>bilet w jedną stronę</b> = one-way (literally “in one direction”: <i>w</i> + Biern. of <i>strona</i> D86 → <i>jedną stronę</i>); <b>bilet powrotny</b> = return (<i>powrotny</i>: m. powrotny, ż. powrotna, n. powrotne; <i>w drodze powrotnej</i> = on the way back). <i>bilet normalny / ulgowy</i> (full fare / reduced), <i>bilet na pociąg</i> (na + Biern., the ticket “for” a train), <i>bilet do Krakowa</i> (do + Dop., destination). Ask: <i>Poproszę bilet normalny do Krakowa w jedną stronę.</i></dd><dt>Rozbiór</dt><dd><b>bilet</b> is one borrowed root. <b>powrotny</b> = <b>powrot-</b> (from <i>powrót</i>, D88 <i>z powrotem</i>, with <b>ó → o</b> because the syllable is now open: <i>po-wró-t</i> → <i>po-wro-tny</i>) + <b>-ny</b>. <i>powrót</i> itself = <b>po-</b> + <b>wrót-</b> (<i>wracać</i> “return”) — the root of <i>wrócić</i>.</dd><dt>Wymowa</dt><dd>[ˈbilɛt] — BI-let, <b>b + i</b> soft. <i>w bilecie</i> [vbiˈlɛt͡ɕɛ]. <i>powrotny</i> [pɔˈvrɔtnɨ] — po-WROT-ny, cluster <b>tn</b>. <i>w jedną stronę</i> [vˈjɛdnɔ̃w̃ ˈstrɔnɛ] — final <b>ę</b> of <i>stronę</i> is almost [ɛ] in normal speech, <b>ą</b> of <i>jedną</i> is nasal.</dd><dt>Etymologia</dt><dd>← French <b><i>billet</i></b> “note, ticket”, a diminutive of Old French <i>bille</i> ← Medieval Latin <i>billa / bulla</i> “sealed document” — <b>RECALLED</b>; the route into Polish (direct from French or via German <i>Billett</i>) — <b>UNVERIFIED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>bilet = billete</b> — the Spanish word is the same French loan. Careful: Polish <i>bilet</i> is only a <b>ticket</b>; a banknote is <i>banknot</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kasa · kasa biletowa · kasjer</span><span class="e">till, cash desk · ticket office · cashier</span><span class="tag">rzecz. ż. · m. osob.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kasa</b>: Dop. <b>kasy</b> · Cel./Miejsc. <b>kasie</b> (s → si) · Biern. <b>kasę</b> · Narz. kasą · l.mn. kasy, Dop. l.mn. <b>kas</b>. <b>kasa biletowa</b> (adj. <i>biletowy</i> from <i>bilet</i> + <i>-owy</i>): <i>w kasie biletowej</i> (Miejsc.), <i>do kasy</i> (Dop., direction). <b>kasjer</b> (m. osob.): Dop./Biern. <b>kasjera</b> · Miejsc. <b>kasjerze</b> (r → rz) · l.mn. <b>kasjerzy</b> (r → rz, virile); feminine <b>kasjerka</b> (Dop. l.mn. <i>kasjerek</i>). The machine is <i>biletomat</i> (<i>bilet</i> + <i>automat</i>) — recognition only.</dd><dt>Rozbiór</dt><dd><b>kas-a</b> one root. <b>kas-jer</b> = root + <b>-jer</b> (French <i>-ier</i>, as in <i>inżynier</i>); <b>kasjer-ka</b> + feminine <b>-ka</b>. <b>bilet-owy</b> + <b>-owy</b> “relating to” (Tablica 7, as <i>dobowy</i> D91).</dd><dt>Wymowa</dt><dd>[ˈkasa] — KA-sa, plain <b>s</b>. <i>w kasie</i> [ˈfkaɕɛ] — <b>si = [ɕ]</b>, w devoiced. <i>kasjer</i> [ˈkasjɛr] — <b>s + j</b> stays two sounds here (a loanword), not [ɕ].</dd><dt>Etymologia</dt><dd>← Italian <b><i>cassa</i></b> “box, cash box” ← Latin <b><i>capsa</i></b> “box, case” — <b>RECALLED</b>; probably via German <i>Kasse</i> — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Latin <i>capsa</i> also gave Spanish <b>caja</b> (and <i>cajero</i> = <b>kasjer</b>) and English <i>case</i>. A <i>kasa</i> is the <i>caja</i> where you pay. “<b>Kasa</b>” in slang = money: <i>nie mam kasy</i> = I’m broke.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">peron</span><span class="e">(railway) platform</span><span class="tag">rzecz. m. nieżyw.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>peron</b>: Dop. <b>peronu</b> · Biern. peron · Narz. peronem · Miejsc. <b>na peronie</b> (n → ni) · l.mn. perony, Dop. l.mn. <b>peronów</b>. A platform is a surface, so it takes <b>na</b>: <i>na peronie</i> (where), <i>na peron</i> (where to), <i>z peronu</i> (where from) — never <i>*w peronie</i>. The station formula pairs it with <i>tor</i> (D32): <i>odjedzie <b>z toru drugiego przy peronie czwartym</b></i> — the track is <i>at</i> the platform (<i>przy</i> + Miejsc.). One platform usually serves two tracks.</dd><dt>Rozbiór</dt><dd>One borrowed root <b>peron</b>. Note the difference: <i>peron</i> = the platform you stand on; <i>tor</i> = the track (rails) the train stands on; <i>dworzec</i> (D47) = the station building; <i>stacja</i> (D75) = the stop as a point on the line.</dd><dt>Wymowa</dt><dd>[ˈpɛrɔn] — PE-ron, rolled <b>r</b>. <i>na peronie</i> [na pɛˈrɔɲɛ] — <b>ni = [ɲ]</b>, like Spanish <b>ñ</b>.</dd><dt>Etymologia</dt><dd>← French <b><i>perron</i></b> “outdoor flight of steps before a building”, from <i>pierre</i> “stone” ← Latin <i>petra</i> — <b>RECALLED</b>; the railway sense “platform” came through German <i>Perron</i> (still used in Austria and Switzerland) — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish says <b>andén</b>, but the Polish word sounds like <b>Perón</b>: picture the general standing on a stone platform (Latin <i>petra</i>) waiting for a train. Stress on the first syllable, though: <b>PE</b>-ron.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wsiadać / wsiąść (do + Dop.)</span><span class="e">to get on, get in (a vehicle)</span><span class="tag">czas. ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wsiadać</b> (ndk., class -am/-asz): wsiadam, wsiadasz, wsiada, wsiadamy, wsiadacie, wsiadają; past wsiadał. <b>wsiąść</b> (dk., class -ę/-esz, irregular stem): <b>wsiądę, wsiądziesz, wsiądzie, wsiądziemy, wsiądziecie, wsiądą</b> (d → dzi before -e); past <b>wsiadł, wsiadła, wsiedli</b> (ą → a before the past -ł-; virile <i>wsiedli</i> with a → e, przegłos in reverse, D7); imperative <b>wsiądź!</b>, <i>wsiadaj!</i> Always <b>do</b> + Dop.: <i>wsiąść <b>do pociągu</b>, do wagonu, do samochodu</i>.</dd><dt>Rozbiór</dt><dd><b>w-</b> “into” (D17: <i>wejść do</i>) + <b>siąść</b> “to sit down” (the bare verb, now usually <i>usiąść</i>). So Polish “sits into” a vehicle. The imperfective is rebuilt with the stem <b>-siad-</b> + <b>-a-</b> (<i>wsiadać</i>), the same pattern as D91’s class switch: the prefix + the old iterative stem. The prefix and the preposition match: <b>w-</b> … <b>do</b> (D17 rule: direction is said twice). Family already met: <i>osiąść</i> (na mieliźnie, to run aground — a ship “sits down” on a shoal).</dd><dt>Wymowa</dt><dd>[ˈfɕɔ̃ɕt͡ɕ] — one syllable: <b>w</b> is devoiced before <b>ś</b> → [f], then <b>ś</b>, nasal <b>ą</b>, <b>ść</b> [ɕt͡ɕ]. <i>wsiądę</i> [ˈfɕɔndɛ] — ą before d = [ɔn]. <i>wsiadać</i> [ˈfɕadat͡ɕ] — FSIA-dać.</dd><dt>Etymologia</dt><dd>← psł. <i>*sěsti</i> “to sit down”, present <i>*sędǫ</i> with a nasal infix (hence Polish <b>ą/ę</b> in <i>siądę</i>) ← PIE <b><i>*sed-</i></b> “sit” — <b>RECALLED</b> (the infix detail <b>PROBABLE</b>).</dd></dl>
+      <div class="hook"><b>Hook:</b> PIE <i>*sed-</i> is Latin <b><i>sedēre</i></b> → Spanish <b>sede, sentarse</b> (via <i>*sedentare</i>), English <b>sit, seat</b>. Spanish <i>subir al tren</i> = Polish “<b>sit into</b> the train”: <b>w-SIĄŚĆ do</b> pociągu.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wysiadać / wysiąść (z + Dop.)</span><span class="e">to get off, get out (of a vehicle)</span><span class="tag">czas. ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wysiadać</b> (ndk.): wysiadam, wysiadasz … wysiadają. <b>wysiąść</b> (dk.): <b>wysiądę, wysiądziesz, wysiądzie, wysiądziemy, wysiądziecie, wysiądą</b>; past <b>wysiadł, wysiadła, wysiedli</b>; imperative <i>wysiądź!</i> Always <b>z</b> + Dop.: <i>wysiąść <b>z pociągu</b>, ze statku</i> (<i>ze</i> before a cluster). The place where you get off: <i>w</i> + Miejsc. — <i>Wysiadam <b>w Warszawie</b>.</i> On a train you will hear and say: <i>Na której stacji pan wysiada?</i></dd><dt>Rozbiór</dt><dd><b>wy-</b> “out” (D17 <i>wyjść z</i>) + <b>siąść</b>; ndk. <b>wy-siad-a-ć</b>. Prefix and preposition match: <b>wy-</b> … <b>z</b>. Note the stress: <i>wysiąść</i> has two syllables, WY-siąść; <i>wysiadać</i> has three, wy-SIA-dać.</dd><dt>Wymowa</dt><dd>[ˈvɨɕɔ̃ɕt͡ɕ] — here <b>w</b> stays voiced, because a vowel follows. <i>wysiadł</i> [ˈvɨɕat] — in speech the final <b>ł</b> after a consonant disappears and <b>d</b> devoices.</dd><dt>Etymologia</dt><dd>As <i>wsiąść</i>: <i>*sěsti / *sędǫ</i> ← PIE <i>*sed-</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>bajar del tren</i> = Polish “sit <b>out</b> of the train”. <b>W</b>siąść ↔ <b>WY</b>siąść: one letter (<b>y</b>) takes you <b>out</b> — like <b>w</b>ejść / <b>wy</b>jść (D17).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przesiadać się / przesiąść się · przesiadka</span><span class="e">to change (trains) · a change, connection</span><span class="tag">czas. ndk. / dk. · rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przesiadać się</b> (ndk.): przesiadam się … przesiadają się. <b>przesiąść się</b> (dk.): <b>przesiądę się, przesiądziesz się …</b>; past <b>przesiadł się, przesiadła się, przesiedli się</b>. Where: <b>w</b> + Miejsc. (<i>przesiąść się w Warszawie</i>); into what: <b>do</b> + Dop. (<i>do pociągu do Krakowa</i>) or <b>na</b> + Biern. (<i>na pociąg do Krakowa</i>, the train as a connection). <b>przesiadka</b> (ż.): Dop. <b>przesiadki</b> · Cel./Miejsc. <b>przesiadce</b> (k → c, second palatalisation, D7) · Biern. przesiadkę · l.mn. przesiadki, Dop. l.mn. <b>przesiadek</b> (fleeting e). <i>mieć przesiadkę w Warszawie</i>, <i>połączenie bez przesiadki / z jedną przesiadką</i>, <i>mało czasu na przesiadkę</i>.</dd><dt>Rozbiór</dt><dd><b>prze-</b> “across, over (from one to another)” (D91 <i>przegrzać</i> “beyond”, D60 <i>przepłynąć</i> “across”) + <b>siąść</b> + <b>się</b>: to sit over from one train into another. The noun = <b>przesiad-</b> + <b>-ka</b> (Tablica 7: <i>-ka</i> makes a concrete noun from a verb, as <i>uszczelka</i> D21).</dd><dt>Wymowa</dt><dd>[ˈpʂɛɕɔ̃ɕt͡ɕ ɕɛ] — <b>rz</b> after <b>p</b> is devoiced: [pʂ]. <i>przesiadka</i> [pʂɛˈɕatka] — <b>d before k devoices to [t]</b>: prze-SIAT-ka.</dd><dt>Etymologia</dt><dd>As above, ← PIE <i>*sed-</i>; <i>prze-</i> ← PIE <i>*per-</i> (Latin <i>per</i>) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>PRZE-siadka</b> = Latin <b>PER</b> + <i>sedēre</i>: you “sit across” from one train to the next. Spanish <i>transbordo</i> does the same with <i>trans-</i> “across”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odjazd · przyjazd · jazda · rozkład jazdy</span><span class="e">departure · arrival · ride, travel · timetable</span><span class="tag">rzecz. m. · ż. · m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>odjazd</b> (m.): Dop. <b>odjazdu</b> · Miejsc. <b>odjeździe</b> (a → e and <b>zd → ździ</b> before -e) · l.mn. odjazdy. <b>przyjazd</b>: Dop. <b>przyjazdu</b> · Miejsc. <b>przyjeździe</b>. <i>przed odjazdem</i> (Narz.), <i>po przyjeździe</i> (Miejsc.), <i>godzina odjazdu / przyjazdu</i> (Dop.). <b>jazda</b> (ż.): Dop. jazdy · Cel./Miejsc. <b>jeździe</b> · Biern. jazdę · Narz. jazdą; <i>w czasie jazdy</i> = while the train is moving. <b>rozkład</b> (m.): Dop. <b>rozkładu</b> · Miejsc. <b>w rozkładzie</b> (d → dzi); <b>rozkład jazdy</b> = timetable (literally “layout of travel”); <i>według rozkładu</i> (D77 <i>według</i> + Dop.), <i>zgodnie z rozkładem</i> (on schedule). For engineers: <i>rozkład naprężeń / temperatur</i> = stress / temperature <b>distribution</b>; <i>rozkład</i> is also chemical decomposition.</dd><dt>Rozbiór</dt><dd><b>od-</b> “away” + <b>-jazd</b>, <b>przy-</b> “arriving” + <b>-jazd</b>: nouns from the prefixed verbs <i>odjechać / przyjechać</i> (§3B) with the root <b>jad-/jazd-</b>, the same as <i>jechać</i> (D5, D17). <b>roz-</b> “apart, spread out” (D91 <i>rozpalić</i>) + <b>kład</b> (from <i>kłaść</i> “to lay”): a <i>rozkład</i> is something laid out flat — a plan of times.</dd><dt>Wymowa</dt><dd>[ˈɔdjast] — final <b>zd → [st]</b> (devoicing of the whole cluster). <i>przyjazd</i> [ˈpʂɨjast]. <i>w odjeździe</i> [vɔdˈjɛʑd͡ʑɛ]. <i>rozkład jazdy</i> [ˈrɔskwat ˈjazdɨ] — <b>z → s</b> before k, <b>ł = [w]</b>, final d → t.</dd><dt>Etymologia</dt><dd><i>jechać, jazda</i> ← psł. <i>*jěxati, *jazda</i>, from PIE <b><i>*yeh₂-</i></b> “to go, travel” — <b>PROBABLE</b>. <i>kłaść, kład-</i> ← psł. <i>*klasti / *kladǫ</i> “to lay” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> on every Polish station board you will see two columns: <b>ODJAZDY</b> (departures, “ride-aways”) and <b>PRZYJAZDY</b> (arrivals, “ride-tos”). On the printed station timetables the departures poster is traditionally yellow and the arrivals poster white — <b>RECALLED</b>, not checked; the words are what matters.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">spóźniać się / spóźnić się (na + Biern.)</span><span class="e">to be late (for)</span><span class="tag">czas. ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>spóźniać się</b> (ndk., -am/-asz): spóźniam się, spóźniasz się … spóźniają się. <b>spóźnić się</b> (dk., -ę/-isz): <b>spóźnię się, spóźnisz się, spóźni się, spóźnimy się, spóźnicie się, spóźnią się</b>; past <b>spóźniłem się, spóźnił się, spóźniła się</b>. <b>na</b> + Biern. of the event: <i>spóźnić się <b>na pociąg</b>, na spotkanie, do pracy</i> (<i>do pracy</i> with places of work and school). The amount: <b>o</b> + Biern. (D19, difference): <i>spóźnił się o pięć minut</i>. Adjective <i>spóźniony</i> (a late person); for a train the official word is <b><i>opóźniony</i></b> (D50 <i>opóźnienie</i>): <i>pociąg jest opóźniony o dwadzieścia minut</i>. <b>DEBT CLOSED</b>: D52, <i>zegar spóźnia się</i> (the clock is slow).</dd><dt>Rozbiór</dt><dd><b>s-</b> (perfectivising, “completely”) + <b>późn-</b> (from <i>późno</i> “late”, <i>późny</i>) + <b>-ić</b> + <b>się</b>. Compare <b>o-</b> + <b>późn-</b> + <b>-ić</b> = <i>opóźnić</i> “to delay (something)” → <i>opóźnienie</i> (D50). <b>The difference:</b> a person <b>spóźnia się</b> (makes himself late — reflexive); a train <b>jest opóźniony</b> (is delayed by someone or something). The aspect pair by class switch <i>-i- → -ia-</i>: <i>spóźnić → spóźniać</i>, as D91’s <i>rozpalić → rozpalać</i>.</dd><dt>Wymowa</dt><dd>[ˈspuʑɲit͡ɕ ɕɛ] — <b>ó = [u]</b>, cluster <b>źni</b> [ʑɲ]. <i>spóźniłem się</i> [spuʑˈɲiwɛm ɕɛ].</dd><dt>Etymologia</dt><dd><i>późno, późny</i> ← psł. <i>*pozdě, *pozdьnъ</i> “late” — <b>RECALLED</b>; further origin <b>UNVERIFIED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>s-PÓŹN-ić się</b> ≈ Spanish “llegar <b>tarde</b>”; the core <b>późn</b> = <i>late</i>. Remember the pair: <b>ja się spóźniam</b> (my fault) — <b>pociąg jest opóźniony</b> (not my fault).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zdążyć (na + Biern. / + bezokol.)</span><span class="e">to make it in time, manage in time</span><span class="tag">czas. dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zdążyć</b> (dk., -ę/-ysz, class II): <b>zdążę, zdążysz, zdąży, zdążymy, zdążycie, zdążą</b>; past <b>zdążyłem, zdążył, zdążyła, zdążyli</b>. In this sense it is practically <b>perfective only</b> — the imperfective <i>zdążać</i> exists but means “to head towards” in written style. For a repeated success Poles use the perfective with <i>zawsze</i> (<i>Zawsze zdążę</i> = I always make it) or <i>udaje mi się zdążyć</i>. Frames: <b>na</b> + Biern. (<i>zdążyć na pociąg, na przesiadkę</i>), <b>+ infinitive</b> (<i>nie zdążyłem kupić biletu</i>), <b>z</b> + Narz. (<i>zdążyć z raportem</i> = finish the report in time — workplace Polish!). Its opposite: <b>spóźnić się</b>.</dd><dt>Rozbiór</dt><dd><b>z-</b> (perfectivising, here “reach the end”) + <b>dąż-</b> (<i>dążyć</i> “to strive, head towards”) + <b>-yć</b>. Fusion logic: <i>dążyć do celu</i> = to head for a goal (process); <i>z-dążyć</i> = to <b>arrive at</b> the goal before the deadline (result). The perfective prefix turns “heading towards” into “getting there”.</dd><dt>Wymowa</dt><dd>[ˈzdɔ̃ʐɨt͡ɕ] — ZDĄ-żyć: cluster <b>zd</b> at the start, nasal <b>ą before ż = [ɔ̃]</b> (no [n] before a fricative), <b>ż = [ʐ]</b>. <i>zdążę</i> [ˈzdɔ̃ʐɛ].</dd><dt>Etymologia</dt><dd><i>dążyć</i> is old Slavic (psł. root with nasal <i>*dǫž-</i>) — the deeper origin is <b>UNVERIFIED</b>; the meaning of <i>zdążyć</i> as “reach in time” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>llegar a tiempo</i> / <i>me dio tiempo</i> = one Polish verb: <b>zdążyłem!</b> Shout it as you jump into the last wagon: <b>Z-DĄ-ŻY-ŁEM!</b> The <b>ą</b> is the doors closing.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">czekać / poczekać (na + Biern.)</span><span class="e">to wait (for)</span><span class="tag">czas. ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>czekać</b> (ndk., -am/-asz): czekam, czekasz, czeka, czekamy, czekacie, czekają; past czekał. <b>poczekać</b> (dk.): poczekam, poczekasz …; past poczekał; imperative <b>Proszę poczekać!</b>, <i>Poczekaj!</i>, <i>Chwileczkę!</i> What you wait for: <b>na</b> + Biern. — <i>czekać <b>na pociąg</b>, na przesiadkę, na konduktora</i> (virile Biern. = Dop. form). How long: <b>Biern.</b> alone or <b>przez</b> + Biern. (D38, which forces the ndk.): <i>czekałem <b>kwadrans</b> / przez kwadrans</i>. <i>poczekalnia</i> = waiting room (recognition). <b>DEBT CLOSED</b>: D82 (met in passing).</dd><dt>Rozbiór</dt><dd><b>czek-a-ć</b> one root. <b>po-</b> + <i>czekać</i> = “wait <b>a while</b>” — the <b>delimitative po-</b>: it makes a perfective of limited duration (as <i>porozmawiać</i>, <i>popracować</i>). <i>poczekalnia</i> = <i>poczek-</i> + <b>-alnia</b> “room for doing” (like <i>kotłownia</i> D91, <i>maszynownia</i> D63).</dd><dt>Wymowa</dt><dd>[ˈt͡ʂɛkat͡ɕ] — CZE-kać, <b>cz = [t͡ʂ]</b> hard. <i>poczekać</i> [pɔˈt͡ʂɛkat͡ɕ].</dd><dt>Etymologia</dt><dd>← psł. <i>*čakati</i> “to wait” (Czech <i>čekat</i>, Russian <i>чаять</i> “to hope” related) — <b>RECALLED</b> for the Slavic forms; the Russian link <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>esperar <b>a</b> alguien</i>, English <i>wait <b>for</b></i>, Polish <i>czekać <b>NA</b></i> + Biern. — think “wait <b>ON</b> the train” and you’ll never forget the <i>na</i>. Waiting is a process: <b>czekać</b> (ndk.) almost always.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">konduktor</span><span class="e">train guard, ticket inspector (on board)</span><span class="tag">rzecz. m. osob.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>konduktor</b>: Dop./Biern. <b>konduktora</b> (virile animate: Biern. = Dop.) · Cel. konduktorowi · Narz. konduktorem · Miejsc. <b>konduktorze</b> (r → rz) · l.mn. <b>konduktorzy</b> (r → rz, virile), Dop. l.mn. konduktorów. Feminine <b>konduktorka</b>. <i>Konduktor sprawdza bilety.</i> <i>Proszę zapytać konduktora.</i></dd><dt>Rozbiór</dt><dd><b>kon-</b> (Latin <i>con-</i> “together”) + <b>duk-</b> (Latin <i>dūcere</i> “to lead”) + <b>-tor</b> (agent, as <i>inspektor, operator</i>). <b>FALSE FRIEND:</b> Spanish <i>conductor</i> drives; Polish <i>konduktor</i> checks tickets. The driver of a car is <i>kierowca</i>; of a train, <i>maszynista</i> (recognition only).</dd><dt>Wymowa</dt><dd>[kɔnˈduktɔr] — kon-DUK-tor, stress on the penultimate; <i>konduktorzy</i> [kɔnduˈktɔʐɨ] — stress moves to -TO-.</dd><dt>Etymologia</dt><dd>← Latin <b><i>conductor</i></b> “one who leads; contractor” — <b>RECALLED</b>; the railway sense through German <i>Kondukteur</i> / French <i>conducteur</i> — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> the Latin <i>conductor</i> “leads” the passengers — he does not steer the train. If a Spanish speaker says “<i>Jestem konduktorem</i>” meaning “I drive”, a Pole hears “I punch tickets”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ulga · ulgowy</span><span class="e">relief; discount, concession · reduced(-fare)</span><span class="tag">rzecz. ż. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ulga</b>: Dop. <b>ulgi</b> (g + i) · Cel./Miejsc. <b>uldze</b> (<b>g → dz</b>, second palatalisation, as <i>koledze</i> D7) · Biern. <b>ulgę</b> · Narz. ulgą · l.mn. ulgi, Dop. l.mn. <b>ulg</b>. <i>ulga studencka</i> (student discount), <i>bilet ulgowy</i> (reduced ticket) vs <i>bilet normalny</i> (full fare, <i>norma</i> D10), <i>mieć prawo do ulgi</i> (to be entitled to a discount), <i>ulga podatkowa</i> (tax relief). Original meaning: <b>Co za ulga!</b> = What a relief!</dd><dt>Rozbiór</dt><dd><b>u-</b> + <b>lg-</b> + <b>-a</b>: the root <b>lg-/lż-/lek-</b> “light (not heavy)” — <i>lekki</i> “light”, <i>ulżyć</i> “to lighten, relieve”, <i>lżej</i> “lighter”. A discount makes the price “lighter”. <b>ulg-owy</b> = + <b>-owy</b>.</dd><dt>Wymowa</dt><dd>[ˈulɡa] — UL-ga, clear <b>l</b> (not ł!). <i>w uldze</i> [ˈvuld͡zɛ]. <i>ulgowy</i> [ulˈɡɔvɨ].</dd><dt>Etymologia</dt><dd>← psł. root <i>*lьg-</i> “light, easy” (as in <i>*lьgъkъ</i> → <i>lekki</i>) — <b>RECALLED</b>; the exact formation of <i>ulga</i> (back-formation from <i>ulżyć</i>) — <b>PROBABLE</b>. The PIE root <i>*h₁lengʷʰ-</i> “light” gave English <b>light</b> and Latin <b>levis</b> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Latin <b>levis</b> → Spanish <b>leve, aliviar, alivio</b>: <b>ulga</b> = <i>alivio</i>, a “lightening” — for your shoulders or your wallet. PKP Intercity gives students under 26 an <i>ulga</i> of 51%.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">minuta · kwadrans</span><span class="e">minute · quarter of an hour</span><span class="tag">rzecz. ż. · m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>minuta</b> (ż.): Dop. <b>minuty</b> · Cel./Miejsc. <b>minucie</b> (t → ci) · Biern. <b>minutę</b> · Narz. minutą · l.mn. minuty, Dop. l.mn. <b>minut</b>. Numbers (D5, D19): <i>jedna minuta, dwie / trzy / cztery minuty, pięć / dwadzieścia minut</i>; <i>za pięć minut</i> (za + Biern., D7), <i>pięć minut temu</i>, <i>z opóźnieniem dwudziestu minut</i> (Dop.). <b>kwadrans</b> (m.): Dop. <b>kwadransa</b> · Narz. kwadransem · l.mn. <b>kwadranse</b>, Dop. l.mn. kwadransów. <i>kwadrans po siódmej</i> (7:15), <i>za kwadrans ósma</i> (7:45), <i>trzy kwadranse</i> (45 minutes). <b>DEBT CLOSED</b>: <i>minuta</i> (D82, in passing).</dd><dt>Rozbiór</dt><dd><b>minut-a</b> one borrowed root. <b>kwadrans</b> one borrowed root; inside it, Latin <b>quadr-</b> “four” — a quarter of the hour.</dd><dt>Wymowa</dt><dd>[miˈnuta] — mi-NU-ta. <i>minut</i> [ˈminut] — stress back on MI- (two syllables). <i>kwadrans</i> [ˈkfadrans] — <b>w after k devoices to [f]</b>: KFA-drans.</dd><dt>Etymologia</dt><dd><i>minuta</i> ← Medieval Latin <b><i>minūta</i></b> (<i>pars minūta prīma</i> “the first small part” of an hour) — <b>RECALLED</b>. <i>kwadrans</i> ← Latin <b><i>quadrans</i></b> “a fourth part” — <b>RECALLED</b>; the route (scholarly Latin vs German) — <b>UNVERIFIED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>minuta = minuto</b>; <b>kwadrans</b> = <i>cuadrante</i> / <i>cuarto</i> — the hour as a dial cut into four <i>quadrantes</i>. Spanish “las siete y <b>cuarto</b>” = <b>kwadrans</b> po siódmej.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new case, tense or Tablica (still eleven) — but §3A is genuinely <b>new content</b>: in 91 days the course has given dates (D7, D77) and durations (D38) but never the <b>clock</b>. It needs nothing you do not already own: feminine ordinals and four prepositions with their cases. §3B reactivates the prefixed motion verbs (D17, D60, D88) on a train and adds the <i>-siąść</i> family.</p>
+
+<h3>§3A. Która godzina? O której? — godzina zegarowa</h3>
+<p><b>The mechanism: the word <i>godzina</i> is understood but not said.</b> A clock time in Polish is a <b>feminine ordinal</b> (“the seventh”) agreeing with an invisible <i>godzina</i> (D7, feminine): <i>(godzina) siódma</i> = “the seventh hour” = 7:00. Because the noun is hidden, only the ordinal shows the case. Spanish does exactly the same thing with a different hidden noun: <i>son <b>las</b> siete</i>, <i>a <b>las</b> siete</i> — the feminine plural <i>las</i> agrees with an invisible <i>horas</i>. Spanish uses the cardinal (<i>siete</i>), Polish the ordinal (<i>siódma</i>), but the trick is the same.</p>
+<p><b>Two questions, two cases.</b> <i>Która (jest) godzina?</i> → the hour is the subject: <b>Mianownik</b> — <i>Jest siódma.</i> <i>O której (godzinie)?</i> → a point in time: <b>o + Miejscownik</b> — <i>O siódmej.</i> This is a fourth job for <i>o</i> + Miejsc. (D16 “about”, D19 “having the property”): “<b>at</b>” a point on the clock, as in <i>o świcie</i> (at dawn), <i>o północy</i> (at midnight), <i>o czasie</i> (on time). <b>The minutes are a plain cardinal in the Mianownik and never change</b>: <i>o siódmej <b>piętnaście</b></i>, <i>o dziesiątej <b>czterdzieści</b></i>, <i>o czternastej <b>zero pięć</b></i>.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Hour</th><th>Jest … (Mian.)</th><th>O … (Miejsc.)</th><th>Hour</th><th>Jest …</th><th>O …</th></tr>
+<tr><td>1</td><td>pierwsza</td><td>o pierwszej</td><td>13</td><td>trzynasta</td><td>o trzynastej</td></tr>
+<tr><td>2</td><td>druga</td><td>o drugiej</td><td>14</td><td>czternasta</td><td>o czternastej</td></tr>
+<tr><td>3</td><td>trzecia</td><td>o trzeciej</td><td>15</td><td>piętnasta</td><td>o piętnastej</td></tr>
+<tr><td>4</td><td>czwarta</td><td>o czwartej</td><td>16</td><td>szesnasta</td><td>o szesnastej</td></tr>
+<tr><td>5</td><td>piąta</td><td>o piątej</td><td>17</td><td>siedemnasta</td><td>o siedemnastej</td></tr>
+<tr><td>6</td><td>szósta</td><td>o szóstej</td><td>18</td><td>osiemnasta</td><td>o osiemnastej</td></tr>
+<tr><td>7</td><td>siódma</td><td>o siódmej</td><td>19</td><td>dziewiętnasta</td><td>o dziewiętnastej</td></tr>
+<tr><td>8</td><td>ósma</td><td>o ósmej</td><td>20</td><td>dwudziesta</td><td>o dwudziestej</td></tr>
+<tr><td>9</td><td>dziewiąta</td><td>o dziewiątej</td><td>21</td><td>dwudziesta pierwsza</td><td>o dwudziestej pierwszej</td></tr>
+<tr><td>10</td><td>dziesiąta</td><td>o dziesiątej</td><td>22</td><td>dwudziesta druga</td><td>o dwudziestej drugiej</td></tr>
+<tr><td>11</td><td>jedenasta</td><td>o jedenastej</td><td>23</td><td>dwudziesta trzecia</td><td>o dwudziestej trzeciej</td></tr>
+<tr><td>12</td><td>dwunasta</td><td>o dwunastej</td><td>0 / 24</td><td>północ, (godzina) zero</td><td>o północy</td></tr>
+</table></div>
+<p><b>Why <i>-ej</i>?</b> It is the ordinary feminine adjective ending of the Dop., Cel. and Miejsc. singular (<i>nowej, ciężkiej</i>) — nothing special to learn. Only one sound fact: <i>szósta</i> and <i>ósma</i> keep <b>ó</b> (= [u]); <i>siódma</i> has <b>ó</b> too, although the cardinal is <i>siedem</i> — learn <i>siedem → siódmy</i> as a pair.</p>
+<p><b>Official vs conversational time.</b> Timetables, announcements and tickets use the <b>24-hour clock</b> with cardinal minutes: <i>Pociąg odjeżdża o <b>siedemnastej dwadzieścia</b></i> (17:20). In conversation people often use the <b>12-hour clock</b> with three special patterns — all three are prepositions with a case you already own:</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Time</th><th>Polish</th><th>Mechanism</th><th>Spanish</th></tr>
+<tr><td>7:15</td><td><b>kwadrans po siódmej</b> · <i>piętnaście po siódmej</i></td><td><b>po + Miejsc.</b> = after (D19, job 1)</td><td>las siete y cuarto</td></tr>
+<tr><td>7:10</td><td><b>dziesięć po siódmej</b></td><td>same</td><td>las siete y diez</td></tr>
+<tr><td>7:30</td><td><b>wpół do ósmej</b></td><td><b>wpół</b> “half” + <b>do + Dop.</b> of the <b>NEXT</b> hour: “half (the way) to eight”</td><td>las siete y media</td></tr>
+<tr><td>7:45</td><td><b>za kwadrans ósma</b> · <i>za piętnaście ósma</i></td><td><b>za + Biern.</b> = “in” (D7 <i>za tydzień</i>) + the next hour in the <b>Mian.</b>: “in a quarter (it will be) eight”</td><td>las ocho menos cuarto</td></tr>
+<tr><td>7:50</td><td><b>za dziesięć ósma</b></td><td>same</td><td>las ocho menos diez</td></tr>
+</table></div>
+<p><b>The trap of <i>wpół do</i>.</b> <i>wpół do ósmej</i> is <b>7:30</b>, not 8:30 — it counts <b>towards</b> the next hour, exactly like German <i>halb acht</i>. With “at”: <i>o wpół do ósmej</i>. With the <i>za</i> pattern, careful speakers drop the <i>o</i>: <i>Pociąg jest <b>za kwadrans ósma</b></i>. If in doubt, use the 24-hour form — it is never wrong: <i>o siódmej czterdzieści pięć</i>.</p>
+<p><b>One ordinal, many prepositions — each keeps its own case.</b> This is the payoff of a hidden noun: the ordinal simply takes whatever case the preposition demands.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Frame</th><th>Example</th><th>Case</th></tr>
+<tr><td><b>o</b> (at)</td><td>o siódmej</td><td>Miejsc.</td></tr>
+<tr><td><b>po</b> (after)</td><td>po siódmej</td><td>Miejsc. (D19)</td></tr>
+<tr><td><b>przed</b> (before)</td><td>przed siódmą</td><td>Narz. (D5)</td></tr>
+<tr><td><b>między … a …</b></td><td>między siódmą a ósmą</td><td>Narz. (D37)</td></tr>
+<tr><td><b>od … do …</b></td><td>od siódmej do dziewiątej</td><td>Dop. (D77)</td></tr>
+<tr><td><b>około</b></td><td>około siódmej</td><td>Dop. (D19)</td></tr>
+<tr><td><b>na</b> (for, by)</td><td>na siódmą (<i>Muszę być na dworcu na siódmą</i>)</td><td>Biern.</td></tr>
+<tr><td><b>za</b> (in … from now)</td><td>za pięć minut, za kwadrans</td><td>Biern. (D7)</td></tr>
+<tr><td><b>przez</b> (during)</td><td>przez kwadrans, przez dwie godziny</td><td>Biern. (D38, forces ndk.)</td></tr>
+<tr><td>… <b>temu</b> (ago)</td><td>pięć minut temu</td><td>Biern. + <i>temu</i> after the noun</td></tr>
+</table></div>
+<p><b>Saying how late.</b> Three frames, three cases, all already owned: (1) <i>Pociąg przyjedzie <b>z opóźnieniem około dwudziestu minut</b></i> — <i>z</i> + Narz. (manner) + the amount in the <b>Dop.</b> (“a delay <i>of</i> twenty minutes”; <i>około</i> + Dop. too); (2) <i>Pociąg <b>ma dwadzieścia minut opóźnienia</b></i> — <i>mieć</i> + Biern. of the amount + Dop. of what is measured, exactly D19’s <i>statek ma dwieście metrów długości</i>; (3) <i>Pociąg jest <b>opóźniony o dwadzieścia minut</b></i> — <b>o + Biern.</b> = the difference (D19). <b>Word order:</b> the number is the news, so it goes last: <i>Pociąg z Gdyni jest opóźniony o dwadzieścia minut</i>; if the <i>train</i> is the news (“which train is late?”): <i>O dwadzieścia minut jest opóźniony pociąg z Gdyni.</i></p>
+
+<h3>§3B. Wsiąść, wysiąść, przesiąść się; przyjechać, odjechać — ruch w pociągu</h3>
+<p><b>The rule from D17, on a new root.</b> Prefix + determinate verb = perfective; prefix + iterative/indeterminate stem = imperfective, and the <b>prefix and the preposition match</b>. For trains Polish uses two roots: <b>jechać / -jeżdżać</b> (the train or you, moving on wheels) and <b>siąść / -siadać</b> (you, changing your place).</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Prefix</th><th>dk. / ndk.</th><th>Preposition</th><th>On the station</th></tr>
+<tr><td>przy- (arrival)</td><td><b>przyjechać / przyjeżdżać</b></td><td><b>do</b> + Dop. (town), <b>na</b> + Biern. (station, platform)</td><td><i>Pociąg przyjeżdża do Krakowa o trzynastej. Przyjechałem na dworzec za wcześnie.</i></td></tr>
+<tr><td>od- (departure)</td><td><b>odjechać / odjeżdżać</b></td><td><b>z</b> + Dop. (track, station), <b>od</b> + Dop. (a person, the platform edge)</td><td><i>Pociąg odjeżdża z toru drugiego.</i></td></tr>
+<tr><td>w- (entering)</td><td><b>wjechać / wjeżdżać</b></td><td><b>na</b> + Biern. (track), <b>do</b> + Dop. (station, town)</td><td><i>Pociąg wjedzie na tor pierwszy.</i></td></tr>
+<tr><td>do- (reaching)</td><td><b>dojechać / dojeżdżać</b></td><td><b>do</b> + Dop.</td><td><i>Jak dojechać do dworca? Codziennie dojeżdżam do pracy.</i> (to commute)</td></tr>
+<tr><td>prze- (through)</td><td><b>przejechać / przejeżdżać</b></td><td><b>przez</b> + Biern.</td><td><i>Pociąg przejeżdża przez Malbork bez zatrzymania.</i></td></tr>
+<tr><td>w- + siąść</td><td><b>wsiąść / wsiadać</b></td><td><b>do</b> + Dop.</td><td><i>Wsiadam do drugiego wagonu.</i></td></tr>
+<tr><td>wy- + siąść</td><td><b>wysiąść / wysiadać</b></td><td><b>z</b> + Dop.; place: <b>w</b> + Miejsc.</td><td><i>Wysiadam z pociągu w Warszawie.</i></td></tr>
+<tr><td>prze- + siąść się</td><td><b>przesiąść się / przesiadać się</b></td><td><b>do</b> + Dop. / <b>na</b> + Biern.; place: <b>w</b> + Miejsc.</td><td><i>W Warszawie przesiadam się na pociąg do Krakowa.</i></td></tr>
+</table></div>
+<p><b>Sound note (D17):</b> <i>jeździć → -jeżdżać</i>: the cluster <b>źdź</b> hardens to <b>żdż</b> in the imperfective (<i>przyjeżdżać</i> [pʂɨˈjɛʐd͡ʐat͡ɕ]). And the nouns <i>odjazd, przyjazd</i> keep the old vowel <b>a</b> of the root (<i>jazda</i>), which becomes <b>e</b> before a soft consonant (<i>jechać, w odjeździe</i>) — the same przegłos as <i>miasto → w mieście</i> (D7).</p>
+<p><b>Five cases of one train — what each case says.</b></p>
+<div class="scroll"><table class="g tight">
+<tr><th>Form</th><th>Case</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>pociągiem</b></td><td>Narz.</td><td>the means (D85, D91 Narz. of means, no <i>z</i>!)</td><td><i>Jadę pociągiem.</i> (<i>*z pociągiem</i> = together with a train)</td></tr>
+<tr><td><b>do pociągu</b></td><td>Dop.</td><td>into the physical train</td><td><i>wsiąść do pociągu</i></td></tr>
+<tr><td><b>z pociągu</b></td><td>Dop.</td><td>out of it</td><td><i>wysiąść z pociągu</i></td></tr>
+<tr><td><b>w pociągu</b></td><td>Miejsc.</td><td>inside it</td><td><i>W pociągu jest ciepło.</i></td></tr>
+<tr><td><b>na pociąg</b></td><td>Biern.</td><td>the train as a <b>scheduled event, a goal</b> — like <i>na spotkanie</i></td><td><i>czekać / zdążyć / spóźnić się na pociąg; bilet na pociąg</i></td></tr>
+</table></div>
+<p>The last row is the one Spanish speakers miss: Spanish says <i>perder <b>el</b> tren</i>, <i>esperar <b>el</b> tren</i> with a bare object; Polish treats the train as the <b>target</b> of waiting, arriving in time or being late, so it needs <b>na</b> + Biern. — the same <i>na</i> as D73’s rate <i>na dobę</i> and D91’s purpose <i>zużywać na</i>: “directed onto”.</p>
+<p><b>Aspect on the station — two registers.</b> (1) A <b>timetable</b> states a regular fact: <b>ndk. present</b> — <i>Pociąg do Krakowa <b>odjeżdża</b> o dziesiątej czterdzieści</i> (= Spanish <i>sale a las diez y cuarenta</i>). (2) An <b>announcement</b> describes one concrete event that will happen once: <b>dk. present = future</b> — <i>Pociąg … <b>odjedzie</b> z toru drugiego przy peronie czwartym</i>, <i>… <b>przyjedzie</b> z opóźnieniem około dwudziestu minut</i>. (3) A <b>story</b> about yesterday: dk. past for the chain of events (<i>wysiadł, wsiadł, zdążył</i>), ndk. past for the background (<i>czekał kwadrans; pociąg jechał wolno</i>) — D31/D38’s background–event rule.</p>
+<p><b>Word order — labels after the noun.</b> Normally an ordinal comes before its noun: <i>drugi wagon</i> = the second wagon (in a sequence). In announcements a number that works as a <b>name</b> follows the noun: <i>tor <b>drugi</b>, peron <b>czwarty</b></i> = “track (number) two” (like <i>Jan Paweł <b>Drugi</b></i>). This is D19’s principle again: the fixed slot carries meaning when you break it. The whole announcement puts the new information — the place — last: <i>Pociąg do Krakowa odjedzie <b>z toru drugiego przy peronie czwartym</b>.</i></p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Marek, the chief engineer from D90–D91, goes home on leave from Gdynia to Kraków with a change in Warsaw (1–10); then, on the platform in Warsaw, he asks a passenger the way (11–14). Below the reading: the two real station announcements he hears (PLK models). Click a sentence to see the translation and the grammar note. People and times invented. Open risk #5 (unshifted present after <i>że</i>): sentences 4 and 6.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż / ukryj tłumaczenia</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Po trzech miesiącach na statku Marek jedzie <span class="sp">pociągiem</span> z Gdyni do Krakowa, do rodziny.</div>
+      <div class="t">After three months on the ship Marek is travelling by train from Gdynia to Kraków, to his family.</div>
+      <div class="n"><b>po</b> + Miejsc. <i>trzech miesiącach</i> = after (D19); the numeral declines too. <b>jedzie</b>: determinate <i>jechać</i> — one trip, one direction (D4). <b>pociągiem</b>: Narz. of means, no <i>z</i> (§3B). <b>z</b> + Dop. <i>Gdyni</i> (soft feminine, Dop. = <i>-i</i>), <b>do</b> + Dop. <i>Krakowa</i>, <i>do rodziny</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Na dworcu Gdynia Główna kupuje w <span class="sp">kasie biletowej</span> <span class="sp">bilet</span> normalny <span class="sp">w jedną stronę</span>, bo nie jest już studentem i nie ma prawa do <span class="sp">ulgi</span>.</div>
+      <div class="t">At Gdynia Główna station he buys a full-fare one-way ticket at the ticket office, because he is no longer a student and has no right to a discount.</div>
+      <div class="n"><b>na dworcu</b>: Miejsc. of <i>dworzec</i> (D47), fleeting e (<i>dworzec → dworca → dworcu</i>). A station name stays in the Mianownik after <i>dworzec</i> (an apposition, like a ship’s name in quotes). <b>w kasie</b>: s → si. <b>w jedną stronę</b>: w + Biern. <b>jest studentem</b>: <i>być</i> + Narz. (D3). <b>nie ma prawa do ulgi</b>: Dop. under negation (<i>prawa</i>) + <i>do</i> + Dop. (<i>ulgi</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Pociąg <span class="sp">odjeżdża</span> o siódmej piętnaście, a w Warszawie Marek ma <span class="sp">przesiadkę</span> na pociąg do Krakowa.</div>
+      <div class="t">The train leaves at 7:15, and in Warsaw Marek has a change onto the train to Kraków.</div>
+      <div class="n"><b>odjeżdża</b>: ndk. present = the timetable fact (§3B). <b>o siódmej piętnaście</b>: o + Miejsc. of the feminine ordinal + the minutes as a fixed cardinal (§3A). <b>przesiadkę</b>: Biern. after <i>mieć</i>. <b>na pociąg</b>: na + Biern. — the connection as a goal. <b>a</b> = “and (by contrast)”, the contrastive “and” (D2).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Kasjerka powiedziała mu, że pociąg do Warszawy odjeżdża z toru drugiego przy <span class="sp">peronie</span> pierwszym.</div>
+      <div class="t">The cashier told him that the train to Warsaw leaves from track two at platform one.</div>
+      <div class="n"><b>Risk #5:</b> <i>powiedziała</i> is past, but <b>odjeżdża</b> stays present — Polish does not shift the tense after <i>że</i> (D18, D87); Spanish would say <i>salía</i>. <b>mu</b>: short Cel. of <i>on</i> (unstressed, second position). <b>z toru drugiego przy peronie pierwszym</b>: label ordinals after the noun (§3B word order); <i>z</i> + Dop., <i>przy</i> + Miejsc.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Marek <span class="sp">czeka</span> na peronie <span class="sp">kwadrans</span>, potem <span class="sp">wsiada</span> do drugiego wagonu i siada przy oknie.</div>
+      <div class="t">Marek waits on the platform for a quarter of an hour, then gets into the second carriage and sits down by the window.</div>
+      <div class="n"><b>czeka … kwadrans</b>: duration in the bare Biern. (= <i>przez kwadrans</i>, D38). <b>na peronie</b>: na + Miejsc. (n → ni). <b>wsiada do</b> + Dop.: prefix <i>w-</i> ↔ <i>do</i>. <b>drugiego wagonu</b>: here the ordinal is <b>before</b> the noun — a position in a sequence, not a label. <b>siada</b>: the bare root of today’s verbs (<i>siadać</i> “to sit down”, ndk.). <b>przy oknie</b>: przy + Miejsc. (<i>okno</i> D47, n → ni).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. <span class="sp">Konduktor</span> sprawdza bilety i mówi, że na trasie trwa remont toru, dlatego pociąg jedzie dziś wolniej.</div>
+      <div class="t">The guard checks the tickets and says that there are repairs to the track on the route, so the train is going more slowly today.</div>
+      <div class="n"><b>Risk #5 again</b>, now in a present frame: <i>mówi, że … trwa</i>. <b>trwa remont toru</b>: verb before subject — the repair is the new information (D78); <i>trwać</i> D25 “to last, to be going on”; <i>toru</i> Dop. of <i>tor</i> (D32). <b>dlatego</b> + clause (D78). <b>wolniej</b>: comparative adverb of <i>wolno</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Do Warszawy Centralnej pociąg <span class="sp">przyjeżdża</span> z opóźnieniem dwudziestu minut, więc Marek ma bardzo mało czasu na przesiadkę.</div>
+      <div class="t">The train arrives at Warszawa Centralna twenty minutes late, so Marek has very little time for the change.</div>
+      <div class="n"><b>do Warszawy Centralnej</b>: <i>przyjechać do</i> + Dop.; both words decline (<i>Warszawa Centralna → Warszawy Centralnej</i>). The place is fronted as the topic. <b>przyjeżdża</b>: a narrative (historic) present — the story is told in the present. <b>z opóźnieniem dwudziestu minut</b>: z + Narz. + Dop. of the amount (§3A). <b>mało</b> + Dop. <i>czasu</i>; <b>na przesiadkę</b>: na + Biern. = for (purpose).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Według <span class="sp">rozkładu jazdy</span> pociąg do Krakowa odjeżdża o dziesiątej czterdzieści, czyli za pięć <span class="sp">minut</span>.</div>
+      <div class="t">According to the timetable, the train to Kraków leaves at 10:40, that is, in five minutes.</div>
+      <div class="n"><b>według</b> + Dop. (D77): <i>rozkładu jazdy</i> (two genitives: the layout <i>of</i> travel). <b>o dziesiątej czterdzieści</b>: §3A. <b>czyli</b> = “that is, i.e.”. <b>za pięć minut</b>: za + Biern. (D7); after <i>pięć</i>, Dop. l.mn. <i>minut</i> (D5).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Marek szybko <span class="sp">wysiada</span> z pociągu i biegnie z walizką na peron czwarty.</div>
+      <div class="t">Marek quickly gets off the train and runs with his suitcase to platform four.</div>
+      <div class="n"><b>wysiada z</b> + Dop.: prefix <i>wy-</i> ↔ <i>z</i>. <b>biegnie</b>: determinate <i>biec</i> “to run” (one direction now; recognition). <b>z walizką</b>: here <i>z</i> + Narz. is correct — “together with” a suitcase (contrast <i>*z pociągiem</i>). <b>na peron</b>: na + Biern. = motion onto (D37: Biern. for the goal of motion). <b>czwarty</b>: label after the noun.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. <span class="sp">Zdążył</span>: wsiadł do pociągu minutę przed <span class="sp">odjazdem</span>, a w Krakowie był o wpół do drugiej, kwadrans po <span class="sp">przyjeździe</span> planowym.</div>
+      <div class="t">He made it: he got on the train a minute before departure, and he was in Kraków at half past one, a quarter of an hour after the scheduled arrival.</div>
+      <div class="n">Now the past: <b>zdążył, wsiadł</b> = dk. events (§3B aspect 3). <b>minutę przed odjazdem</b>: Biern. of the distance in time (<i>minutę</i>) + <i>przed</i> + Narz. <b>o wpół do drugiej</b> = <b>13:30</b>, not 14:30 (§3A trap). <b>po przyjeździe</b>: po + Miejsc. (zd → ździ, a → e). <b>planowym</b>: adj. agreeing in the Miejsc.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. <b>Marek:</b> Przepraszam panią, z którego peronu odjeżdża pociąg do Krakowa o dziesiątej czterdzieści?</div>
+      <div class="t">Excuse me, madam, which platform does the 10:40 train to Kraków leave from?</div>
+      <div class="n"><b>przepraszam panią</b>: Biern. of <i>pani</i> (D7 frames). <b>z którego peronu</b>: the question word takes the preposition and the case of the answer (<i>z peronu czwartego</i>). Question-word first, then the verb, then the subject.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. <b>Pasażerka:</b> Z czwartego, ale musi się pan spieszyć — to już za pięć minut!</div>
+      <div class="t">From four, but you have to hurry — it’s in five minutes!</div>
+      <div class="n"><b>Z czwartego</b>: ellipsis — <i>peronu</i> is understood, the ordinal keeps the Dop. (the same trick as <i>godzina</i> in §3A). <b>musi się pan spieszyć</b>: <i>pan</i> + 3rd person verb (D7); <i>się</i> climbs to second position. <i>spieszyć się</i> — the D52 <i>zegar spieszy się</i> (the clock is fast) in its human sense.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. <b>Marek:</b> Dziękuję! A czy ten pociąg jest w Krakowie przed pierwszą?</div>
+      <div class="t">Thank you! And is this train in Kraków before one o’clock?</div>
+      <div class="n"><b>czy</b> opens a yes/no question. <b>przed pierwszą</b>: <i>przed</i> + Narz. of the feminine ordinal (<i>pierwsza → pierwszą</i>), §3A table.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. <b>Pasażerka:</b> Planowo kwadrans po pierwszej, ale dziś wszystkie pociągi są opóźnione.</div>
+      <div class="t">According to schedule a quarter past one, but today all the trains are late.</div>
+      <div class="n"><b>kwadrans po pierwszej</b>: po + Miejsc. (§3A). <b>planowo</b>: adverb from <i>plan</i> = “as scheduled” (recognition). <b>wszystkie pociągi są opóźnione</b>: non-virile plural agreement <i>-e</i> (<i>opóźnione</i>, participle of <i>opóźnić</i>, D50 root). Note: <i>opóźnione</i>, not <i>*spóźnione</i> — trains are delayed, people are late.</div></div>
+  </div>
+  <h3>Komunikaty na peronie / The announcements Marek hears</h3>
+  <p class="gloss">Built on the published PLK models (verified); the train categories and numbers are left out. Recognition only — the new words are not counted.</p>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">A. Uwaga! Pociąg ze stacji Gdynia Główna do stacji Warszawa Centralna przyjedzie z opóźnieniem około dwudziestu minut. Opóźnienie może ulec zmianie. Za utrudnienia w podróży przepraszamy.</div>
+      <div class="t">Attention! The train from Gdynia Główna to Warszawa Centralna will arrive with a delay of about twenty minutes. The delay may change. We apologise for the inconvenience to your journey.</div>
+      <div class="n"><b>przyjedzie</b>: dk. present = future — one concrete event (§3B). <b>ze stacji … do stacji …</b>: station names stay in the Mian. after <i>stacja</i>. <b>około</b> + Dop. <i>dwudziestu minut</i>. <b>ulec zmianie</b> = to undergo a change (<i>ulec</i> + Cel., formal). <b>za utrudnienia … przepraszamy</b>: <i>przepraszać za</i> + Biern.; object fronted, verb last — the fixed formula of Polish apologies.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">B. Pociąg do stacji Kraków Główny odjedzie z toru drugiego przy peronie czwartym. Prosimy zachować ostrożność i nie zbliżać się do krawędzi peronu. Życzymy Państwu przyjemnej podróży.</div>
+      <div class="t">The train to Kraków Główny will depart from track two at platform four. Please be careful and do not approach the edge of the platform. We wish you a pleasant journey.</div>
+      <div class="n"><b>odjedzie z toru drugiego przy peronie czwartym</b>: the place is the news → last; labels after the noun. <b>prosimy</b> + infinitive = the polite official imperative. <b>nie zbliżać się do</b> + Dop. <i>krawędzi</i> (edge). <b>życzyć</b> + Cel. (<i>Państwu</i>) + Dop. (<i>przyjemnej podróży</i>) — <i>życzyć</i> takes the genitive of the thing wished.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three sentences before revealing). Click a question to see the model answer.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. O której odjeżdża pociąg Marka z Gdyni, z którego toru i gdzie Marek ma przesiadkę?</div>
+    <div class="qh">Sentences 3–4. o + Miejsc. of the ordinal; z + Dop.; label ordinals after the noun; w + Miejsc.</div>
+    <div class="a"><span class="pl">Pociąg odjeżdża z Gdyni o siódmej piętnaście (kwadrans po siódmej), z toru drugiego przy peronie pierwszym. Marek ma przesiadkę w Warszawie, na stacji Warszawa Centralna.</span> <b>o siódmej piętnaście</b>: o + Miejsc. of the hidden-<i>godzina</i> ordinal, the minutes fixed. <b>z toru drugiego</b>: z + Dop., the label after the noun. <b>na stacji Warszawa Centralna</b>: <i>na</i> + Miejsc. of <i>stacja</i>, and the name after it stays in the Mianownik; <i>w Warszawie</i> for the city. <b>ma przesiadkę</b>: Biern.</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz po polsku: (a) <i>The train to Kraków leaves at 10:40 from platform four.</i> (b) <i>In Warsaw I got off the train and changed to the train to Kraków.</i> (c) <i>The cashier said that the train is twenty minutes late, but I made it in time for the connection.</i></div>
+    <div class="qh">Written. §3A clock time; §3B prefix ↔ preposition (wy- … z, prze- … na/do), dk. past; risk #5 (że + present); opóźniony vs spóźnić się; zdążyć na + Biern.</div>
+    <div class="a"><span class="pl">(a) Pociąg do Krakowa odjeżdża o dziesiątej czterdzieści z peronu czwartego. (b) W Warszawie wysiadłem z pociągu i przesiadłem się na pociąg do Krakowa. (c) Kasjerka powiedziała, że pociąg jest opóźniony o dwadzieścia minut (że pociąg ma dwadzieścia minut opóźnienia), ale zdążyłem na przesiadkę.</span> (a) timetable fact → ndk. present <i>odjeżdża</i>; <i>o dziesiątej czterdzieści</i>; label <i>peronu czwartego</i>. (b) one finished event each → dk. past <b>wysiadłem</b> (ą → a before ł), <b>przesiadłem się</b>; <i>z pociągu</i> (wy- ↔ z), <i>na pociąg</i> (the connection as a goal; <i>do pociągu</i> also correct). A woman writes <i>wysiadłam, przesiadłam się, zdążyłam</i>. (c) <b>jest</b> stays present (risk #5); <b>opóźniony o</b> + Biern. (not <i>*spóźniony</i>); <b>zdążyłem na</b> + Biern.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Dlaczego Marek miał mało czasu na przesiadkę i czy zdążył na pociąg do Krakowa? O której był w Krakowie?</div>
+    <div class="qh">Sentences 6–10. Cause with bo / dlatego; z opóźnieniem + Dop.; dk. past for events; wpół do + Dop. of the next hour.</div>
+    <div class="a"><span class="pl">Marek miał mało czasu na przesiadkę, bo jego pociąg przyjechał do Warszawy z opóźnieniem dwudziestu minut — na trasie trwał remont toru. Tak, zdążył: wsiadł do pociągu do Krakowa minutę przed odjazdem. W Krakowie był o wpół do drugiej, czyli o trzynastej trzydzieści.</span> The question is in the past, so the answer moves the whole story into the past: <b>przyjechał, zdążył, wsiadł</b> (dk. events) but <b>trwał</b> (ndk. background, D31/D38). <b>o wpół do drugiej</b> = 13:30 — the next hour (<i>druga</i>) in the Dop. after <i>do</i>.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Fourteen entries (about thirty words)</b>: <i>pociąg, bilet · w jedną stronę · powrotny, kasa · kasa biletowa · kasjer, peron, wsiadać/wsiąść, wysiadać/wysiąść, przesiadać się/przesiąść się · przesiadka, odjazd · przyjazd · jazda · rozkład jazdy, spóźniać się/spóźnić się, zdążyć, czekać/poczekać, konduktor, ulga · ulgowy, minuta · kwadrans</i>. <b>Three debts closed</b>: <i>czekać, minuta</i> (D82), <i>spóźniać się</i> (D52). Root links: <i>ciąg → pociąg</i> (= <i>train ← trahere</i>), <i>osiąść → wsiąść / wysiąść / przesiąść się</i> (PIE <i>*sed-</i> = <i>sentarse, sit</i>), <i>jechać → odjazd / przyjazd</i>, <i>opóźnienie ↔ spóźnić się</i>, <i>powrót → powrotny</i>, <i>lekki ↔ ulga</i> (= <i>alivio</i>), false friend <i>konduktor ≠ conductor</i>.</li>
+<li><b>Grammar §3A (new):</b> clock time = feminine ordinal with a hidden <i>godzina</i> (= Spanish <i>las siete</i>); <i>Która godzina? — Jest siódma</i> (Mian.); <i>O której? — o siódmej piętnaście</i> (o + Miejsc., minutes fixed); 24-hour official time; 12-hour <i>kwadrans po siódmej</i> (po + Miejsc.), <b>wpół do ósmej = 7:30</b> (do + Dop. of the next hour), <i>za kwadrans ósma</i> (za + Biern. + Mian.); the ordinal takes the case of any preposition (<i>przed siódmą, od siódmej, na siódmą, około siódmej</i>); delay: <i>z opóźnieniem dwudziestu minut / ma dwadzieścia minut opóźnienia / opóźniony o dwadzieścia minut</i>.</li>
+<li><b>Grammar §3B:</b> train motion verbs — <i>przyjechać do / na, odjechać z, wjechać na, dojechać do, przejechać przez</i>; <i>wsiąść do, wysiąść z, przesiąść się na / do … w</i>; <i>-jeżdżać</i> (źdź → żdż); five cases of one train: <b>pociągiem</b> (means) / <b>do</b>, <b>z</b> pociągu / <b>w</b> pociągu / <b>na pociąg</b> (goal: czekać, zdążyć, spóźnić się); timetable = ndk. present, announcement = dk. future, story = dk. events + ndk. background; label ordinals after the noun (<i>tor drugi, peron czwarty</i>).</li>
+<li><b>Facts (verified 2026-12-03):</b> PLK announcement models — <i>wjedzie na tor … przy peronie …</i>, <i>odjedzie z toru … przy peronie …</i>, <i>przyjedzie z opóźnieniem około … minut. Opóźnienie może ulec zmianie. Za utrudnienia w podróży przepraszamy.</i>, <i>Prosimy zachować ostrożność i nie zbliżać się do krawędzi peronu.</i>; PKP Intercity student discount 51% up to age 26 on EIP, EIC, IC and TLK.</li>
+<li><b>Difficulty (predicted):</b> (1) <b>wpół do ósmej</b> read as 8:30; (2) <b>*o siódma</b> / <b>*o siedem</b> (cardinal or Mian. after <i>o</i>); (3) <b>*czekać pociąg</b> / <b>*spóźnić się pociąg</b> without <i>na</i> (Spanish bare object); (4) <b>*jechać z pociągiem</b> (Spanish <i>en tren</i> → Narz.); (5) <b>*wsiąść w pociąg / *wysiąść od pociągu</b> (prefix–preposition mismatch); (6) <b>*pociąg jest spóźniony</b> instead of <i>opóźniony</i>; (7) <b>konduktor</b> as “driver”; (8) risk #5 (sentences 4, 6; Q2c); (9) sounds: <b>wsiąść</b> [fɕɔ̃ɕt͡ɕ] one syllable, <b>pociąg</b> [ɔŋk], <b>kwadrans</b> [kf], <b>przesiadka</b> [tk], <b>przyjeżdżać</b> [ʐd͡ʐ], <b>odjazd</b> [st].</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 93, Mechanical / General Engineering):</b> <i>Żurawie pokładowe i siłowniki hydrauliczne</i> — back on deck: how a ship’s crane lifts cargo, how a hydraulic cylinder turns oil pressure into force, and what the <b>safe working load</b> on the crane’s plate means. The grammar takes the passive participles in <i>-ny / -ty</i> (<i>podniesiony, opuszczony, zabezpieczony</i>) and the difference between <i>zostać</i> and <i>być</i> with them (the D26 ladder: <i>ładunek został podniesiony</i> vs <i>ładunek jest podniesiony</i>). Tomorrow is session 93, so it opens with a <b>review quiz</b> on Days 91–92: the <i>grzać/palić</i> prefixes and <i>im … tym</i>, and today’s clock times, <i>wsiąść / wysiąść / przesiąść się</i> and <i>na pociąg</i>.</div>
+</section>
+
+<script type="application/json" id="lesson-meta">{"day": 92, "level": "A2", "domain": "general", "topic": "Podróż pociągiem: bilet, peron, przesiadka i opóźnienie", "new_words": ["pociąg", "bilet", "w jedną stronę", "powrotny", "kasa", "kasa biletowa", "kasjer", "peron", "wsiadać", "wsiąść", "wysiadać", "wysiąść", "przesiadać się", "przesiąść się", "przesiadka", "odjazd", "przyjazd", "jazda", "rozkład jazdy", "spóźniać się", "spóźnić się", "zdążyć", "czekać", "poczekać", "konduktor", "ulga", "ulgowy", "minuta", "kwadrans"], "recycled_words": ["dworzec", "wagon", "kolej", "tor", "pasażer", "podróż", "okno", "miejsce", "opóźnienie", "opóźniony", "stacja", "godzina", "zegar", "jechać", "przyjechać", "odjechać", "wjechać", "dojechać", "przejechać", "osiąść", "ciąg", "powrót", "norma", "normalny", "strona", "rodzina", "statek", "miesiąc", "student", "prawo", "trasa", "remont", "trwać", "według", "czyli", "dlatego", "bo", "więc", "że", "czy", "około", "przed", "po", "za", "przez", "Marek", "pan", "pani"], "grammar_topics": ["numerals", "case-loc", "case-gen", "case-acc", "case-ins", "prepositions", "motion", "aspect", "word-order", "reported"], "quiz": false}</script>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

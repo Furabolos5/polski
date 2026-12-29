@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polska na co dzień — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Dialogues</div>
+    <h1>Real situations</h1>
+    <p class="lead">Shop, office, doctor, work meeting, coffee break: short natural dialogues. Listen, read, then play your part out loud.</p>
+  </header>
+  <div class="tabs" role="tablist" id="groups">
+    <button role="tab" type="button" aria-selected="true" data-g="everyday">Everyday</button>
+    <button role="tab" type="button" aria-selected="false" data-g="social">Social</button>
+    <button role="tab" type="button" aria-selected="false" data-g="workplace">At work</button>
+  </div>
+  <div id="view"></div>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E, S, group = "everyday";
+  function list() {
+    PDI.$$("#groups button").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-g") === group); });
+    var I = E.col("items");
+    $("#view").innerHTML = '<div class="grid g2">' + S.scenarios.filter(function (s) { return s.group === group; }).map(function (s) {
+      return '<a class="card" href="#' + s.id + '" style="text-decoration:none;color:inherit"><div class="row between"><span class="badge outline">' + s.level + "</span>" + (I["sc:" + s.id] ? '<span class="badge green">✓</span>' : "") + "</div>" +
+        '<div class="t" style="font-weight:700;font-size:18px;margin-top:8px">' + esc(s.title) + '</div><div class="small muted">' + esc(s.en) + "</div></a>";
+    }).join("") + "</div>";
+  }
+  function view(s) {
+    var all = s.lines.map(function (l) { return l[1]; });
+    $("#view").innerHTML = '<a href="#" class="small">← all situations</a><div class="row between" style="margin:10px 0"><h2 style="font-size:26px">' + esc(s.title) + '</h2><span class="badge outline">' + s.level + "</span></div>" +
+      '<div class="card"><div class="row between" style="margin-bottom:12px"><span class="label">Dialogue</span><div class="row"><button class="btn small" type="button" id="playall">' + PDI.icon("play") + ' Play all</button><button class="btn small" type="button" id="tr">Show / hide English</button></div></div>' +
+      '<div class="dialog" id="dlg">' + s.lines.map(function (l) {
+        return '<div class="line ' + (l[0] === "B" ? "b" : "") + '"><span class="who">' + l[0] + '</span><div class="bubble"><div class="pl serif">' + esc(l[1]) + '</div><div class="en hidden">' + esc(l[2]) + "</div></div>" + PDI.sayButton(l[1], "") + "</div>";
+      }).join("") + "</div></div>" +
+      '<section class="card section"><div class="label">Key phrases</div><div class="list" style="margin-top:10px">' + s.phrases.map(function (p) {
+        return '<div class="li"><div class="main-col"><div class="serif" style="font-size:17px">' + esc(p[0]) + '</div><div class="s">' + esc(p[1]) + "</div></div>" + PDI.sayButton(p[0], "") + "</div>"; }).join("") + "</div></section>" +
+      '<section class="section"><div class="row"><button class="btn red" type="button" id="role">Play part A out loud →</button><button class="btn" type="button" id="drill">Practise the sentences</button>' +
+      (s.convo ? '<a class="btn" href="speaking.html?convo=' + s.convo + '">Free conversation →</a>' : "") + "</div></section><section id='play'></section>";
+    $("#tr").onclick = function () { PDI.$$("#dlg .en").forEach(function (e) { e.classList.toggle("hidden"); }); };
+    $("#playall").onclick = function () {
+      var i = 0; (function next() { if (i < all.length) PDI.speech.speak(all[i++], undefined, function () { setTimeout(next, 350); }); })();
+    };
+    $("#role").onclick = function () {
+      var items = [];
+      s.lines.forEach(function (l, i) {
+        if (l[0] !== "A") return;
+        var prev = i > 0 ? s.lines[i - 1] : null;
+        items.push({ type: "speak", skill: "speaking", mode: "conversation", level: s.level, ref: i === 0 ? "sc:" + s.id : null, words: [],
+          prompt: (prev ? '<span class="muted small">' + esc(prev[0]) + ": " + esc(prev[1]) + "</span><br>" : "") + "Your line: <i>" + esc(l[2]) + "</i>",
+          promptText: l[2], sub: "Say it in Polish", answers: [l[1]], en: "", tts: l[1] });
+      });
+      PDI.player($("#play"), items, { backHref: "scenarios.html#" + s.id, backLabel: "Back to the situation" });
+      $("#play").scrollIntoView({ behavior: "smooth" });
+    };
+    $("#drill").onclick = function () {
+      var B = E.builders, ss = E.data.sentences.filter(function (x) { return x.ref === s.id; });
+      var items = ss.map(function (x, i) { return [B.build, B.translate, B.dictation][i % 3](x) || B.translate(x); }).filter(Boolean);
+      if (!items.length) { PDI.toast("No sentences here."); return; }
+      PDI.player($("#play"), items, { backHref: "scenarios.html#" + s.id, backLabel: "Back to the situation" });
+      $("#play").scrollIntoView({ behavior: "smooth" });
+    };
+    window.scrollTo(0, 0);
+  }
+  function route() {
+    var id = location.hash.slice(1), s = S.scenarios.filter(function (x) { return x.id === id; })[0];
+    if (s) { group = s.group; PDI.$$("#groups button").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-g") === group); }); view(s); } else list();
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    Promise.all([PDI.boot(), PDI.load("scenarios")]).then(function (r) {
+      E = r[0]; S = r[1].scenarios;
+      $("#groups").onclick = function (e) { var b = e.target.closest("[data-g]"); if (b) { group = b.getAttribute("data-g"); if (location.hash) location.hash = ""; else list(); } };
+      window.addEventListener("hashchange", route); route();
+    }).catch(function (e) { $("#view").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

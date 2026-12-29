@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 40 — Polska Marynarka Handlowa po 1945</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 40 — Polska Marynarka Handlowa po 1945 <span class="en">/ The Polish merchant marine after 1945</span></h1>
+  <div class="meta">Cykl: <b>Polish History (industrial/maritime)</b> · Sesja <b>40</b> · Gramatyka: <b>konsolidacja — mowa zależna i cytat (D18/D33)</b> · <b>Brak quizu — następny: sesja 42</b></div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>Two days ago the navy fought its war. Today is the peacetime sequel — the merchant fleet's own
+  story.</b> On <b>1 September 1939</b> Poland's merchant marine carried <b>137,785 BRT</b> of registered
+  tonnage; the war destroyed <b>14 ships</b>, killed over <b>200 sailors</b>, and wiped out some
+  <b>59,906 BRT</b> of ocean-going tonnage. What is easy to miss is that the losses were largely made good
+  <i>during</i> the war itself, through Lend-Lease acquisitions — by 1945 total tonnage stood at
+  <b>136,820 BRT</b>, almost exactly where it had been six years earlier. The fleet survived. What it
+  needed after 1945 was not ships so much as an <b>owner</b>.</p>
+
+  <p><b>That owner was created by decree, not by battle.</b> On <b>2 January 1951</b>, a ministerial
+  rozporządzenie merged three separate shipowners — <b>Gdynia–Ameryka Linie Żeglugowe (GAL)</b>, whose
+  <i>Batory</i> you already know from D18, the state company <b>Żegluga Polska</b>, and the
+  <b>Polsko-Brytyjskie Towarzystwo Okrętowe</b> — into a single state enterprise: <b>Polskie Linie
+  Oceaniczne</b>. At birth it held <b>43 ships</b> of more than <b>200,000 tons</b> combined carrying
+  capacity, running <b>13 lines</b> to the Baltic, the Mediterranean, the Middle East, the Far East and the
+  east coast of South America — a <i>sieć połączeń</i>, a network of routes, D39's <i>sieć</i> returning in
+  exactly the sense that lesson promised. It employed 3,000 people, 70% of them seafarers.</p>
+
+  <p><b>The fleet's own casualty came almost at once.</b> PLO's first postwar cargo ship, in service since
+  <b>6 May 1949</b> as <i>Warta</i> and renamed <b>„Prezydent Gottwald"</b> in 1953 after Czechoslovakia's
+  communist president, was shelled and seized in the West Pacific on <b>12 May 1954</b> by warships of the
+  Republic of China Navy — Cold War geography reaching a Polish freighter thousands of kilometres from the
+  Baltic. From there the growth was steady rather than dramatic: roughly <b>800,000 DWT</b> by the early
+  1960s; the <b>1967 Suez blockade</b> forcing ships bound for the Far East around Africa; by the late
+  1970s some <b>176 ships</b> and <b>1.2 million DWT</b>, with cargo shipping split off into a separate
+  state company (PŻM) to specialise the sector. Martial law cut turnover through the 1980s; by 1989 the
+  fleet had shrunk to 97 ships. Restructuring after the fall of communism ended, on
+  <b>29 June 1999</b>, with the state enterprise becoming an ordinary <b>spółka akcyjna</b> — a
+  joint-stock company.</p>
+
+  <div class="rule"><b>THIS IS THE FLEET'S STORY, NOT THE YARD'S OR THE PARTY'S — SAID EXPLICITLY.</b>
+  D6 (the shipyard and the 1970 strike), D13 (coal and Silesia) and D33 (martial law itself) are the
+  supplier, the cargo and the political weather; none of their specific facts is repeated today. Today's
+  subject is the <b>customer</b> — the company that owned and ran the ships — and its own separate
+  history of mergers, losses and one seized freighter.</p>
+  </div>
+
+  <div class="rule"><b>FIVE OF TWELVE WORDS WERE CAUGHT BY THE PRE-WRITING INDEX CHECK TODAY — THE
+  HEAVIEST HAUL YET, EXTENDING THE STREAK TO SIX SESSIONS RUNNING.</b> <b>odbudowa</b> (named at D4, inside
+  the word-family list under <i>budowa/budynek/buda</i>, with no forms at all), <b>tonaż</b> (named at D8,
+  as a contrastive aside inside the <i>wyporność</i> entry), <b>spółka</b> (named at D28, inside
+  <i>zespół</i>'s own family list), <b>ostrzelać</b> (its imperfective <i>ostrzeliwał</i> used, unglossed as
+  a headword, inside D38's own grammar example on <i>przez</i> + biernik), and <b>rozporządzenie</b> (on
+  D25's own "met in passing, not counted" list, beside <i>ustawa</i>). All five get real entries, forms and
+  etymologies today for the first time.</div>
+
+  <p class="gloss">Already owned and simply reactivated today: <b>flota</b> (D5), <b>handel/handlowy</b>
+  (D-owned), <b>port, towar, przewozić</b> (D5/D20/D32), <b>armator, bandera, kapitan, załoga, rejs</b>
+  (D18), <b>sieć</b> (D39, in its new sense), <b>szkoda</b> and its D39 family, <b>stan wojenny</b> (D33,
+  named but not re-taught), <b>kanał</b> (D20, a different canal today).</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Twelve entries, all genuinely new. The day's small self-referential joke:
+  <b>rozporządzenie</b>, the decree that created PLO, and <b>rząd</b> — the word this course has used since
+  D3 to mean a verb's grammatical "government" — are the same Proto-Slavic root. A decree puts a country in
+  order; a case-governing verb puts a sentence in order.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rozporządzenie</span><span class="e">decree, ordinance (met in passing, D25)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N. na <b>-nie</b>: Mian./Biern. <b>rozporządzenie</b> · Dop.
+        <b>rozporządzenia</b> · Cel./Miejsc. <b>rozporządzeniu</b> · Narz. <b>rozporządzeniem</b> ·
+        Mian./Biern. l.mn. <b>rozporządzenia</b> · <b>Dop. l.mn. rozporządzeń</b> (zero ending, stem-final
+        <b>ń</b>).<br>
+        <b>na mocy rozporządzenia</b> (dopełniacz, "by virtue of the decree") · <b>rozporządzenie
+        ministra</b> (objective genitive, D24) · <b>wydać rozporządzenie</b> "to issue a decree".</dd>
+        <dt>Rozbiór</dt><dd><b>roz-</b> "apart, thoroughly" + <b>porządek</b> "order" (← <b>rząd</b>, psł.
+        <span class="mono">*rędъ</span>) + <b>-enie</b>.<br>
+        <b>The course's own metalanguage hides inside today's headword.</b> Every lesson since D3 has used
+        <b>rząd</b> to mean a verb's "government" — which case it demands. That is the identical root as
+        today's decree: a <i>rozporządzenie</i> is literally "a thorough putting-in-order" of a country's
+        affairs, and grammatical government is a verb "ordering" its own sentence. Same idea, two
+        registers, thirty-seven sessions apart.</dd>
+        <dt>Wymowa</dt><dd>[rɔs-pɔ-ʐɔn-ˈdzɛ-ɲɛ] — <b>z</b> devoices to <b>[s]</b> before the voiceless
+        <b>p</b>; <b>rz</b> = <b>[ʐ]</b>; <b>dz</b> is one affricate, never [d]+[z]; final <b>ni</b> =
+        [ɲ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the decree that built PLO and the word this course has repeated every
+      day to talk about case government are, underneath, one and the same idea: order.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">fuzja</span><span class="e">merger</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., miękkotematowa <b>-ja</b> class (D3's <i>tolerancja</i> pattern): Mian.
+        <b>fuzja</b> · <b>Dop./Cel./Miejsc. fuzji</b> (trzy przypadki, jedna forma) · Biern. <b>fuzję</b> ·
+        Narz. <b>fuzją</b> · Woł. fuzjo · Mian./Biern. l.mn. <b>fuzje</b> · Dop. l.mn. fuzji.<br>
+        <b>fuzja trzech armatorów</b> "the merger of three shipowners" — today's own event.</dd>
+        <dt>Rozbiór</dt><dd>← łac. <b>fusio</b> "wylanie, stopienie" ← <b>fundere</b> "lać, topić".<br>
+        <b>A false friend worth flagging, not repeating by accident:</b> <i>fundere</i> "to pour/melt" is a
+        <b>different</b> Latin verb from <i>fundare</i> "to found" — Sp. <i>fusión/fundir</i> against
+        <i>fundar/fundamento</i> keeps the two apart exactly as Polish would need to. <i>Fuzja</i> descends
+        from the pouring verb, not the founding one.</dd>
+        <dt>Wymowa</dt><dd>[ˈfu-zja] — stress on the first syllable; <b>zj</b> is two full sounds, never
+        merged.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Sp. <i>fusión</i> = <i>fuzja</i>, free — but keep it away from
+      <i>fundar</i>; melting three companies together is not the same Latin verb as founding one.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przedsiębiorstwo</span><span class="e">enterprise, company → przed-się-bior-stwo</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., <b>-stwo</b> class: Mian./Biern. <b>przedsiębiorstwo</b> · Dop.
+        <b>przedsiębiorstwa</b> · Cel./Miejsc. <b>przedsiębiorstwu</b> · Narz. <b>przedsiębiorstwem</b> ·
+        Mian./Biern. l.mn. <b>przedsiębiorstwa</b> · <b>Dop. l.mn. przedsiębiorstw</b> (zero ending).<br>
+        <b>przedsiębiorstwo żeglugowe</b> — the exact phrase the 1951 decree uses for PLO; <b>przedsiębiorstwo
+        państwowe</b> "state enterprise".</dd>
+        <dt>Rozbiór</dt><dd><b>przed-</b> "before, forward" + <b>się</b> (reflexive) + <b>-bior-</b> (←
+        <b>brać</b> "to take") + <b>-stwo</b>. Literally "that which one takes upon oneself, forward" — an
+        undertaking.<br>
+        <b>Three languages, three unrelated roots, one identical metaphor, with no contact between them:</b>
+        Eng. <i>enter-prise</i> ← Fr. <i>entre + prendre</i> "to take between"; Sp. <i>em-presa</i> ← Lat.
+        <i>in + prehendere</i> "to take hold of"; Polish <i>przed-się-bior-stwo</i> ← "to take before
+        oneself". All three languages independently reached for the gesture of <b>grasping a venture</b>.</dd>
+        <dt>Wymowa</dt><dd>[pʂɛt-ɕɛm-ˈbjɔr-stfɔ] — five syllables; the <b>d</b> of <i>przed-</i> devoices
+        before the voiceless cluster that follows, and <b>stw</b> ends in a devoiced <b>[f]</b>, the same
+        rule D39 gave for <i>w</i> after a voiceless consonant.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> enterprise, empresa, przedsiębiorstwo — three grips on the same
+      venture.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">spółka</span><span class="e">company, partnership (met in passing, D28)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., VELAR: Dop. <b>spółki</b> · <b>Cel./Miejsc. spółce</b> (k→c) · Biern.
+        <b>spółkę</b> · Narz. <b>spółką</b> · Woł. spółko · l.mn. <b>spółki</b> · <b>Dop. l.mn. spółek</b>
+        (ruchome -e-, jak <i>bitew</i> D11).<br>
+        <b>spółka akcyjna</b> "joint-stock company" — what PLO itself became on 29 June 1999.</dd>
+        <dt>Rozbiór</dt><dd>← <b>spół-</b> (psł. <span class="mono">*sъ-</span> "with" + <span class="mono">*polъ</span>
+        "half") + <b>-ka</b> — literally "a halving-together".<br>
+        Compare the concrete image each language reached for: English <i>company</i> ← Lat. <i>com- +
+        panis</i> "sharing bread"; Polish <i>spółka</i> ← "sharing a half". Different objects, same idea of
+        people bound by dividing something between them.</dd>
+        <dt>Wymowa</dt><dd>[ˈspuw-ka]; <b>w spółce</b> [ˈfspuw-tsɛ], k→c before the locative.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>pół</i> "half" is hiding inside <i>spółka</i> — a company is
+      literally people who split something.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przejąć / przejmować</span><span class="e">to take over, seize, capture</span><span class="tag v">dk. / ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>przejąć</b> (dk., irregular <b>-jąć</b> class): <b>przejmę, przejmiesz,
+        przejmie</b>, przejmiemy, przejmiecie, <b>przejmą</b>; przeszły <b>przejął / przejęła /
+        przejęli</b>; rozkaz przejmij.<br>
+        <b>przejmować</b> (ndk., <b>-uję</b> class): przejmuję, przejmujesz, przejmuje…<br>
+        Rząd: + BIERNIK — <i>przejąć statek</i>.</dd>
+        <dt>Rozbiór</dt><dd><b>prze-</b> "through, across" (D3) + <b>-jąć/-jmować</b> ← psł.
+        <span class="mono">*jęti / *jьmati</span> "to seize, grasp" — the same root that gives
+        <b>zająć</b> "to occupy", <b>objąć</b> "to embrace" and <b>podjąć</b> "to undertake": one family of
+        prefixed grasping-verbs.</dd>
+        <dt>Wymowa</dt><dd><b>przejął</b> [ˈpʂɛ-jɔw]; <b>przejęła</b> [pʂɛ-ˈjɛ-wa] — the fleeting nasal
+        vowel <b>ą/ę</b> alternates by gender exactly as in D3's <i>wziął/wzięła</i> pattern.
+        <b>przejmować</b> [pʂɛj-ˈmɔ-vatɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the family — zająć, objąć, podjąć, przejąć — is one grasping hand with
+      four different prefixes. Today's news headline: <i>„Prezydent Gottwald" został przejęty na
+      Pacyfiku</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ostrzelać</span><span class="e">to shell, fire upon (met in passing, D38)</span><span class="tag v">dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>dk. (aspekt: <b>ostrzeliwać</b> ndk., -uję class): <b>ostrzelam, ostrzelasz,
+        ostrzela</b>, ostrzelamy, ostrzelacie, <b>ostrzelają</b>; przeszły ostrzelał/ostrzelała/ostrzelali.
+        Rząd: + BIERNIK — <i>ostrzelać statek</i>.</dd>
+        <dt>Rozbiór</dt><dd><b>o-</b> (perfectivising, "thoroughly, all over") + <b>strzelać</b> "to shoot"
+        (← <b>strzała</b> "arrow" + <b>-ać</b>) — transparent and not counted separately.</dd>
+        <dt>Wymowa</dt><dd>[ɔ-ˈstʂɛ-latɕ] — <b>strz</b> = <b>[stʂ]</b>, said as one continuous cluster,
+        never three separate sounds.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>strzała</i> "arrow" is buried inside the verb "to shoot" — the
+      weapon gave its name to the act, in Polish as in English's own "to arrow".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tonaż</span><span class="e">tonnage (met in passing, D8)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M., soft-stem <b>-ż</b>: Biern.=Mian. <b>tonaż</b> · Dop. <b>tonażu</b> · Cel.
+        tonażowi · Narz. <b>tonażem</b> · Miejsc./Woł. <b>tonażu</b> · l.mn. tonaże · Dop. l.mn.
+        tonaży.</dd>
+        <dt>Rozbiór</dt><dd>← franc. <b>tonnage</b> ← <i>tonne</i> ← st.ang./st.nord. <b>tunna</b>
+        "beczka" — originally a tax measured by how many wine casks (tuns) a ship could hold. Sp.
+        <b>tonelaje</b>, the same root through <i>tonelada</i>.<br>
+        <b>Terminological boundary, worth keeping straight:</b> <b>tonaż</b> (BRT/GRT — a ship's own
+        registered size/volume) against today's <b>nośność</b> below (DWT — how much cargo it can carry).
+        A ship can have a large tonaż and a modest nośność if much of its volume is engine room and
+        tanks.</dd>
+        <dt>Wymowa</dt><dd>[ˈtɔ-naʐ] — final <b>ż</b> devoices to <b>[ʂ]</b>; Dop. <b>tonażu</b>
+        [tɔ-ˈna-ʐu] restores the voiced [ʐ] — the same final-devoicing proof D39 gave three times.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a wine barrel gave English "ton" and Polish "tonaż" — literally, how
+      many casks would fit.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nośność</span><span class="e">carrying capacity, deadweight → nosić + -ność</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., <b>-ość</b> class (D2's <i>część</i> family, exactly D27's <i>całość</i>):
+        Mian./Biern. <b>nośność</b> · <b>Dop./Cel./Miejsc. nośności</b> (trzy przypadki, jedna forma) ·
+        Narz. <b>nośnością</b>.<br>
+        <b>nośność statku</b> (deadweight tonnage, DWT) · <b>duża nośność</b> · <b>nośność ładunkowa</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>nosić</b> "to carry" (ndk., D-owned) + <b>-ność</b>, the same abstract-noun
+        suffix as D27's <i>całość</i>. <i>nosić</i> ← psł. <span class="mono">*nositi</span>, an iterative
+        built on <span class="mono">*nesti</span> "to carry" — deeper Indo-European connections disputed
+        and not adjudicated here, the same posture as D38's <i>stado</i> and D39's <i>sieć</i>.</dd>
+        <dt>Wymowa</dt><dd>[ˈnɔɕ-nɔɕtɕ] — <b>ś</b> and <b>ć</b> both appear, [ɕ] then [ɕtɕ]; the final
+        <b>ć</b> is one soft affricate, not [t]+[ś].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>nosić → nośność</i> works exactly like D27's <i>cały → całość</i>:
+      <b>-ość/-ność</b> reliably turns a verb or adjective into the abstract noun for it.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odbudowa</span><span class="e">reconstruction, rebuilding (met in passing, D4)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., HARD, <i>brama</i> class: Dop. <b>odbudowy</b> · <b>Cel./Miejsc.
+        odbudowie</b> (w→wi) · Biern. <b>odbudowę</b> · Narz. <b>odbudową</b> · Woł. odbudowo.<br>
+        Verb: <b>odbudować</b> (dk.) / <b>odbudowywać</b> (ndk., -owuję class) "to rebuild". <b>odbudowa
+        floty</b>, <b>w ramach odbudowy</b> (dopełniacz after <i>ramy</i>, D-owned).</dd>
+        <dt>Rozbiór</dt><dd><b>od-</b> "back, anew" + <b>budowa</b> (D4's <i>budować</i>, fully owned).
+        Completely transparent: rebuilding is simply building again what war took away.</dd>
+        <dt>Wymowa</dt><dd>[ɔd-bu-ˈdɔ-va].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>budować</i> you have owned since D4; <i>od-</i> here does the same
+      job as Spanish <i>re-</i> in <i>reconstruir</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odszkodowanie</span><span class="e">compensation, reparations → od- + szkoda</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N. na <b>-nie</b>: Mian./Biern. <b>odszkodowanie</b> · Dop.
+        <b>odszkodowania</b> · Cel./Miejsc. <b>odszkodowaniu</b> · Narz. <b>odszkodowaniem</b> · Dop.
+        l.mn. <b>odszkodowań</b>.<br>
+        <b>odszkodowania wojenne</b> "war reparations" · <b>dochodzić odszkodowania</b> + dopełniacz
+        (D-owned, "to pursue a claim for") · <b>wypłacić odszkodowanie</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>od-</b> "back, in return" + <b>szkoda</b> (D-owned; D39's <i>uszkodzenie</i>
+        family: <i>szkoda → szkodzić → uszkodzenie</i>) + <b>-owanie</b>. Literally "that which is given
+        back for the damage" — the same root as D39's damage-word, a different prefix, and almost the
+        opposite direction: <b>uszkodzenie</b> is the harm itself; <b>odszkodowanie</b> is the payment for
+        it.</dd>
+        <dt>Wymowa</dt><dd>[ɔt-ʂkɔ-dɔ-ˈva-ɲɛ] — the <b>d</b> of <i>od-</i> devoices to <b>[t]</b> before
+        the voiceless <b>sz</b> that follows, the same assimilation rule as elsewhere in the course.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> szkoda (the harm) → uszkodzenie (D39, the specific damage) →
+      odszkodowanie (today, the cheque for it). One root, three bills.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nacjonalizacja</span><span class="e">nationalization</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., <b>-cja</b> class (D3's <i>tolerancja</i>): <b>Dop./Cel./Miejsc.
+        nacjonalizacji</b> (jedna forma) · Biern. <b>nacjonalizację</b> · Narz. <b>nacjonalizacją</b>;
+        liczba mnoga rzadka.<br>
+        Verb: <b>znacjonalizować</b> (dk.) — <i>znacjonalizować przedsiębiorstwo</i>.</dd>
+        <dt>Rozbiór</dt><dd>← franc. <b>nationaliser</b> ← <i>nation</i> ← łac. <b>natio</b> "lud, naród" ←
+        <i>nasci</i> "to be born". Polish borrowed the whole derived word with the <b>-cja</b> suffix
+        rather than building it natively from <i>naród</i>, unlike D-owned <i>bezpieczeństwo</i>'s native
+        route.</dd>
+        <dt>Wymowa</dt><dd>[na-tsjo-na-li-ˈza-tsja] — one of the longest words in the course phonetically;
+        <b>cj</b> = <b>[tsj]</b>, said as two clean sounds.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> nación → nacionalizar → nacjonalizacja, essentially free — and it is
+      exactly what folded three separate shipowners into one state company in 1951.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kryzys</span><span class="e">crisis</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Biern.=Mian. <b>kryzys</b> · Dop. <b>kryzysu</b> · Cel.
+        kryzysowi · Narz. <b>kryzysem</b> · <b>Miejsc./Woł. kryzysie</b> (s→si) · l.mn. kryzysy · Dop.
+        l.mn. kryzysów. Przym. <b>kryzysowy</b>.<br>
+        <b>kryzys sueski</b> (1956/1967) · <b>przejść przez kryzys</b>.</dd>
+        <dt>Rozbiór</dt><dd>← gr. <b>krisis</b> "rozstrzygnięcie, sąd" ← <i>krinein</i> "oddzielać,
+        osądzać", through Lat. <i>crisis</i> and probably Ger. <i>Krise</i> or Fr. <i>crise</i>. Sp.
+        <b>crisis</b> is the identical Greek word, essentially unchanged.</dd>
+        <dt>Wymowa</dt><dd>[ˈkrɨ-zɨs]; Miejsc. <b>kryzysie</b> [krɨ-ˈzɨ-ɕɛ], s softens to si before the
+        ending.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Greek <i>krisis</i> = "a turning point, a judgment" — Spanish
+      <i>crisis</i> is the same word unchanged; Polish only respelled one vowel.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3 — MOWA ZALEŻNA I CYTAT NA MATERIALE ARCHIWALNYM, D18 i D33 reaktywowane po raz trzeci</h3>
+  <p>No new form today — D18 built the system (no backshift; four conjunctions; the deixis table; hedges
+  like <i>podobno, rzekomo, według</i>) and D33 added the one refinement this course has needed since:
+  the punctuation and register difference between quoting someone exactly and reporting them
+  indirectly. Today it is exercised a third time, on archival and historical material rather than on
+  live speech.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th></th><th>Cytat (direct)</th><th>Mowa zależna (indirect)</th></tr>
+    <tr><td>Znak</td><td>cudzysłów „…", dwukropek przed</td><td>brak cudzysłowu, spójnik <i>że / czy / żeby</i></td></tr>
+    <tr><td>Słowa</td><td>dosłowne, niezmienione</td><td>parafraza, dowolne słowa niosące ten sam sens</td></tr>
+    <tr><td>Czas</td><td>oryginalny</td><td><b>oryginalny — BEZ PRZESUNIĘCIA</b> (D18)</td></tr>
+    <tr><td>Osoba/deixis</td><td>z punktu widzenia mówiącego</td><td>przesuwa się na punkt widzenia relacjonującego</td></tr>
+  </table></div>
+
+  <div class="rule"><b>THE POINT WORTH RESTATING, BECAUSE IT IS WHAT MAKES POLISH DIFFERENT FROM SPANISH
+  HERE:</b> since Polish does not backshift, cytat and mowa zależna often differ by almost nothing except
+  the quotation marks and the conjunction — the verb tense is identical either way. <i>Rzecznik
+  powiedział: „Statek nie ma nic wspólnego z przemytem."</i> and <i>Rzecznik powiedział, że statek nie ma
+  nic wspólnego z przemytem</i> report the same claim with the same tense, <b>nie ma</b>, in both. Spanish
+  would need <i>tenía</i> in the second sentence; Polish needs nothing to change at all.</div>
+
+  <p><b>And archival material adds one more device, which D33 named first: the embedded quote inside
+  indirect speech</b> — a short phrase kept verbatim, in its own quotation marks, nested inside a
+  <i>że</i>-clause that is otherwise paraphrased: <i>Rzecznik oświadczył, że statek „nie ma nic wspólnego"
+  z przemytem.</i> The quotation marks signal that this particular phrase, not the whole sentence, is the
+  source's own wording.</p>
+
+  <div class="rule"><b>DEIXIS FOOTNOTE, REACTIVATING D18's TABLE.</b> Polish press in 1954 wrote
+  <i>nasz statek</i> "our ship" — the speaker's own country. A historian reporting that claim today, from
+  outside that viewpoint, shifts it to <i>polski statek</i> or <i>ich statek</i> "their ship" — the noun
+  itself changes although the tense of any verb around it still would not. Deixis moves; tense does
+  not.</div>
+
+  <p class="gloss">No new case, tense, form, Tablica (still eleven) or word-order instalment — stated
+  explicitly, as every session since D22 correctly has. Open risk #5 is serviced twice below, in reading
+  sentence 7 and once more in the dialogue, ahead of its required direct retest at session 42's quiz
+  (covering Days 40–41).</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for: the
+  <b>rozporządzenie/rząd</b> etymology pun in sentence 1; <b>nośność vs tonaż</b> kept distinct in
+  sentence 2; the cytat/mowa zależna distinction across sentences 5–7; and <b>two unshifted presents in
+  reported speech</b>, in sentence 7 and the dialogue.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Drugiego stycznia tysiąc dziewięćset pięćdziesiątego pierwszego roku <span class="sp">rozporządzeniem</span> ministra żeglugi powstało <span class="sp">przedsiębiorstwo</span> żeglugowe Polskie Linie Oceaniczne, z <span class="sp">fuzji</span> trzech armatorów.</div>
+      <div class="t">On 2 January 1951, by a decree of the Minister of Shipping, the shipping enterprise Polish Ocean Lines came into being, out of the merger of three shipowners.</div>
+      <div class="n"><b>Fact, verified.</b> <b>rozporządzeniem</b> — bare narzędnik of means/instrument
+      (D3), no preposition needed. <b>z fuzji</b> — dopełniacz after <i>z</i> "out of". <b>armatorów</b>
+      reactivates D18.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Nowa <span class="sp">spółka</span> przejęła czterdzieści trzy statki o łącznym <span class="sp">tonażu</span> ponad dwustu tysięcy ton <span class="sp">nośności</span> i obsługiwała trzynaście linii, tworzących sieć połączeń od Bałtyku po Amerykę Południową.</div>
+      <div class="t">The new company took over forty-three ships of over 200,000 tons combined tonnage/deadweight and ran thirteen lines, forming a network of routes from the Baltic to South America.</div>
+      <div class="n"><b>Fact, verified.</b> <b>tonażu/nośności</b> side by side, deliberately, since the
+      lesson's own box distinguishes them. <b>sieć połączeń</b> — D39's <i>sieć</i> returning in its
+      promised new sense.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Pierwszego września tysiąc dziewięćset trzydziestego dziewiątego roku polska flota handlowa liczyła sto trzydzieści siedem tysięcy siedemset osiemdziesiąt pięć ton rejestrowych, a wojna zniszczyła prawie sześćdziesiąt tysięcy ton statków oceanicznych.</div>
+      <div class="t">On 1 September 1939 the Polish merchant fleet stood at 137,785 registered tons, and the war destroyed almost 60,000 tons of ocean-going ships.</div>
+      <div class="n"><b>Fact, verified.</b> <b>flota, handlowa</b> reactivated (D5/D-owned). Numeral phrase,
+      D19's <i>ilość i miara</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Mówi się, że pod koniec wojny tonaż był niemal taki sam jak przed wojną, bo straty zrekompensowano statkami z Lend-Lease.</div>
+      <div class="t">It is said that by the end of the war tonnage was almost the same as before it, because losses had been made good with Lend-Lease ships.</div>
+      <div class="n"><b>Fact, verified.</b> <b>Mówi się, że</b> — impersonal reflexive (D26). <b>zrekompensowano</b> — the impersonal <i>-no/-to</i> (D10), same construction family as D39's §3B.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. „Warta" — pierwszy powojenny polski statek towarowy, pływający od szóstego maja tysiąc dziewięćset czterdziestego dziewiątego roku — została w tysiąc dziewięćset pięćdziesiątym trzecim roku przemianowana na „Prezydent Gottwald".</div>
+      <div class="t">"Warta" — the first postwar Polish cargo ship, sailing since 6 May 1949 — was renamed "Prezydent Gottwald" in 1953.</div>
+      <div class="n"><b>Fact, verified.</b> Ship names in cytat-style quotation marks — proper nouns, not
+      reported speech, but the same punctuation habit. <b>towarowy</b> reactivates D5's <i>towar</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Dwunastego maja tysiąc dziewięćset pięćdziesiątego czwartego roku okręt wojenny sił Kuomintangu bezprawnie <span class="sp">ostrzelał</span> i <span class="sp">przejął</span> ten statek na Pacyfiku.</div>
+      <div class="t">On 12 May 1954 a Kuomintang warship illegally shelled and seized this ship in the Pacific.</div>
+      <div class="n"><b>Fact, verified.</b> <b>ostrzelał, przejął</b> — both perfective, two closed acts in
+      sequence (D31's WYDARZENIE, not TŁO).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Rzecznik linii oświadczył wtedy, że „Prezydent Gottwald" <span class="sp">nie ma</span> nic wspólnego z przemytem i że jego załoga <span class="sp">jest</span> niewinna.</div>
+      <div class="t">The line's spokesman stated at the time that "Prezydent Gottwald" had nothing to do with smuggling and that its crew was innocent.</div>
+      <div class="n"><b>OPEN RISK #5.</b> <i>oświadczył</i> is past; <b>nie ma</b> and <b>jest</b> stay
+      present, unshifted (D18). Spanish would want <i>tenía / era</i>; Polish keeps the original tense of
+      the claim exactly. This is also §3's embedded-cytat device in reverse: mowa zależna throughout, no
+      quotation marks at all, because nothing here is claimed as a verbatim phrase.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. W tysiąc dziewięćset sześćdziesiątym siódmym roku, kiedy Egipt zamknął Kanał Sueski, statki PLO płynące na Daleki Wschód musiały opłynąć Afrykę.</div>
+      <div class="t">In 1967, when Egypt closed the Suez Canal, PLO ships bound for the Far East had to sail around Africa.</div>
+      <div class="n"><b>Fact, verified.</b> <b>kanał</b> reactivates D20 in a different sea entirely.
+      <b>musiały</b> + bezokolicznik, D-owned modal.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Pod koniec lat siedemdziesiątych flota PLO liczyła sto siedemdziesiąt sześć statków o tonażu ponad miliona dwustu tysięcy ton, a przedsiębiorstwo zatrudniało prawie dziesięć tysięcy ludzi.</div>
+      <div class="t">By the late 1970s the PLO fleet numbered 176 ships of over 1.2 million tons, and the enterprise employed nearly ten thousand people.</div>
+      <div class="n"><b>Fact, verified.</b> Large numeral phrases, D19's rule that only the last element
+      inflects.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Historycy piszą dziś, że stan wojenny i zmiany po tysiąc dziewięćset osiemdziesiątym dziewiątym roku doprowadziły do restrukturyzacji spółki, która w tysiąc dziewięćset dziewięćdziesiątym dziewiątym roku stała się spółką akcyjną.</div>
+      <div class="t">Historians write today that martial law and the changes after 1989 led to the company's restructuring, which in 1999 became a joint-stock company.</div>
+      <div class="n"><b>Fact, verified.</b> <b>stan wojenny</b> named (D33), not re-taught. <b>stała się</b>
+      + narzędnik — D22's <i>stawać się</i>.</div></div>
+
+  </div>
+
+  <h4>Dialog — w archiwum PLO / In the PLO archive</h4>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Co pisze kapitan w tym starym raporcie o „Gottwaldzie"?</div>
+      <div class="t">— What does the captain write in this old report about the "Gottwald"?</div>
+      <div class="n">Ship name in cytat quotation marks even mid-sentence, in the declined locative form
+      (<i>o „Gottwaldzie"</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Napisał, że łączność <span class="sp">jest</span> przerwana i że część ładunku prawdopodobnie zatonęła.</div>
+      <div class="t">— He wrote that communication was cut off and that part of the cargo had probably sunk.</div>
+      <div class="n"><b>OPEN RISK #5, second serving.</b> <i>Napisał</i> past, <b>jest</b> unshifted
+      present. <i>łączność</i> reactivates D39's <i>łącze</i> family.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A czy to prawda, że statek wiózł towary dla Chin kontynentalnych?</div>
+      <div class="t">— And is it true that the ship was carrying goods for mainland China?</div>
+      <div class="n"><b>czy</b> introducing an embedded question, D18's fourth conjunction.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Podobno tak — ale „podobno" to nie <span class="sp">dowód</span>.</div>
+      <div class="t">— Apparently so — but "apparently" is not proof.</div>
+      <div class="n"><b>podobno</b> — D18's hedge for unverified report. <b>dowód</b> returns from D39,
+      reactivated, not re-taught.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Z jakich trzech przedsiębiorstw powstały Polskie Linie Oceaniczne i kiedy?</div>
+    <div class="qh">Recall of §1's central fact.</div>
+    <div class="a"><span class="pl">Polskie Linie Oceaniczne powstały drugiego stycznia tysiąc dziewięćset
+    pięćdziesiątego pierwszego roku z fuzji Gdynia–Ameryka Linie Żeglugowe, Żeglugi Polskiej i
+    Polsko-Brytyjskiego Towarzystwa Okrętowego.</span><br>
+    <b>Gramatyka:</b> <i>z fuzji</i> + dopełniacz; the three company names stay in the nominative as a
+    listed enumeration, unaffected by the preposition governing <i>fuzji</i> itself.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Opowiedz historię „Prezydenta Gottwalda" w mowie zależnej: kto co powiedział, kiedy, i użyj przynajmniej jednego nieprzesuniętego czasu teraźniejszego.</div>
+    <div class="qh">Written. §3 as production — the mechanism, not just the vocabulary.</div>
+    <div class="a"><span class="pl">Rzecznik linii oświadczył, że statek nie ma nic wspólnego z przemytem
+    i że jego załoga jest niewinna.</span><br>
+    <b>Gramatyka:</b> <i>oświadczył</i> past, <i>nie ma / jest</i> unshifted present — D18's no-backshift
+    rule as production, exactly the shape of reading sentence 7.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Napisz jeden fakt z dzisiejszej lekcji jako cytat, a potem to samo zdanie jako mowę zależną. Wyjaśnij różnicę w interpunkcji i w czasie czasownika.</div>
+    <div class="qh">Written. Forces the cytat/mowa zależna contrast on material the student chooses.</div>
+    <div class="a"><span class="pl">Cytat: Rzecznik powiedział: „Statek nie ma nic wspólnego z
+    przemytem."<br>Mowa zależna: Rzecznik powiedział, że statek nie ma nic wspólnego z
+    przemytem.</span><br>
+    <b>Gramatyka:</b> the punctuation changes completely — quotation marks and a colon disappear, replaced
+    by <i>że</i> — but the verb, <b>nie ma</b>, does not change at all, because Polish does not backshift.
+    That absence of change is itself the answer.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The fleet's own story, told separately from the yard's and the party's.</b> Prewar tonnage
+    (137,785 BRT), wartime losses (14 ships, 59,906 BRT, 200+ sailors) nearly made good by war's end via
+    Lend-Lease; then the 2 January 1951 decree merging GAL, Żegluga Polska and Polbryt into Polskie Linie
+    Oceaniczne — 43 ships, 200,000+ tons, 13 lines — through Suez in 1967, growth to 1.2 million DWT and
+    176 ships by the late 1970s, martial law's toll, and the 1999 conversion to a spółka akcyjna.</li>
+
+    <li><b>One seized ship carried the human stakes.</b> <i>Warta</i>, renamed <i>Prezydent Gottwald</i>,
+    Poland's first postwar cargo ship — shelled and captured by Kuomintang naval forces in the Pacific on
+    12 May 1954, a Cold War collision reaching a Baltic company's own freighter.</li>
+
+    <li><b>Today's small joke is etymological.</b> <b>rozporządzenie</b> (the 1951 decree) and <b>rząd</b>
+    (this course's own word for grammatical "government" since D3) are the same Proto-Slavic root: putting
+    a country in order and a verb governing its case are, underneath, the same idea.</li>
+
+    <li><b>One terminological pair kept deliberately apart.</b> <b>tonaż</b> (a ship's own registered
+    size) against <b>nośność</b> (how much cargo it can carry) — a ship can be large in one and modest in
+    the other.</li>
+
+    <li><b>Mowa zależna i cytat, exercised a third time, on archival material.</b> No new form: D18's
+    no-backshift rule and D33's punctuation distinction, plus the embedded quote inside an indirect
+    clause. The striking fact remains D18's own: because Polish does not backshift, a direct quote and its
+    indirect report often differ by nothing but punctuation.</li>
+
+    <li><b>Five of twelve words met in passing today — the heaviest haul yet, six sessions running.</b>
+    <b>odbudowa</b> (D4), <b>tonaż</b> (D8), <b>spółka</b> (D28), <b>ostrzelać</b> (its imperfective used
+    unglossed in D38's own grammar example) and <b>rozporządzenie</b> (D25's own "not counted" list). All
+    five finally get real entries.</li>
+
+    <li><b>Nothing new admitted structurally.</b> No new case, tense, form, Tablica (still eleven) or
+    word-order instalment. Open risk #5 was serviced twice, in reading sentence 7 and in the dialogue,
+    ahead of its required direct retest at session 42.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 41: Blok czwarty na jednej stronie.</b> Slot 7, Review/Mixed, the
+  block's own final day: consolidation across D35 (propeller/shaft), D36 (diesel cycle), D37 (drawing
+  conventions), D38 (Battle of the Atlantic), D39 (submarine cables) and today (the merchant fleet), all
+  on one page. <b>No new vocabulary or grammar of any kind</b>, continuing this course's standing practice
+  for review days. <b>No quiz tomorrow either</b> — the next falls on session 42, covering Days 40–41, and
+  must retest open risk #5 directly.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

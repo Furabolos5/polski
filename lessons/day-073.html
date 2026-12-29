@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 73 — Smarowanie, olej i lepkość</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 73 — Smarowanie, olej i lepkość <span class="en">/ Lubrication, oil and viscosity</span></h1>
+  <div class="meta">Cykl: <b>Mechanical Engineering</b> · Sesja <b>73</b> · Gramatyka: <b>liczebnik + jednostka w przypadkach zależnych (temperatura czterdziestu stopni, o lepkości, co tysiąc godzin, o osiem procent); im … tym ze stopniem wyższym (lepki → bardziej lepki)</b> · Quiz: <b>nie</b> (następny w sesji 75, Dni 73–74)</div>
+</header>
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Today is a <b>mechanical / general engineering</b> day: <b>lubrication, oil and viscosity</b>. D2 introduced <i>smar</i>, <i>smarować</i>, <i>tarcie</i> and <i>łożysko</i>; D23 and D63 gave you <i>olej</i>, <i>filtr</i> and <i>osad</i>. Today we look at <b>why</b> a lubricated bearing does not wear: the surfaces are separated by a <b>film of oil</b> that is built by the motion itself (<b>hydrodynamic lubrication</b>); the <b>viscosity</b> of the oil decides how thick that film is; and an <b>oil analysis</b> tells you, from a small sample, what is going wrong inside the machine before it fails.</p>
+  <p>Polish: <i>Dzisiaj uczymy się, dlaczego dobrze nasmarowane łożysko prawie się nie zużywa. Między czopem a panewką powstaje cienki film olejowy. Im większa lepkość i prędkość, tym grubszy film; im większy nacisk, tym cieńszy. Mechanik pobiera próbkę oleju i bada ją. Gramatyka: liczebniki z jednostkami w przypadkach zależnych oraz „im … tym” ze stopniem wyższym.</i></p>
+  <div class="card"><b>Facts verified by search on 2026-10-23</b> (three web pages: <i>fabrico.io</i>, “Oil viscosity grades”; <i>Wikipedia</i>, “Hydrodynamic lubrication”; <i>Lubes’n’Greases</i>, “Lube Oil Analysis Takes to Sea”):
+  <ul>
+  <li><b>ISO VG grade</b> = the oil’s <b>nominal kinematic viscosity at 40 °C</b>, in <b>mm²/s</b> (= centistokes, cSt). The number is the midpoint, each grade allows <b>±10%</b>: <b>VG 46</b> means 46 cSt, i.e. about <b>41.4–50.6</b>. <b>Viscosity index (VI)</b> is calculated from readings at <b>40 °C and 100 °C</b>: higher VI = smaller change with temperature; mineral oils typically about 90–100, high-VI synthetics 120 and more. Hotter oil is thinner, colder oil thicker. (Single source for the VG/VI numbers.)</li>
+  <li><b>Hydrodynamic (fluid-film) lubrication</b>: the surfaces are <b>completely separated</b> by a cohesive film thicker than the surface roughness, so there is no metal-to-metal contact. Needs a viscous lubricant, relative motion, and <b>converging surfaces</b> forming a <b>wedge</b>. For a given load and fluid, <b>film thickness grows with speed</b> and <b>with viscosity</b> and <b>falls with load</b>. The thrust bearing patents: Michell 1905, Kingsbury 1911 (Wikipedia).</li>
+  <li><b>Oil analysis</b> (Lubes’n’Greases): what is measured is viscosity, water, TBN (alkaline reserve that neutralises acids), insolubles, particle content (especially in hydraulic fluids), wear debris/iron. Viscosity can <b>fall</b> from fuel dilution, wrong-grade top-ups or polymer shearing and <b>rise</b> from soot, water or oxidation. Water is called <b>“the biggest enemy of the oil”</b>. Rising iron can indicate abrasive wear; <b>trending</b> the values over time is “extremely important”; a <b>representative sample</b> is essential. <b>No sampling interval and no alarm limits are claimed</b> (the source gives none).</li>
+  <li><b>Not verified:</b> the claim that engine crankcase oils use SAE grades while ISO VG is the industrial/hydraulic scale (recalled, so the dialogue keeps VG 46 in a hydraulic system), the role of copper and tin in bearing alloys, the Polish terms, all etymologies, the “1500 hours” oil-change interval in sentence 8 (an <b>invented</b> example). The reading and the dialogue are mine.</li>
+  </ul></div>
+</section>
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Thirteen table entries, about thirty words. Click a row to expand. <b>Debts / links:</b> <i>zużycie</i> (D21) is now joined by its verb <i>zużywać / zużyć</i>; <i>cząstka</i> grows out of <i>część</i> (D2); <i>rozcieńczyć</i> out of <i>cienki</i> (D10); <i>zanieczyścić</i> is the opposite of <i>czyścić</i> (D63); <i>nacisk</i> sits beside <i>ciśnienie</i> (D9); <i>obrót</i> beside <i>obracać</i> (D2). Every headword was checked in <code>log.md</code> with <code>course_tools.py find</code>; <i>smar, smarować, olej, olejowy, tarcie, łożysko, wał, czop, panewka, warstwa, cienki, gęstość, ciśnienie, prędkość, temperatura, zużycie, filtr, osad, zbiornik, próbka, wskaźnik, tolerancja, żelazo, chłodnica, wróg, wąski</i> were already tabled and are <b>reused</b>. Met in passing and <b>not</b> counted: <i>brać, piła, czysty, sadza, hydrauliczny, minuta, procent, pół, analiza, laboratorium, dostać się, unosić, oddzielać, utlenianie, reprezentatywny</i>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">lepkość · lepki · lepić</span><span class="e">viscosity · sticky, viscous · to stick, to paste</span><span class="tag">rzeczownik f. · przymiotnik · czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>lepkość</b> (f., miękki temat na <b>-ć</b>): Dop./Cel./Miejsc. <b>lepkości</b> · Biern. = Mian. · Narz. <b>lepkością</b> · l.mn. <b>lepkości</b>. Przymiotnik: <b>lepki, lepka, lepkie</b>; stopień wyższy <b>bardziej lepki</b> (analityczny, D8). Czasownik <b>lepić</b> (ndk): <b>lepię, lepisz, lepi, lepimy, lepicie, lepią</b>; dk <b>ulepić</b> „ulepić z gliny”, <b>przylepić</b> „przykleić”. Zwroty: <b>lepkość oleju</b>, <b>olej o dużej lepkości</b>, <b>klasa lepkości</b>.</dd><dt>Rozbiór</dt><dd><b>lep-</b> (rdzeń „kleić, przylegać”) + <b>-k-</b> (przyrostek przymiotnika: <i>lep-ki</i>, „taki, który przylega”) + <b>-ość</b> (przyrostek rzeczownika abstrakcyjnego z D2: <i>prędk-ość, wytrzymał-ość</i>). Przymiotnik na <b>-ki</b> traci <b>k</b> w stopniu wyższym, ale <b>lepki</b> nie tworzy <i>*lepszy</i> (to jest stopień wyższy od <b>dobry</b>!): mówimy <b>bardziej lepki</b>. Lepkość to „opór płynu przy płynięciu”: syrop ma dużą lepkość, woda małą.</dd><dt>Wymowa</dt><dd><b>lepkość</b> [ˈlɛpkɔɕtɕ]: <b>pk</b> to dwie spółgłoski bez samogłoski; <b>-ość</b> = [ɔɕtɕ] (D2); akcent na <b>lep-</b>. <b>lepki</b> [ˈlɛpki]. W <b>lepkości</b> [lɛpˈkɔɕt͡ɕi] akcent przesuwa się na <b>-ko-</b> (przedostatnia sylaba).</dd><dt>Etymologia</dt><dd><b>lepić</b> ← psł. *<i>lěpiti</i> „kleić” ← PIE *<i>leyp-</i> „kleić się, tłuszcz” — <b>RECALLED</b> (ten sam pień co gr. <i>lípos</i> „tłuszcz”, stąd <i>lipidy</i>). <b>lepkość</b> to więc „własność przylegania”; hiszp. <i>viscosidad</i> ← łac. <i>viscum</i> „jemioła; lep (klej z jemioły)” — <b>RECALLED</b>. Polskie <b>lep</b> (rzeczownik) to właśnie ów klej na ptaki.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>viscosidad</i>, ang. <i>viscosity</i>: łacińskie <i>viscum</i> = klej z jemioły; polskie <b>lep</b> znaczy to samo. Kto zna <i>viscoso</i>, ma <b>lepki</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gęsty · rzadki · gruby</span><span class="e">thick (dense) · thin (runny); rare · thick (in size)</span><span class="tag">przymiotniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>gęsty, gęsta, gęste</b> · stopień wyższy <b>gęstszy</b> · <b>rzadki, rzadka, rzadkie</b> · stopień wyższy <b>rzadszy</b> · <b>gruby, gruba, grube</b> · stopień wyższy <b>grubszy</b>. Przeciwieństwo <b>gruby</b> to <b>cienki</b> (D10), stopień wyższy <b>cieńszy</b>. Przysłówki: <b>gęsto, rzadko, grubo, cienko</b>.</dd><dt>Rozbiór</dt><dd>Dwie osie, które po polsku trzeba <b>rozdzielić</b>. (1) <b>wymiar</b> (warstwa, ściana, drut): <b>gruby ↔ cienki</b> (D10, D51). (2) <b>konsystencja płynu</b>: <b>gęsty ↔ rzadki</b>. Zatem <i>gruby film</i> = film o dużej grubości, a <i>gęsty olej</i> = olej o dużej lepkości. Uwaga: <b>rzadki</b> znaczy też „niezbyt częsty”, ang. <i>rare</i> (<i>rzadko się psuje</i>). Rzeczownik <b>gęstość</b> (D58) to <b>masa na objętość</b> (kg/m³), a <b>lepkość</b> to <b>opór przy płynięciu</b>: olej może być gęsty w sensie „lepki”, ale fizycznie to <b>dwie różne wielkości</b>. Stopień wyższy: <b>-szy</b> po spółgłosce: <i>gęst-szy</i>, <i>grub-szy</i>; przy <b>-ki</b> końcówka <b>-ki</b> odpada: <i>rzad-szy</i>, <i>cień-szy</i> (<b>n → ń</b>).</dd><dt>Wymowa</dt><dd><b>gęsty</b> [ˈɡɛ̃sti] (ę przed s = [ɛn]/[ɛ̃]); <b>gęstszy</b> [ˈɡɛ̃stʂɨ] — grupa <b>stsz</b> (cztery spółgłoski). <b>rzadki</b> [ˈʐatki]: <b>rz</b> = [ʐ]; <b>d</b> przed <b>k</b> ubezdźwięcznia się do [t]. <b>rzadszy</b> [ˈʐatʂɨ] (<b>dsz</b> → [tʂ]). <b>grubszy</b> [ˈɡrupʂɨ] (<b>bsz</b> → [pʂ]). <b>cieńszy</b> [ˈtɕɛɲʂɨ].</dd><dt>Etymologia</dt><dd><b>gęsty</b> ← psł. *<i>gǫstъ</i> — <b>RECALLED</b>; ten sam pień co <b>gąszcz</b> „gęstwina” — <b>PROBABLE</b>. <b>rzadki</b> ← psł. *<i>rědъkъ</i> — <b>RECALLED</b>; <b>rz</b> z dawnego twardego <i>r</i> + <i>ě</i> (jak <b>rzeka</b> ← *<i>rěka</i>) — <b>PROBABLE</b>. <b>gruby</b> ← psł. *<i>grubъ</i> — <b>RECALLED</b>; znaczenie pierwotne „szorstki, nieobrobiony”, a stąd „gruby” — <b>UNVERIFIED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>gęsty</b> ↔ hiszp. <i>denso, espeso</i> (<i>una salsa espesa</i>); <b>rzadki</b> ↔ <i>ralo</i> i <i>raro</i>; <b>gruby</b> ↔ <i>grueso</i> (fałszywy przyjaciel w drugą stronę: <i>grueso</i> ≈ <i>gruby</i>, to ten sam wymiar).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">klin · film olejowy</span><span class="e">wedge · oil film</span><span class="tag">rzeczowniki m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>klin</b> (m. nieżyw.): Dop. <b>klinu</b> · Cel. <b>klinowi</b> · Biern. = Mian. · Narz. <b>klinem</b> · Miejsc. <b>klinie</b> · l.mn. <b>kliny</b> · Dop. l.mn. <b>klinów</b>. <b>film</b> (m. nieżyw.): Dop. <b>filmu</b> · Narz. <b>filmem</b> · Miejsc. <b>filmie</b> · l.mn. <b>filmy</b>. Zwroty: <b>klin olejowy</b>, <b>film olejowy</b>, <b>cienki film</b>, <b>w klinie</b>.</dd><dt>Rozbiór</dt><dd><b>film olejowy</b> (przymiotnik <b>olejowy</b>, D63) to <b>cienka, ciągła warstwa oleju</b> (<b>warstwa</b>, D51) między dwiema powierzchniami. Tworzy się w <b>klinie</b>: czop (<b>czop</b>, D28) obraca się w panewce (<b>panewka</b>, D28), olej jest wciągany w coraz węższą szczelinę, ciśnienie rośnie i <b>unosi</b> czop. Cztery składniki wymienia źródło: olej o odpowiedniej lepkości, <b>ruch względny</b>, powierzchnie zbieżne (<b>klin</b>) i przepływ.</dd><dt>Wymowa</dt><dd><b>klin</b> [klin], <b>kl</b> to jedna szybka grupa; <b>film</b> [film] — słowo obce, ale z <b>polską</b> wymową: <b>i</b> twarde po <b>f</b> nie zmienia się (<b>f</b> nie palatalizuje <b>i</b>, ale <b>-lm</b> na końcu to dwie spółgłoski). Miejsc. <b>filmie</b> [ˈfilmjɛ].</dd><dt>Etymologia</dt><dd><b>klin</b> ← psł. *<i>klinъ</i> — <b>RECALLED</b>; pokrewne wyrazy w innych językach słowiańskich (ros. <i>клин</i>); dalszy rodowód PIE — <b>UNVERIFIED</b>. <b>film</b> ← ang. <i>film</i> „błona, cienka warstwa” ← stang. <i>filmen</i> — <b>RECALLED</b>: słowo oznaczało najpierw „cienką błonę”, dopiero później „taśmę filmową” — i dlatego <b>film olejowy</b> jest <b>starszym</b> znaczeniem niż kino.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>película</i> = „błonka” (od <i>piel</i>, skóra) i też „film”; <i>película de aceite</i> = film olejowy. <b>klin</b> ≈ <i>cuña</i> (<i>una cuña de aceite</i>).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">cząstka · cząsteczka</span><span class="e">particle · (tiny) particle, molecule</span><span class="tag">rzeczowniki f.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>cząstka</b> (f.): Dop. <b>cząstki</b> · Cel./Miejsc. <b>cząstce</b> (<b>-tk- → -tc-</b> przed <b>-e</b>) · Biern. <b>cząstkę</b> · Narz. <b>cząstką</b> · l.mn. <b>cząstki</b> · Dop. l.mn. <b>cząstek</b> (ruchome <b>e</b>). <b>cząsteczka</b>: Dop. <b>cząsteczki</b>, Dop. l.mn. <b>cząsteczek</b>. Zwroty: <b>cząstki metalu</b>, <b>liczba cząstek</b>, <b>zawartość cząstek</b>.</dd><dt>Rozbiór</dt><dd><b>część</b> (D2, „część”) → <b>cząst-</b> (<b>ę → ą</b>: rdzeń psł. *<i>čęst-</i> ma dwie alternanty, jak <i>pamięć ~ pamiątka</i>) + <b>-ka</b> (zdrobnienie, Tablica 7 z D17) = „mała część”. <b>cząst-ecz-ka</b> = podwójne zdrobnienie, w fizyce i chemii „molekuła”. W analizie oleju mówimy <b>cząstki</b>: kawałki metalu, sadza, pył; źródło zaznacza, że <b>zawartość cząstek</b> jest szczególnie ważna w <b>płynach hydraulicznych</b> (niszczą uszczelnienia i pompy).</dd><dt>Wymowa</dt><dd><b>cząstka</b> [ˈtʂɔ̃stka]: <b>cz</b> = [tʂ]; <b>ą</b> przed <b>s</b> = [ɔn]/[ɔ̃]; <b>stk</b> to trzy spółgłoski z rzędu. <b>cząstce</b> [ˈtʂɔ̃st͡sɛ]. <b>cząsteczka</b> [tʂɔ̃sˈtɛtʂka] (cząs-TECZ-ka, akcent na przedostatniej).</dd><dt>Etymologia</dt><dd><b>część</b> ← psł. *<i>čęstь</i> — <b>RECALLED</b>; pokrewne z <b>czas</b>? — <b>UNVERIFIED</b> (nie twierdzę). Dalsza zmiana <b>ę → ą</b> w rodzinie to zwykła alternacja samogłosek nosowych, nie osobne słowo.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>partícula</i> ← łac. <i>particula</i> „małą część” (<i>pars</i>+zdrobnienie) — <b>dokładnie ten sam pomysł</b> co <b>część → cząstka</b>: „mała część”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">opiłek · opiłki</span><span class="e">filing (metal filing), debris; filings</span><span class="tag">rzeczownik m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>opiłek</b> (m., ruchome <b>e</b>): Dop. <b>opiłka</b> · Narz. <b>opiłkiem</b> · l.mn. <b>opiłki</b> · Dop. l.mn. <b>opiłków</b>. Zwykle w l.mn.: <b>opiłki żelaza</b>, <b>opiłki metalu</b>, <b>w oleju są opiłki</b>.</dd><dt>Rozbiór</dt><dd><b>o-</b> („dookoła, ze wszystkich stron”) + <b>piłować</b> (cięcie piłą / pilnikiem) → <b>opiłować</b> = „zeszlifować ze wszystkich stron”; <b>opiłek</b> jest tym, <b>co odpada</b>. W analizie oleju mówi się o <b>opiłkach</b> (drobnych cząstkach metalu z zużycia), szczególnie o <b>żelazie</b> (D17): źródło pisze, że <b>rosnące żelazo</b> może oznaczać <b>zużycie ścierne</b> (rodzina <b>ścierać</b>, <b>tarcie</b> D2).</dd><dt>Wymowa</dt><dd><b>opiłek</b> [ɔˈpiwɛk]: <b>ł</b> = [w]; akcent na <b>-pi-</b> (przedostatnia). Dop. <b>opiłka</b> [ɔˈpiwka]: <b>e</b> znika i <b>wk</b> staje się jedną grupą.</dd><dt>Etymologia</dt><dd><b>piła</b> ← psł. *<i>pila</i> — <b>RECALLED</b>; <b>piłować</b> ← <b>piła</b> + <b>-ować</b> (Tablica 7). Rodzina: <b>pilnik</b> („narzędzie do piłowania”).</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>opiłki</b> = hiszp. <i>limaduras</i> (<i>lima</i> = pilnik, ale to <b>inny</b> pień). Zapamiętaj: <b>piła → piłować → opiłki</b>, „to, co spadło po piłowaniu”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zużywać / zużyć · zużywać się</span><span class="e">to use up, to consume · to wear out</span><span class="tag">czasownik ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>ndk <b>zużywać</b>: <b>zużywam, zużywasz, zużywa, zużywamy, zużywacie, zużywają</b> (klasa -ać). dk <b>zużyć</b>: <b>zużyję, zużyjesz, zużyje, zużyjemy, zużyjecie, zużyją</b> (<b>-j-</b> przed końcówką po samogłosce); czas przeszły <b>zużył, zużyła, zużyli</b>. <b>zużywać się / zużyć się</b> = „wyeksploatować się”: <i>łożysko się zużywa</i>, <i>panewka zużyła się</i>. Rzeczownik <b>zużycie</b> (D21): <i>zużycie oleju</i>, <i>zużycie panewki</i>.</dd><dt>Rozbiór</dt><dd><b>z-</b> (prefiks „do końca”) + <b>użyć</b> („użyć”) → <b>zużyć</b> = „zużyć do końca”. Para aspektowa: <b>-yć ↔ -ywać</b> (D70, jeden z pięciu sposobów): <i>zużyć → zużywać</i>. Dwa znaczenia z tego samego rdzenia: <b>zużywać + Biern.</b> = <i>silnik zużywa olej</i> (konsumuje); <b>zużywać się</b> = „tracić jakość przez używanie” (<i>panewka się zużywa</i>). Różnica jest taka sama jak w D70: <b>się</b> oznacza, że rzecz zmienia się <b>sama</b>.</dd><dt>Wymowa</dt><dd><b>zużywać</b> [zuˈʐɨvat͡ɕ]: <b>ż</b> = [ʐ]; <b>-yw-</b> = [ɨv]; akcent na <b>-ży-</b> (przedostatnia sylaba). <b>zużyć</b> [ˈzuʐɨt͡ɕ].</dd><dt>Etymologia</dt><dd><b>użyć</b> ← psł. *<i>užiti</i> (u- + *<i>žiti</i> „żyć”?) — <b>PROBABLE</b>; dokładne pochodzenie <b>UNVERIFIED</b>. <b>z- + użyć</b> to już transparentne złożenie polskie.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>desgastar</i> (desgaste = <b>zużycie</b>) i <i>consumir</i>. Polski ma jedno słowo na oba: <b>zużywać</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zanieczyszczać / zanieczyścić · zanieczyszczenie</span><span class="e">to contaminate, to pollute · contamination</span><span class="tag">czasownik ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>ndk <b>zanieczyszczać</b>: <b>zanieczyszczam, zanieczyszczasz, zanieczyszcza, zanieczyszczamy, zanieczyszczacie, zanieczyszczają</b>. dk <b>zanieczyścić</b>: <b>zanieczyszczę, zanieczyścisz, zanieczyści, zanieczyścimy, zanieczyścicie, zanieczyszczą</b>. Rzeczownik <b>zanieczyszczenie</b> (n.): Dop. <b>zanieczyszczenia</b>, Narz. <b>zanieczyszczeniem</b>, l.mn. <b>zanieczyszczenia</b> (Dop. l.mn. <b>zanieczyszczeń</b>). Zwrot: <b>zanieczyścić olej wodą</b> (Narz. = czym).</dd><dt>Rozbiór</dt><dd><b>za-</b> + <b>nie-</b> + <b>czyst-</b> (<b>czysty</b>) + <b>-ić</b> → „zrobić nieczystym”: <b>za-nie-czyścić</b>. Kto zna <b>czyścić</b>, <b>oczyścić</b> (D63), widzi, że to <b>przeciwieństwo</b> tej samej rodziny. Przemiana <b>ść ~ szcz</b> (D57/D63): <b>-ść</b> w bezokoliczniku i 2.–3. os. (<i>zanieczyścisz</i>), <b>szcz</b> w 1. os. l.poj. i w 3. os. l.mn. oraz w ndk (<i>zanieczyszczę, zanieczyszczają, zanieczyszczać</i>). Źródło wymienia zanieczyszczenia oleju: <b>wodę</b>, <b>paliwo</b>, <b>sadzę</b>; woda jest „największym wrogiem oleju”.</dd><dt>Wymowa</dt><dd><b>zanieczyszczać</b> [zanʲɛt͡ʂɨʂˈt͡ʂat͡ɕ]: grupa <b>szcz</b> = [ʂt͡ʂ] (dwa dźwięki, nie cztery); akcent na przedostatniej (<b>-czać</b>). <b>zanieczyścić</b> [zanʲɛˈt͡ʂɨɕt͡ɕit͡ɕ].</dd><dt>Etymologia</dt><dd><b>czysty</b> ← psł. *<i>čistъ</i> — <b>RECALLED</b>; dalsze pokrewieństwa — <b>UNVERIFIED</b>. Prefiksy <b>za-</b> i <b>nie-</b> są polskie i przejrzyste.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>contaminar</i> / <i>contaminación</i>; polskie <b>za-nie-czyścić</b> mówi to samo, ale „po części”: nie-czysty + za-.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pobierać / pobrać (próbkę)</span><span class="e">to take, to draw (a sample)</span><span class="tag">czasownik ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>ndk <b>pobierać</b>: <b>pobieram, pobierasz, pobiera, pobieramy, pobieracie, pobierają</b>. dk <b>pobrać</b>: <b>pobiorę, pobierzesz, pobierze, pobierzemy, pobierzecie, pobiorą</b>; czas przeszły <b>pobrał, pobrała, pobrali</b>. Rekcja: <b>pobrać + Biern.</b> (<b>próbkę</b>, D17) <b>z + Dop.</b> (<b>z silnika, z układu, z dna zbiornika</b>).</dd><dt>Rozbiór</dt><dd><b>po-</b> + <b>brać</b> (bierać). Podstawowy czasownik <b>brać</b> jest nieregularny (<b>biorę, bierzesz</b>: <b>o ~ e</b>, jak w <b>wybrać</b>); prefiks <b>po-</b> + <b>-bierać</b> daje ndk, a <b>po- + brać</b> dk — to <b>zmiana samogłoski rdzenia</b> (<i>brać ↔ -bierać</i>), jedna z dróg tworzenia pary opisanych w D70. <b>Dlaczego dk w analizie?</b> Pobranie próbki to <b>jednorazowe</b> zdarzenie; zwyczajowo, co miesiąc — ndk. Źródło podkreśla, że próbka musi być <b>reprezentatywna</b>: niewłaściwie pobrana unieważnia wynik.</dd><dt>Wymowa</dt><dd><b>pobierać</b> [pɔˈbʲɛrat͡ɕ]: <b>bie</b> = [bʲɛ]; akcent na <b>-bie-</b>. <b>pobrać</b> [ˈpɔbrat͡ɕ]. <b>pobiorę</b> [pɔˈbʲɔrɛ].</dd><dt>Etymologia</dt><dd><b>brać</b> ← psł. *<i>bьrati</i> ← PIE *<i>bʰer-</i> „nieść, brać” — <b>RECALLED</b>; ten sam rdzeń co łac. <i>ferre</i>, gr. <i>phérein</i> (<i>transferir</i>, <i>conferir</i>, <i>referir</i>) i ang. <i>to bear</i>. Hiszpańskie <i>tomar una muestra</i> = <b>pobrać próbkę</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>brać ~ ferre</b>: hiszp. <i>trans-ferir, con-ferir</i> mają ten sam PIE pień *<i>bʰer-</i>; <b>pobrać</b> = <i>tomar</i> (muestra).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rozcieńczać / rozcieńczyć</span><span class="e">to dilute, to thin down</span><span class="tag">czasownik ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>ndk <b>rozcieńczać</b>: <b>rozcieńczam, rozcieńczasz, rozcieńcza, rozcieńczamy, rozcieńczacie, rozcieńczają</b>. dk <b>rozcieńczyć</b>: <b>rozcieńczę, rozcieńczysz, rozcieńczy, rozcieńczymy, rozcieńczycie, rozcieńczą</b>; czas przeszły <b>rozcieńczył</b>. Rekcja: <b>rozcieńczyć + Biern.</b> <b>+ Narz.</b> (<i>rozcieńczyć olej paliwem</i> = czym?) oraz <b>rozcieńczać się</b> („stawać się rzadszym”).</dd><dt>Rozbiór</dt><dd><b>roz-</b> („rozdzielenie, rozrzedzenie”) + <b>cień-</b> (<b>cienki</b>, D10, z <b>k</b> odrzuconym) + <b>-cz-</b> + <b>-yć</b>: „uczynić cieńszym”. Alternacja <b>cienki → cień-cz-yć</b> to ten sam wzór <b>-k → -cz</b> co <b>krótki → skrócić</b>. Źródło podaje: lepkość oleju <b>spada</b> przy rozcieńczeniu <b>paliwem</b> lub po dolaniu oleju innej klasy i <b>rośnie</b> od sadzy, wody i utleniania.</dd><dt>Wymowa</dt><dd><b>rozcieńczać</b> [rɔst͡sɛɲˈt͡ʂat͡ɕ]: <b>zc</b> → [st͡s] (<b>roz-</b> przed bezdźwięcznym <b>c</b> ubezdźwięcznia się); <b>ń</b> przed <b>cz</b> = [ɲ]; trzy spółgłoski <b>ńcz</b> = [ɲt͡ʂ].</dd><dt>Etymologia</dt><dd><b>cienki</b> ← psł. *<i>tьnъkъ</i> ← PIE *<i>ten-</i> „rozciągać” — <b>RECALLED</b> (łac. <i>tenuis</i>, hiszp. <i>tenue</i>, ang. <i>thin</i>). Dokładny rozwój <b>ть → cie</b> — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>tenue</i> / <i>atenuar</i> ← łac. <i>tenuis</i> „cienki”; <b>rozcieńczyć</b> = <i>diluir</i> (łac. <i>diluere</i> „rozpuścić, rozmyć”).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">obrót · obroty</span><span class="e">revolution, turn · revolutions, rpm</span><span class="tag">rzeczownik m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>obrót</b> (m. nieżyw., <b>ó ~ o</b>): Dop. <b>obrotu</b> · Cel. <b>obrotowi</b> · Biern. = Mian. · Narz. <b>obrotem</b> · Miejsc. <b>obrocie</b> (<b>t → c</b> przed <b>-e</b>, <b>ó → o</b>) · l.mn. <b>obroty</b> · Dop. l.mn. <b>obrotów</b>. Zwroty: <b>obroty na minutę</b> (rpm), <b>prędkość obrotowa</b> (przymiotnik <b>obrotowy</b>), <b>liczba obrotów</b>, <b>1500 obrotów na minutę</b>.</dd><dt>Rozbiór</dt><dd><b>ob-</b> („dookoła”) + <b>-rót</b> (rdzeń <b>-rot-/-rac-</b>: <b>obracać</b> D2, <b>obrócić</b>, <b>wrócić</b>) → <b>obrót</b> = „jedno okrążenie”. <b>na minutę</b> to <b>na + Biern.</b> (miara na jednostkę czasu). W polskiej technice <b>prędkość obrotowa</b> (D31 <i>prędkość</i>) to <b>obroty na minutę</b>; „<b>obroty</b>” (potocznie) znaczą też <b>sam bieg silnika</b> („wysokie obroty”). Prędkość względna powierzchni w łożysku <b>rośnie z obrotami</b> i <b>grubieje film</b> — to jest wprost z zasady hydrodynamicznej.</dd><dt>Wymowa</dt><dd><b>obrót</b> [ˈɔbrut]: <b>ó</b> = [u]; <b>t</b> na końcu bez zmian (to już [t]). <b>obrotów</b> [ɔˈbrɔtuf] (<b>w</b> końcowe = [f]). <b>obrocie</b> [ɔˈbrɔt͡ɕɛ].</dd><dt>Etymologia</dt><dd><b>obrót</b> ← psł. *<i>obvortъ</i> ← *<i>vьrtěti</i> „kręcić” — <b>RECALLED</b>; PIE *<i>wert-</i> „obracać” (łac. <i>vertere</i> → hiszp. <i>vértigo, revertir</i>; <i>revolución</i> ← łac. <i>revolvere</i> „obracać z powrotem”) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>revoluciones por minuto</i> (<i>rpm</i>) = <b>obroty na minutę</b>; polskie <b>obrót</b> ≈ <i>giro</i>, <i>vuelta</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nacisk · naciskać / nacisnąć</span><span class="e">contact pressure, pressing force · to press</span><span class="tag">rzeczownik m. · czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>nacisk</b> (m. nieżyw.): Dop. <b>nacisku</b> · Cel. <b>naciskowi</b> · Narz. <b>naciskiem</b> · Miejsc. <b>nacisku</b> · l.mn. <b>naciski</b> · Dop. l.mn. <b>nacisków</b>. ndk <b>naciskać</b>: <b>naciskam, naciskasz, naciska, naciskamy, naciskacie, naciskają</b>. dk <b>nacisnąć</b>: <b>nacisnę, naciśniesz, naciśnie, naciśniemy, naciśniecie, naciśną</b> (<b>s → ś</b> przed <b>n</b> miękkim); czas przeszły <b>nacisnął, nacisnęła, nacisnęli</b>. Zwroty: <b>nacisk jednostkowy</b> (nacisk na jednostkę powierzchni), <b>naciskać na + Biern.</b></dd><dt>Rozbiór</dt><dd><b>na-</b> + <b>cisk-</b> (rdzeń z <b>ciśnienie</b> D9, <b>ścisk</b>, <b>ucisk</b>) → „to, co naciska na powierzchnię”. Różnica terminologiczna jak w D17 (<b>naprężenie ~ ciśnienie</b>): <b>ciśnienie</b> to nacisk <b>płynu</b> (gazu, oleju) na ścianę; <b>nacisk</b> to siła, z jaką <b>jedno ciało</b> dociska drugie (czop do panewki). W zasadzie hydrodynamicznej: <b>większy nacisk → cieńszy film</b> (źródło: „obciążenie zmniejsza minimalną grubość filmu”). Aspekt: <b>-nąć ↔ -ać</b> (D70).</dd><dt>Wymowa</dt><dd><b>nacisk</b> [ˈnat͡ɕisk]: <b>ci</b> = [t͡ɕi] (miękkie [t͡ɕ] + i); <b>sk</b> na końcu. <b>nacisnąć</b> [naˈt͡ɕisnɔ̃t͡ɕ]; <b>naciśnie</b> [naˈt͡ɕiɕɲɛ].</dd><dt>Etymologia</dt><dd><b>cisnąć</b> ← psł. *<i>tisnǫti</i> ← *<i>tiskъ</i> „ścisk” — <b>RECALLED</b>; <b>c</b> z dawnego <b>t</b> przed <b>i</b> (jak <b>cichy</b> ← *<i>tixъ</i>, <b>cisza</b>) — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>nacisk</b> = hiszp. <i>presión de contacto</i>, <i>carga</i>; <b>naciskać</b> = <i>presionar</i>, <i>pulsar</i>. Rdzeń <b>cisk</b> jest jak <i>prensar</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">miedź · cyna</span><span class="e">copper · tin</span><span class="tag">rzeczowniki f.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>miedź</b> (f., miękki temat): Dop./Cel./Miejsc. <b>miedzi</b> · Biern. = Mian. <b>miedź</b> · Narz. <b>miedzią</b> · brak l.mn. w użyciu technicznym. <b>cyna</b> (f.): Dop. <b>cyny</b> · Cel./Miejsc. <b>cynie</b> · Biern. <b>cynę</b> · Narz. <b>cyną</b>. Zwroty: <b>stop miedzi z cyną</b> (brąz), <b>miedź w oleju</b>, <b>cząstki cyny</b>.</dd><dt>Rozbiór</dt><dd>Obok <b>żelaza</b> (D17) to trzy metale, których <b>cząstki</b> pojawiają się w oleju z łożysk: stal wału i korpusu — żelazo; panewki — stopy z miedzią i cyną (<b>RECALLED</b>: stopy łożyskowe na bazie cyny i miedzi; źródło, które czytałem, podaje tylko żelazo, więc <b>nie przypisuję</b> mu miedzi). <b>miedź</b> kończy się na <b>-ź</b> → w Dop. <b>miedzi</b> (alternacja <b>dź ~ dz</b>).</dd><dt>Wymowa</dt><dd><b>miedź</b> [mʲɛt͡ɕ]: <b>dź</b> na końcu = [t͡ɕ] (ubezdźwięcznienie); <b>miedzi</b> [ˈmʲɛd͡ʑi]. <b>cyna</b> [ˈt͡sɨna]: <b>cy</b> = [t͡sɨ] (po <b>c</b> litera <b>y</b>, nie <b>i</b>).</dd><dt>Etymologia</dt><dd><b>miedź</b> ← psł. *<i>medь</i> — <b>RECALLED</b> (ros. <i>медь</i>). <b>cyna</b> ← niem. <i>Zinn</i> — <b>RECALLED</b> (niemiecka pożyczka techniczna; <b>cynk</b> ← niem. <i>Zink</i>; w polskim dwa różne metale: cyna = <i>Zinn</i> „tin”, cynk = <i>Zink</i> „zinc”).</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>cyna</b> ≈ niem. <i>Zinn</i>, hiszp. <i>estaño</i> (nie kognat); <b>miedź</b> ≈ hiszp. <i>cobre</i> (nie kognat). Uwaga: <b>cyna ≠ cynk</b> (<i>zinc</i>).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stygnąć / ostygnąć · studzić</span><span class="e">to cool down (by itself) · to cool (something)</span><span class="tag">czasownik ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>ndk <b>stygnąć</b>: <b>stygnę, stygniesz, stygnie, stygniemy, stygniecie, stygną</b>; czas przeszły <b>stygł, stygła, stygli</b> (bez <b>-nął</b>, jak <b>pękł, rósł</b> D65). dk <b>ostygnąć</b>: <b>ostygnę, ostygniesz, …</b>; czas przeszły <b>ostygł, ostygła, ostygli</b>. Przechodni: <b>studzić</b> (<b>studzę, studzisz, studzi, studzimy, studzicie, studzą</b>) / dk <b>ostudzić</b> + Biern.</dd><dt>Rozbiór</dt><dd>Para taka jak w D70: <b>stygnąć</b> (nieprzechodni, <b>sam</b>) ↔ <b>studzić</b> (przechodni, <b>ktoś/coś studzi coś</b>). <i>Olej stygnie po zatrzymaniu silnika</i> / <i>Chłodnica studzi olej</i> (<b>chłodnica</b>, D43). Spadek temperatury <b>zwiększa lepkość</b> (źródło: olej zgęstniewa przy chłodzeniu): <b>im niższa temperatura, tym gęstszy olej</b>. <b>-nąć</b> w polskim to najczęściej „stawać się”: <b>stygnąć, schnąć, gasnąć, rosnąć</b>.</dd><dt>Wymowa</dt><dd><b>stygnąć</b> [ˈstɨɡnɔ̃t͡ɕ]: <b>gn</b> = [ɡn]; <b>ą</b> przed <b>ć</b> = [ɔn]; akcent na <b>sty-</b>. <b>ostygł</b> [ˈɔstɨw] (końcowe <b>-gł</b> → [w], dźwięk <b>g</b> ginie). <b>studzić</b> [ˈstud͡ʑit͡ɕ].</dd><dt>Etymologia</dt><dd><b>stygnąć</b> ← psł. *<i>stydnǫti</i> / *<i>stygnǫti</i> ← *<i>studъ</i> „zimno” — <b>PROBABLE</b>; pokrewne <b>studnia</b>? — <b>UNVERIFIED</b> (nie twierdzę). <b>zimny</b> — to inny rdzeń.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>enfriarse</i> (stygnąć) ↔ <i>enfriar</i> (studzić): <b>jak w polskim, ta sama para: sam/ktoś</b>.</div></div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new tense, case or Tablica (still eleven). §3A extends D64 (numerals in the oblique cases) and D63 (<i>do / poniżej / powyżej</i>) to <b>measure phrases with units</b>: temperature, viscosity, pressure, rpm, intervals, differences, fractions. §3B reactivates the comparative and <b>im … tym</b> (D8) on the lubrication physics of §1, with one trap: <i>lepki</i> has no synthetic comparative.</p>
+
+<h3>§3A. Liczebnik + jednostka: kto rządzi kim?</h3>
+<p>Spanish writes <i>a 40 grados, con 5 bares, cada 1500 horas</i> and nothing changes. Polish decides the <b>case of the number and of the unit</b> separately, by one question: <b>is the number-phrase the subject/object of a clause, or the measure hanging on another noun?</b></p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Rola frazy miary</th><th>Przykład</th><th>Mechanizm</th></tr>
+  <tr><td>Mianownik / Biernik (podmiot, dopełnienie), 2–4</td><td><i>Mamy <b>dwa agregaty</b>, <b>trzy obroty</b> na próbę, <b>cztery litry</b> oleju.</i> → <b>dwa, trzy, cztery</b> + <b>Mian. l.mn.</b>; żeńskie <b>dwie</b>: <i>dwie pompy, dwie godziny</i></td><td>2–4 zachowują się jak przymiotnik: jednostka stoi w <b>Mian. l.mn.</b> (historycznie <b>forma liczby podwójnej</b>, która zlała się z mnogą; <b>RECALLED</b>).</td></tr>
+  <tr><td>Mianownik / Biernik, 5 i więcej (oraz 12–14)</td><td><i>pięć obrotów, dziesięć procent, czterdzieści sześć milimetrów, dwanaście godzin</i>; ale <i>dwadzieścia dwie godziny, trzydzieści trzy obroty</i> (kończy się na 2–4, ale <b>nie</b> na 12–14)</td><td>liczebnik 5+ był dawniej <b>rzeczownikiem</b> („piątka czegoś”), więc <b>rządzi Dopełniaczem l.mn.</b> (<b>RECALLED</b>). Reguła 12–14 = zawsze Dop.</td></tr>
+  <tr><td>Przypadki zależne (Dop., Cel., Narz., Miejsc.)</td><td><i>do pięciu obrotów</i> · <i>pięciu obrotom</i> · <i>z pięcioma obrotami</i> · <i>w pięciu obrotach</i></td><td>poza Mian./Bier. liczebnik <b>przestaje rządzić</b> i <b>zgadza się</b> z jednostką w tym samym przypadku (D64: <i>z pięcioma pompami</i>).</td></tr>
+  <tr><td>Miara zawieszona na rzeczowniku</td><td><i>w temperaturze <b>czterdziestu stopni</b> Celsjusza</i> · <i>olej o lepkości <b>czterdziestu sześciu</b> mm²/s</i> · <i>pod ciśnieniem <b>pięciu barów</b></i> · <i>przy obciążeniu <b>dziesięciu procent</b></i></td><td>miara jest <b>dopełniaczem przynależności/miary</b> od rzeczownika (<i>temperatura czego? czterdziestu stopni</i>); sam rzeczownik stoi tak, jak każe przyimek (<i>w</i> + Miejsc., <i>o</i> + Miejsc., <i>pod</i> + Narz.).</td></tr>
+  <tr><td>Predykat <i>wynosić</i> (równa się)</td><td><i>Lepkość wynosi <b>czterdzieści sześć</b> mm²/s.</i> · <i>Temperatura wynosi <b>sto</b> stopni.</i></td><td><b>wynosić + Biernik</b> (liczebnik w Biernik = Mian.) <b>a nie</b> Dop.: porównaj <i>temperatura <b>stu</b> stopni</i> (Dop. zależny).</td></tr>
+  <tr><td>Ułamki: pół, półtora</td><td><i>pół litra, półtora litra, dwa i pół litra, półtorej godziny</i> (f.)</td><td>po <b>pół / półtora</b> jednostka w <b>Dop. l.poj.</b>; ułamek dziesiętny też: <i>zero przecinek pięć milimetra</i>.</td></tr>
+  <tr><td>Częstość: <b>co</b> + Biernik</td><td><i>co tysiąc pięćset godzin · co dwa miesiące · co dwie godziny · co pięć minut</i></td><td><b>co</b> = „każde” → Biernik; liczba rządzi jednostką jak w Mian./Bier.</td></tr>
+  <tr><td>Różnica: <b>o</b> + Biernik</td><td><i>o osiem procent niższa · o dziesięć stopni wyższa · o dwa stopnie więcej</i></td><td>D19: <b>o</b> + Biernik = „o ile”; liczebnik jak w pierwszych dwóch wierszach.</td></tr>
+  <tr><td>Tempo: <b>na</b> + Biernik</td><td><i>tysiąc pięćset obrotów na minutę</i> · <i>z prędkością tysiąca pięciuset obrotów na minutę</i></td><td><b>na</b> = „na jednostkę”; po <b>z prędkością</b> (Narz.) miara idzie w Dop. (jak <i>temperatura stopni</i>). <b>tysiąc → tysiąca</b>, <b>pięćset → pięciuset</b>.</td></tr>
+</table></div>
+<div class="card"><b>Dlaczego tak? Mechanizm w trzech krokach.</b> (1) W <b>Mian./Bier.</b> liczebnik 5+ jest „rzeczownikiem ilościowym”, więc <b>rządzi</b> Dop. l.mn.; stąd <i>pięć obrotów</i>. (2) W każdym <b>innym</b> przypadku ta moc rządzenia znika, a liczebnik jest zwykłym określeniem — dostaje <b>ten sam przypadek</b> co rzeczownik: <i>z pięcioma obrotami</i>. (3) Jeśli całą frazę <i>pięciu obrotów</i> zawiesimy na innym rzeczowniku jako <b>miarę</b> (<i>prędkość pięciu obrotów</i>), użyjemy jedynej pozostałej formy: <b>Dop.</b> Dlatego <i>temperatura czterdziestu stopni</i> zawiera dwa Dopełniacze, ale tylko jeden z nich jest „miarą”. <b>Błąd hiszpańskojęzycznego:</b> *<i>w temperaturze czterdzieści stopni</i> lub *<i>o lepkości czterdzieści sześć</i> (liczebnik zostaje w Mianowniku). Przy 100: <b>sto → stu</b> (<i>w temperaturze stu stopni</i>), przy 1500: <b>tysiąca pięciuset</b>.<br><b>Kolejność:</b> liczebnik stoi <b>przed</b> jednostką (<i>czterdzieści sześć milimetrów</i>); odwrócenie (<i>milimetrów czterdzieści sześć</i>) znaczy „<b>około</b>” i brzmi potocznie. Cała fraza miary stoi zwykle <b>na końcu</b> zdania, bo jest <b>nową informacją</b>: <i>Lepkość wynosi czterdzieści sześć.</i> Odwrócone <i>Czterdzieści sześć wynosi lepkość</i> jest poprawne, ale kontrastuje („to <b>czterdzieści sześć</b>, a nie…”). Liczby 21–99 przy odmianie tworzą <b>dwa wyrazy</b> (<i>czterdziestu sześciu</i>), obie części odmieniają się.</div>
+<div class="scroll"><table class="g tight">
+  <tr><th>Liczba</th><th>Mianownik</th><th>Dopełniacz</th><th>Narzędnik</th><th>Miejscownik</th></tr>
+  <tr><td>2</td><td>dwa / dwie</td><td>dwóch / dwóch</td><td>dwoma / dwiema</td><td>dwóch</td></tr>
+  <tr><td>5</td><td>pięć</td><td>pięciu</td><td>pięcioma</td><td>pięciu</td></tr>
+  <tr><td>8</td><td>osiem</td><td>ośmiu</td><td>ośmioma</td><td>ośmiu</td></tr>
+  <tr><td>10</td><td>dziesięć</td><td>dziesięciu</td><td>dziesięcioma</td><td>dziesięciu</td></tr>
+  <tr><td>40</td><td>czterdzieści</td><td>czterdziestu</td><td>czterdziestoma</td><td>czterdziestu</td></tr>
+  <tr><td>100</td><td>sto</td><td>stu</td><td>stu / stoma</td><td>stu</td></tr>
+  <tr><td>1000</td><td>tysiąc</td><td>tysiąca</td><td>tysiącem</td><td>tysiącu</td></tr>
+</table></div>
+
+<h3>§3B. Im … tym: lepkość, temperatura i grubość filmu</h3>
+<div class="scroll"><table class="g tight">
+  <tr><th>Wyrażenie</th><th>Zdanie</th><th>Co się dzieje</th></tr>
+  <tr><td><b>im</b> + stopień wyższy, <b>tym</b> + stopień wyższy</td><td><i>Im wyższa temperatura, tym rzadszy olej.</i></td><td>proporcja: dwie zmiany idą razem</td></tr>
+  <tr><td>przymiotnik ↔ przymiotnik</td><td><i>Im większy nacisk, tym cieńszy film.</i></td><td>kierunek zależy od znaczenia (większy → cieńszy: zmiany <b>przeciwne</b>)</td></tr>
+  <tr><td>przysłówek / ilość</td><td><i>Im dłużej pracuje silnik, tym więcej opiłków w oleju.</i></td><td><b>dłużej</b> (od <i>długo</i>), <b>więcej</b> (od <i>dużo</i>): wyższy stopień nieregularny</td></tr>
+  <tr><td><b>bardziej</b> + przymiotnik</td><td><i>Im niższa temperatura, tym <b>bardziej lepki</b> olej.</i></td><td><i>*lepszy</i> byłoby „lepszy” (od <b>dobry</b>) — pułapka!</td></tr>
+</table></div>
+<div class="card"><b>Mechanizm.</b> <b>im</b> i <b>tym</b> to dawne <b>Narzędniki</b> zaimków (<i>on → nim → im</i>, <i>ten → tym</i>) — „o ile … o tyle” (<b>RECALLED</b>; to samo Narzędnika miary co <i>o osiem procent</i> w §3A). Dlatego po obu stronach <b>musi stać stopień wyższy</b>, a nie równy. Każdy człon ma <b>własny podmiot i swój orzecznik</b>; <b>orzeczenie często odpada</b> (<i>Im większa prędkość, tym grubszy film</i> — bez „jest”). Kolejność <b>im-zdanie pierwsze</b> jest normalna (warunek stoi przed skutkiem); odwrócenie (<i>Film jest tym grubszy, im większa prędkość</i>) jest poprawne, ale stawia na końcu <b>przyczynę</b> jako nową informację. <b>Tworzenie stopnia wyższego (D8):</b> <i>gęsty → gęstszy</i> (st+sz), <i>gruby → grubszy</i>, <i>rzadki → rzadszy</i> (<b>-ki</b> odpada), <i>cienki → cieńszy</i>, <i>wysoki → wyższy</i>, <i>niski → niższy</i> (<b>-ki → -sz-</b> z alternacją), <i>duży → większy</i>, <i>mały → mniejszy</i>; <b>lepki → bardziej lepki</b> (analitycznie). Z <b>-ość</b> (D2): <i>lepkość</i>, <i>gęstość</i>, <i>wytrzymałość</i>; ale <b>rzadkość</b> znaczy <b>„rarity”</b>, nie „cienkość płynu” (zjawisko „mała lepkość”).<br><b>Aspekt wokół cieczy:</b> <i>olej stygnie</i> (ndk, powtarzalne), <i>olej ostygł</i> (dk, jednorazowe), <i>olej zgęstniał</i> (od <b>gęstnieć/zgęstnieć</b>, „stać się gęstym”; wzór <b>-nieć</b> jak <b>-nąć</b>, ale tylko przy przymiotnikach; <b>RECALLED</b>).</div>
+</section>
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Click a sentence for translation and note. <b>Sentences 1–7, 9 and 10 follow the facts verified on 2026-10-23</b> (see §1); sentence 8 and the dialogue (11–14) are invented. Open risk #5 (unshifted present in reported speech) appears in sentences 9 and 14 and Question 3.</p>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Między czopem a panewką olej tworzy cienki film, który oddziela metal od metalu.</div>
+      <div class="t">Between the journal and the bearing shell the oil forms a thin film, which separates metal from metal.</div>
+      <div class="n"><b>między + Narz.</b> (czopem, panewką: miejsce, <i>gdzie?</i>); <b>który</b> = zaimek względny (r. m., Mian., zgodny z <i>film</i>); <b>oddziela od + Dop.</b> (<i>oddzielać</i>, poznany mimochodem; <i>metal od metalu</i>: dwa razy to samo słowo w różnych przypadkach). Zasada pełnego rozdzielenia — <b>zweryfikowana</b> (Wikipedia: <i>completely separated</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Gdy wał się obraca, olej wchodzi w wąski klin i unosi czop.</div>
+      <div class="t">When the shaft turns, the oil enters a narrow wedge and lifts the journal.</div>
+      <div class="n"><b>gdy</b> + ndk (pewne, powtarzalne; D71: <i>gdy</i> vs <i>jeśli</i>); <b>wał się obraca</b> (<i>się</i> po podmiocie: sam się kręci, D70); <b>wchodzi w + Biern.</b> (kierunek, <i>wąski klin</i>); <b>unosi</b> (<i>unosić</i> + Biern., poznany mimochodem). Klin zbieżny jako warunek filmu — <b>zweryfikowane</b>. <b>Szczegół „wąski” to mój obraz</b>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Im większa prędkość obrotowa i lepkość, tym grubszy film, a im większy nacisk, tym cieńszy.</div>
+      <div class="t">The greater the rotational speed and the viscosity, the thicker the film, and the greater the contact force, the thinner it is.</div>
+      <div class="n"><b>im … tym</b> (§3B); <b>większa</b> (f., zgodne z <i>prędkość</i> i <i>lepkość</i>, obie f.); <b>większy nacisk</b> (m.); <b>cieńszy</b> pomija <i>film</i> (elipsa); <b>a</b> = przeciwstawienie. <b>Zweryfikowane</b>: grubość filmu rośnie z prędkością i lepkością, maleje z obciążeniem (Wikipedia).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Gdy olej nagrzewa się, jego lepkość spada, a gdy stygnie, rośnie.</div>
+      <div class="t">When the oil heats up its viscosity falls, and when it cools down it rises.</div>
+      <div class="n"><b>nagrzewa się</b> (D57; <b>się</b>: olej nagrzewa się sam); <b>jego lepkość</b> (<i>jego</i> = oleju, nie podmiotu zdania: porównaj <i>swoja</i>); <b>stygnie</b> (ndk, nowy czasownik); <b>rośnie</b> (D65); <b>gdy … a gdy …</b> = kontrast dwóch warunków. <b>Zweryfikowane</b> (fabrico.io): gorący olej rzednie, zimny gęstnieje.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Lepkość oleju ISO VG 46 wynosi w temperaturze czterdziestu stopni Celsjusza czterdzieści sześć milimetrów kwadratowych na sekundę, plus minus dziesięć procent.</div>
+      <div class="t">The viscosity of an ISO VG 46 oil is, at a temperature of forty degrees Celsius, forty-six square millimetres per second, plus or minus ten percent.</div>
+      <div class="n"><b>wynosi</b> + Biern. (<i>czterdzieści sześć</i>), <b>w temperaturze czterdziestu stopni</b> (Miejsc. + <b>Dop. miary</b>, §3A); <b>stopni Celsjusza</b> (Dop. l.mn. + Dop. nazwiska); <b>milimetrów</b> (Dop. l.mn. po 46, kończy się na 6); <b>na sekundę</b> (na + Biern.); <b>dziesięć procent</b> (Biern. = Mian., 5+ → Dop. l.mn. zerowy). Liczby <b>zweryfikowane</b> (fabrico.io; jedno źródło).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Wskaźnik lepkości liczy się z pomiarów w temperaturze czterdziestu i stu stopni.</div>
+      <div class="t">The viscosity index is calculated from measurements at forty and a hundred degrees.</div>
+      <div class="n"><b>liczy się</b> (się bezosobowo/biernie: „jest obliczany”); <b>z pomiarów</b> (z + Dop. l.mn., D3); <b>czterdziestu i stu</b> (dwa liczebniki w Dop., <b>sto → stu</b>) + <b>stopni</b> raz, dla obu; <b>wskaźnik lepkości</b> (Dop. przynależności). <b>Zweryfikowane</b> (40 °C i 100 °C).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Jeśli paliwo dostanie się do oleju, rozcieńczy go, a lepkość spadnie o kilka procent.</div>
+      <div class="t">If fuel gets into the oil, it will dilute it, and the viscosity will drop by a few percent.</div>
+      <div class="n"><b>jeśli … dostanie się</b> (dk w kształcie teraźniejszym = przyszły, D71: jedno zdarzenie); <b>rozcieńczy go</b> (dk, <b>go</b> = olej, Biern. = Dop.); <b>spadnie o kilka procent</b> (o + Biern.; <i>kilka</i> + Dop. l.mn. <i>procent</i>, §3A). Źródło: rozcieńczenie paliwem obniża lepkość — <b>zweryfikowane</b>; „kilka” jest mój.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. W naszym układzie wymieniamy olej co tysiąc pięćset godzin, a próbkę pobieramy co dwa miesiące.</div>
+      <div class="t">In our system we change the oil every fifteen hundred hours, and we take a sample every two months.</div>
+      <div class="n"><b>co + Biern.</b>: <i>co tysiąc pięćset godzin</i> (liczba 5+ → Dop. l.mn.), <i>co dwa miesiące</i> (2 → Mian. l.mn.); <b>wymieniamy</b> (ndk, D21: rutyna); <b>pobieramy</b> (ndk, nowy czasownik); <b>naszym układzie</b> (Miejsc. m.). <b>Przedziały 1500 h i 2 miesiące są WYMYŚLONE</b> (przykład, nie norma).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Autor artykułu pisze, że woda jest największym wrogiem oleju.</div>
+      <div class="t">The author of the article writes that water is the biggest enemy of the oil.</div>
+      <div class="n"><b>pisze, że … jest</b> (czas <b>bez zmian</b>, <b>ryzyko #5</b>); <b>jest + Narz.</b> (<i>największym wrogiem</i>: orzecznik w Narzędniku, D10); <b>naj- + stopień wyższy</b> (D8) <i>największy</i>; <b>wróg</b> (D11) → Narz. <b>wrogiem</b> (<b>ó → o</b> w odmianie: wróg → wroga, wrogiem). Cytat — <b>zweryfikowany</b> (Lubes’n’Greases: „the biggest enemy of the oil”).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Jeśli ilość żelaza w próbkach rośnie z miesiąca na miesiąc, to może to oznaczać szybkie zużycie.</div>
+      <div class="t">If the amount of iron in the samples rises from month to month, that may mean fast wear.</div>
+      <div class="n"><b>jeśli … rośnie</b> (ndk teraźniejszy: stan/trend, D71); <b>ilość żelaza</b> (Dop., miara ilości); <b>w próbkach</b> (Miejsc. l.mn.); <b>z miesiąca na miesiąc</b> (z + Dop. … na + Biern.: „kolejno”); <b>może to oznaczać</b> (modalny + bezokolicznik, D72; <i>to</i> wskazuje na cały warunek). Zweryfikowane tylko częściowo: źródło mówi, że rosnące żelazo <b>może</b> wskazywać na zużycie ścierne, <b>nie podaje progów</b>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. Anna: Marek, jaki olej mamy w tym układzie hydraulicznym?</div>
+      <div class="t">Anna: Marek, which oil do we have in this hydraulic system?</div>
+      <div class="n"><b>jaki</b> (pytanie o rodzaj); <b>mamy</b> (mieć); <b>w tym układzie hydraulicznym</b> (Miejsc. m., D9; <i>hydrauliczny</i> mimochodem). <b>Dialog wymyślony</b>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. Marek: ISO VG 46. Wczoraj pobrałem próbkę i wysłałem ją do analizy.</div>
+      <div class="t">Marek: ISO VG 46. Yesterday I took a sample and sent it for analysis.</div>
+      <div class="n"><b>pobrałem</b> / <b>wysłałem</b> (dk, czas przeszły, mówi mężczyzna: <b>-łem</b>); <b>ją</b> = <i>próbkę</i> (Biern. f.); <b>do analizy</b> (do + Dop.; <i>analiza</i> mimochodem); <b>Wczoraj</b> na początku = rama czasu.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. Anna: Co pokazała analiza?</div>
+      <div class="t">Anna: What did the analysis show?</div>
+      <div class="n"><b>co</b> = Biern. (obiekt); <b>pokazała analiza</b> (czasownik przed podmiotem — podmiot to <b>nowa informacja</b>, w przeciwieństwie do <i>Analiza pokazała co?</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. Marek: Laboratorium pisze, że lepkość jest o osiem procent niższa, bo w oleju jest trochę paliwa.</div>
+      <div class="t">Marek: The laboratory writes that the viscosity is eight percent lower, because there is a little fuel in the oil.</div>
+      <div class="n"><b>pisze, że … jest</b> (czas bez zmian, <b>ryzyko #5</b>); <b>o osiem procent</b> (o + Biern.; 8 → Dop. l.mn. <b>procent</b>); <b>niższa</b> (stopień wyższy od <i>niski</i>, f.); <b>trochę paliwa</b> (<i>trochę</i> + Dop.). <b>Dialog i liczba 8% są WYMYŚLONE</b>.</div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the answer before revealing it). Click to reveal.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Co robi film olejowy między czopem a panewką i dlaczego zużycie jest wtedy małe?</div>
+    <div class="qh">Sentences 1–3.</div>
+    <div class="a"><span class="pl">Film olejowy oddziela metal od metalu, więc zużycie jest małe.</span> <b>oddziela … od + Dop.</b> (<i>metal od metalu</i>); <b>więc</b> (skutek); <b>zużycie jest małe</b> (<i>zużycie</i> D21 jako podmiot; <i>małe</i> = orzecznik-przymiotnik w Mian. po <i>jest</i>).</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz dwa zdania o lepkości i temperaturze. Użyj: <b>im … tym</b>, <b>stygnąć</b>, <b>w temperaturze … stopni</b>.</div>
+    <div class="qh">Written. §3B <i>im … tym</i> + §3A <i>w temperaturze</i> + Dop. miary.</div>
+    <div class="a"><span class="pl">Im wyższa temperatura, tym rzadszy olej. Gdy olej stygnie, jego lepkość rośnie, a w temperaturze stu stopni Celsjusza jest dużo mniejsza niż w temperaturze czterdziestu stopni.</span> <b>im wyższa, tym rzadszy</b> (dwa stopnie wyższe); <b>stygnie</b> (ndk, powtarzalne); <b>w temperaturze stu / czterdziestu stopni</b> (Miejsc. + Dop. miary; <b>sto → stu</b>); <b>mniejsza niż</b> (D8: <i>niż</i> + ta sama forma). Typowy błąd: *<i>w temperaturze sto stopni</i> (liczebnik w Mian.) lub *<i>lepszy</i> zamiast <i>bardziej lepki</i>.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co pisze autor artykułu o wodzie w oleju?</div>
+    <div class="qh">Sentence 9. Open risk #5.</div>
+    <div class="a"><span class="pl">Autor artykułu pisze, że woda jest największym wrogiem oleju.</span> <b>pisze, że … jest</b> (czas <b>bez zmian</b>: <i>jest</i>, nie *<i>była</i>, D68); <b>największym wrogiem</b> (Narz. po <i>jest</i>, <b>naj-</b> + stopień wyższy); <b>wrogiem oleju</b> (Dop. przynależności).</div></div>
+</section>
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Thirteen entries (about thirty words)</b>: <i>lepkość / lepki / lepić, gęsty / rzadki / gruby, klin / film olejowy, cząstka / cząsteczka, opiłek / opiłki, zużywać / zużyć / zużywać się, zanieczyszczać / zanieczyścić / zanieczyszczenie, pobierać / pobrać, rozcieńczać / rozcieńczyć, obrót / obroty, nacisk / naciskać / nacisnąć, miedź / cyna, stygnąć / ostygnąć / studzić</i>. Links: <i>zużycie</i> (D21) → verb; <i>część</i> (D2) → <i>cząstka</i>; <i>cienki</i> (D10) → <i>rozcieńczyć</i>; <i>czyścić</i> (D63) ↔ <i>zanieczyścić</i>; <i>ciśnienie</i> (D9) beside <i>nacisk</i>; <i>obracać</i> (D2) → <i>obrót</i>. Reused: <i>smar, smarować, olej, tarcie, łożysko, wał, czop, panewka, warstwa, gęstość, prędkość, temperatura, filtr, osad, próbka, wskaźnik, żelazo, chłodnica</i>.</li>
+    <li><b>Grammar §3A:</b> number + unit: <b>2–4 → Mian. l.mn.</b>, <b>5+ and 12–14 → Dop. l.mn.</b> in Nom/Acc; <b>agreement</b> in every other case; the <b>Dop. of measure</b> hanging on a noun (<i>w temperaturze czterdziestu stopni, o lepkości czterdziestu sześciu mm²/s, pod ciśnieniem pięciu barów</i>); <b>wynosić + Biern.</b>; <b>pół / półtora + Dop. l.poj.</b>; <b>co / o / na + Biern.</b> (frequency, difference, rate). <b>§3B:</b> <b>im … tym</b> + comparatives (<i>gęstszy, grubszy, rzadszy, cieńszy, wyższy, niższy, większy</i>), <b>bardziej lepki</b> (not <i>lepszy</i>), <b>-ość</b> nouns, <i>rzadkość</i> ≠ thinness. No new Tablica (eleven).</li>
+    <li><b>Facts (verified 2026-10-23; three web pages):</b> ISO VG = nominal viscosity at <b>40 °C</b> in <b>mm²/s</b>, ±10% (VG 46 ≈ 41.4–50.6); VI from 40 °C and 100 °C; hydrodynamic lubrication = complete separation by a film thicker than the roughness, needs viscosity, motion and a wedge; film grows with speed and viscosity, shrinks with load; oil analysis measures viscosity, water, TBN, insolubles, particles, wear debris/iron; viscosity falls with fuel dilution and rises with soot, water and oxidation; water “the biggest enemy of the oil”; trending and a representative sample matter. <b>No sampling interval or alarm limit claimed.</b> <b>Mine / invented:</b> the 1500-hour and two-month intervals, the 8% in the dialogue, all names. <b>Recalled, not verified:</b> SAE vs ISO scales, bearing alloys with copper and tin, every etymology (flagged).</li>
+    <li><b>Difficulty (predicted):</b> (1) <b>Dop. miary</b> after <i>w temperaturze</i> / <i>o lepkości</i> (the Spanish speaker leaves the number in the Nominative); (2) <b>sto → stu</b>, <b>tysiąc → tysiąca</b>; (3) <b>2–4 vs 5+</b> (<i>dwa miesiące</i>, <i>pięć miesięcy</i>) and 12–14; (4) <b>lepki</b> → <b>bardziej lepki</b>, not <i>lepszy</i>; (5) <b>ść ~ szcz</b> in <i>zanieczyścić / zanieczyszczę</i>; (6) risk #5 in sentences 9 and 14 and Question 3; (7) clusters <i>stsz</i>, <i>ńcz</i>, <i>pk</i>.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro &mdash; Dzień 74.</b> <b>Maritime History</b> &mdash; <b>Okręt Wasa (1628)</b>: the warship that sank on its maiden voyage in Stockholm harbour, its recovery in 1961 and the museum; every date and figure will be verified by search. It rests on D11 (Oliwa 1627), D31 and D66. Grammar: <b>past-tense narration with dk / ndk</b> (the sinking as a sequence of completed events against a background of ongoing ones). No quiz yet: <b>REVIEW QUIZ at session 75</b> (Days 73&ndash;74).</div>
+</section>
+<script type="application/json" id="lesson-meta">{"day": 73, "level": "A2", "domain": "mechanical", "topic": "Smarowanie, olej i lepkość", "new_words": ["lepkość", "lepki", "lepić", "gęsty", "rzadki", "gruby", "klin", "film", "cząstka", "cząsteczka", "opiłek", "zużywać", "zużyć", "zanieczyszczać", "zanieczyścić", "zanieczyszczenie", "pobierać", "pobrać", "rozcieńczać", "rozcieńczyć", "obrót", "obroty", "nacisk", "naciskać", "nacisnąć", "miedź", "cyna", "stygnąć", "ostygnąć", "studzić"], "recycled_words": ["smar", "smarować", "olej", "olejowy", "tarcie", "łożysko", "wał", "czop", "panewka", "warstwa", "cienki", "gęstość", "ciśnienie", "prędkość", "temperatura", "zużycie", "filtr", "osad", "zbiornik", "próbka", "wskaźnik", "tolerancja", "żelazo", "chłodnica", "wróg", "wąski", "układ", "pomiar", "wymieniać", "nagrzewać", "rosnąć", "obracać"], "grammar_topics": ["numerals", "comparison", "aspect", "reflexive", "word-order", "reported", "clauses", "prepositions"], "quiz": false}</script>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 36 — Silnik wysokoprężny: cykl czterosuwowy</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 36 — Silnik wysokoprężny: cykl czterosuwowy <span class="en">/ The diesel engine: the four-stroke cycle</span></h1>
+  <div class="meta">Cykl: <b>Mechanical Engineering</b> · Sesja <b>36</b> · Gramatyka: <b>konsolidacja — przysłówki sekwencyjne na czteroetapowym cyklu</b> · <b>QUIZ — powtórka Dni 34–35</b></div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz — powtórka Dni 34–35</h2>
+  <div class="quizbox">
+  <p class="gloss">Due this session (36 is a multiple of three). Eight items, four marked <b>NAPISZ</b> —
+  write the answer before revealing it. D34 itself carried no new content, so every item below draws on D35;
+  item 7 alone reaches back into the block's own D26–D34 consolidation. Standing rule: more than three clear
+  failures → re-read D35 §2/§3 tonight before D37.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q0','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">1. D35 — odmień <b>dławnicę</b>: dopełniacz liczby pojedynczej i mianownik liczby mnogiej.</div>
+    <div class="qh">Recall. The -ica declension class, D5's granica pattern.</div>
+    <div class="a"><span class="pl">Dop. l.poj. dławnicy · Mian. l.mn. dławnice.</span> Exactly D5's
+    <i>granica → granicy → granice</i>, no surprises.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Rozłóż <b>wysokoprężny</b> na trzy części i nazwij łącznik.</div>
+    <div class="qh">Written. Decomposition of D35's own worked example.</div>
+    <div class="a"><span class="pl">wysoko- (← wysoki) + interfiks -o- (D19) + prężny (← prężyć).</span>
+    The first half never inflects; only <i>-prężny</i> agrees for gender/number/case.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">3. D35 — jaka jest różnica między <b>łopatą</b> a <b>łopatką</b>?</div>
+    <div class="qh">Recall. The size/role boundary D35 drew explicitly for the first time.</div>
+    <div class="a"><span class="pl">łopata</span> = pełnowymiarowa łopata śruby napędowej, steru albo wiosła.
+    <span class="pl">łopatka</span> (D29) = mała łopatka WEWNĄTRZ pompy albo wirnika. Jeden rdzeń, dwa
+    rozmiary, dwie role — nigdy nie mylone po nazwaniu reguły.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">4. <b>NAPISZ — otwarte ryzyko #5.</b> Przetłumacz: "The engineer said that the seal is leaking." Bez cofania czasu.</div>
+    <div class="qh">Written. Direct retest of backshifting, due every three sessions — a new sentence, not D35's own example.</div>
+    <div class="a"><span class="pl">Inżynier powiedział, że uszczelnienie <b>przecieka</b>.</span> Present
+    tense, unshifted — exactly D35's own sentence 8 with a different subject, so the frame is familiar but
+    the sentence is not one to copy from memory.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">5. D35 — jaka jest różnica między <b>skokiem</b> a <b>poślizgiem</b> śruby?</div>
+    <div class="qh">Recall of D35's own §2 definitions.</div>
+    <div class="a"><span class="pl">skok</span> = teoretyczna droga śruby w jednym pełnym obrocie przy
+    zerowym poślizgu. <span class="pl">poślizg</span> = różnica (w procentach, zwykle 20–40%) między tą
+    drogą teoretyczną a drogą rzeczywistą.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">6. <b>NAPISZ.</b> Jakim mechanizmem łączy się <b>dwuśrubowy</b>, a jakim <b>szybkoobrotowy</b> — nazwij oba i wyjaśnij różnicę.</div>
+    <div class="qh">Written. Forces the two-mechanism distinction from D35 §3A as production, not recognition.</div>
+    <div class="a"><span class="pl">dwuśrubowy</span> = liczebnikowy człon <b>dwu-</b> + <i>śrubowy</i>,
+    BEZ interfiksu -o- (pierwszy człon jest liczebnikiem, nie przysłówkiem). <span class="pl">szybkoobrotowy</span>
+    = <i>szybko-</i> + interfiks <b>-o-</b> (D19) + <i>obrotowy</i>. <b>Uczciwa korekta warta dopisania
+    tutaj:</b> D23's own passing note already decomposed <i>wolnoobrotowy/szybkoobrotowy</i> exactly this way,
+    thirteen sessions before D35 gave the word its first full vocabulary entry — see today's §1.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">7. D26–D34 — dopełnij rządy: <b>w porównaniu z</b> + ? · <b>w przeciwieństwie do</b> + ? · <b>rzędu</b> + ? · <b>dostęp do</b> + ?</div>
+    <div class="qh">Recall, reaching back through D34's own consolidation table into D32, D30 and D26.</div>
+    <div class="a"><span class="pl">w porównaniu z + NARZĘDNIK · w przeciwieństwie do + DOPEŁNIACZ · rzędu +
+    DOPEŁNIACZ · dostęp do + DOPEŁNIACZ.</span> Three of the four government patterns land on the genitive —
+    worth noticing as a pattern in itself, not a coincidence to ignore.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">8. <b>NAPISZ.</b> Używając <b>w przeciwieństwie do</b>, napisz jedno zdanie kontrastujące silnik wysokoprężny z silnikiem parowym.</div>
+    <div class="qh">Written. D32's connector, reactivated on D35's own vocabulary rather than D32's ports.</div>
+    <div class="a"><span class="pl">Przykład: Silnik wysokoprężny, w przeciwieństwie do silnika parowego, nie
+    potrzebuje węgla ani kotła.</span> Any grammatical sentence with correct genitive government after
+    <i>do</i> counts.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>First, a correction — the useful kind, not the embarrassing kind.</b> D35's grammar section claimed
+  that D19's interfix <i>-o-</i> was being applied to two ADJECTIVES "for the first time" in
+  <i>szybkoobrotowy</i>. Rebuilding today's lesson around D23's own reduction-gear vocabulary turned up its
+  passing note again: <i>wolnoobrotowy / średnioobrotowy / szybkoobrotowy</i> were already handed to you as
+  a decomposition exercise thirteen sessions before D35, with the mechanism (<i>wolno + interfiks -o- +
+  obrót + -owy</i>) spelled out in full. D35 gave the word its first proper vocabulary ENTRY — declension,
+  full etymology, its own line in the table — but not its first application of the mechanism, which is a
+  real difference and worth stating plainly rather than letting the smaller claim stand uncorrected. Quiz
+  item 6 below retests exactly this.</p>
+
+  <p><b>Today closes the last first-week-adjacent debt this course is carrying.</b> D23 named
+  <i>korba</i> and <i>wał korbowy</i> in passing, gave a full etymology for neither, and moved on to the
+  reduction gear instead. Today's topic — the four-stroke cycle that <i>wał korbowy</i> actually turns — is
+  the natural place to finally give the crank its own table, sitting directly on yesterday's own
+  <i>wysokoprężny</i>: today explains WHY a diesel engine is high-compression, not just that the adjective
+  exists.</p>
+
+  <div class="rule"><b>ALREADY OWNED, REACTIVATED TODAY.</b> <b>tłok, cylinder</b> — piston, cylinder (D9).
+  <b>zawór</b> — valve (D9). <b>obrót</b> — rotation (D23). <b>przekładnia</b>, and D23's own fact that
+  low-speed two-stroke main engines couple directly to the shaft with no gearbox while medium-speed
+  four-strokes need one. <b>wysokoprężny</b> — high-compression/diesel (D35). None of these are re-taught
+  below; today builds the cycle those parts perform together.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Twelve entries. <b>korba</b> and <b>korbowód</b> close a thirteen-session-old debt from
+  D23. <b>zapłon</b> and <b>samozapłon</b> are taught together deliberately — the second is the whole reason
+  a diesel engine exists.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ssanie</span><span class="e">intake, suction (stroke) → ssać</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Neuter, <b>-nie</b> class (D2's <i>pytanie</i> pattern): Dop. <b>ssania</b> ·
+        Cel./Miejsc. <b>ssaniu</b> · Narz. <b>ssaniem</b>. <b>suw ssania</b> = the intake stroke;
+        <b>zawór ssący</b> (D9's <i>zawór</i>, reactivated) = the intake valve.</dd>
+        <dt>Rozbiór</dt><dd>Verbal noun in <b>-nie</b> from <b>ssać</b> "to suck" — met in passing at D29
+        (contrasted there with <i>zasysać</i>, but explicitly not counted), given its first full treatment
+        today. ← PSl <span class="mono">*sъsati</span>, of expressive/imitative origin, distantly connected
+        across branches to Ger. <i>saugen/saufen</i> and, more loosely, Lat. <i>sugere</i> (whence Eng.
+        <i>suck</i> is actually a separate Germanic cognate, not a Latin loan) — <span class="gloss">the
+        exact reconstruction is disputed even in the sources checked, so none is asserted with full
+        confidence.</span></dd>
+        <dt>Wymowa</dt><dd>[ˈsːaɲɛ] — a genuinely doubled <i>s</i>, one of the few in Polish.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same root behind a baby sucking a thumb is doing the exact same job
+      inside a cylinder — pulling something in against a pressure difference.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sprężać / sprężyć</span><span class="e">to compress ↔ rozprężać się, D31</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>sprężać</b> (ndk., conj. III: <i>sprężam, sprężasz, sprężają</i>) /
+        <b>sprężyć</b> (dk., conj. II: <i>sprężę, spręży, spręża</i>). <b>suw sprężania</b> = the compression
+        stroke. <b>Antonim dokładny</b>: D31's <b>rozprężać się</b> "to expand, to decompress" — the same
+        root, opposite prefixes, s-/z- "together, tightly" against roz- "apart".</dd>
+        <dt>Rozbiór</dt><dd>← <b>prężyć</b>, the <b>SEVENTH</b> sighting of the <span class="mono">*pręg-/
+        *prąż-</span> tension family after <i>sprężyna</i> (D9), <i>naprężenie</i> (D17), <i>sprzęgło</i>
+        (D23), <i>rozprężać się/sprzężony</i> (D31), and yesterday's own <i>wysokoprężny</i> (D35) — the
+        family's densest week yet.</dd>
+        <dt>Wymowa</dt><dd>[ˈsprɛnʐatɕ]. Perfective <b>sprężyć</b> [ˈsprɛnʐɨtɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> D31 taught you how a gas RELEASES tension; today's verb is that same
+      root doing the opposite job — building the tension up in the first place.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wydech</span><span class="e">exhaust (stroke) → dech, oddychać</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>wydechu</b> -u (abstract, D2) · Cel. <b>wydechowi</b> ·
+        Narz. <b>wydechem</b> · Nom./Biern. pl. <b>wydechy</b>. <b>suw wydechu</b> = the exhaust stroke;
+        <b>zawór wydechowy</b> = the exhaust valve; <b>rura wydechowa</b> = an exhaust pipe.</dd>
+        <dt>Rozbiór</dt><dd><b>wy-</b> "out" + zero-suffix noun on <b>dech</b> "breath" ← PSl
+        <span class="mono">*dъxъ</span>, the same root as <b>duch</b> "spirit, ghost" (D7, met only in a
+        word-family list, not counted) and <b>oddychać/oddech</b> "to breathe/breath" (not yet taught) — a
+        cylinder "exhales" using the identical word Polish uses for a person's own breath and, one
+        metaphorical step further, their soul.</dd>
+        <dt>Wymowa</dt><dd>[ˈvɨ.dɛx].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> an engine's exhaust stroke and a person's spirit come from the same
+      three-letter root — breathing out is, etymologically, where "spirit" starts in Polish too, exactly as
+      Latin <i>spīritus</i> ← <i>spīrāre</i> "to breathe" does the same trick in English.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">suw</span><span class="e">a stroke (piston travel) → suwać, D3</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>suwu</b> · Cel. <b>suwowi</b> · Narz. <b>suwem</b> ·
+        Nom./Biern. pl. <b>suwy</b>. <b>silnik czterosuwowy</b> = a four-stroke engine (today's own topic);
+        a full cycle needs <b>cztery suwy tłoka i dwa pełne obroty wału korbowego</b> — four piston strokes
+        and TWO full crankshaft revolutions, not one.</dd>
+        <dt>Rozbiór</dt><dd>Zero-suffix deverbal noun from <b>suwać</b> "to slide" — the SAME root as D3's
+        own <b>suwmiarka</b> (<i>suwać + miarka</i>, "a vernier caliper"), closing a small debt: the bare
+        root was never given its own headword. A <i>suw</i> is defined as the maximum distance the piston
+        travels between its two dead centres (next entry).</dd>
+        <dt>Wymowa</dt><dd>[suf], final devoicing w→f; dop. <b>suwu</b> [ˈsu.vu].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the calipers you met on Day 3 and today's piston stroke are named with
+      the same verb — both are things that SLIDE along a fixed track.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">martwy punkt (GMP/DMP)</span><span class="e">dead centre (top/bottom)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>martwy</b> (adj., m./f. <i>martwa</i>/n. <i>martwe</i>) + <b>punkt</b> (m.
+        inan.; dop. <b>punktu</b>, narz. <b>punktem</b>). <b>GMP = górny martwy punkt</b> (top dead centre,
+        where compression ends and the power stroke begins); <b>DMP = dolny martwy punkt</b> (bottom dead
+        centre, where the intake stroke ends). "Martwy" because the piston's speed is momentarily ZERO
+        there, reversing direction.</dd>
+        <dt>Rozbiór</dt><dd><b>martwy</b> ← PSl <span class="mono">*mьrtvъ</span> ← PIE
+        <span class="mono">*mr̥-tó-</span> "dead", the same root as <b>umrzeć</b> "to die" and, by the same
+        PIE root, Lat. <i>mortuus</i> → Sp. <b>muerto, morir, mortal</b> — a genuinely free cognate.
+        <b>punkt</b> ← Lat. <b>punctum</b> ← <i>pungere</i> "to prick, to point" → Sp. <b>punto, puntual,
+        pinchar</b>, also free.</dd>
+        <dt>Wymowa</dt><dd>[ˈmar.tvɨ ˈpunkt].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> two completely free Latin cognates in one technical term — "martwy
+      punkt" reads almost like Spanish "punto muerto" (which, tellingly, means neutral gear in a
+      car — a different "dead point", same underlying image of zero motion).</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zapłon</span><span class="e">ignition → płonąć</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>zapłonu</b> · Cel. <b>zapłonowi</b> · Narz.
+        <b>zapłonem</b>. Verb <b>zapalić/zapalać</b> "to light, to ignite" (not yet given its own headword).
+        <b>świeca zapłonowa</b> (next entry), <b>kolejność zapłonu</b> = firing order.</dd>
+        <dt>Rozbiór</dt><dd><b>za-</b> + zero-suffix noun on <b>płonąć</b> "to burn, to blaze" ← PSl
+        <span class="mono">*polnǫti</span>, family <b>płomień</b> "a flame" (not yet taught). <span class="gloss">
+        No confident PIE root is asserted here; the connection sometimes drawn to Lat. <i>flamma</i> →
+        Sp. <i>llama</i> is NOT secure — <i>flamma</i> traces to a different root (PIE <i>*bʰleg-</i> "to
+        shine, to burn"), so the resemblance between <i>płomień</i> and <i>llama</i> is very likely
+        coincidence, not cognacy, flagged explicitly rather than asserted.</span></dd>
+        <dt>Wymowa</dt><dd>[ˈza.pwɔn], ł=[w].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a tempting Polish/Spanish look-alike (<i>płomień/llama</i>) that turns
+      out NOT to be related — exactly the kind of trap worth naming before it does damage.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">samozapłon</span><span class="e">self-ignition, compression ignition</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate, declines exactly like the previous entry: Dop.
+        <b>samozapłonu</b>. <b>silnik o zapłonie samoczynnym</b> = a compression-ignition engine, the full
+        formal phrase behind yesterday's <i>silnik wysokoprężny</i>.</dd>
+        <dt>Rozbiór</dt><dd><b>samo-</b> "self-" (combining form of <i>sam</i> "alone, self", not yet its own
+        headword) + <b>zapłon</b> (previous entry). <b>THE central fact of the whole lesson</b>: air
+        compressed hard enough heats up enough, on its own, to ignite injected fuel WITHOUT a spark — this
+        single word is the entire reason D35's <i>wysokoprężny</i> needs no <i>świeca zapłonowa</i>.</dd>
+        <dt>Wymowa</dt><dd>[samɔˈza.pwɔn].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> everything else in this lesson — the high compression, the missing
+      spark plug, the fuel injector instead of a carburettor — exists because of this one word.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">świeca (zapłonowa)</span><span class="e">spark plug → świecić</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, soft stem: Dop. <b>świecy</b> · Cel./Miejsc. <b>świecy</b> · Biern.
+        <b>świecę</b> · Narz. <b>świecą</b> · Nom./Biern. pl. <b>świece</b> · Dop. pl. <b>świec</b> (zero).
+        Primary sense: "a candle". <b>GRANICA</b>: a petrol engine has a <i>świeca zapłonowa</i> in every
+        cylinder; a diesel engine — thanks to <i>samozapłon</i> — has none at all.</dd>
+        <dt>Rozbiór</dt><dd>← PSl <span class="mono">*světja</span> ← <b>świecić</b> "to shine, to glow" ←
+        PSl <span class="mono">*světiti</span>, family <b>świat</b> "world" and <b>świt</b> "dawn" (both PSl
+        <i>*světъ</i> "light"). A spark plug is, transparently, an "ignition candle" — the same image
+        English borrows too, since a "plug" that "sparks" is a much newer metaphor than the Polish one.</dd>
+        <dt>Wymowa</dt><dd>[ˈɕfjɛ.tsa]. Dop. pl. <b>świec</b> [ɕfjɛts].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> "world", "dawn" and "candle" are one Polish root about light — and a
+      diesel engine's whole claim to fame, mechanically, is that it needs none of that light at all.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wtrysk</span><span class="e">fuel injection → tryskać</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>wtrysku</b> · Narz. <b>wtryskiem</b>. Verb
+        <b>wtryskiwać</b> (ndk.) / <b>wtrysnąć</b> (dk., D9's -nąć semelfactive class). <b>wtrysk paliwa</b>
+        = fuel injection; <b>wtryskiwacz</b> (D19's <i>-acz</i> agent/device suffix) = an injector, the part
+        that does the wtrysk.</dd>
+        <dt>Rozbiór</dt><dd><b>w-</b> "into" + zero-suffix noun on <b>tryskać</b> "to spurt, to gush, to
+        spray" ← PSl <span class="mono">*tryskati</span>, likely expressive/imitative in origin like D29's
+        <i>zawirowanie</i>-adjacent vocabulary; no secure deeper PIE root asserted.</dd>
+        <dt>Rząd</dt><dd><b>wtrysk paliwa DO + dopełniacz</b> (do cylindra) — D4's spatial genitive-of-goal
+        family, reactivated on fuel rather than people.</dd>
+        <dt>Wymowa</dt><dd>[ˈftrɨsk].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a diesel doesn't mix fuel and air before the cylinder the way a
+      carburettor does — it waits until the air is already screaming-hot from compression, THEN sprays the
+      fuel straight in, and that spraying is exactly what <i>tryskać</i> already meant.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gaźnik</span><span class="e">carburettor → gaz, D12</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>gaźnika</b> -a (concrete, D2) · Narz. <b>gaźnikiem</b>
+        · Nom. pl. <b>gaźniki</b>. A petrol-engine part that mixes fuel and air BEFORE the cylinder — the
+        device a diesel engine, using <i>wtrysk</i> instead, does not need.</dd>
+        <dt>Rozbiór</dt><dd><b>gaz</b> (D12) + <b>-nik</b> (D6's agent/device suffix, Tablica 7 — the same
+        suffix as <i>silnik, wciągarka</i>'s... no, <i>-nik</i> specifically, as in <i>sternik</i>) + a
+        consonant shift z→ź before the front vowel of the suffix, the same palatalisation pattern already
+        met in <i>księga→księżyc</i>-type alternations. Transparently "the gas-thing" — even though what it
+        actually handles is liquid fuel vapourised into a gas-like mixture, not gas itself.</dd>
+        <dt>Wymowa</dt><dd>[ˈɡaʑ.ɲik].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> D12's <i>gaz</i> plus D6's <i>-nik</i> — today's word costs nothing new
+      except the sound change in the middle.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">korba</span><span class="e">crank → wał korbowy, D23</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, hard stem: Dop. <b>korby</b> · Cel./Miejsc. <b>korbie</b> b→bi (D1's
+        <i>kadłubie</i> pattern) · Biern. <b>korbę</b> · Narz. <b>korbą</b> · Nom./Biern. pl. <b>korby</b> ·
+        Dop. pl. <b>korb</b> (zero). <b>wał korbowy</b> = the crankshaft — named in passing thirteen
+        sessions ago (D23) and given its own table only today.</dd>
+        <dt>Rozbiór</dt><dd>← Ger. <b>Kurbel</b> "a crank, a handle" — a straightforward loan with no deeper
+        etymology pursued in the sources checked, and no Spanish cognate (Sp. <i>manivela, cigüeñal</i> are
+        unrelated images).</dd>
+        <dt>Wymowa</dt><dd>[ˈkɔr.ba]. Miejsc. <b>korbie</b> [ˈkɔr.bjɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the word that has been sitting inside "wał korbowy" since Day 23,
+      unglossed, finally gets its own entry — the crank the shaft is named after.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">korbowód</span><span class="e">connecting rod → korba + wodzić</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>korbowodu</b> · Narz. <b>korbowodem</b> · Nom. pl.
+        <b>korbowody</b>. The rigid link between the piston (via a pin) and the crank, converting the
+        piston's straight-line motion into the crankshaft's rotation.</dd>
+        <dt>Rozbiór</dt><dd><b>korba</b> (previous entry) + combining form <b>-wód</b> ← <b>wodzić</b> "to
+        lead, to guide" (iterative partner of <i>wieść</i>) ← PSl <span class="mono">*voditi</span> ← PIE
+        <span class="mono">*wedʰ-</span> "to lead" — the SAME root as D11's <b>dowódca</b> "commander" and
+        D33's <b>wprowadzić</b> "to introduce", both built on the identical PIE verb. <i>-wód</i> is a small
+        productive family (<i>dowód</i> "proof", <i>przewód</i> "conduit", <i>zawód</i> "profession/failure"),
+        all "the thing that LEADS [something somewhere]" — a <i>korbowód</i> is, transparently, "that which
+        leads the crank."</dd>
+        <dt>Wymowa</dt><dd>[kɔrˈbɔ.vut], final devoicing d→t. Dop. <b>korbowodu</b> [kɔrbɔˈvɔ.du].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the commander who "leads" troops (D11's <i>dowódca</i>) and the rod
+      that "leads" a crank are built from the same PIE verb for leading — one in a uniform, one in an
+      engine block.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — PRZYSŁÓWKI SEKWENCYJNE NA CZTEROETAPOWYM CYKLU (sequencing adverbs, extended to four steps)</h3>
+  <p>No new form — D28's three sequencing adverbs, reapplied to a genuinely four-step process rather than a
+  written procedure with an open-ended number of steps. The only new observation is what Polish does when
+  three slots aren't enough.</p>
+
+  <div class="rule"><b>D28's ORIGINAL THREE-SLOT FRAME.</b> <i>najpierw</i> ("first") → <i>następnie</i>
+  ("then, next") → <i>na końcu</i> ("finally, at the end"). This works cleanly for exactly three steps. A
+  four-stroke cycle has FOUR, and Polish does not invent a fourth dedicated adverb for the extra slot —
+  instead it reaches for a near-synonym of the middle term rather than repeating <i>następnie</i> twice in a
+  row, which reads as clumsy: <b>najpierw → następnie → potem → na końcu</b>. <i>potem</i> and
+  <i>następnie</i> are close to interchangeable ("then, afterwards"); alternating them, rather than
+  repeating one, is a register/style choice, not a grammatical rule with a single right answer.</p>
+  <table class="g tight">
+    <tr><th>Slot</th><th>Przysłówek</th><th>Suw</th></tr>
+    <tr><td>1</td><td>najpierw</td><td>ssanie</td></tr>
+    <tr><td>2</td><td>następnie</td><td>sprężanie</td></tr>
+    <tr><td>3</td><td>potem</td><td>praca (zapłon/samozapłon)</td></tr>
+    <tr><td>4</td><td>na końcu</td><td>wydech</td></tr>
+  </table></div>
+
+  <p class="gloss">No new case, tense, or Tablica; no word-order instalment, that thread stays closed since
+  D21. The one substantive grammar note this session is the §1 correction about D19's interfix <i>-o-</i>
+  and D23's own thirteen-session-old passing use of it — filed here rather than invented as a new rule,
+  because it is not one.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for: all four sequencing
+  adverbs from §3A used in order (sentences 2–7); one unshifted present inside reported speech (sentence 9
+  — open risk #5); two verified historical dates (sentences 8, 10).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Silnik czterosuwowy potrzebuje czterech ruchów <span class="sp">tłoka</span> i dwóch pełnych <span class="sp">obrotów</span> <span class="sp">wału korbowego</span>, żeby zamknąć jeden cykl pracy.</div>
+      <div class="t">A four-stroke engine needs four piston movements and two full crankshaft revolutions to close one work cycle.</div>
+      <div class="n"><b>tłoka</b> (D9), <b>obrotów</b> (D23) reactivated; <b>wału korbowego</b> — today's
+      <i>korba</i> finally glossed inside a thirteen-session-old phrase.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. <span class="sp">Najpierw</span> następuje <span class="sp">ssanie</span>: tłok schodzi w dół, <span class="sp">zawór</span> ssący jest otwarty, a do cylindra wchodzi mieszanka paliwowo-powietrzna.</div>
+      <div class="t">First comes the intake: the piston moves down, the intake valve is open, and the fuel-air mixture enters the cylinder.</div>
+      <div class="n"><b>zawór</b> (D9), <b>cylindra</b> (D9) reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. <span class="sp">Następnie</span> następuje <span class="sp">sprężanie</span>: oba zawory są zamknięte, tłok idzie do góry i spręża zawartość cylindra aż do górnego <span class="sp">martwego punktu</span>.</div>
+      <div class="t">Then comes compression: both valves are closed, the piston moves up and compresses the cylinder's contents all the way to top dead centre.</div>
+      <div class="n">Second connector from §3A's table, live.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. W silniku wysokoprężnym nie ma <span class="sp">świecy zapłonowej</span> — powietrze sprężone tak mocno się nagrzewa, że wtryśnięte paliwo zapala się samo: to zjawisko nazywa się <span class="sp">samozapłonem</span>.</div>
+      <div class="t">A diesel engine has no spark plug — the air, compressed so hard, heats up so much that the injected fuel ignites by itself: this phenomenon is called self-ignition.</div>
+      <div class="n"><b>wysokoprężnym</b> (D35) reactivated; the whole lesson's central fact stated
+      explicitly.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. W silniku benzynowym potrzebny jest za to <span class="sp">gaźnik</span> albo <span class="sp">wtrysk</span> paliwa oraz świeca zapłonowa, bo mieszankę zapala iskra, nie ciepło sprężania.</div>
+      <div class="t">A petrol engine, by contrast, needs a carburettor or fuel injection, plus a spark plug, because a spark ignites the mixture, not the heat of compression.</div>
+      <div class="n">Contrast built without a §3A connector this time, for variety — a plain <i>za to</i>
+      "on the other hand" doing the same job informally.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. <span class="sp">Potem</span> następuje suw pracy: zapłon pcha tłok w dół, a <span class="sp">korbowód</span> przenosi tę siłę na <span class="sp">korbę</span> i dalej na wał korbowy.</div>
+      <div class="t">Then comes the power stroke: ignition pushes the piston down, and the connecting rod transmits that force to the crank and onward to the crankshaft.</div>
+      <div class="n">Third connector from §3A's table; <b>przenosi</b> (D23) reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Na końcu</span> następuje <span class="sp">wydech</span>: zawór wydechowy się otwiera, a tłok wypycha spaliny z cylindra, zanim <span class="sp">suw</span> ssania zacznie się od nowa.</div>
+      <div class="t">Finally comes the exhaust: the exhaust valve opens, and the piston pushes the combustion gases out of the cylinder before the intake stroke begins again.</div>
+      <div class="n">Fourth and final connector, closing the cycle where sentence 2 opened it.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Rudolf Diesel opatentował swój silnik dwudziestego trzeciego lutego tysiąc osiemset dziewięćdziesiątego trzeciego roku, a pierwszy egzemplarz uruchomiono tego samego roku, dziesiątego sierpnia.</div>
+      <div class="t">Rudolf Diesel patented his engine on 23 February 1893, and the first example was started up that same year, on 10 August.</div>
+      <div class="n"><b>Fact, verified:</b> patent granted 23 Feb 1893 (Imperial Patent Office, Berlin); first
+      engine ran under its own power 10 Aug 1893; a 25 hp, four-stroke, single-cylinder version was
+      successfully demonstrated in 1897.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Inżynier zgłosił kapitanowi, że silnik pracuje równo i że temperatura <span class="sp">wydechu</span> mieści się w normie.</div>
+      <div class="t">The engineer reported to the captain that the engine is running smoothly and that the exhaust temperature is within normal range.</div>
+      <div class="n"><b>pracuje, mieści się</b> — PRESENT, unshifted, even though <i>zgłosił</i> is past
+      (open risk #5), D33's rule reactivated cold.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Duński statek „Selandia", zbudowany przez firmę Burmeister & Wain i wprowadzony do służby w tysiąc dziewięćset dwunastym roku, miał dwa ośmiocylindrowe silniki czterosuwowe i, jako pierwszy wielki oceaniczny statek z napędem wysokoprężnym, nie potrzebował nawet komina.</div>
+      <div class="t">The Danish ship Selandia, built by Burmeister & Wain and put into service in 1912, had two eight-cylinder four-stroke engines and, as the first large ocean-going diesel-powered ship, did not even need a funnel.</div>
+      <div class="n"><b>Fact, verified:</b> launched 4 Nov 1911, maiden voyage Copenhagen–Bangkok 22 Feb 1912;
+      two 8-cylinder four-stroke 1,250 hp engines; exhaust vented through the mast, so no funnel was needed.
+      <b>Burmeister & Wain</b> — the same Danish firm D23 named as Cegielski's own 1959 licensor.</div></div>
+
+    <h4>Dialog — w maszynowni</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Który <span class="sp">suw</span> trwa teraz — ssanie czy sprężanie?</div>
+      <div class="t">— Which stroke is happening now — intake or compression?</div>
+      <div class="n">Simple question form, no new grammar.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Sprężanie</span>: zawory są zamknięte, a ciśnienie w cylindrze rośnie.</div>
+      <div class="t">— Compression: the valves are closed, and the pressure in the cylinder is rising.</div>
+      <div class="n"><b>ciśnienie</b> (D9) reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A kiedy nastąpi <span class="sp">zapłon</span>?</div>
+      <div class="t">— And when will ignition happen?</div>
+      <div class="n">Future tense of <i>nastąpić</i>, reactivated without comment.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Za chwilę, gdy tłok dojdzie do górnego <span class="sp">martwego punktu</span> — wtedy zacznie się suw pracy.</div>
+      <div class="t">— In a moment, when the piston reaches top dead centre — that's when the power stroke will begin.</div>
+      <div class="n">Closes the dialogue on the same cycle §3A's table laid out, this time spoken rather than
+      listed.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <p class="gloss">Three questions. Q1 sends you back through §2's own <i>samozapłon</i> entry. Q2 runs
+  Tablica 10's decomposition procedure on two of today's words. <b>Q3 is written</b> and produces all four
+  sequencing adverbs from §3A as one connected answer rather than four isolated recalls.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Dlaczego silnik wysokoprężny nie potrzebuje <b>świecy zapłonowej</b>? Jak nazywa się to zjawisko?</div>
+    <div class="qh">Sends you back through §2's own central entry.</div>
+    <div class="a"><span class="pl">Powietrze sprężane w cylindrze pod bardzo wysokim ciśnieniem nagrzewa
+    się na tyle, że wtryśnięte paliwo zapala się SAMO, bez iskry. Zjawisko to nazywa się
+    <b>samozapłonem</b>.</span><br>
+    <b>Grammar in the answer:</b> reflexive <i>zapala się</i>, D3's copula guardrail (<i>to zjawisko
+    nazywa się</i>) both reactivated.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Rozłóż <b>korbowód</b> i <b>gaźnik</b> na części (Procedura 1, D21).</div>
+    <div class="qh">Runs the five-step decomposition procedure on two words built entirely from owned or newly-owned pieces.</div>
+    <div class="a"><b>korbowód</b> = <b>korba</b> (dziś) + łącznikowa forma <b>-wód</b> (od <i>wodzić</i>,
+    ten sam rdzeń co D11's <i>dowódca</i>). <b>gaźnik</b> = <b>gaz</b> (D12) + <b>-nik</b> (D6), z
+    ubezdźwięcznieniem z→ź przed sufiksem.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Describe the four strokes of the cycle in order, using all four sequencing adverbs from §3A (najpierw/następnie/potem/na końcu).</div>
+    <div class="qh">Written. Produces the whole §3A frame as one connected answer, not four separate recalls.</div>
+    <div class="a"><span class="pl">Przykładowa odpowiedź: <b>Najpierw</b> następuje ssanie, <b>następnie</b>
+    sprężanie, <b>potem</b> suw pracy, a <b>na końcu</b> wydech.</span><br>
+    Any answer using all four connectors in the correct order, attached to the correct stroke names, counts
+    — the point is producing the four-slot chain, not any single correct noun.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>A correction, logged rather than buried.</b> D35 claimed D19's interfix <i>-o-</i> was applied to
+    two adjectives "for the first time" in <i>szybkoobrotowy</i>; D23's own passing note had already done
+    exactly that decomposition, thirteen sessions earlier. D35 gave the word its first full vocabulary
+    entry, not its first application of the mechanism — a real distinction, now on the record.</li>
+
+    <li><b>A thirteen-session debt closed.</b> <b>korba</b> and <b>korbowód</b>, named only in passing at
+    D23 inside "wał korbowy", finally get their own tables — and <i>korbowód</i> turns out to share its root
+    with D11's <i>dowódca</i> and D33's <i>wprowadzić</i>, all built on the same PIE verb "to lead".</li>
+
+    <li><b>No new form — one four-slot extension of D28's grammar.</b> <i>najpierw → następnie → potem → na
+    końcu</i>: Polish avoids repeating a connector twice in a row by reaching for a near-synonym rather than
+    inventing a fourth dedicated adverb.</li>
+
+    <li><b>One word explains the whole lesson.</b> <b>samozapłon</b> — compressed air hot enough to ignite
+    injected fuel without a spark — is the entire mechanical reason a diesel needs no <i>świeca
+    zapłonowa</i>, no <i>gaźnik</i>, and (per D23) usually no reduction gear either at low engine speeds.</li>
+
+    <li><b>Two facts, verified.</b> Rudolf Diesel's engine was patented <b>23 February 1893</b> and first ran
+    under its own power <b>10 August 1893</b>, the same year. The Danish ship <i>Selandia</i>
+    (Burmeister & Wain, D23's own licensor) entered service in <b>1912</b> as the first large ocean-going
+    diesel ship, with two 8-cylinder four-stroke 1,250 hp engines and no funnel at all.</li>
+
+    <li><b>A seventh sighting of the tension family.</b> <b>sprężać/sprężyć</b> extends the
+    <i>*pręg-/*prąż-</i> family (<i>sprężyna, naprężenie, sprzęgło, rozprężać się, sprzężony,
+    wysokoprężny</i>) to a seventh member, and gives D31's <i>rozprężać się</i> its exact opposite for the
+    first time.</li>
+
+    <li><b>A false-friend flagged before it could form.</b> <i>płomień</i> and Spanish <i>llama</i> look
+    alike but are almost certainly NOT cognates — <i>llama</i> traces to Lat. <i>flamma</i>, a different PIE
+    root from <i>płomień</i>'s own.</li>
+
+    <li><b>Open risk #5 (backshifting) retested directly</b> in this session's own quiz (item 4) as required
+    every third session, plus once more in today's reading (sentence 9).</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 37: Rysunek techniczny — rzuty i przekroje.</b> Slot 3, General
+  Engineering. Topic: orthographic projection (first-angle vs third-angle), the cross-section as a drawing
+  convention, hatching — sitting on D10's drawing/standard day and D24's weld-inspection day. Grammar:
+  spatial prepositions governing the instrumental/locative (<i>nad, pod, przed, za, między</i> + narz.)
+  reactivated for describing a drawing's own geometry, not new government. <b>NO review quiz</b> (37 is not
+  a multiple of 3; the next falls on session 39, covering Days 37–38).</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

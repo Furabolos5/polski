@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 88 — Chłodnictwo okrętowe: obieg sprężarkowy i czynnik chłodniczy</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 88 — Chłodnictwo okrętowe: obieg sprężarkowy i czynnik chłodniczy <span class="en">/ Marine refrigeration: the vapour-compression cycle and the refrigerant</span></h1>
+  <div class="meta">Cykl: <b>Mechanical Engineering</b> · Sesja <b>88</b> · Gramatyka: <b>łańcuch przyczyn i skutków w obiegu — <i>co</i> jako zaimek całego zdania: <i>dzięki czemu</i> (Cel.), <i>przez co</i> (Biern.), <i>w wyniku czego</i> (Dop.), <i>co powoduje, że</i> (Mian.), <i>po czym</i> (Miejsc.) — przeciw <i>który</i> (D78 reaktywowane); obieg zamknięty — <i>najpierw → następnie → potem → na końcu</i> (D28, D36), <i>z powrotem, od nowa, za każdym razem</i>, ndk. dla cyklu, <i>gdy</i> + dk. dla kroku zakończonego (D66, D71); <i>oddawać</i> + Cel. + Biern.</b> · Quiz: <b>nie</b> (następny na sesji 90, Dni 88–89)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+<p>A Mechanical Engineering day, and a cold one after yesterday’s polar night. Every ship carries a small refrigeration plant for the crew’s food — the <b>provision stores</b> — and a container ship may carry hundreds of <b>reefer containers</b>, each with its own refrigeration unit plugged into the ship’s electrical network. All of them run the same <b>vapour-compression cycle</b>: the refrigerant <b>boils</b> at low pressure in the <b>evaporator</b> and takes heat out of the cold room; the <b>compressor</b> squeezes the vapour; in the <b>condenser</b> the hot vapour gives its heat to sea water (or air) and turns back into liquid; the <b>expansion valve</b> drops the pressure — and the refrigerant goes back to the evaporator to start again. You already own the physics words: <i>sprężarka</i> (D43), <i>wymiennik ciepła, chłodzić, ciepło</i> (D57), <i>wrzeć</i> (D58), <i>parować</i> (D64), <i>skraplać</i> (D53), <i>rozprężać się</i> (D31). Today they become one machine. The grammar is the grammar of <b>a chain that closes on itself</b>: how to hang a consequence on a whole sentence with <i>dzięki czemu / przez co / w wyniku czego</i>, and how to say “then”, “back” and “all over again”.</p>
+<p>Polish: <i>Dzisiaj opisujemy, jak statek wytwarza zimno: czynnik krąży w obiegu zamkniętym, pochłania ciepło w chłodni i oddaje je wodzie morskiej.</i></p>
+<div class="card"><b>What was verified by search on 2026-11-25, and what was not.</b> A helper agent read English Wikipedia (<i>Refrigerated container</i>; <i>Reefer ship</i>) and Marine Insight (<i>Ship’s refrigeration plant</i>) and reported only what they state.
+<ul>
+<li><b>The ship’s plant (Marine Insight).</b> The refrigerant “takes up the heat from the room and boils off into vapours” in the <b>evaporator</b>; the <b>compressor</b> (commonly reciprocating, single- or two-stage) acts “as a circulation pump for refrigerant”; a <b>shell-and-tube condenser</b> cools the refrigerant; a thermostatic <b>expansion valve</b>, controlled by a sensing bulb at the evaporator outlet, “regulates the refrigerant to maintain the correct … room temperature”. Also named: receiver, drier, solenoid valves, low- and high-pressure cut-outs (the LP cut-out stops the compressor on low suction pressure).</li>
+<li><b>Reefer containers (Wikipedia).</b> They rely on external power from “reefer points” on a ship, a quay or a land site (typically <b>440 V AC</b> on ships, per <i>Reefer ship</i>); containers <b>below deck are water-cooled</b> (fresh water through heat exchangers to sea water), containers <b>on deck are air-cooled</b>. Purpose-built <b>reefer ships</b> carry perishable cargo such as fruit, meat, vegetables and dairy; “most of these ships have been partly replaced by refrigerated containers”.</li>
+<li><b>Physics of the cycle</b> (low-pressure boiling absorbs heat; compression raises pressure and temperature; condensation rejects heat; the expansion valve drops pressure and temperature): standard thermodynamics, consistent with the pages above; the pressure drop across the valve is <b>not stated explicitly</b> on the page read.</li>
+<li><b>Not found / not used:</b> exact provision-room temperatures (the lesson says only “below zero” for meat and fish and “a few degrees above zero” for vegetables and fruit); a named modern refrigerant; frost on the evaporator and defrosting (standard practice, <b>recalled, not verified</b> on the pages read); the dates of the MARPOL Annex VI ban on ozone-depleting refrigerants (the IMO page could not be read, so the lesson leaves the regulations out). <b>Recalled, not verified:</b> the Polish terms <i>chłodniowiec</i>, <i>zawór rozprężny</i>, <i>odszranianie</i>; all etymologies (marked per entry). <b>Invented:</b> Anna and Marek’s dialogue.</li>
+</ul></div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen table entries (about thirty-five words). <b>One debt closed:</b> <i>zamrozić / mrozić</i> (listed in the <i>mróz</i> family inside D19’s <i>zamarzać</i> entry, never tabled). Links to old material: <i>chłodzić, chłodnica</i> D57 → <i>chłodnictwo, chłodniczy, chłodnia</i>; <i>parować</i> D64 + <i>-nik</i> of <i>wymiennik</i> D57 → <i>parownik</i>; <i>skraplać</i> D53, <i>kropla</i> D85 + <i>-acz</i> of <i>badacz</i> D87 → <i>skraplacz</i>; <i>rozprężać się</i> D31, <i>sprężarka</i> D43 → <i>rozprężny</i>; <i>dać</i> D6 → <i>oddać</i>; <i>zaokrąglić</i> D30 → <i>krążyć</i> (same <i>krąg</i>); <i>lód</i> D19 → <i>lodówka</i>; <i>-arka</i> of <i>sprężarka</i> → <i>zamrażarka</i>; <i>uszczelka</i> D21, <i>uszczelnienie</i> D35 → <i>szczelny</i>; <i>żyć</i> → <i>żywność</i>. Met in passing, <b>not</b> counted: <i>świeży, kucharz, ciekły, pokryty, od razu, dosyć, rejs, wytwarzać</i>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">chłodnictwo · chłodniczy · instalacja chłodnicza</span><span class="e">refrigeration (engineering) · refrigerating · refrigeration plant</span><span class="tag">rzecz. n. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>chłodnictwo</b> (n., no plural in this sense): Dop. <b>chłodnictwa</b> · Cel. chłodnictwu · Narz. chłodnictwem · Miejsc. <b>chłodnictwie</b> (t → ci): <i>pracuje w chłodnictwie okrętowym</i>. <b>chłodniczy, chłodnicza, chłodnicze</b> — classifying adjective, after the noun (D56): <i>instalacja chłodnicza</i>, <i>czynnik chłodniczy</i>, <i>kontener chłodniczy</i>, <i>mechanik chłodniczy</i> (refrigeration engineer on board).</dd><dt>Rozbiór</dt><dd><b>chłod-</b> (<i>chłód</i> “cold, coolness”; ó → o in an open syllable, as <i>lód → lodu</i>) + <b>-n-</b> + <b>-ictwo</b> (the suffix of a <b>field or trade</b>: <i>rybołówstwo, budownictwo, górnictwo</i> — compare <i>górnictwo</i> D13). <i>chłodniczy</i> = <b>chłodnic-</b> + <b>-zy</b>, the c → cz adjective pattern you know from <i>górniczy</i>. Fusion logic: Polish builds the field name from the adjective stem, not from the verb: <i>chłodny → chłodnictwo</i>, as <i>górny/górnik → górnictwo</i>.</dd><dt>Wymowa</dt><dd>[xwɔdˈɲit͡stfɔ] — chło-DNIC-twa: <b>ł = [w]</b>; <b>-ctw-</b> is a three-consonant cluster [t͡stf] (the w devoices after t: [f]). <i>chłodniczy</i> [xwɔdˈɲit͡ʂɨ] — chło-DNI-czy, <b>dn</b> softened before i.</dd><dt>Etymologia</dt><dd><i>chłód</i> ← psł. <i>*xoldъ</i> (Russian <i>холод</i>, Czech <i>chlad</i>) — <b>RECALLED</b>; any link with English <i>cold</i> is <b>not claimed</b> (disputed). Suffix <i>-ictwo</i> ← <i>-ik</i> + <i>-stwo</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>chłodnica</i> (D57) is the <b>cooler</b>, a thing; <b>chłodnictwo</b> is the whole <b>trade</b> of making cold — like <i>górnik → górnictwo</i>. Spanish has to use a Latin word (<i>refrigeración</i>); Polish keeps its native “cold” root everywhere.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">chłodnia · chłodnia prowiantowa · chłodniowiec</span><span class="e">cold room, cold store · provision store · reefer ship</span><span class="tag">rzecz. ż. · m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>chłodnia</b> (ż., soft stem in -nia, like <i>stocznia, maszynownia</i>): Dop./Cel./Miejsc. <b>chłodni</b> · Biern. <b>chłodnię</b> · Narz. chłodnią · l.mn. chłodnie, Dop. l.mn. <b>chłodni</b>. <i>w chłodni</i> (inside = w + Miejsc.), <i>do chłodni</i>, <i>chłodnia mięsna / warzywna</i> (meat / vegetable room). <b>chłodniowiec</b> (m. nieżyw.): Dop. <b>chłodniowca</b> (fleeting e), l.mn. chłodniowce — a reefer ship, also <i>statek-chłodnia</i>.</dd><dt>Rozbiór</dt><dd><b>chłod-</b> + <b>-nia</b> = the <b>place</b> suffix you met in <i>stocznia</i> (D6), <i>maszynownia</i> (D85), <i>piekarnia</i>: “the place where cooling is done”. <b>chłodni-</b> + <b>-owiec</b>: the ship-type suffix of <i>kontenerowiec</i> (D18), <i>drobnicowiec</i>, and of <i>naukowiec</i> (D87, a person). A <i>chłodniowiec</i> is “a cold-room ship”.</dd><dt>Wymowa</dt><dd>[ˈxwɔdɲa] — CHŁOD-nia, two syllables: <b>ni</b> before a vowel = [ɲ], the i is only a softness sign. <i>chłodniowiec</i> [xwɔdˈɲɔvjɛt͡s] — chło-DNIO-wiec.</dd><dt>Etymologia</dt><dd>Native derivation from <i>chłód</i> — <b>RECALLED</b>. <i>prowiantowa</i>: see <i>prowiant</i> below.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>-nia</b> = a room with a job: <i>maszynownia</i> (engines), <i>chłodnia</i> (cold). Spanish <i>cámara frigorífica</i> → Polish needs one word.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">czynnik · czynnik chłodniczy</span><span class="e">factor, agent · refrigerant</span><span class="tag">rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>czynnik</b> (m. nieżyw., velar stem): Dop. <b>czynnika</b> · Cel. czynnikowi · Narz. <b>czynnikiem</b> (k + -iem, D3) · Miejsc. <b>czynniku</b> (velar → -u) · l.mn. czynniki, Dop. l.mn. <b>czynników</b>. <i>czynnik chłodniczy</i> = refrigerant; <i>czynnik roboczy</i> = working fluid; in everyday Polish also “factor”: <i>czynnik ludzki</i> (the human factor).</dd><dt>Rozbiór</dt><dd><b>czyn-</b> (<i>czyn</i> “a deed”, <i>czynić</i> “to do, to make”) + <b>-nik</b> (agent/instrument suffix, as <i>wymiennik</i> D57, <i>pracownik</i> D86). Literally “the doer” — the substance that <b>does the work</b> of carrying heat. Same idea as Latin <i>agens</i> → “agent”.</dd><dt>Wymowa</dt><dd>[ˈt͡ʂɨɲːik] — CZYN-nik; the double <b>nn</b> is held long, and the second n is soft before i: [ɲ]. Narz. <i>czynnikiem</i> [t͡ʂɨɲˈɲikjɛm] — czyn-NI-kiem.</dd><dt>Etymologia</dt><dd><i>czynić</i> ← psł. <i>*činiti</i> “to arrange, to make” — <b>RECALLED</b>; native, not a loan.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>czyn</i> = <i>hecho</i>; <b>czynnik</b> = <i>el que hace</i> → <i>agente</i>, <i>factor</i> (Latin <i>facere</i> “to do” — same idea, different root). The refrigerant is the <b>agente frigorífico</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">parownik</span><span class="e">evaporator</span><span class="tag">rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>parownik</b> (m. nieżyw.): Dop. <b>parownika</b> · Narz. parownikiem · Miejsc. <b>parowniku</b> · l.mn. parowniki, Dop. l.mn. parowników. <i>w parowniku</i> (inside it), <i>rury parownika</i> (the evaporator’s tubes, Dop. of possession), <i>do parownika</i>.</dd><dt>Rozbiór</dt><dd><b>par-</b> (<i>para</i> D31, steam/vapour) + <b>-ow-</b> (from <i>parować</i> D64, “to evaporate”) + <b>-nik</b> (the device suffix: <i>wymiennik</i> D57). “The device in which (the refrigerant) evaporates”. It is a heat exchanger: cold refrigerant inside the tubes, warm air of the cold room outside.</dd><dt>Wymowa</dt><dd>[paˈrɔvɲik] — pa-ROW-nik; <b>w = [v]</b>, and the <b>wn</b> cluster: v + soft n.</dd><dt>Etymologia</dt><dd><i>para</i> ← psł. <i>*para</i> “steam, vapour” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>para</i> → <i>parować</i> → <b>parownik</b>, exactly as <i>vapor</i> → <i>evaporar</i> → <i>evaporador</i>. Where the refrigerant <b>evaporates</b>, the room gets <b>cold</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">skraplacz</span><span class="e">condenser</span><span class="tag">rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>skraplacz</b> (m. nieżyw., soft stem in -cz): Dop. <b>skraplacza</b> · Narz. <b>skraplaczem</b> · Miejsc. <b>skraplaczu</b> · l.mn. <b>skraplacze</b>, Dop. l.mn. <b>skraplaczy</b> (soft stem → -y, like <i>badaczy</i> D87). <i>skraplacz chłodzony wodą morską</i> (cooled by sea water: Narz. of the agent, D85).</dd><dt>Rozbiór</dt><dd><b>s-</b> (“together, into one”) + <b>krapl-</b> (<i>kropla</i> D85 “drop”, with <b>o → a</b> in the imperfective stem, as in <i>skraplać</i> D53) + <b>-acz</b> (the device/agent suffix: <i>osuszacz</i> D57, <i>badacz</i> D87). “The thing that turns vapour into drops”. Fusion logic: the noun is built on the <b>imperfective</b> stem <i>skrapl-</i> (a device does it all the time), not on the perfective <i>skropl-</i>.</dd><dt>Wymowa</dt><dd>[ˈskraplat͡ʂ] — SKRA-placz; the opening <b>skr-</b> cluster in one breath; final <b>cz</b> is already voiceless.</dd><dt>Etymologia</dt><dd><i>kropla</i> ← psł. <i>*kropl’a</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> the <b>parownik</b> makes vapour, the <b>skraplacz</b> makes <b>krople</b> (drops) again. Spanish <i>condensador</i> — Polish says literally “drop-maker”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rozprężny · zawór rozprężny</span><span class="e">expansion (adj.) · expansion valve</span><span class="tag">przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>rozprężny, rozprężna, rozprężne</b>; classifier after the noun: <b>zawór rozprężny</b> (D. <i>zaworu rozprężnego</i>, Miejsc. <i>w zaworze rozprężnym</i>, r → rz), <i>turbina rozprężna</i> (expansion turbine). The valve itself: <i>zawór</i> D9.</dd><dt>Rozbiór</dt><dd><b>roz-</b> (“apart, outwards” — <i>rozprężać się</i> D31 “to expand”) + <b>pręż-</b> (the root of <i>sprężać</i> D36 “to compress” and <i>sprężarka</i> D43, <i>prężność</i> D64) + <b>-ny</b> (adjective). The same root with two opposite prefixes: <b>s-</b>pręż- = squeeze together, <b>roz-</b>pręż- = let apart. Sprężarka and zawór rozprężny are the <b>two halves</b> of the cycle.</dd><dt>Wymowa</dt><dd>[rɔsˈprɛ̃ʐnɨ] — roz-PRĘŻ-ny: <b>z → [s]</b> before p (voicing assimilation); <b>ę before ż</b> = nasal [ɛ̃]; ż = [ʐ].</dd><dt>Etymologia</dt><dd><i>prężyć</i> ← psł. <i>*pręgti / *pręžiti</i> “to stretch, to tense” — <b>PROBABLE</b>; the technical term <i>zawór rozprężny</i> — <b>RECALLED</b> (Polish teaching sites also say <i>zawór dławiący</i>, from <i>dławić</i> D35 “to throttle”).</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>s</b>pręż-arka squeezes, <b>roz</b>pręż-ny releases. Spanish <i>com-presor</i> / <i>ex-pansión</i> — the prefixes do the same job.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pochłaniać / pochłonąć + Biern.</span><span class="e">to absorb</span><span class="tag">czas. ndk./dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>pochłaniać</b> (ndk., class III -am/-asz): pochłaniam, pochłaniasz, <b>pochłania</b>, pochłaniamy, pochłaniacie, <b>pochłaniają</b>; past pochłaniał. <b>pochłonąć</b> (dk., -nąć class): pochłonę, pochłoniesz, pochłonie, pochłoniemy, pochłoniecie, pochłoną; past <b>pochłonął</b> [pɔˈxwɔnɔw], pochłonęła. + <b>Biernik</b>: <i>czynnik pochłania <b>ciepło</b></i>; <i>pochłaniać ciepło <b>z</b> chłodni</i> (z + Dop. = from where). Figurative: <i>praca mnie pochłania</i> (absorbs me).</dd><dt>Rozbiór</dt><dd><b>po-</b> + <b>chłon-</b> / <b>chłan-</b> (root seen in <i>chłonny</i> “absorbent”) + <b>-ąć</b> (dk.) / <b>-iać</b> (ndk.). Aspect by <b>stem change o → a</b> plus a new suffix — the same pattern as <i>ochłodzić / ochładzać</i> (D57, risk #10) and <i>skroplić / skraplać</i>. Use <b>ndk.</b> for a machine that does it all the time (<i>parownik pochłania ciepło</i>), <b>dk.</b> for one completed amount.</dd><dt>Wymowa</dt><dd>[pɔˈxwaɲat͡ɕ] — po-CHŁA-niać; <b>ch = [x]</b> like Spanish <i>j</i>; ł = [w]. Dk. past <i>pochłonął</i>: the ą before ł is said [ɔ] + [w] — [pɔˈxwɔnɔw].</dd><dt>Etymologia</dt><dd>The root <i>chłon-</i> is native; its deeper origin I could not verify — <b>UNVERIFIED</b>, not claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>pochłaniać</b> ≈ Spanish <i>absorber</i>, and for the sound think of a sponge going “<b>chłon</b>” as it drinks. Heat in = <i>pochłania</i>; heat out = <i>oddaje</i> (next entry).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">oddawać / oddać + Cel. + Biern.</span><span class="e">to give off, to give back, to hand over</span><span class="tag">czas. ndk./dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>oddawać</b> (ndk.; -awać verbs drop the -wa- in the present): oddaję, oddajesz, <b>oddaje</b>, oddajemy, oddajecie, <b>oddają</b>; past oddawał. <b>oddać</b> (dk., irregular like <i>dać</i> D6): oddam, oddasz, <b>odda</b>, oddamy, oddacie, <b>oddadzą</b>; past oddał. Government: <b>komu?</b> Celownik + <b>co?</b> Biernik — <i>para oddaje <b>ciepło</b> (Biern.) <b>wodzie morskiej</b> (Cel.)</i>. Without the receiver: <i>oddaje ciepło do otoczenia</i> (do + Dop.).</dd><dt>Rozbiór</dt><dd><b>od-</b> (“away, back” — <i>odprowadzać</i> D57, <i>odciąć</i> D85) + <b>dać / dawać</b> (D6). <b>Before d the prefix stays od-</b> and both d’s are pronounced as one long [dː]. Everyday meanings: <i>oddać książkę</i> (give a book back), <i>oddać krew</i> (donate blood).</dd><dt>Wymowa</dt><dd>[ˈɔdːat͡ɕ] — OD-dać, a long d, not two separate d’s. <i>oddadzą</i> [ɔdˈdad͡zɔ̃] — final ą nasal.</dd><dt>Etymologia</dt><dd><i>dać</i> ← psł. <i>*dati</i> ← PIE <i>*deh₃-</i> “to give” = łac. <i>dare</i> → hiszp. <i>dar</i> — <b>RECALLED</b> (well established).</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>dar</i> = <b>dać</b>; <i>devolver</i> = <b>oddać</b>. The condenser <b>devuelve el calor al mar</b> — <i>oddaje ciepło morzu</i>: Spanish <i>al mar</i> is a dative too.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">krążyć · krążenie</span><span class="e">to circulate, to go round · circulation</span><span class="tag">czas. ndk. · rzecz. n.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>krążyć</b> (ndk. only, class II -ę/-ysz: ż + y): krążę, krążysz, <b>krąży</b>, krążymy, krążycie, <b>krążą</b>; past krążył. <b>No perfective partner</b> for the basic sense — circulating is by nature unbounded (compare <i>trwać</i>); prefixed forms change the meaning: <i>okrążyć</i> (dk.) = to go round once, to circle (an island). <i>krążyć w obiegu</i> (w + Miejsc.), <i>krążyć po</i> + Miejsc. (all around a space). <b>krążenie</b> (n., -enie): Dop. krążenia; <i>krążenie czynnika</i>; in medicine <i>krążenie krwi</i>.</dd><dt>Rozbiór</dt><dd><b>krąż-</b> (← <i>krąg</i> “circle”, g → ż before -yć, as <i>drogi → drożeć</i>) + <b>-yć</b>. Same root as <i>okrągły</i> “round” and <i>zaokrąglić</i> (D30). Nasal alternation inside the family: <i>krąg</i> [ɔ̃] / <i>okręg</i> [ɛ̃] “district”.</dd><dt>Wymowa</dt><dd>[ˈkrɔ̃ʐɨt͡ɕ] — KRĄ-żyć; <b>ą before ż</b> = full nasal [ɔ̃]. 3rd pl. <i>krążą</i> [ˈkrɔ̃ʐɔ̃] — two nasals.</dd><dt>Etymologia</dt><dd><i>krąg</i> ← psł. <i>*krǫgъ</i> — <b>RECALLED</b>; whether it is an early Germanic loan (cf. English <i>ring</i>) is debated — <b>UNVERIFIED</b>, not claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>okrągły</i> = round → <b>krążyć</b> = go round and round. Spanish <i>circular</i> ← <i>círculo</i>, the same picture.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">lodówka · zamrażarka · zamrażać / zamrozić</span><span class="e">fridge · freezer · to freeze (something)</span><span class="tag">rzecz. ż. · czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>lodówka</b> (ż., velar -ka): Dop. lodówki · Cel./Miejsc. <b>lodówce</b> (k → c) · Biern. lodówkę · l.mn. lodówki, Dop. l.mn. lodówek. <i>w lodówce</i>. <b>zamrażarka</b>: same pattern, <i>w zamrażarce</i>. <b>zamrażać</b> (ndk., III): zamrażam, zamrażasz, zamrażają; <b>zamrozić</b> (dk., II): zamrożę (<b>z → ż</b>), zamrozisz, zamrożą; past zamroził. + Biern.: <i>zamrozić mięso</i>; participle <b>mrożony</b> (<i>mrożone ryby</i>, frozen fish). Contrast <b>zamarzać / zamarznąć</b> (D19): the thing freezes <b>by itself</b> (intransitive); <b>zamrażać / zamrozić</b>: someone or something freezes <b>it</b> (transitive, causative).</dd><dt>Rozbiór</dt><dd><b>lod-</b> (<i>lód</i> D19, ó → o) + <b>-ówka</b> (everyday device suffix, as in <i>ciężarówka</i> “lorry”). <b>za-</b> (into a state) + <b>mraż-</b> (<i>mróz</i> “frost”, ó → o → a, z → ż in the ndk. stem) + <b>-arka</b> = the machine suffix of <b>sprężarka</b> (D43) — “the freezing machine”. <b>DŁUG ZAMKNIĘTY:</b> <i>mrozić / zamrozić</i> appeared in the <i>mróz</i> family inside D19’s <i>zamarzać</i> entry.</dd><dt>Wymowa</dt><dd>[lɔˈdufka] — lo-DÓW-ka: <b>ó = [u]</b>, <b>w → [f]</b> before k. [zamraˈʐarka] — za-mra-ŻAR-ka.</dd><dt>Etymologia</dt><dd><i>lód</i> ← psł. <i>*ledъ</i> — <b>RECALLED</b>; <i>mróz</i> ← psł. <i>*morzъ</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>lód</b> → <b>lodówka</b> (where the ice-cold lives) — Spanish <i>nevera</i> from <i>nieve</i>, the same logic. <i>zamarzać</i> = <i>congelarse</i>; <b>zamrażać</b> = <i>congelar algo</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żywność · prowiant</span><span class="e">food · provisions (on board)</span><span class="tag">rzecz. ż. · m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>żywność</b> (ż., -ość class, uncountable): Dop./Cel./Miejsc. <b>żywności</b> · Narz. żywnością; <i>przechowywać żywność</i>, <i>bez żywności</i>. <b>prowiant</b> (m. nieżyw., collective, sg. only): Dop. <b>prowiantu</b> · Miejsc. prowiancie (t → ci); <i>zapas prowiantu</i> (D64 <i>zapas</i>), <i>chłodnia prowiantowa</i>, adj. <b>prowiantowy</b>.</dd><dt>Rozbiór</dt><dd><b>żyw-</b> (<i>żywy</i> “alive”, <i>żyć</i> “to live”) + <b>-ność</b> (abstract/collective noun, as <i>ilość</i>, <i>gęstość</i> D58): “that which keeps you alive”. <b>prowiant</b>: one unanalysable loan root + the adjective suffix <b>-owy</b>.</dd><dt>Wymowa</dt><dd>[ˈʐɨvnɔɕt͡ɕ] — ŻYW-ność: <b>w → [v]</b> stays voiced before n; final <b>-ść</b> = [ɕt͡ɕ]. [ˈprɔvjant] — PRO-wiant.</dd><dt>Etymologia</dt><dd><i>żyć</i> ← psł. <i>*žiti</i> ← PIE <i>*gʷeyh₃-</i> = łac. <i>vīvere</i> → hiszp. <i>vivir</i> — <b>RECALLED</b> (well established). <b>prowiant</b> ← niem. <i>Proviant</i> ← wł. <i>provianda</i> — <b>RECALLED</b>; a German loan, like many words of shipboard Polish.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>vivir → víveres</i> (Spanish for provisions!) = <b>żyć → żywność</b>. And <b>prowiant</b> = German <i>Proviant</i> = English <i>provender</i>, Spanish <i>provisiones</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">mięso · warzywa · owoce</span><span class="e">meat · vegetables · fruit</span><span class="tag">rzecz. n. · l.mn.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>mięso</b> (n., uncountable): Dop. <b>mięsa</b> · Miejsc. <b>mięsie</b> (s → si); adj. <b>mięsny</b> (<i>chłodnia mięsna</i>). <b>warzywo</b> (n.), almost always plural <b>warzywa</b>, Dop. l.mn. <b>warzyw</b> (zero ending); adj. <i>warzywny</i>. <b>owoc</b> (m. nieżyw.), l.mn. <b>owoce</b>, Dop. l.mn. <b>owoców</b>; adj. <i>owocowy</i>. Counting/quantity takes the Dop.: <i>dużo mięsa, kilogram warzyw, skrzynka owoców</i>.</dd><dt>Rozbiór</dt><dd><b>warz-</b> (<i>warzyć</i> “to cook, to brew” — <i>browar</i> “brewery”) + <b>-ywo</b>: “what is cooked”. <b>mięs-</b> + <b>-o</b>; <b>owoc</b> one root + <b>-oc</b>.</dd><dt>Wymowa</dt><dd>[ˈmjɛ̃sɔ] — MIĘ-so: <b>ę before s</b> = full nasal [ɛ̃]; mi = [mj]. [vaˈʐɨva] — wa-RZY-wa: <b>rz = [ʐ]</b>. [ˈɔvɔt͡s] — O-woc.</dd><dt>Etymologia</dt><dd><i>mięso</i> ← psł. <i>*męso</i> ← PIE <i>*mēms-</i> “meat” (Sanskrit <i>māṃsá</i>) — <b>RECALLED</b>. <i>warzywo</i> ← <i>warzyć</i> ← psł. <i>*variti</i> — <b>RECALLED</b>. <i>owoc</i> ← psł. <i>*ovoťь</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>mięso</b> sounds like “mean-so” — no cognate in Spanish, so link it to the room: <i>chłodnia <b>mięsna</b></i>. <b>warzywa</b> = what you <b>warzysz</b> (cook) — Spanish <i>verdura</i> — both start with the letter v/w.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szczelny · nieszczelny · nieszczelność</span><span class="e">tight (leak-proof) · leaky · a leak, lack of tightness</span><span class="tag">przym. · rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>szczelny, szczelna, szczelne</b>; comp. szczelniejszy; adv. <b>szczelnie</b> (<i>szczelnie zamknięty</i>). <b>nieszczelny</b> — <i>nie</i> written together with adjectives (D16). <b>nieszczelność</b> (ż., -ość): Dop./Miejsc. <b>nieszczelności</b>, l.mn. nieszczelności; <i>szukać nieszczelności w instalacji</i> (look for a leak). Predicate after <i>być</i>: <i>instalacja <b>jest szczelna</b></i> (Mian., an adjective — not the Narz.).</dd><dt>Rozbiór</dt><dd><b>szczel-</b> (the root of <i>uszczelka</i> D21 “gasket”, <i>uszczelnienie</i> D35 “seal”, and <i>szczelina</i> “gap, crack”) + <b>-ny</b>. <b>u-szczel-n-ić</b> = “to make tight” is the causative verb of exactly this adjective. Distinguish from <i>wyciek</i> (D63): <b>nieszczelność</b> is the fault (the place where it is not tight), <b>wyciek</b> is the liquid coming out.</dd><dt>Wymowa</dt><dd>[ˈʂt͡ʂɛlnɨ] — SZCZEL-ny: <b>szcz</b> = [ʂt͡ʂ], one of the hallmark Polish clusters; say <i>sz</i> + <i>cz</i> without a vowel. <i>nieszczelność</i> [ɲɛˈʂt͡ʂɛlnɔɕt͡ɕ] — nie-SZCZEL-ność.</dd><dt>Etymologia</dt><dd><b>UNVERIFIED</b> — I could not confirm the origin of the root <i>szczel-</i>; not claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> you already have the <b>uszczelka</b> (gasket) — its job is to make things <b>szczelne</b>. <i>Estanco</i> = <b>szczelny</b>; <i>fuga</i> = <b>nieszczelność</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szron · odszraniać / odszronić · odszranianie</span><span class="e">frost (white ice crystals) · to defrost · defrosting</span><span class="tag">rzecz. m. · czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>szron</b> (m. nieżyw., uncountable): Dop. <b>szronu</b> · Narz. <b>szronem</b> · Miejsc. szronie (n → ni); <i>parownik jest pokryty szronem</i> (covered <b>with</b> = bare Narz., like <i>gasić pianą</i> D85). <b>odszraniać</b> (ndk., III): odszraniam, odszraniasz, odszraniają; <b>odszronić</b> (dk., II): odszronię, odszronisz, odszronią; + Biern.: <i>odszronić parownik / lodówkę</i>. Noun <b>odszranianie</b> (n., -anie from the ndk.): <i>automatyczne odszranianie</i>. Everyday synonym for a fridge: <i>rozmrozić lodówkę</i>.</dd><dt>Rozbiór</dt><dd><b>od-</b> (“off, away”: remove something — <i>odciąć</i> D85) + <b>szron</b> + <b>-ić</b> (dk.) / <b>szran-</b> + <b>-iać</b> (ndk., <b>o → a</b> again, as <i>pochłonąć/pochłaniać</i> above, <i>ochłodzić/ochładzać</i> D57). Literally “de-frost”, the same structure as English <i>de-frost</i> and Spanish <i>des-escarchar</i>.</dd><dt>Wymowa</dt><dd>[ʂrɔn] — one syllable, <b>szr</b> = [ʂr] (the r is a separate, trilled sound, not rz!). [ɔtˈʂraɲat͡ɕ] — ot-SZRA-niać: <b>d → [t]</b> before voiceless sz.</dd><dt>Etymologia</dt><dd><b>UNVERIFIED</b> — origin of <i>szron</i> not confirmed; not claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>escarcha</i> = <b>szron</b>; <i>des-escarchar</i> = <b>od-szronić</b>. Mind the letters: <b>sz + r</b>, never <i>*szrz</i>.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new tense, case or Tablica (still eleven). §3A adds a <b>third way</b> to link a cause to its effect, next to D78’s two systems (conjunction + clause, preposition + noun): the pronoun <b>co</b> standing for <b>the whole previous sentence</b>, in whatever case its preposition demands. §3B is the language of a <b>closed cycle</b>: the sequencing adverbs of D28/D36, plus “back”, “again”, “every time”, and the aspect rule that keeps a cycle running.</p>
+
+<h3>§3A. Łańcuch przyczyn i skutków: <i>dzięki czemu, przez co, w wyniku czego</i></h3>
+<p><b>The problem.</b> A cycle is a chain: A happens, <b>and because of that</b> B happens, <b>and because of that</b> C. With D78’s tools you would have to start a new sentence each time (<i>Czynnik paruje. <b>Dlatego</b> chłodnia traci ciepło.</i>) or turn the cause into a noun (<i><b>Dzięki parowaniu</b> czynnika…</i>). Polish has a third, very common device in technical prose: hang the consequence on the previous clause with a <b>relative co</b> that points back at <b>the whole sentence</b> — exactly Spanish <i>lo cual / lo que</i>: <i>…, <b>por lo que</b>…, <b>con lo cual</b>…, <b>gracias a lo cual</b>…</i></p>
+<p><b>The mechanism.</b> The connector is always <b>[preposition or verb] + a form of <i>co</i></b>, and the form of <i>co</i> is simply the case that preposition or verb governs — you already know every one of them (D78) and the declension of <i>co</i> (D16, the base of <i>nic</i>):</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Connector</th><th>Case of <i>co</i> &amp; why</th><th>Meaning / colour</th><th>Example from today</th></tr>
+<tr><td><b>dzięki czemu</b></td><td><b>Celownik</b> <i>czemu</i> — <i>dzięki</i> + Cel. (D78)</td><td>“thanks to which” — a <b>wanted</b> result</td><td>Czynnik paruje w parowniku, <b>dzięki czemu</b> w chłodni jest zimno.</td></tr>
+<tr><td><b>przez co</b></td><td><b>Biernik</b> <i>co</i> — <i>przez</i> + Biern. (D78 “blaming”)</td><td>“because of which” — an <b>unwanted</b> result</td><td>Na rurach tworzy się szron, <b>przez co</b> parownik gorzej pochłania ciepło.</td></tr>
+<tr><td><b>w wyniku czego</b></td><td><b>Dopełniacz</b> <i>czego</i> — <i>w wyniku</i> + Dop. (D20, D78)</td><td>“as a result of which” — <b>neutral, written</b></td><td>Sprężarka spręża parę, <b>w wyniku czego</b> rośnie jej temperatura.</td></tr>
+<tr><td><b>co powoduje, że</b> / <b>co sprawia, że</b></td><td><b>Mianownik</b> <i>co</i> — it is the <b>subject</b> of <i>powoduje</i> (D78)</td><td>“which causes / which makes…” — neutral</td><td>Ciśnienie spada w zaworze, <b>co powoduje, że</b> czynnik się ochładza.</td></tr>
+<tr><td><b>po czym</b></td><td><b>Miejscownik</b> <i>czym</i> — <i>po</i> + Miejsc. (D66, D87)</td><td>“after which” — <b>time</b>, not cause</td><td>Para oddaje ciepło wodzie, <b>po czym</b> skrapla się.</td></tr>
+</table></div>
+<p><b><i>co</i> versus <i>który</i>.</b> <i>Który</i> points at <b>one noun</b> and agrees with it in gender and number (D11): <i>instalacja chłodnicza, <b>dzięki której</b> mamy świeżą żywność</i> — <i>której</i> = Cel. fem., because <i>instalacja</i> is feminine. <i>Co</i> points at <b>an event</b> — the whole clause — and has no gender: <i>sprężarka pracuje, <b>dzięki czemu</b> czynnik krąży</i> (it is not the compressor, it is <b>the fact that it works</b>). Test: ask “thanks to <b>what</b>?” If the answer is a thing named by a noun → <i>który</i>; if the answer is “thanks to <b>that happening</b>” → <i>co</i>. Spanish draws the same line: <i>la instalación, <b>gracias a la cual</b>…</i> vs <i>…, <b>gracias a lo cual</b>…</i></p>
+<p><b>Why the case never changes for the meaning.</b> Polish has no neuter article to make a “<i>lo</i>”; the bare pronoun <i>co</i> already means “a thing/fact, no gender”, so it can carry the antecedent “the whole situation”. What it cannot escape is the <b>government</b> of its preposition: <i>dzięki</i> always wants the Celownik, so <i>co</i> must become <i>czemu</i>; <i>*dzięki co</i> is as impossible as <i>*dzięki parowanie</i>. The historical ending is the same one as in <i>komu, temu</i>: the old pronominal dative <b>-mu</b> (psł. <i>*čemu</i>) — <b>RECALLED</b>.</p>
+<p><b>Word order and comma.</b> The <i>co</i>-clause <b>always follows</b> its antecedent clause and is always preceded by a <b>comma</b> (D11: every subordinate clause). It cannot be moved to the front — it has nothing to point back to. Inside it, ordinary order, and the new information goes <b>last</b>: <i>…, w wyniku czego rośnie <b>jej temperatura</b></i> (the temperature is the news; the verb comes before it, as in D78’s <i>na skutek</i> sentences). Compare: <i>…, w wyniku czego jej temperatura <b>rośnie</b></i> — now the news is that it <b>rises</b> (rather than falls). Polish orders by information, not by grammatical role.</p>
+<p><b><i>dzięki czemu</i> or <i>przez co</i>?</b> The choice is yours, and it is an <b>evaluation</b>, as in D78. A pressure drop in the expansion valve is wanted → <i>dzięki czemu</i>; frost on the evaporator is not → <i>przez co</i>. Writing <i>…, przez co w chłodni jest zimno</i> would sound as if the cold were a problem. When you do not want to judge, use <b>w wyniku czego</b> or <b>co powoduje, że</b>.</p>
+<p><b>Inside the chain: <i>oddawać</i> + Celownik.</b> Today’s new verb has a <b>receiver</b>: <i>para <b>oddaje</b> ciepło <b>wodzie morskiej</b></i> — the sea water is the one who “receives” the heat, so it takes the <b>Celownik</b> (-a → <b>-ie</b>, with d → dzi: <i>woda → wodzie</i>). This is the same slot as <i>dać komuś coś</i> (D6) and Spanish <i>devolver algo <b>a alguien</b></i>. If you name the place instead of the receiver, switch to a preposition: <i>oddaje ciepło <b>do otoczenia</b></i> (do + Dop.). <i>Pochłaniać</i> has a <b>source</b> instead: <i>pochłania ciepło <b>z chłodni</b></i> (z + Dop.).</p>
+
+<h3>§3B. Obieg zamknięty: kolejność, powrót, powtórzenie</h3>
+<p><b>The mechanism.</b> Describing a cycle needs three things: <b>order</b> (which step is first), <b>return</b> (the substance comes back), and <b>repetition</b> (it never stops). You already own the order adverbs; today adds the return and the repetition, and one aspect rule.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Job</th><th>Polish</th><th>Note</th></tr>
+<tr><td><b>Order</b> (D28, D36)</td><td><b>najpierw → następnie → potem → na końcu</b></td><td>Polish avoids the same link twice in a row: <i>następnie</i> and <i>potem</i> are interchangeable synonyms for the middle steps. Each goes <b>first</b> in its clause.</td></tr>
+<tr><td><b>Return</b></td><td><b>z powrotem</b> (back) · <b>wracać do</b> + Dop.</td><td><i>z powrotem</i> = <i>z</i> + Narz. of <i>powrót</i> (D87 in passing), frozen into an adverb. Use it with <b>non-return verbs</b>: <i>płynie <b>z powrotem</b> do parownika</i>. With <i>wracać</i> it is redundant (<i>*wraca z powrotem</i> — “returns back”; common in speech, avoided in writing).</td></tr>
+<tr><td><b>Repetition</b></td><td><b>od nowa</b> (from scratch) · <b>ponownie / znowu</b> (again) · <b>za każdym razem</b> (every time) · <b>bez przerwy</b> (D87)</td><td><i>obieg zaczyna się <b>od nowa</b></i>; <i>ponownie</i> = written, <i>znowu</i> = spoken. <i>za każdym razem, gdy…</i> + present.</td></tr>
+</table></div>
+<p><b>Aspect: the cycle is imperfective.</b> A machine that runs over and over is described with the <b>ndk. present</b> — the step is a <b>repeated process</b>, not one finished event (D74 “repetition” test): <i>czynnik <b>paruje</b>, sprężarka <b>spręża</b> parę, skraplacz <b>oddaje</b> ciepło</i>. Using dk. here (<i>*sprężarka spręży parę</i>) would turn the sentence into a <b>future</b>, one single compression.</p>
+<p><b>The one place for a perfective: <i>gdy</i> + dk. “once X has happened”.</b> When one step must be <b>finished</b> before the next begins, Polish puts that step in the dk. after <i>gdy / kiedy</i>, even inside a timeless description (D66, D71): <i><b>Gdy</b> para <b>odda</b> ciepło, <b>skrapla się</b></i> = “once the vapour has given off its heat, it condenses”. The dk. “present-shaped” form here is not a future in meaning — it marks <b>completion before</b> the main verb. Compare <i><b>Gdy</b> para <b>oddaje</b> ciepło, <b>skrapla się</b></i> (ndk.): the two things happen <b>at the same time</b> — which is also physically true in a condenser. Both are correct; the aspect tells the reader which picture you mean.</p>
+<p><b>A plan in the dk. future.</b> When the cycle stops being a description and becomes <b>your own repair job</b>, the steps are single, finished actions → <b>dk. future</b>: <i>Najpierw <b>wyłączę</b> sprężarkę, potem <b>odszronię</b> parownik, a na końcu <b>sprawdzę</b> ciśnienie.</i> Same adverbs, other aspect — the adverbs give the order, the aspect says whether it is a machine (ndk.) or a one-off job (dk.).</p>
+<p><b>Flow verbs with prefixes</b> (the motion system of D4/D60, used for a fluid): <i><b>wpływa do</b></i> + Dop. (flows in), <i><b>wypływa z</b></i> + Dop. (flows out), <i><b>przepływa przez</b></i> + Biern. (flows through), <i><b>dopływa do</b></i> + Dop. (reaches, arrives at). The prefix and the preposition usually echo each other: <b>w</b>-…<b>do</b>, <b>wy</b>-…<b>z</b>, <b>prze</b>-…<b>przez</b>, <b>do</b>-…<b>do</b>.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Click a sentence to see the translation and the grammar note. The cycle in sentences 3–7 follows the verified description (Marine Insight) and standard thermodynamics; sentence 10 follows Wikipedia (<i>Reefer ship</i>); the dialogue is invented. Open risk #5 (unshifted present after <i>że</i>): sentence 10 and line 11.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż / ukryj tłumaczenia</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Na każdym statku pracuje <span class="sp">instalacja chłodnicza</span>, dzięki której załoga ma świeżą <span class="sp">żywność</span> przez cały rejs.</div>
+      <div class="t">On every ship there is a refrigeration plant working, thanks to which the crew has fresh food for the whole voyage.</div>
+      <div class="n">Verb before subject: <i>pracuje instalacja</i> — the plant is the <b>new</b> information, so it goes after the verb (D78 word order). <b>dzięki której</b>: <i>który</i> (not <i>co</i>) because it points at <b>one noun</b>, <i>instalacja</i> (fem.) → Cel. fem. <i>której</i> (§3A). <b>przez cały rejs</b>: przez + Biern., a whole period (D81). <i>świeży</i> in passing.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. <span class="sp">Mięso</span> i ryby leżą w <span class="sp">chłodni</span> w temperaturze poniżej zera, a <span class="sp">warzywa</span> i <span class="sp">owoce</span> — w temperaturze kilku stopni powyżej zera.</div>
+      <div class="t">Meat and fish lie in the cold room at a temperature below zero, and vegetables and fruit at a temperature a few degrees above zero.</div>
+      <div class="n"><b>w chłodni</b>: w + Miejsc. (-nia → -ni). <b>w temperaturze</b> + Dop. (D57). <b>poniżej / powyżej</b> + Dop. <i>zera</i> (D63). <b>kilku stopni</b>: <i>kilka</i> in the Dop. after <i>temperaturze</i> → <i>kilku</i> + Dop. pl. <i>stopni</i> (D57 §3A). The <b>dash</b> replaces the repeated <i>leżą w chłodni</i> (ellipsis, D87).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Najpierw <span class="sp">czynnik chłodniczy</span> wpływa do <span class="sp">parownika</span>, gdzie wrze pod niskim ciśnieniem i <span class="sp">pochłania</span> ciepło z chłodni.</div>
+      <div class="t">First the refrigerant flows into the evaporator, where it boils at low pressure and absorbs heat from the cold room.</div>
+      <div class="n"><b>Najpierw</b> opens the chain (§3B). <b>wpływa do</b> + Dop. <i>parownika</i> (w-…do). <b>wrze</b> (D58, irregular). <b>pod niskim ciśnieniem</b>: pressure takes <b>pod + Narz.</b> (“under pressure”) — not <i>*w ciśnieniu</i>. <b>pochłania</b> (ndk., a machine always doing it) + Biern. <i>ciepło</i> + <b>z</b> + Dop. <i>chłodni</i> (source).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Czynnik paruje, dzięki czemu w chłodni jest zimno.</div>
+      <div class="t">The refrigerant evaporates, thanks to which it is cold in the cold room.</div>
+      <div class="n"><b>dzięki czemu</b> (§3A): <i>co</i> points at <b>the fact that it evaporates</b>, not at the refrigerant → Cel. <i>czemu</i>. A wanted result → <i>dzięki</i>. <b>jest zimno</b>: subjectless state with an adverb (D82).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Następnie sprężarka spręża parę, w wyniku czego rośnie jej ciśnienie i temperatura.</div>
+      <div class="t">Next the compressor compresses the vapour, as a result of which its pressure and temperature rise.</div>
+      <div class="n"><b>Następnie</b> (§3B). <b>spręża</b> ndk. present — the cycle (§3B aspect). <b>w wyniku czego</b>: <i>w wyniku</i> + Dop. → <i>czego</i>; neutral, written (§3A). Verb <b>before</b> the subjects: the news is <i>ciśnienie i temperatura</i>. <i>rośnie</i> (sg.) agrees with the nearest subject — normal when the verb comes first; <i>rosną</i> is also correct. <i>jej</i> = of the vapour (<i>para</i>, fem.).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Potem gorąca para dopływa do <span class="sp">skraplacza</span>, gdzie <span class="sp">oddaje</span> ciepło wodzie morskiej, po czym skrapla się.</div>
+      <div class="t">Then the hot vapour reaches the condenser, where it gives off heat to the sea water, after which it condenses.</div>
+      <div class="n"><b>Potem</b> = second middle step (synonym of <i>następnie</i>, D36). <b>dopływa do</b> + Dop. (do-…do). <b>oddaje</b> + Biern. <i>ciepło</i> + <b>Cel.</b> <i>wodzie morskiej</i> (the receiver; d → dzi, §3A). <b>po czym</b>: <i>po</i> + Miejsc. <i>czym</i> = time, “after which”. <i>skrapla się</i> (D53), ndk.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Na końcu ciekły czynnik przepływa przez <span class="sp">zawór rozprężny</span>, co powoduje, że jego ciśnienie i temperatura gwałtownie spadają.</div>
+      <div class="t">Finally the liquid refrigerant flows through the expansion valve, which causes its pressure and temperature to drop sharply.</div>
+      <div class="n"><b>Na końcu</b> closes the order. <b>przepływa przez</b> + Biern. <i>zawór rozprężny</i> (m. inanimate = Mian. form). <b>co powoduje, że</b>: <i>co</i> = Mian., the <b>subject</b> of <i>powoduje</i> (§3A, D78). <i>gwałtownie</i> ← <i>gwałtowny</i> D15. <i>ciekły</i> (liquid, adj. of <i>ciecz</i> D9) in passing.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Potem czynnik płynie z powrotem do parownika i obieg zaczyna się od nowa, bo czynnik <span class="sp">krąży</span> w obiegu zamkniętym bez przerwy.</div>
+      <div class="t">Then the refrigerant flows back to the evaporator and the cycle starts all over again, because the refrigerant circulates in a closed circuit without a break.</div>
+      <div class="n"><b>z powrotem</b> with a non-return verb <i>płynie</i> (§3B; <i>*wraca z powrotem</i> avoided). <b>od nowa</b>. <b>krąży</b>: ndk. only — circulation has no end point. <b>w obiegu</b> (D29) + Miejsc.; <i>zamkniętym</i> agrees (m. Miejsc. -ym). <b>bo</b> mid-sentence is fine (D78: only not at the start of a written sentence).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Z czasem na rurach parownika tworzy się <span class="sp">szron</span>, przez co parownik gorzej pochłania ciepło, dlatego trzeba go regularnie <span class="sp">odszraniać</span>.</div>
+      <div class="t">Over time frost forms on the evaporator tubes, because of which the evaporator absorbs heat less well, so it has to be defrosted regularly.</div>
+      <div class="n"><b>na rurach</b>: na + Miejsc. pl. -ach (surface). <b>tworzy się szron</b>: verb first, the new subject last. <b>przez co</b>: unwanted result → <i>przez</i> + Biern. <i>co</i> (§3A). <b>dlatego</b> (D78) then points back once more — a three-link chain. <b>trzeba</b> + <b>ndk.</b> infinitive <i>odszraniać</i>: a regular, repeated job (with <i>regularnie</i>); <i>go</i> = Biern. of <i>parownik</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Wikipedia podawała, że kontenery chłodnicze mają własne agregaty i że pod pokładem chłodzi się je wodą, a na pokładzie — powietrzem.</div>
+      <div class="t">Wikipedia stated that reefer containers have their own refrigeration units and that below deck they are cooled with water, and on deck with air.</div>
+      <div class="n"><b>Risk #5:</b> past <i>podawała</i>, but <b>mają</b>, <b>chłodzi się</b> stay in the <b>present</b> — still true. Two <i>że</i>-clauses joined by <i>i że</i> (repeat <i>że</i>). <b>chłodzi się je</b>: impersonal <i>się</i> + Biern. <i>je</i> (D26, D83). <b>wodą / powietrzem</b>: bare Narz. of the means (D85). <b>pod pokładem</b>: pod + Narz. (static); <b>na pokładzie</b>: na + Miejsc. <i>agregat</i> D71.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. <b>Anna:</b> Marek, kucharz powiedział mi, że w <span class="sp">chłodni</span> mięsnej jest za ciepło.</div>
+      <div class="t">Anna: Marek, the cook told me that it is too warm in the meat room.</div>
+      <div class="n"><b>Risk #5:</b> <i>powiedział, że … <b>jest</b></i> — present, never *<i>było</i> (Spanish <i>dijo que hacía</i>). <b>Marek</b> as an address: Polish often keeps the nominative for first names in speech (the vocative <i>Marku</i> is more formal). <b>mi</b>: Cel. of the receiver of the message. <i>kucharz</i> in passing.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. <b>Marek:</b> Już sprawdziłem: parownik jest pokryty <span class="sp">szronem</span>, przez co nie pochłania dosyć ciepła.</div>
+      <div class="t">Marek: I’ve already checked: the evaporator is covered with frost, because of which it doesn’t absorb enough heat.</div>
+      <div class="n"><b>pokryty</b> + bare <b>Narz.</b> <i>szronem</i> (covered <b>with</b>). <b>przez co</b> (unwanted). <b>nie pochłania dosyć ciepła</b>: after a negated verb and after <i>dosyć</i> (enough) the object goes to the <b>Dop.</b> — <i>ciepła</i> (negative genitive + quantity Dop.).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. <b>Anna:</b> To trzeba go od razu <span class="sp">odszronić</span> i sprawdzić, czy instalacja jest <span class="sp">szczelna</span>.</div>
+      <div class="t">Anna: Then it needs to be defrosted right away — and check whether the plant is tight.</div>
+      <div class="n"><b>trzeba</b> + <b>dk.</b> <i>odszronić</i> now: one job, done once (compare sentence 9, ndk. for the routine). <b>czy</b> + unchanged present (indirect yes/no question, D87). <b>jest szczelna</b>: <i>być</i> + adjective in the <b>Mianownik</b>. <i>od razu</i> in passing.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. <b>Marek:</b> Dobrze. Najpierw wyłączę sprężarkę, potem odszronię parownik, a na końcu sprawdzę ciśnienie czynnika.</div>
+      <div class="t">Marek: All right. First I’ll switch off the compressor, then I’ll defrost the evaporator, and finally I’ll check the refrigerant pressure.</div>
+      <div class="n">The same adverbs as sentences 3–7, but now a <b>one-off plan</b>: <b>dk. future</b> <i>wyłączę, odszronię, sprawdzę</i> (§3B). <i>wyłączyć</i> D71 + Biern. <i>sprężarkę</i>. <i>ciśnienie czynnika</i>: Dop. of possession.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three sentences before revealing). Click a question to see the model answer.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Co dzieje się z czynnikiem w parowniku, a co w skraplaczu?</div>
+    <div class="qh">Sentences 3, 4 and 6. pochłaniać + Biern. + z + Dop.; oddawać + Biern. + Cel.</div>
+    <div class="a"><span class="pl">W parowniku czynnik wrze i pochłania ciepło z chłodni. W skraplaczu oddaje ciepło wodzie morskiej i skrapla się.</span> <b>pochłania</b> + Biern. <i>ciepło</i> + <b>z</b> + Dop. (source); <b>oddaje</b> + Biern. + <b>Cel.</b> <i>wodzie</i> (receiver). Both <b>ndk.</b>: a cycle. <i>dziać się z</i> + Narz. = “to happen to”.</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz po polsku: (a) <i>The compressor compresses the vapour, as a result of which its temperature rises.</i> (b) <i>Frost forms on the tubes, because of which the evaporator works worse.</i> (c) <i>The cook said that the fridge is not tight.</i></div>
+    <div class="qh">Written. §3A w wyniku czego / przez co; risk #5.</div>
+    <div class="a"><span class="pl">(a) Sprężarka spręża parę, w wyniku czego rośnie jej temperatura. (b) Na rurach tworzy się szron, przez co parownik gorzej pracuje. (c) Kucharz powiedział, że lodówka jest nieszczelna.</span> (a) <b>w wyniku czego</b> (Dop. of <i>co</i>), comma before. (b) unwanted → <b>przez co</b> (Biern.); not *<i>przez który</i> — it is the frost forming, an event. (c) <b>jest</b> stays present (risk #5); <i>nieszczelna</i> in the Mian. after <i>być</i>, <i>nie</i> joined to the adjective.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co Marek zrobi najpierw, a co na końcu, i dlaczego chłodnia mięsna jest za ciepła?</div>
+    <div class="qh">Lines 12 and 14. dk. future for a plan; przez co / ponieważ + Narz. of the cover.</div>
+    <div class="a"><span class="pl">Najpierw wyłączy sprężarkę, a na końcu sprawdzi ciśnienie czynnika. Chłodnia jest za ciepła, ponieważ parownik jest pokryty szronem i nie pochłania dosyć ciepła.</span> A one-off plan → <b>dk. future</b> 3rd sg. <i>wyłączy, sprawdzi</i>. The cause with <b>ponieważ</b> + clause (D78) opening the explanation; <i>pokryty szronem</i> (Narz.); <i>dosyć ciepła</i> (Dop.).</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Fourteen entries (about thirty-five words)</b>: <i>chłodnictwo · chłodniczy, chłodnia · chłodniowiec, czynnik (chłodniczy), parownik, skraplacz, rozprężny · zawór rozprężny, pochłaniać / pochłonąć, oddawać / oddać, krążyć · krążenie, lodówka · zamrażarka · zamrażać / zamrozić, żywność · prowiant, mięso · warzywa · owoce, szczelny · nieszczelność, szron · odszraniać / odszronić</i>. <b>One debt closed</b>: zamrozić (D19). Root links: <i>parować → parownik</i>, <i>kropla → skraplacz</i>, <i>s-pręż-arka ↔ roz-pręż-ny</i>, <i>dać → oddać</i>, <i>okrągły → krążyć</i>, <i>uszczelka → szczelny</i>, <i>lód → lodówka</i>.</li>
+<li><b>Grammar §3A:</b> <i>co</i> for a <b>whole clause</b>, in the case its preposition/verb governs — <i>dzięki czemu</i> (Cel., wanted), <i>przez co</i> (Biern., unwanted), <i>w wyniku czego</i> (Dop., neutral), <i>co powoduje, że</i> (Mian., subject), <i>po czym</i> (Miejsc., time); always after a comma, never fronted; <i>który</i> for one noun (<i>dzięki której</i>), <i>co</i> for an event; <i>oddawać</i> + Biern. + Cel. vs <i>pochłaniać</i> + Biern. + z + Dop. <b>§3B:</b> <i>najpierw → następnie → potem → na końcu</i>; <i>z powrotem</i> (not with <i>wracać</i>), <i>od nowa, ponownie/znowu, za każdym razem</i>; cycle = <b>ndk.</b> present; <i>gdy</i> + dk. = step completed first; a repair plan = <b>dk.</b> future; flow verbs <i>wpływa do, wypływa z, przepływa przez, dopływa do</i>.</li>
+<li><b>Facts (verified 2026-11-25):</b> in the evaporator the refrigerant takes heat from the room and boils; the compressor (often reciprocating) also circulates the refrigerant; a shell-and-tube condenser cools it; a thermostatic expansion valve, controlled by a bulb at the evaporator outlet, keeps the room temperature; LP and HP cut-outs protect the compressor. Reefer containers plug into the ship’s “reefer points” (typically 440 V AC); below deck water-cooled, on deck air-cooled; reefer ships have been partly replaced by reefer containers.</li>
+<li><b>Difficulty (predicted):</b> (1) <b>*dzięki co / *dzięki który</b> instead of <i>dzięki czemu</i>; (2) <b>który vs co</b> (noun vs event); (3) <b>oddaje ciepło *do wody</b> where the Celownik <i>wodzie</i> is natural; (4) <b>dk. inside a cycle</b> (<i>*sprężarka sprężyć</i> → future); (5) <b>*wraca z powrotem</b>; (6) risk #5 (sentence 10, line 11, Q2c); (7) sounds: <b>szczelny</b> [ʂt͡ʂ], <b>szron</b> [ʂr] not rz, <b>oddać</b> long [dː], <b>krążą</b> two nasals, <b>chłodnictwo</b> [t͡stf].</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 89, General Polish — B1 grammar in context):</b> <i>Opowiadanie z życia: mowa zależna w rozmowie i tryb przypuszczający / Telling what happened: reported speech in conversation and the conditional</i> — the first day of the new plan (PLAN-D89-D97.md): an everyday story told to a friend — what someone said, asked and wanted (<i>powiedział, że / zapytał, czy / chciał, żeby</i>), and what <b>would have</b> happened otherwise (<i>gdybym wiedział, zrobiłbym…</i>). No engineering, a lot of conversation; today’s <i>kucharz</i> and <i>lodówka</i> may come back in the kitchen. No quiz tomorrow; the <b>review quiz</b> comes on <b>session 90</b> (Days 88–89), so today’s <i>dzięki czemu / przez co</i> and <i>oddawać</i> + Celownik will be tested.</div>
+</section>
+
+<script type="application/json" id="lesson-meta">{"day": 88, "level": "A2", "domain": "mechanical", "topic": "Chłodnictwo okrętowe: obieg sprężarkowy i czynnik chłodniczy", "new_words": ["chłodnictwo", "chłodniczy", "instalacja chłodnicza", "chłodnia", "chłodnia prowiantowa", "chłodniowiec", "czynnik", "czynnik chłodniczy", "parownik", "skraplacz", "rozprężny", "zawór rozprężny", "pochłaniać", "pochłonąć", "oddawać", "oddać", "krążyć", "krążenie", "lodówka", "zamrażarka", "zamrażać", "zamrozić", "żywność", "prowiant", "mięso", "warzywa", "owoce", "szczelny", "nieszczelny", "nieszczelność", "szron", "odszraniać", "odszronić", "odszranianie"], "recycled_words": ["sprężarka", "sprężać", "rozprężać się", "zawór", "wymiennik ciepła", "chłodzić", "ciepło", "wrzeć", "parować", "para", "skraplać", "kropla", "ciśnienie", "temperatura", "obieg", "rura", "agregat", "wyłączyć", "podłączać", "powietrze", "pokład", "załoga", "rejs", "zapas", "wyciek", "uszczelka", "lód", "zamarzać", "gwałtownie", "poniżej", "powyżej", "stopień", "dlatego", "ponieważ", "w wyniku", "dzięki", "przez", "powodować", "najpierw", "następnie", "potem", "na końcu", "z powrotem", "bez przerwy", "sprawdzić", "trzeba", "Anna", "Marek", "podawać"], "grammar_topics": ["clauses", "case-dat", "case-gen", "case-ins", "case-acc", "pronouns-personal", "aspect", "motion", "reported", "word-order"], "quiz": false}</script>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

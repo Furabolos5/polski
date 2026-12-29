@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mówienie — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Praktyka · Mówienie</div>
+    <h1>Mów na głos</h1>
+    <p class="lead">Trzy tryby: zadania z poleceniem, rozmowy z rozgałęzieniami i swobodne mówienie. Mikrofon i rozpoznawanie mowy działają w przeglądarce (Chrome, Edge); bez nich możesz pisać i oceniać się sam.</p>
+  </header>
+  <div class="note" id="mic-note" style="margin-bottom:16px"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" type="button" aria-selected="true" data-tab="scripted">1 · Zadania</button>
+    <button role="tab" type="button" aria-selected="false" data-tab="convo">2 · Rozmowy</button>
+    <button role="tab" type="button" aria-selected="false" data-tab="free">3 · Swobodnie</button>
+    <button role="tab" type="button" aria-selected="false" data-tab="shadow">Powtarzanie</button>
+  </div>
+  <section data-pane="scripted"><div id="lvl" class="chips" style="margin-bottom:14px"></div><div id="scripted"></div></section>
+  <section data-pane="convo" class="hidden"><div id="convo"></div></section>
+  <section data-pane="free" class="hidden"><div id="free"></div></section>
+  <section data-pane="shadow" class="hidden"><div id="shadow"></div></section>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, $$ = PDI.$$, esc = PDI.esc, E, S, C, lvl = null;
+  var LEVELS = ["A1", "A2", "A2+", "B1"];
+
+  function logSpeaking(rec) { var L = E.col("speaking"); rec.date = E.today(); L.push(rec); if (L.length > 300) L.splice(0, L.length - 300); E.save("speaking"); }
+  function recordSkill(ok, q, prompt, level, extra) {
+    E.record({ skill: "speaking", mode: "conversation", level: level || "A1", ref: extra && extra.ref, prompt: prompt, promptText: prompt, explain: extra && extra.explain },
+      { ok: ok, quality: q, verdict: ok ? "exact" : "incomplete", user: extra && extra.user, expected: extra && extra.expected });
+  }
+
+  /* ---------------- shared voice input: mic (STT) + textarea fallback */
+  function voiceInput(box, onChange) {
+    box.insertAdjacentHTML("beforeend", PDI.micBlock() + '<textarea class="input" rows="3" style="margin-top:12px" placeholder="' + (PDI.speech.canListen() ? "Tu pojawi się transkrypcja — możesz ją poprawić" : "Powiedz na głos, a potem wpisz, co powiedziałeś") + '" aria-label="Twoja wypowiedź"></textarea>' + PDI.plKeyboard());
+    var ta = box.querySelector("textarea"); PDI.wireKeyboard(box, ta);
+    var t0 = 0;
+    PDI.wireMic(box, function (t) { if (!t0) t0 = Date.now(); ta.value = t; onChange && onChange(t); });
+    return { text: function () { return ta.value.trim(); }, seconds: function () { return t0 ? Math.round((Date.now() - t0) / 1000) : 0; } };
+  }
+
+  /* ---------------- 1. scripted */
+  function scriptedList() {
+    var cur = E.level("speaking");
+    lvl = lvl || cur;
+    $("#lvl").innerHTML = LEVELS.map(function (l) { return '<button class="chip" type="button" data-l="' + l + '" aria-pressed="' + (l === lvl) + '">' + l + " · " + S.levels[l] + (l === cur ? " (Twój poziom)" : "") + "</button>"; }).join("");
+    var done = {}; E.col("speaking").forEach(function (r) { if (r.task) done[r.task] = (done[r.task] || 0) + 1; });
+    $("#scripted").innerHTML = '<div class="list">' + S.scripted.filter(function (t) { return t.level === lvl; }).map(function (t) {
+      return '<button class="li" type="button" data-t="' + t.id + '"><span class="main-col"><span class="t">' + esc(t.prompt) + '</span><span class="s">' + esc(t.situation) + "</span></span>" +
+        (done[t.id] ? '<span class="badge green">×' + done[t.id] + "</span>" : "") + PDI.icon("arrow") + "</button>";
+    }).join("") + "</div>";
+  }
+  function scriptedRun(t) {
+    var box = $("#scripted");
+    box.innerHTML = '<a href="#" class="small" id="back">← lista zadań</a><div class="ex" style="margin-top:10px"><div class="tags"><span class="badge red">Mówienie</span><span class="badge outline">' + t.level + "</span></div>" +
+      '<div class="sub">Sytuacja</div><p style="margin:0 0 10px">' + esc(t.situation) + '</p><div class="prompt">' + esc(t.prompt) + "</div>" +
+      '<details class="more small" style="margin:12px 0"><summary>Przydatne zwroty</summary><ul>' + t.phrases.map(function (p) { return "<li class='serif'>" + esc(p) + "</li>"; }).join("") + "</ul></details><div id='vi'></div>" +
+      '<div class="ex-actions"><button class="btn primary" type="button" id="chk">Sprawdź</button></div><div id="fb"></div></div>';
+    $("#back").onclick = function (e) { e.preventDefault(); scriptedList(); };
+    var vi = voiceInput($("#vi"));
+    $("#chk").onclick = function () {
+      var text = vi.text(), kw = PDI.eval.keywords(text, t.keywords), words = PDI.eval.tokens(text).length;
+      var ok = kw.ratio >= 0.99 && words >= 3, part = kw.ratio >= 0.5;
+      var q = ok ? (words >= 8 ? 3 : 2) : part ? 1 : 0;
+      recordSkill(ok, q, t.prompt, t.level, { ref: "sp:" + t.id, user: text, expected: t.model, explain: kw.miss.length ? "Zabrakło: " + kw.miss.join(", ") : "" });
+      logSpeaking({ mode: "scripted", task: t.id, level: t.level, words: words, sec: vi.seconds(), score: Math.round(100 * kw.ratio) });
+      $("#fb").innerHTML = '<div class="feedback ' + (ok ? "ok" : part ? "near" : "bad") + '"><div class="verdict">' + (ok ? "Dobrze — zadanie wykonane" : part ? "Częściowo" : "Spróbuj jeszcze raz") + "</div><dl>" +
+        "<dt>Elementy</dt><dd>" + t.keywords.map(function (g, i) { var hit = kw.hit.indexOf(g[0]) >= 0; return '<span class="badge ' + (hit ? "green" : "red") + '" style="margin:0 4px 4px 0">' + (hit ? "✓ " : "✗ ") + esc(g[0]) + "</span>"; }).join("") + "</dd>" +
+        "<dt>Długość</dt><dd>" + words + " słów" + (words < 3 ? " — powiedz pełne zdanie" : "") + "</dd>" +
+        '<dt>Wzór</dt><dd class="model">' + esc(t.model) + "</dd></dl><div class='row' style='margin-top:10px'>" + PDI.sayButton(t.model, "Posłuchaj wzoru") + PDI.sayButton(t.model, "Wolniej", 0.7) + "</div>" +
+        '<p class="small muted" style="margin-top:10px">Teraz powtórz wzór na głos 2 razy, naśladując rytm — akcent pada na przedostatnią sylabę.</p></div>' +
+        '<div class="ex-actions"><button class="btn" type="button" id="again">Jeszcze raz</button><button class="btn primary" type="button" id="next">Następne zadanie →</button></div>';
+      $("#again").onclick = function () { scriptedRun(t); };
+      $("#next").onclick = function () { var list = S.scripted.filter(function (x) { return x.level === t.level; }), i = list.indexOf(t); scriptedRun(list[(i + 1) % list.length]); };
+    };
+  }
+
+  /* ---------------- 2. branching conversations */
+  function convoList() {
+    var done = {}; E.col("speaking").forEach(function (r) { if (r.convo && r.finished) done[r.convo] = (done[r.convo] || 0) + 1; });
+    $("#convo").innerHTML = '<p class="muted">Rozmówca mówi (synteza mowy), Ty odpowiadasz na głos lub piszesz. Rozmowa idzie w różne strony zależnie od Twojej odpowiedzi.</p><div class="list">' + C.conversations.map(function (c) {
+      return '<button class="li" type="button" data-c="' + c.id + '"><span class="main-col"><span class="t">' + esc(c.title) + '</span><span class="s">' + esc(c.en) + " · " + esc(c.partner) + "</span></span>" +
+        '<span class="badge outline">' + c.level + "</span>" + (done[c.id] ? '<span class="badge green">✓ ' + done[c.id] + "</span>" : "") + PDI.icon("arrow") + "</button>";
+    }).join("") + "</div>";
+  }
+  function convoRun(c) {
+    var node = c.nodes[c.start], fails = 0, turns = 0, good = 0;
+    var box = $("#convo");
+    box.innerHTML = '<a href="#" class="small" id="back">← rozmowy</a><div class="row between" style="margin:10px 0"><h2 style="font-size:22px">' + esc(c.title) + '</h2><span class="badge outline">' + c.level + "</span></div>" +
+      '<div class="card"><div class="dialog" id="chat" aria-live="polite"></div><div id="turn" style="margin-top:16px"></div></div>';
+    $("#back").onclick = function (e) { e.preventDefault(); PDI.speech.stop(); convoList(); };
+    function addLine(who, pl, en) {
+      $("#chat").insertAdjacentHTML("beforeend", '<div class="line ' + (who === "b" ? "b" : "") + '"><span class="who">' + (who === "b" ? "Ty" : esc(c.partner.slice(0, 2))) + '</span><div class="bubble"><div class="pl serif">' + esc(pl) + "</div>" + (en ? '<div class="en">' + esc(en) + "</div>" : "") + "</div>" + (who === "b" ? "<span></span>" : PDI.sayButton(pl, "")) + "</div>");
+    }
+    function partner(n) {
+      node = n; addLine("a", n.say, n.en); PDI.speech.speak(n.say);
+      if (n.end) {
+        logSpeaking({ mode: "convo", convo: c.id, level: c.level, turns: turns, good: good, finished: true });
+        $("#turn").innerHTML = '<div class="feedback ok"><div class="verdict">Rozmowa zakończona</div><p class="small">Twoje odpowiedzi: ' + turns + ", zrozumiane od razu: " + good + ".</p></div>" +
+          '<div class="ex-actions"><button class="btn" type="button" id="restart">Jeszcze raz (inne odpowiedzi → inna rozmowa)</button></div>';
+        $("#restart").onclick = function () { convoRun(c); };
+        return;
+      }
+      fails = 0; ask();
+    }
+    function ask() {
+      $("#turn").innerHTML = '<div id="vi2"></div><div class="ex-actions"><button class="btn primary" type="button" id="send">Odpowiedz</button></div><div id="hints"></div>';
+      var vi = voiceInput($("#vi2"));
+      $("#send").onclick = function () {
+        var text = vi.text(); if (!text) { PDI.toast("Powiedz albo napisz odpowiedź."); return; }
+        turns++;
+        var t = " " + PDI.plain(text) + " ";
+        var hit = node.replies.filter(function (r) { return r.match.some(function (k) { return t.indexOf(PDI.plain(k)) >= 0; }); })[0];
+        addLine("b", text);
+        if (hit) {
+          if (!fails) good++;
+          recordSkill(true, fails ? 1 : 2, node.say, c.level, { ref: "cv:" + c.id + ":" + Object.keys(c.nodes).filter(function (k) { return c.nodes[k] === node; })[0], user: text });
+          partner(c.nodes[hit.next]);
+        } else {
+          fails++;
+          recordSkill(false, 0, node.say, c.level, { user: text, expected: node.replies[0].hint, explain: "Rozmówca nie zrozumiał odpowiedzi." });
+          var again = fails === 1 ? "Przepraszam, nie rozumiem. Może pan powtórzyć?" : "Hmm… Spróbujmy jeszcze raz.";
+          addLine("a", again); PDI.speech.speak(again);
+          ask();
+          $("#hints").innerHTML = '<p class="small muted" style="margin-top:10px">Możesz odpowiedzieć na przykład:</p><div class="chips">' + node.replies.map(function (r) {
+            return '<button class="chip" type="button" data-h="' + esc(r.hint) + '">' + esc(r.hint) + "</button>"; }).join("") + "</div>";
+          $("#hints").onclick = function (e) { var b = e.target.closest("[data-h]"); if (b) { $("#turn textarea").value = b.getAttribute("data-h"); PDI.speech.speak(b.getAttribute("data-h")); } };
+        }
+      };
+    }
+    partner(node);
+  }
+
+  /* ---------------- 3. free speaking */
+  function freeList() {
+    $("#free").innerHTML = '<p class="muted">Wybierz temat i mów 1–2 minuty. Pytania pomocnicze prowadzą Cię jak rozmówca. Po skończeniu zobaczysz statystyki wypowiedzi.</p><div class="grid auto">' + S.free.map(function (f) {
+      return '<button class="card" type="button" data-f="' + f.id + '" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><span class="badge outline">' + f.level + '</span><div class="t" style="font-weight:700;font-size:17px;margin-top:8px">' + esc(f.title) + '</div><div class="small muted">' + esc(f.questions[0]) + "</div></button>";
+    }).join("") + "</div>";
+  }
+  function freeRun(f) {
+    var box = $("#free"), vocabForms = {};
+    E.data.vocab.forEach(function (v) { (v.f || [v.l]).forEach(function (x) { vocabForms[PDI.plain(x)] = v.id; }); });
+    box.innerHTML = '<a href="#" class="small" id="back">← tematy</a><div class="ex" style="margin-top:10px"><div class="tags"><span class="badge red">Swobodna wypowiedź</span><span class="badge outline">' + f.level + "</span><span class='badge outline'>cel: ~" + f.target + " s</span></div>" +
+      '<div class="prompt">' + esc(f.title) + '</div><ol style="margin:10px 0">' + f.questions.map(function (q) { return '<li class="serif" style="font-size:17px">' + esc(q) + " " + PDI.sayButton(q, "") + "</li>"; }).join("") + "</ol>" +
+      '<details class="more small"><summary>Przydatne zwroty</summary><ul>' + f.phrases.map(function (p) { return "<li class='serif'>" + esc(p) + "</li>"; }).join("") + "</ul></details><div id='vi3'></div>" +
+      '<div class="ex-actions"><button class="btn primary" type="button" id="fin">Zakończ i oceń</button></div><div id="fb"></div></div>';
+    $("#back").onclick = function (e) { e.preventDefault(); freeList(); };
+    var vi = voiceInput($("#vi3"));
+    $("#fin").onclick = function () {
+      var text = vi.text(), toks = PDI.eval.tokens(text), uniq = {}, course = {};
+      toks.forEach(function (w) { var p = PDI.plain(w); uniq[p] = 1; if (vocabForms[p]) course[vocabForms[p]] = 1; });
+      var conn = ["bo", "ponieważ", "więc", "że", "żeby", "który", "która", "które", "chociaż", "ale", "dlatego", "kiedy", "jeśli", "gdyby"].filter(function (c2) { return toks.some(function (w) { return PDI.plain(w) === PDI.plain(c2); }); });
+      var sec = vi.seconds();
+      $("#fb").innerHTML = '<div class="feedback"><div class="verdict">Twoja wypowiedź</div><dl><dt>Słowa</dt><dd>' + toks.length + " (" + Object.keys(uniq).length + " różnych)</dd>" +
+        "<dt>Czas</dt><dd>" + (sec ? sec + " s" : "—") + "</dd><dt>Słowa z kursu</dt><dd>" + Object.keys(course).length + (Object.keys(course).length ? ": " + Object.keys(course).slice(0, 12).map(function (id) { return esc(E.data.byId[id].l); }).join(", ") : "") + "</dd>" +
+        "<dt>Łączniki zdań</dt><dd>" + (conn.length ? conn.join(", ") + (conn.length >= 3 ? " — dobrze, to poziom B1" : "") : "brak — spróbuj: bo, że, więc, który, chociaż") + "</dd></dl>" +
+        '<p class="small" style="margin-top:12px">Oceń się (to też liczy się do opanowania mówienia):</p><div class="row"><button class="btn" type="button" data-q="0">Trudno było</button><button class="btn" type="button" data-q="1">Średnio</button><button class="btn primary" type="button" data-q="2">Płynnie</button></div></div>';
+      $("#fb").onclick = function (e) {
+        var b = e.target.closest("[data-q]"); if (!b) return;
+        var q = +b.getAttribute("data-q");
+        recordSkill(q >= 1, q, f.title, f.level, { ref: "fs:" + f.id, user: text.slice(0, 200) });
+        logSpeaking({ mode: "free", task: f.id, level: f.level, words: toks.length, sec: sec, course: Object.keys(course).length, connectors: conn.length, self: q });
+        PDI.toast("Zapisano"); freeList();
+      };
+    };
+  }
+
+  /* ---------------- shadowing (A1: repeat after the speaker) */
+  function shadow() {
+    var day = E.currentLessonDay(), lv = E.level("speaking");
+    var pool = E.data.sentences.filter(function (s) { return s.n >= 3 && s.n <= (lv === "A1" ? 8 : 12) && (s.day === day || s.src !== "lesson"); });
+    var items = E.shuffle(pool).slice(0, 8).map(E.builders.speakShadow).filter(Boolean);
+    $("#shadow").innerHTML = '<p class="muted">Posłuchaj zdania, powtórz je na głos, a rozpoznawanie mowy pokaże, które słowa zostały zrozumiane. Dobre ćwiczenie akcentu i rytmu.</p><div id="sh-play"></div>';
+    PDI.player($("#sh-play"), items, { backHref: "speaking.html", backLabel: "Wróć do mówienia", again: shadow });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    Promise.all([PDI.boot(), PDI.load(["speaking", "conversations"])]).then(function (r) {
+      E = r[0]; S = r[1].speaking; C = r[1].conversations;
+      $("#mic-note").innerHTML = PDI.speech.canListen() ? "<b>Mikrofon gotowy.</b> Naciśnij czerwony przycisk, mów, naciśnij ponownie. W Chrome rozpoznawanie mowy jest wykonywane przez usługę przeglądarki (wymaga internetu)." :
+        "<b>Rozpoznawanie mowy niedostępne w tej przeglądarce.</b> Mów na głos, potem wpisz to, co powiedziałeś — ćwiczenie nadal działa. Pełna obsługa: Chrome lub Edge.";
+      scriptedList(); convoList(); freeList();
+      $("#lvl").onclick = function (e) { var b = e.target.closest("[data-l]"); if (b) { lvl = b.getAttribute("data-l"); scriptedList(); } };
+      $("#scripted").onclick = function (e) { var b = e.target.closest("[data-t]"); if (b) scriptedRun(S.scripted.filter(function (t) { return t.id === b.getAttribute("data-t"); })[0]); };
+      $("#convo").onclick = function (e) { var b = e.target.closest("[data-c]"); if (b && !e.target.closest("[data-say]")) convoRun(C.conversations.filter(function (c) { return c.id === b.getAttribute("data-c"); })[0]); };
+      $("#free").onclick = function (e) { var b = e.target.closest("[data-f]"); if (b) freeRun(S.free.filter(function (f) { return f.id === b.getAttribute("data-f"); })[0]); };
+      var shadowed = false;
+      $$("[data-tab]").forEach(function (b) {
+        b.onclick = function () {
+          $$("[data-tab]").forEach(function (x) { x.setAttribute("aria-selected", x === b); });
+          $$("[data-pane]").forEach(function (p) { p.classList.toggle("hidden", p.getAttribute("data-pane") !== b.getAttribute("data-tab")); });
+          if (b.getAttribute("data-tab") === "shadow" && !shadowed) { shadowed = true; shadow(); }
+        };
+      });
+      var p = PDI.params();
+      if (p.get("convo")) { var c = C.conversations.filter(function (x) { return x.id === p.get("convo"); })[0]; if (c) { $$("[data-tab]")[1].click(); convoRun(c); } }
+    }).catch(function (e) { $("#scripted").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

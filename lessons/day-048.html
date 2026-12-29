@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 48 — Blok piąty: przegląd na jednej stronie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 48 — Blok piąty, pierwsza połowa, na jednej stronie <span class="en">/ Fifth block, first half, on one page</span></h1>
+  <div class="meta">Cykl: <b>Review/Mixed</b> · Sesja <b>48</b> · Gramatyka: <b>tylko konsolidacja — bez nowej formy</b> · <b>QUIZ: Dni 46–47</b></div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz — powtórka Dni 46–47</h2>
+  <div class="quizbox">
+  <p class="gloss">Due this session (48 is a multiple of three). Seven items, <b>four marked NAPISZ</b> —
+  write the answer down before revealing it. Item 4 is the standing every-third-session retest of
+  <b>open risk #5</b> (no backshifting in reported speech), on a sentence combining D46's and D47's own
+  vocabulary that you have not seen before. Standing rule: more than three clear failures → re-read D46
+  §2–§3 and D47 §2–§3 tonight before D49.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q0','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">1. D46 — czym różni się <b>ruda</b> od <b>konkrecji</b>, i dlaczego ta granica jest istotna dla samego sporu o wydobycie?</div>
+    <div class="qh">Recall of D46's own technical boundary.</div>
+    <div class="a"><span class="pl">Ruda jest zrośnięta ze skałą i wymaga górnictwa w pełnym sensie;
+    konkrecja leży luźno na dnie i wystarczy ją zebrać.</span> Dlatego wydobycie konkrecji wygląda
+    technicznie na łatwiejsze — i dlatego właśnie budzi więcej sporu o skutki dla dna oceanicznego.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Jak odmienia się <b>moratorium</b> w liczbie pojedynczej, i dlaczego?</div>
+    <div class="qh">Written. Recall of D46's own indeclinable-in-singular class.</div>
+    <div class="a"><span class="pl">Nie odmienia się wcale w liczbie pojedynczej: mian.=dop.=cel.=biern.=
+    narz.=miejsc. = <b>moratorium</b>.</span> Czwarte spotkanie tej klasy po muzeum/liceum D16, D42's
+    metacentrum i D47's konsorcjum — l.mn. wraca do zwykłej odmiany: moratoria, dop. pl. moratoriów.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">3. D47 — kim był Eugeniusz Kwiatkowski, i jakie zdanie o "dwóch oczach" mu przypisuje kurs?</div>
+    <div class="qh">Recall of D47's own quoted historical material.</div>
+    <div class="a"><span class="pl">Minister przemysłu i handlu, który zdobył fundusze na budowę Gdyni;
+    powtarzał, że jednym okiem (Gdańskiem) widzi się świat źle, więc lepiej patrzeć na niego dwoma
+    (Gdańskiem i Gdynią).</span> Stąd popularne przezwisko Gdyni — polskie OKNO na świat.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">4. <b>NAPISZ — OTWARTE RYZYKO #5.</b> Przetłumacz bez cofania czasu: "The consortium wrote that the port has good conditions for large ships."</div>
+    <div class="qh">Written. The direct retest due every third session — a fresh sentence, combining D46's and D47's vocabulary.</div>
+    <div class="a"><span class="pl">Konsorcjum napisało, że port ma dobre warunki dla dużych statków.</span>
+    <b>Czas teraźniejszy, nieprzesunięty.</b> Polski nie cofa czasu (D18/D33/D40/D42–D47): <i>ma</i> zostaje
+    w teraźniejszym, mimo że <i>napisało</i> jest w przeszłym i mimo że angielski oryginał mógłby kusić do
+    "had" — cofnięcie na <span class="mono">*miał</span> zmieniłoby znaczenie na "miał [kiedyś, już nie
+    ma]".</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">5. <b>NAPISZ.</b> Podaj dopełniacz i narzędnik l.poj. rzeczownika <b>obszar</b> (D46) oraz miejscownik rzeczownika <b>gmina</b> (D47).</div>
+    <div class="qh">Written. Case-form production, two different declension classes in one item.</div>
+    <div class="a"><span class="pl">obszar: dop. <b>obszaru</b>, narz. <b>obszarem</b>. gmina: miejsc.
+    <b>gminie</b> n→ni.</span> Obszar — męski nieżywotny, welarne -u jak D1's silnik; gmina — żeński twardy,
+    klasa brama/godzina D6.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">6. D46 — czym różni się <b>jednostronny</b> od <b>wielostronny</b>, i jaki spór geopolityczny kurs nimi opisał?</div>
+    <div class="qh">Recall of D46's own matched pair, applied to the ISA/US mining-code dispute.</div>
+    <div class="a"><span class="pl">Jednostronny = decyzja podjęta przez jedno państwo z pominięciem
+    innych (USA i krajowe prawo wydobywcze); wielostronny = uzgodniony przez wiele państw naraz
+    (Międzynarodowa Organizacja Dna Morskiego i jej kodeks górniczy).</span> Kalka morfem po morfemie
+    z uni-/multi-lateralis, ta sama technika co D37's równoległy.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">7. <b>NAPISZ.</b> Rozbierz słowo <b>różnorodność</b> (D46) na morfemy i przetłumacz.</div>
+    <div class="qh">Written. Morpheme decomposition, D46's own compound noun.</div>
+    <div class="a"><span class="pl">RÓŻNY "different" + RODZAJ "kind, sort" + -OŚĆ D2 = dosłownie
+    "różno-rodzajowość" = "diversity".</span> Złożenie z dwóch już posiadanych elementów, żaden z nich
+    zapożyczony — inaczej niż D25's konwencja czy D32's konkurencja, zbudowane na łacińskim -cja.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>Today closes the first half of the fifth block on one page, exactly as PLAN-D44-D52.md planned it.</b>
+  No new vocabulary, no new grammar — instead, four very different days (classification societies, the
+  Hanseatic League, deep-sea mining, and Gdynia's founding) are pulled onto a single thread, and one old debt
+  finally gets paid.</p>
+
+  <div class="rule"><b>THE STANDING DEBT, CLOSED TODAY.</b> The bare noun <b>ruch</b> ("motion, traffic") has
+  now been used unglossed six times across seven sessions — <i>ruch oporu</i> D23, <i>ruch pasażerski</i>
+  D18, <i>ruch tranzytowy</i> D19/D32, and twice more inside D43's own <i>rozruch</i> and
+  <i>uruchamiać/uruchomić</i> — without ever getting its own table. Today, on a review day whose whole point
+  is drawing threads together, it finally gets one — see §2, and the internal echo waiting inside it.</p></div>
+
+  <p class="gloss">No genuinely new roots today except the debt-closure itself: <b>ruch</b>. Everything else
+  in §2–§5 is recycled, on purpose, from D44–D47.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Review days introduce no new material as a rule — but PLAN-D44-D52.md specifically flagged
+  today as the place to close the standing <i>ruch</i> debt if a natural opening appeared, and the reading in
+  §4 gives it one (<i>ruch statków w porcie</i>). One entry, not thirteen.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ruch</span><span class="e">motion; traffic (met in passing six times, D18/19/23/32/43)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny, WELARNE -u jak D43's <i>rozruch</i>: Dop./Miejsc. <b>RUCHU</b> ·
+        Cel. <b>ruchowi</b> · Narz. <b>ruchem</b> · Nom./Biern. pl. <b>ruchy</b> · Dop. pl. <b>ruchów</b>.<br>
+        <b>RUCH STATKÓW W PORCIE</b> = ship traffic in a port — today's own closing collocation, tying D44's
+        classification surveys and D47's Gdynia tonnage together under one word neither day ever named.</dd>
+        <dt>Rozbiór</dt><dd>DŁUG SZEŚCIU SESJI ZAMKNIĘTY DZIŚ: bare <i>ruch</i> used unglossed in <i>ruch
+        oporu</i> D23, <i>ruch pasażerski</i> D18, <i>ruch tranzytowy</i> D19/D32, and twice more inside
+        D43's own <i>rozruch</i> and <i>uruchamiać/uruchomić</i> — six sightings across seven sessions before
+        today's table. Rodzina: <b>ruszyć</b> (pf.) / <b>ruszać</b> (ndk.) "to move, to set off",
+        <b>poruszać się</b> "to move (oneself)", and the adjective <b>RUCHOMY</b> "mobile, movable" — <b>THE
+        SAME ROOT THIS COURSE HAS BEEN USING SINCE D3</b> in its own grammatical term "ruchome -e-" (a
+        fleeting vowel that appears and disappears, e.g. D11's <i>bitew</i>, D21's <i>uszczelek</i>, D28's
+        <i>rumpel</i>) — a nice internal echo, named explicitly for the first time only today. ← psł.
+        <b>*ruxъ</b> ← bałtosł. <i>*rauš-/*ruš-</i>, bez pewnego dalszego pie. rdzenia — kolejne "no free
+        ride" słowo obok D6/D17/D22/D33/D35.</dd>
+        <dt>Wymowa</dt><dd>[rux], ch = [x] zawsze, jedna sylaba.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the grammar term you've read dozens of times in this course's own vocab
+      tables — "ruchome -e-", a movable vowel — is built on the very word you're learning today: a vowel
+      that moves is, quite literally, a vowel "in ruch."</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new case, tense, form or Tablica today — still eleven, unchanged since D24. Instead, the four
+  grammar threads of D44–D47 are laid side by side, exactly as PLAN-D44-D52.md predicted for this session:
+  consolidation only.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Dzień</th><th>Punkt gramatyczny</th><th>Jedno zdanie-przykład</th></tr>
+    <tr><td>D44</td><td>D26's rejestr prawny na certyfikacji prywatnej: strona bierna, bezosobowe się, nominalizacja, + PODLEGAĆ + celownik</td><td>Statek podlega nadzorowi towarzystwa klasyfikacyjnego.</td></tr>
+    <tr><td>D45</td><td>D31's TŁO A WYDARZENIE i czas teraźniejszy historyczny, reaktywowane na materiale pięciowiecznym</td><td>Kupcy pływali po Bałtyku od pokoleń, gdy Gdańsk przystąpił do Hanzy w 1361 roku.</td></tr>
+    <tr><td>D46</td><td>D32's sześć łączników porównawczych, po raz pierwszy na sporze o RODZAJ, nie o STOPIEŃ</td><td>W przeciwieństwie do jednostronnego prawa USA, kodeks ISA wymaga zgody wielostronnej.</td></tr>
+    <tr><td>D47</td><td>D18/D33/D40's mowa zależna i cytat, po raz pierwszy na prawdziwym, zweryfikowanym cytacie</td><td>Kwiatkowski mówił, że Gdańsk JEST tylko jednym okiem Polski.</td></tr>
+  </table></div>
+
+  <div class="rule"><b>DLACZEGO WARTO JE WIDZIEĆ RAZEM.</b> Wszystkie cztery punkty służą temu samemu celowi:
+  mówić precyzyjnie o czasie, źródle i sile twierdzenia — kiedy coś się stało (D45), kto to powiedział i
+  jak dosłownie (D47), na czyją odpowiedzialność (D44), i jak bardzo dwie rzeczy się różnią (D46). Żaden nie
+  jest nową formą dzisiaj — wszystkie są już poznane; dziś widać tylko, że budują jedną, spójną umiejętność:
+  referowanie faktu tak, żeby nikt nie mógł zarzucić przesady ani niedopowiedzenia.</div>
+
+  <p class="gloss">No word-order instalment, no new Tablica — the syllabus of new structure remains closed
+  since D16, exactly as every session since D22 has correctly and consistently reported.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22 — but today every sentence pulls
+  from at least two of D44–D47, and sentence 5 carries one further unshifted present in reported speech
+  (open risk #5, serviced here in addition to the quiz).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Podczas gdy w czternastym wieku kupcy Hanzy handlowali suknem i bursztynem bez żadnego zewnętrznego nadzoru poza własnymi przywilejami, dziś każdy statek na Bałtyku podlega nadzorowi towarzystwa klasyfikacyjnego.</div>
+      <div class="t">While in the fourteenth century Hanseatic merchants traded cloth and amber under no outside supervision beyond their own privileges, today every ship on the Baltic is subject to the supervision of a classification society.</div>
+      <div class="n">D45's Hanza/przywilej against D44's podlegać+celownik, one sentence.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. <span class="sp">Ruch</span> statków w porcie Gdynia, założonym z małej wsi rybackiej przez upartego wizjonera Kwiatkowskiego, dziś przewyższa ruch niejednego dawnego miasta hanzeatyckiego.</div>
+      <div class="t">Ship traffic in the port of Gdynia, founded out of a small fishing village by the stubborn visionary Kwiatkowski, today exceeds the traffic of more than one former Hanseatic city.</div>
+      <div class="n">Today's own debt-closure, ruch, reactivated twice in one sentence; D47's Gdynia against D45's Hanza.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Podczas gdy Hanza była dobrowolnym związkiem miast bez żadnej centralnej władzy, Międzynarodowa Organizacja Dna Morskiego działa na mocy wielostronnej konwencji, której nie podpisały Stany Zjednoczone.</div>
+      <div class="t">While the Hanseatic League was a voluntary union of cities with no central authority at all, the International Seabed Authority operates under a multilateral convention which the United States never signed.</div>
+      <div class="n">D45's związek and D46's wielostronny/jednostronny boundary, D32's podczas gdy reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. W przeciwieństwie do rudy, którą trzeba wydobywać z głębi skały, konkrecje polimetaliczne leżą luźno na dnie oceanu i grożą tamtejszej różnorodności biologicznej.</div>
+      <div class="t">Unlike ore, which must be mined out of solid rock, polymetallic nodules lie loose on the ocean floor and threaten the biodiversity there.</div>
+      <div class="n">D46's ruda/konkrecja boundary and różnorodność, both reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Pewien rzeczoznawca napisał w raporcie, że wydobycie konkrecji na skalę przemysłową wciąż nie <span class="sp">ma</span> pełnych podstaw prawnych.</div>
+      <div class="t">A certain surveyor wrote in his report that industrial-scale nodule mining still does not have a full legal basis.</div>
+      <div class="n">OPEN RISK #5, serviced again outside the quiz: napisał past, ma unshifted present.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Kwiatkowski powtarzał, że Gdańsk jest tylko jednym okiem Polski — a jednak sam podlegał presji rządu, któremu jego własna wizja wydawała się zbyt kosztowna.</div>
+      <div class="t">Kwiatkowski used to repeat that Gdańsk was only one eye of Poland's — and yet he himself was subject to pressure from a government to which his own vision seemed too costly.</div>
+      <div class="n">D47's mowa zależna reused; D44's podlegać applied to a person instead of a ship.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Świadectwo klasy statku wydaje się zwykle na okres pięciu lat, tak jak traktat hanzeatycki mógł obowiązywać dekadami, zanim został zawieszony lub zastąpiony nowym.</div>
+      <div class="t">A ship's class certificate is usually issued for a period of five years, just as a Hanseatic treaty might remain in force for decades before being suspended or replaced by a new one.</div>
+      <div class="n">D44's świadectwo/obowiązywać against D45's traktat and D46's zawiesić.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Sejm hanzeatycki zbierał się co roku w Lubece przez trzysta lat, ale sejm polski zebrał się tylko raz, w tysiąc dziewięćset dwudziestym drugim roku, żeby zatwierdzić budowę Gdyni.</div>
+      <div class="t">The Hanseatic diet met every year at Lübeck for three hundred years, but the Polish Sejm met only once, in 1922, to approve the building of Gdynia.</div>
+      <div class="n">D45's TŁO A WYDARZENIE reactivated: zbierał się (impf., custom) against zebrał się (pf., single dated event).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Gmina wiejska Gdynia zyskała prawa miejskie w tym samym dziesięcioleciu, w którym Polski Rejestr Statków otrzymał swoją pierwszą nazwę.</div>
+      <div class="t">The rural commune of Gdynia gained town rights in the same decade in which the Polish Register of Shipping received its first name.</div>
+      <div class="n">D47's gmina against D44's rejestr/PRS, one shared decade.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Dziś <span class="sp">ruch</span> tranzytowy przez polskie porty i debata o moratorium na wydobycie dna oceanicznego zadają to samo pytanie, które Hanza i Gdynia zadawały każda po swojemu: kto decyduje o morzu, które formalnie nie należy do nikogo?</div>
+      <div class="t">Today, transit traffic through Polish ports and the debate over a moratorium on seabed mining ask the same question that the Hanseatic League and Gdynia each asked in their own way: who decides about a sea that formally belongs to no one?</div>
+      <div class="n">Closing sentence: ruch tranzytowy (D19/D32) and moratorium (D46) drawn into one question spanning all four days.</div></div>
+
+    <h4>Dialog — podsumowanie bloku</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Który z czterech tematów tego bloku wydał ci się bliższy technice, a który historii?</div>
+      <div class="t">— Which of this block's four topics felt closer to engineering, and which to history?</div>
+      <div class="n">Plain question, review framing.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Klasyfikacja statków i górnictwo głębinowe są bliżej techniki i prawa; Hanza i Gdynia są czystą historią, choć obie mówią o tym samym porcie i tym samym morzu.</div>
+      <div class="t">— Classification and deep-sea mining are closer to technology and law; the Hanseatic League and Gdynia are pure history, though both speak of the same port and the same sea.</div>
+      <div class="n">D44/D46 against D45/D47, the block's own internal pairing made explicit.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A co łączy je wszystkie?</div>
+      <div class="t">— And what connects them all?</div>
+      <div class="n">Plain question.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Ruch</span> — ruch towarów, ruch statków, ruch władzy nad morzem, od Hanzy aż do dziś.</div>
+      <div class="t">— Traffic — the movement of goods, of ships, of power over the sea, from the Hanseatic League right up to today.</div>
+      <div class="n">Today's own debt-closure lands the whole block's own closing line.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three comprehension questions in Polish. Click to reveal the model answer.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Co łączy <b>świadectwo</b> klasy statku (D44) z <b>traktatem</b> hanzeatyckim (D45), jeśli chodzi o czas ważności?</div>
+    <div class="qh">Sends you back to §4 sentence 7.</div>
+    <div class="a"><span class="pl">Oba mogą obowiązywać przez określony czas, zanim zostaną zawieszone
+    lub zastąpione nowymi — świadectwo zwykle na pięć lat, traktat czasem na dekady.</span> D44's obowiązywać
+    reaktywowane na dwóch różnych instrumentach prawnych.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Dlaczego czasownik <b>ma</b> w zdaniu 5 (§4) nie cofa się do czasu przeszłego, mimo że <b>napisał</b> jest w czasie przeszłym?</div>
+    <div class="qh">Written. Forces explanation, not just recognition, of open risk #5.</div>
+    <div class="a"><span class="pl">Bo polski nie cofa czasu w mowie zależnej — czasownik podrzędny opisuje
+    stan świata takim, jaki był w chwili wypowiedzi, niezależnie od czasu czasownika nadrzędnego.</span>
+    D18/D33/D40/D42–D48's standing rule, dziś wyjaśnione własnymi słowami zamiast tylko rozpoznane.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Jak słowo <b>ruch</b>, zamknięte dziś, łączy się z terminem gramatycznym „ruchome -e-", używanym w tym kursie od Dnia 3?</div>
+    <div class="qh">Sends you back to §2's own hook.</div>
+    <div class="a"><span class="pl">To ten sam rdzeń: „ruchome -e-" to samogłoska, która „porusza się" —
+    znika w jednych formach (np. bitew, uszczelek) i wraca w innych.</span> Kurs używał tego rdzenia
+    dziesiątki razy jako terminu gramatycznego, zanim dostał on własną tabelę jako zwykłe słowo.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>One new headword, not thirteen — the standing debt closed.</b> Bare <i>ruch</i> ("motion,
+    traffic"), used unglossed six times across seven sessions (D18, D19, D23, D32, twice in D43), finally
+    gets a full table, and turns out to share its root with the course's own grammar term "ruchome -e-".</li>
+
+    <li><b>No new grammar.</b> D44's legal register, D45's TŁO A WYDARZENIE, D46's comparison connectors and
+    D47's mowa zależna i cytat are laid side by side in §3 rather than extended — the syllabus of new
+    structure remains closed since D16, exactly as PLAN-D44-D52.md predicted for this session.</li>
+
+    <li><b>The whole block on one page.</b> §4's reading pulls at least two of D44 (classification), D45
+    (Hanza), D46 (deep-sea mining) and D47 (Gdynia) into every one of its ten sentences, closing with the
+    same question the block opened with in different clothes: who governs a sea that belongs to no one.</li>
+
+    <li><b>Open risk #5 (backshifting) retested directly at the quiz</b> (item 4, a fresh sentence combining
+    D46 and D47 vocabulary) <b>and serviced once more in the reading</b> (sentence 5); the next direct quiz
+    retest falls at session 51.</li>
+
+    <li><b>Quiz today covered Days 46–47</b>, as due (48 is a multiple of three); the next quiz is due at
+    session 51, covering Days 49–50.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 49.</b> Marine/Ocean Engineering — slot 1, opening the block's second
+  half. Topic per PLAN-D44-D52.md: <b>Stery strumieniowe i pędniki azymutalne</b> — bow/stern thrusters and
+  azimuth (Z-drive) thrusters, docking without tugs, and how they differ in KIND, not just size, from D35's
+  fixed propeller and shaft line. Sits on D35 (propeller/shaft) and D42 (ballast/stability) without repeating
+  either. Grammar: D35's compound-adjective interfix pattern reactivated only if a genuine compound turns up;
+  otherwise pure vocabulary, stated explicitly either way. <b>No quiz</b> (49 is not a multiple of three; the
+  next falls at session 51, covering Days 49–50).</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

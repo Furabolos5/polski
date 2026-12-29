@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Słuchanie — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Praktyka · Słuchanie</div>
+    <h1>Słuchaj ze zrozumieniem</h1>
+    <p class="lead">Pięć poziomów: od wolnej, wyraźnej mowy do tempa prawdziwego życia. Najpierw słuchasz bez tekstu, odpowiadasz, a dopiero potem możesz zobaczyć transkrypcję.</p>
+  </header>
+  <div class="tabs" role="tablist">
+    <button role="tab" type="button" aria-selected="true" data-tab="texts">Teksty i komunikaty</button>
+    <button role="tab" type="button" aria-selected="false" data-tab="quick">Szybkie ćwiczenia</button>
+  </div>
+  <section data-pane="texts">
+    <div class="chips" id="levels" style="margin-bottom:14px" role="group" aria-label="Poziom"></div>
+    <div id="texts"></div>
+  </section>
+  <section data-pane="quick" class="hidden">
+    <p class="muted">Zdania z Twoich lekcji, dobrane do Twojego poziomu słuchania.</p>
+    <div class="grid g3" id="quick-modes">
+      <button class="card" type="button" data-q="dictation" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><b>Dyktando</b><div class="small muted">Posłuchaj i napisz zdanie</div></button>
+      <button class="card" type="button" data-q="listen-mc" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><b>Posłuchaj i wybierz</b><div class="small muted">Co znaczy to zdanie?</div></button>
+      <button class="card" type="button" data-q="gapfill" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><b>Brakujące słowo</b><div class="small muted">Usłysz i uzupełnij formę</div></button>
+    </div>
+    <div id="quick" style="margin-top:16px"></div>
+  </section>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, $$ = PDI.$$, esc = PDI.esc, E, Ls, lvl = null;
+  var CEFR = { 1: "A1", 2: "A1", 3: "A2", 4: "A2+", 5: "B1" };
+  function recLevel() { return { "A1": 1, "A2": 2, "A2+": 3, "B1": 4 }[E.level("listening")] || 1; }
+  function play(t, rate) {
+    var tts = function () { PDI.speech.speak(t.text.replace(/ — /g, ". "), rate); };
+    if (t.audio) {
+      PDI.speech.stop();
+      var a = new Audio(t.audio); a.playbackRate = rate < 0.9 ? 0.85 : 1;
+      a.onerror = tts;
+      var p = a.play(); if (p && p.catch) p.catch(tts);
+      return;
+    }
+    tts();
+  }
+  function list() {
+    var rec = recLevel(); lvl = lvl || rec;
+    $("#levels").innerHTML = Object.keys(Ls.levels).map(function (k) {
+      return '<button class="chip" type="button" data-l="' + k + '" aria-pressed="' + (+k === lvl) + '">Poziom ' + k + " · " + Ls.levels[k].name + (+k === rec ? " ★" : "") + "</button>";
+    }).join("");
+    var done = E.col("items");
+    $("#texts").innerHTML = '<div class="list">' + Ls.texts.filter(function (t) { return t.level === lvl; }).map(function (t) {
+      var r = done["l:" + t.id];
+      return '<button class="li" type="button" data-t="' + t.id + '"><span class="main-col"><span class="t">' + esc(t.title) + '</span><span class="s">' + esc(t.en) + " · " + t.questions.length + " pytania</span></span>" +
+        (r ? '<span class="badge ' + (r.history.slice(-1) === "1" ? "green" : "ochre") + '">' + (r.history.slice(-1) === "1" ? "✓" : "powtórz") + "</span>" : "") + PDI.icon("arrow") + "</button>";
+    }).join("") + "</div>" + '<p class="small muted" style="margin-top:10px">★ = poziom polecany na podstawie Twoich wyników. ' + (PDI.speech.canSpeak() ? "" : "Ta przeglądarka nie ma syntezy mowy — teksty można tylko przeczytać.") + "</p>";
+  }
+  function qHtml(q, i) {
+    var h = '<div class="card flat" style="margin:12px 0" data-qi="' + i + '"><div class="label">Pytanie ' + (i + 1) + '</div><div class="serif" style="font-size:18px;margin:6px 0 10px">' + esc(q.q) + "</div>";
+    if (q.type === "mc") h += '<div class="opts">' + q.options.map(function (o, k) { return '<label class="opt"><input type="radio" name="q' + i + '" value="' + k + '"> ' + esc(o) + "</label>"; }).join("") + "</div>";
+    if (q.type === "info") h += '<div class="grid g2">' + q.fields.map(function (f, k) { return '<label class="field"><span>' + esc(f.label) + '</span><input class="input" data-f="' + k + '" autocomplete="off"></label>'; }).join("") + "</div>";
+    if (q.type === "gap") h += q.gaps.map(function (g, k) { return '<div class="serif" style="font-size:18px">' + esc(g.before) + ' <input class="input" data-g="' + k + '" style="display:inline-block;width:170px;min-height:38px" autocomplete="off"> ' + esc(g.after) + "</div>"; }).join("");
+    if (q.type === "answer" || q.type === "summary") h += '<textarea class="input" rows="' + (q.type === "summary" ? 4 : 2) + '" placeholder="Odpowiedz po polsku…"></textarea>';
+    return h + '<div data-fb></div></div>';
+  }
+  function grade(q, el) {
+    var ok = false, info = "";
+    if (q.type === "mc") { var c = el.querySelector("input:checked"); ok = c && +c.value === q.answer; info = "Poprawnie: " + q.options[q.answer]; }
+    if (q.type === "info") {
+      var res = q.fields.map(function (f, k) { var v = PDI.plain(el.querySelector('[data-f="' + k + '"]').value.trim()); return f.accept.some(function (a) { return PDI.plain(a) === v || (v.length > 2 && PDI.plain(a).indexOf(v) >= 0); }); });
+      ok = res.every(Boolean); info = q.fields.map(function (f, k) { return (res[k] ? "✓ " : "✗ ") + f.label + ": " + f.accept[0]; }).join(" · ");
+    }
+    if (q.type === "gap") {
+      var r2 = q.gaps.map(function (g, k) { return PDI.eval.evaluate(el.querySelector('[data-g="' + k + '"]').value, g.answer); });
+      ok = r2.every(function (r) { return r.ok; }); info = q.gaps.map(function (g) { return g.answer[0]; }).join(", ");
+    }
+    if (q.type === "answer" || q.type === "summary") {
+      var text = el.querySelector("textarea").value, kw = PDI.eval.keywords(text, q.keywords || q.points);
+      ok = kw.ratio >= (q.type === "summary" ? 0.67 : 0.99) && PDI.eval.tokens(text).length >= 2;
+      info = (kw.miss.length ? "Brakuje: " + kw.miss.join(", ") + ". " : "") + "Wzór: " + q.model;
+    }
+    el.querySelector("[data-fb]").innerHTML = '<div class="feedback ' + (ok ? "ok" : "bad") + '" style="margin-top:10px"><div class="verdict">' + (ok ? "Dobrze" : "Jeszcze nie") + '</div><div class="small" style="margin-top:4px">' + esc(info) + "</div></div>";
+    return ok;
+  }
+  function run(t) {
+    var rate = Ls.levels[t.level].rate, plays = 0;
+    $("#texts").innerHTML = '<a href="#" class="small" id="back">← lista</a><div class="ex" style="margin-top:10px"><div class="tags"><span class="badge green">Słuchanie</span><span class="badge outline">Poziom ' + t.level + "</span></div>" +
+      '<div class="prompt">' + esc(t.title) + '</div><p class="muted small">' + esc(t.en) + "</p>" +
+      '<div class="row"><button class="btn primary" type="button" id="p1">' + PDI.icon("play") + " Odtwórz</button><button class=\"btn\" type=\"button\" id=\"p2\">" + PDI.icon("play") + " Wolniej</button><span class='small muted' id='plays'></span></div>" +
+      t.questions.map(qHtml).join("") +
+      '<div class="ex-actions"><button class="btn primary" type="button" id="chk">Sprawdź odpowiedzi</button></div><div id="after"></div></div>';
+    $("#back").onclick = function (e) { e.preventDefault(); PDI.speech.stop(); list(); };
+    $("#p1").onclick = function () { plays++; $("#plays").textContent = "odtworzono: " + plays; play(t, rate); };
+    $("#p2").onclick = function () { plays++; $("#plays").textContent = "odtworzono: " + plays; play(t, Math.max(0.6, rate - 0.2)); };
+    $("#chk").onclick = function () {
+      var good = 0;
+      t.questions.forEach(function (q, i) {
+        var ok = grade(q, document.querySelector('[data-qi="' + i + '"]'));
+        if (ok) good++;
+        E.record({ skill: "listening", mode: "listening", level: CEFR[t.level], ref: i === 0 ? "l:" + t.id : null, prompt: t.title + ": " + q.q, promptText: q.q, explain: q.model || "" },
+          { ok: ok, quality: ok ? (plays <= 2 ? 3 : 2) : 0, verdict: ok ? "exact" : "wrong-word", expected: q.model || "" });
+      });
+      $("#chk").disabled = true;
+      $("#after").innerHTML = '<div class="feedback ' + (good === t.questions.length ? "ok" : "near") + '"><div class="verdict">' + good + " / " + t.questions.length + " dobrze</div>" +
+        '<details class="more" style="margin-top:10px"><summary>Pokaż transkrypcję</summary><p class="serif" style="font-size:18px;line-height:1.7">' + esc(t.text).replace(/ — /g, "<br>— ") + "</p></details></div>" +
+        '<div class="ex-actions"><button class="btn" type="button" id="again">Jeszcze raz</button><button class="btn primary" type="button" id="nx">Następny tekst →</button></div>';
+      $("#again").onclick = function () { run(t); };
+      $("#nx").onclick = function () { var L = Ls.texts.filter(function (x) { return x.level === t.level; }), i = L.indexOf(t); run(L[(i + 1) % L.length] === t ? Ls.texts[(Ls.texts.indexOf(t) + 1) % Ls.texts.length] : L[(i + 1) % L.length]); };
+    };
+    setTimeout(function () { $("#p1").focus(); }, 50);
+  }
+  function quick(kind) {
+    var lv = E.level("listening"), B = E.builders;
+    var pool = E.data.sentences.filter(function (s) { return s.n >= 3 && s.n <= 14 && E.levelOk(s.lv, "listening", true); });
+    var items = [];
+    E.shuffle(pool).some(function (s) {
+      var it = kind === "dictation" ? B.dictation(s) : kind === "listen-mc" ? B.listenMc(s) : null;
+      if (kind === "gapfill" && s.m.length) { var v = E.data.byId[s.m[0][1]]; it = v ? B.controlled(v) : null; if (it) { it.type = "cloze"; it.skill = "listening"; it.sub = "Posłuchaj i uzupełnij: (" + v.l + ")"; it.prompt = it.prompt; it.mode = "listening"; } }
+      if (it) items.push(it);
+      return items.length >= 8;
+    });
+    if (kind === "gapfill") items.forEach(function (it) { it.type = "listen-type"; it.answers = it.answers; it.prompt = "Posłuchaj zdania. Wpisz brakujące słowo we właściwej formie: " + it.prompt.replace(/<[^>]+>/g, "_____"); });
+    PDI.player($("#quick"), items, { backHref: "listening.html", backLabel: "Wróć do słuchania", again: function () { quick(kind); } });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    Promise.all([PDI.boot(), PDI.load("listening")]).then(function (r) {
+      E = r[0]; Ls = r[1].listening; list();
+      $("#levels").onclick = function (e) { var b = e.target.closest("[data-l]"); if (b) { lvl = +b.getAttribute("data-l"); list(); } };
+      $("#texts").onclick = function (e) { var b = e.target.closest("[data-t]"); if (b) run(Ls.texts.filter(function (t) { return t.id === b.getAttribute("data-t"); })[0]); };
+      $("#quick-modes").onclick = function (e) { var b = e.target.closest("[data-q]"); if (b) quick(b.getAttribute("data-q")); };
+      $$("[data-tab]").forEach(function (b) {
+        b.onclick = function () {
+          $$("[data-tab]").forEach(function (x) { x.setAttribute("aria-selected", x === b); });
+          $$("[data-pane]").forEach(function (p) { p.classList.toggle("hidden", p.getAttribute("data-pane") !== b.getAttribute("data-tab")); });
+        };
+      });
+    }).catch(function (e) { $("#texts").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

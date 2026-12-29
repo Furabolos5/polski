@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Five-minute Polish</title>
+<meta name="claude:search" content="Five-minute Polish: a short daily practice game for learning Polish. One button starts a round of two or five minutes: listening, choosing, gap-filling and sentence building; each finished round sails an illustrated ship from Warsaw to A Coruña. Similar to a language app such as Duolingo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e5a70">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/go.css">
+</head>
+<body>
+<div id="home">
+  <div id="scene" role="img" aria-label="Your ship on its way from Warsaw to A Coruña"></div>
+  <main>
+    <section id="go">
+      <div>
+        <h1 id="leg"></h1>
+        <p id="legsub"></p>
+      </div>
+      <div id="acts"></div>
+      <div id="week" aria-label="This week"></div>
+    </section>
+    <section>
+      <h2>What do you want to talk about?</h2>
+      <div id="tracks" role="group" aria-label="Topic"></div>
+      <div id="units"></div>
+    </section>
+    <section id="portsec">
+      <h2>Your ports</h2>
+      <div id="ports"></div>
+    </section>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<div id="play" hidden></div>
+<script src="assets/app.js"></script>
+<script src="data/rounds.js"></script>
+<script src="assets/go.js"></script>
+</body>
+</html>

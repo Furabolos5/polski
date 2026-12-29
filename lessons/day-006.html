@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 6 — Stocznia i strajk</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 6 — Stocznia i strajk <span class="en">/ The shipyard and the strike</span></h1>
+  <div class="meta">Cykl: <b>Historia Polski — przemysł i morze</b> · Sesja <b>6</b> · Gramatyka: <b>celownik + czas przyszły</b> · <b>Quiz powtórkowy: Dni 4–5</b></div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz powtórkowy / Review Quiz — Dni 4–5</h2>
+  <p>Session six, so the quiz is due. Eight items over Days 4 and 5 — the past tense, the virile
+  split, the accusative, the plural, the genitive plural, and the numeral brackets. Say every answer
+  <b>out loud before you click</b>. Recognition is worthless here; you are testing whether you can
+  produce a form, not whether you can recognise one when you see it.</p>
+  <p class="gloss">Scoring rule, as before: if more than three go wrong, read §3A today for the
+  mechanism only, skip §3B entirely, and spend tonight re-drilling the numeral brackets and the past
+  tense instead of learning two new systems on top of a shaky one.</p>
+  <div class="toolbar"><button onclick="toggleAll('.qz','show')">Pokaż wszystkie odpowiedzi</button></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">1. Past tense of <i>budować</i>, four forms: <i>I</i> (a man speaking) · <i>she</i> · <i>the engineers</i> · <i>the ships</i>.</div>
+    <div class="qh">The whole Day 4 paradigm in one question, including the virile / non-virile split.</div>
+    <div class="a"><span class="pl">budowałem · budowała · budowali · budowały</span>.<br>
+    The stem is always the <b>infinitive</b> stem <i>budowa-</i>, never the present stem <i>buduj-</i> — that is the two-stem principle. <b>-łem</b> carries a cliticised <i>jestem</i>; the third person <i>budowała</i> carries nothing at all, because it never had an auxiliary. <b>inżynierowie budowali</b> takes <b>-li</b> because at least one is a male human; <b>statki budowały</b> takes <b>-ły</b> because ships are not.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">2. Nominative plural: <i>kupiec · statek · inżynier · rzeka · miasto · spichlerz · cieśnina</i>.</div>
+    <div class="qh">Seven nouns, five different endings, two mutations, one fleeting vowel.</div>
+    <div class="a"><span class="pl">kupcy · statki · inżynierowie · rzeki · miasta · spichlerze · cieśniny</span>.<br>
+    <i>kupcy</i> — virile, and the fleeting <b>-e-</b> drops the moment an ending arrives (<i>kupiec → kupc-</i>). <i>statki</i> — velar stem, so <b>-i</b> and never <i>-y</i>. <i>inżynierowie</i> — the honorific <b>-owie</b>; the plain virile <i>inżynierzy</i> with <b>r → rz</b> also exists and is the commoner form in ordinary speech. <i>miasta</i> — neuter is <b>-a</b>, always, no exceptions. <i>spichlerze</i> — soft stem (<i>rz</i>) takes <b>-e</b>.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">3. Translate both: <i>I am measuring the propeller.</i> · <i>I am measuring with the propeller.</i></div>
+    <div class="qh">The one-letter contrast that Day 4 called the systematic guard.</div>
+    <div class="a"><span class="pl">Mierzę śrubę.</span> · <span class="pl">Mierzę śrubą.</span><br>
+    Accusative <b>-ę</b> = the thing acted on. Instrumental <b>-ą</b> = the thing acted <i>with</i>, and with <b>no preposition</b> — no <i>z</i>, no <i>con</i>. If you put <i>z</i> in front of the second one you have said "I am measuring in the company of the propeller", which is Day 3's other <i>z</i>.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">4. Genitive plural: <i>cło · wojna · koło · zboże · towar · kraj</i>.</div>
+    <div class="qh">Two zero endings with two different repairs, and two masculines.</div>
+    <div class="a"><span class="pl">ceł · wojen · kół · zbóż · towarów · krajów</span>.<br>
+    Feminine <i>-a</i> and neuter <i>-o</i> take the <b>zero ending</b>, and the zero ending closes the syllable, which forces a repair: either an <b>inserted -e-</b> (<i>ceł, wojen</i> — the old yer waking up) or <b>lengthening o → ó</b> (<i>kół, zbóż</i>). Masculines take <b>-ów</b> regardless of hardness, so both <i>towar</i> (hard) and <i>kraj</i> (soft) end the same way.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">5. Fill in the past of <i>płynąć</i>: <i>Trzy statki ______ .</i> · <i>Sto statków ______ .</i></div>
+    <div class="qh">The two numeral brackets, and the rule with no Spanish parallel.</div>
+    <div class="a"><span class="pl">Trzy statki płynęły.</span> · <span class="pl">Sto statków płynęło.</span><br>
+    <b>2–4</b> → nominative plural subject, plural verb, ordinary agreement. <b>5 and up</b> → genitive plural, and the verb collapses to <b>neuter singular</b>, because the numeral was once a noun that governed rather than agreed. Note also <i>płyn<b>ę</b>ły</i> against <i>płyn<b>ą</b>ł</i>: <b>ą</b> only in the closed final syllable.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">6. Fill in <i>być</i> in the past: <i>Gdańsk ______ wolnym miastem.</i> · <i>Handel ______ wolny.</i> Then say why the adjective differs.</div>
+    <div class="qh">The Day 3 guardrail that Day 5 rehearsed four times. This is the error to hunt.</div>
+    <div class="a"><span class="pl">Gdańsk był wolnym miastem.</span> · <span class="pl">Handel był wolny.</span><br>
+    Same verb, same gender, same tense. The difference is entirely in what follows it. <b>być + NOUN phrase → instrumental</b>, and the adjective inside that phrase is dragged along (<i>wolnym miastem</i>). <b>być + bare ADJECTIVE → nominative</b> (<i>wolny</i>). Producing <i>*handel był wolnym</i> is the single commonest fossilised error at your level; if you produced it, write both sentences out five times side by side.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">7. Put into the past, negatively: <i>Jest port.</i> → ______ . And: <i>Polska ma port.</i> → ______ .</div>
+    <div class="qh">Two negations, one case.</div>
+    <div class="a"><span class="pl">Nie było portu.</span> · <span class="pl">Polska nie miała portu.</span><br>
+    Both end in the <b>genitive</b>, for the same underlying reason: a negated verb's object goes into the genitive, and <i>nie ma / nie było</i> is historically an impersonal "it does not have", so its apparent subject is grammatically an object. Note that <i>nie było</i> is invariably <b>neuter singular</b> whatever is missing — <i>nie było portu, nie było wojny, nie było statków</i>.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">8. Choose and justify: <i>Wczoraj statek ______ do Gdańska.</i> · <i>Ten statek ______ po Bałtyku.</i> <span class="gloss">(płynąć / pływać)</span></div>
+    <div class="qh">Determinate versus indeterminate — a distinction Spanish does not make at all.</div>
+    <div class="a"><span class="pl">Wczoraj statek płynął do Gdańska.</span> · <span class="pl">Ten statek pływa po Bałtyku.</span><br>
+    <b>płynąć</b> = one trip, one direction, one occasion — hence it takes <i>do</i> + a destination. <b>pływać</b> = habitually, repeatedly, or in no particular direction — hence <i>po</i> + locative, "around on". Both are <b>imperfective</b>; this axis is completely independent of aspect, which is why Day 4 insisted on teaching them apart.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Yesterday finished at Gdynia in 1938: the largest port on the Baltic, built out of a fishing
+  village in sixteen years because a state decided it would not rent its own coastline. Today the
+  story moves twenty kilometres back up the coast, to Gdańsk, and forty years on — and the thing being
+  built is no longer a port.</p>
+  <p>The <b>Stocznia Gdańska</b> was assembled out of the ruins of two German yards, Schichau-Werft
+  and Danziger Werft, in the years right after 1945, and became a state enterprise in 1946–47. From
+  1967 to 1989 it carried Lenin's name. It built over a thousand ships. But it is not remembered for
+  the ships. In <b>December 1970</b> its workers walked out over food prices and the army fired on
+  them; in <b>August 1980</b> they walked out again, and that time the government sat down and signed
+  a piece of paper. The union that came out of that paper had ten million members within a year, in a
+  country of thirty-five million. This is the one story where Polish maritime engineering and Polish
+  political history are the same story, and it happens on a slipway.</p>
+  <p>Grammar today closes two loops at once, both promised yesterday. §3A is the <b>celownik</b>, the
+  dative — the last of the seven cases you have not met, quietly flagged on Day 5 inside
+  <i>płacić kupcowi</i>. It is the easiest of the seven, it has one genuinely lovely historical payoff,
+  and its feminine forms you already know, because they are identical to the locative you learned on
+  Day 1. §3B is the <b>czas przyszły</b>, the future, which completes your tense system: you have had
+  half of it since Day 2 without being told, because a perfective verb's present-shaped form
+  <i>is</i> its future. Today you get the other half, the compound imperfective future, and it does
+  something no Romance language does — it lets you choose between an infinitive and a
+  gender-agreeing participle.</p>
+  <p class="gloss">Recycled today without re-teaching: statek, port, morze, woda, silnik, śruba, stal,
+  kadłub, ciężki, część, moc, klucz, koło, miasto, wiek, wojna (and <i>wojsko</i>), wolny and
+  <b>wolność</b> — which you can now build yourself from <i>wolny</i> + Day 2's <b>-ość</b> — handel,
+  kupiec, towar, granica, kraj, wybrzeże, flota, Bałtyk, tysiąc, budować/zbudować, płynąć, płacić,
+  przewozić, mieć, być, przez, bez, nie ma / nie było, dużo, mało, duży, mały, nowy, stary, wielki,
+  tylko, już, potem, wtedy, zawsze, ten, bo, więc, ale, a, to. Supporting words used but not drilled
+  today: <b>dzisiaj</b> (today), <b>wczoraj</b> (yesterday), <b>jutro</b> (tomorrow — Day 2),
+  <b>pamiętać</b> (to remember, impf., <i>pamiętam / pamiętasz</i>), <b>zawodowy</b> (occupational,
+  professional — from <i>zawód</i> "trade, profession"), <b>numer</b> (number), <b>Solidarność</b> —
+  which is simply Latin <i>solidus</i> wearing Day 2's <b>-ość</b>, and therefore feminine.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab" id="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stocznia</span><span class="e">shipyard</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>stocznia</b> · Gen. sg. <b>stoczni</b> · <b>Cel. sg. stoczni</b> · Biern. sg. <b>stocznię</b> · Narz. sg. <b>stocznią</b> · Miejsc. sg. <b>stoczni</b> · Nom. pl. <b>stocznie</b> · Gen. pl. <b>stoczni</b> · <b>Cel. pl. stoczniom</b> · Miejsc. pl. <b>stoczniach</b> · Adj. <b>stoczniowy</b>, agent noun <b>stoczniowiec</b> "shipyard worker"</dd>
+        <dt>Uwaga</dt><dd>A <b>soft feminine in -nia</b>, and look at what that costs you: <b>four cases are the same word</b>. Genitive, dative, locative and — because <i>-nia</i> nouns take <i>-i</i> in the genitive plural — the genitive plural too, all <b>stoczni</b>. This is the syncretism Day 5 warned about, in its most extreme form, and it is the reason the phrase <i>w stoczni</i> is unambiguous only because <i>w</i> forces the locative. The stem-final consonant is <b>ń</b>, written <b>ni</b> before a vowel: <i>stocz-ni-a</i>. Same class as <i>Gdynia → w Gdyni</i>, which you met yesterday without comment.</dd>
+        <dt>Morfologia</dt><dd><span class="mono">s-</span> + <span class="mono">tocz-</span> + <b>-nia</b>. The base is the verb <span class="pl">toczyć</span> "to roll, to turn (on a lathe)", prefixed with Day 3's <b>s-/z-</b> "down, off" to give <span class="pl">stoczyć</span> "to roll down". The suffix <b>-nia</b> is a productive <b>place</b> suffix — <i>pralnia</i> "laundry", <i>kuchnia</i> "kitchen", <i>palarnia</i> "smoking room". So a <i>stocznia</i> is literally <b>the place where things are rolled down</b>, which is exactly what a slipway is: a hull is not lowered into the water, it is released down an incline. The word is a nineteenth-/twentieth-century Polish coinage, not a loan — a deliberate native replacement in an area otherwise thick with German vocabulary.<br>Note the root: <i>toczyć</i> "to roll" belongs with Day 2's rotational family. <i>obracać</i> turns a thing about its axis; <i>toczyć</i> rolls it along. The lathe is a <i>tokarka</i>, from the same root.</dd>
+        <dt>Fakt</dt><dd>The Gdańsk shipyard was raised on the ruins of two German yards — <b>Schichau-Werft</b> and the <b>Danziger Werft</b> — both wrecked in 1945; a Polish state enterprise was constituted on the site in 1946–47. From <b>1967 to 1989</b> its official name was <i>Stocznia Gdańska im. Lenina</i>, the Lenin Shipyard. Over its working life it delivered more than a thousand vessels. At its peak around 1980 it employed on the order of 17,000 people, which is the number that makes the rest of today's history mechanically possible: a single workplace large enough that shutting it shut the city.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈstɔtɕ.ɲa]</span> — STOCH-nya. The <b>cz</b> you would expect from the spelling of <i>toczyć</i> has softened to <b>ć</b> [tɕ] before the <i>-nia</i>, so it is the soft <i>ch</i> of Day 1's <i>ci</i>, not the hard <i>cz</i> of <i>tarcie</i>'s neighbours. Then <b>ni</b> = [ɲ], Spanish <i>ñ</i>. Locative <b>w stoczni</b> = <span class="mono">[f ˈstɔtɕ.ɲi]</span> — and note the preposition <b>w</b> devoices to [f] before the voiceless <i>s</i>, exactly as <i>bez</i> devoiced to [bɛs] on Day 2.</dd>
+      </dl><div class="hook"><b>Hook:</b> a shipyard is <b>the rolling-down place</b>. <i>s-</i> (down) + <i>toczyć</i> (roll) + <i>-nia</i> (place). Spanish <i>astillero</i> names it after the wood chips; Polish names it after the moment the hull lets go.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">robotnik</span><span class="e">worker, labourer</span><span class="tag">m. osobowy</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>robotnik</b> · Gen./Biern. sg. <b>robotnika</b> <span class="gloss">(animate: acc. = gen.)</span> · <b>Cel. sg. robotnikowi</b> · Narz. sg. <b>robotnikiem</b> · Miejsc. sg. <b>robotniku</b> · <b>Nom. pl. robotnicy</b> <span class="gloss">(k → c)</span> · Gen./Biern. pl. <b>robotników</b> · <b>Cel. pl. robotnikom</b> · Narz. pl. <b>robotnikami</b> · Fem. <b>robotnica</b></dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Honest bookkeeping: you met this word once on Day 5, as a specimen in the virile-plural table. It was never given a full entry. Here it is properly, because everything today happens to these people.</span><br>It is a <b>męskoosobowy</b> noun, so all four Day 4 / Day 5 consequences fire at once: nominative plural <b>robotnicy</b> with <b>k → c</b>; accusative plural borrowed from the genitive, <b>robotników</b>; verbs in <b>-li</b> (<i>robotnicy budowali</i>); adjectives in the virile plural (<i>polscy robotnicy</i>, with <i>k → c</i> again). Every rule you were given in the abstract yesterday is visible in this one word.</dd>
+        <dt>Morfologia</dt><dd><span class="mono">rob-</span> + <b>-ot-</b> + <b>-nik</b>. The root is Day 2's <span class="pl">robić</span> "to do, to make". The intermediate noun is <span class="pl">robota</span> "work, a job" (still very much alive, and slightly blue-collar in tone). Then <b>-nik</b> — the agent-and-instrument suffix you first met on Day 1 inside <i>silnik</i> "the thing that does force" — turns it into <b>the person who does the work</b>. Three morphemes, and you already owned two of them.<br>Compare <span class="pl">pracownik</span> "employee" (from today's <i>praca</i> + the same <i>-nik</i>), which is the neutral office word, against <i>robotnik</i>, which specifically means a manual worker. Polish keeps the two apart; Spanish <i>trabajador</i> covers both.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*orbъ</span> "slave, labourer" — the same root Day 2 traced through Czech <i>robota</i> "forced labour, corvée" into Karel Čapek's 1920 play <i>R.U.R.</i> and thence into every language on earth as <b>robot</b>. It is also, by a well-supported chain, the root behind German <b>Arbeit</b>. So <i>robotnik</i> and <i>robot</i> are the same word, one wearing an agent suffix; and the play that coined the second one was about workers who stop obeying.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[rɔˈbɔt.ɲik]</span> — ro-BOT-nyik, stress penultimate. Both <b>o</b>s are the open Spanish [ɔ]. Plural <b>robotnicy</b> = <span class="mono">[rɔbɔtˈɲi.tsɨ]</span> — the <b>c</b> is [ts], not [k]: do not say "robotniki".</dd>
+      </dl><div class="hook"><b>Hook:</b> robotnik = <b>robot</b> + <i>-nik</i>. Same Slavic root for the worker and the machine, and the play that gave the world <i>robot</i> was written by a Czech about labour that revolts. Today's lesson is that plot with the machines removed.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">strajk</span><span class="e">strike (work stoppage)</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>strajk</b> · Gen. sg. <b>strajku</b> <span class="gloss">(-u: an abstraction, Day 2's tendency)</span> · <b>Cel. sg. strajkowi</b> · Biern. sg. <b>strajk</b> · Narz. sg. <b>strajkiem</b> <span class="gloss">(-iem after k)</span> · Miejsc. sg. <b>strajku</b> <span class="gloss">(-u after k)</span> · Nom. pl. <b>strajki</b> · Gen. pl. <b>strajków</b> · Verb <b>strajkować</b> (impf., <i>strajkuję</i> — Day 2's <i>-ować</i> class) · <b>strajkujący</b> "striking, a striker"</dd>
+        <dt>Uwaga</dt><dd>Every velar rule fires here exactly as it did in <i>Bałtyk</i> and <i>wiek</i>: locative <b>-u</b>, instrumental <b>-iem</b>, plural <b>-i</b>. If you can decline <i>Bałtyk</i> you can decline <i>strajk</i> without learning anything.<br>Useful whole phrases: <span class="pl">strajk okupacyjny</span> = a sit-in strike, the kind used in Gdańsk in 1980, where the workers stayed inside the yard instead of marching out into the streets — a tactical decision taken because in 1970 they had marched out and been shot. <span class="pl">prawo do strajku</span> = the right to strike (<i>do</i> + genitive, Day 2), which was demand number three of the twenty-one.</dd>
+        <dt>Etymologia</dt><dd>A <b>German loan, and the seventh in this course</b> — after <i>śruba, smar, handel, spichlerz, żagiel, cło</i>. But this one has an extra leg: German <b>Streik</b> is itself borrowed from <b>English <i>strike</i></b>, in the nineteenth century, when English industrial vocabulary was moving into continental Europe along with English industrial practice. English <i>strike</i> "to hit" acquired the labour sense from the nautical idiom <i>to strike sail</i> — to lower the sails, i.e. to stop the ship — in the London seamen's action of 1768. So the word travelled from a ship's rigging, through English factories, through German ones, into a Polish shipyard, and arrived back at a dockside. Polish spells it phonetically: <i>strajk</i>, because <i>ei</i> in German is [aj].</dd>
+        <dt>Fakt</dt><dd>The strike of <b>14 August 1980</b> began over one dismissal: <b>Anna Walentynowicz</b>, a crane operator, sacked five months before she was due to retire. Lech Wałęsa, himself an electrician dismissed from the yard four years earlier, got over the fence to join it. Within days it was no longer about her — the yard's committee had merged with delegates from other workplaces into the <i>Międzyzakładowy Komitet Strajkowy</i>, the Inter-Enterprise Strike Committee, and was negotiating on behalf of hundreds of factories at once. That escalation, from one sacking to a national bargaining position in a fortnight, is the whole mechanism of August 1980.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[strajk]</span> — one syllable, and identical to the English word with a Spanish trilled <b>r</b>: <i>strajk</i> ≈ "stryke". The cluster <b>str-</b> is easy for you; Spanish forbids it word-initially (<i>estrecho, estrella</i>) but Polish does not, so resist the temptation to prefix an <i>e-</i>. Instrumental <b>strajkiem</b> = <span class="mono">[ˈstraj.cɛm]</span>, where <i>ki</i> is the palatalised velar [c], not [k].</dd>
+      </dl><div class="hook"><b>Hook:</b> strajk ← <b>Streik</b> ← <b>strike</b> ← <i>to strike sail</i>, to bring the canvas down and stop the ship. The word for stopping work was born on a ship and came home to a shipyard.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">praca</span><span class="e">work, labour; a job</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>praca</b> · Gen. sg. <b>pracy</b> <span class="gloss">(-y, because c forbids i)</span> · <b>Cel. sg. pracy</b> · Biern. sg. <b>pracę</b> · Narz. sg. <b>pracą</b> · Miejsc. sg. <b>pracy</b> · Nom. pl. <b>prace</b> <span class="gloss">(soft stem → -e)</span> · Gen. pl. <b>prac</b> · <b>Cel. pl. pracom</b> · Verb <b>pracować</b> (impf.) · <b>pracownik</b> employee · <b>pracodawca</b> employer</dd>
+        <dt>Uwaga</dt><dd>Same declension class as Day 5's <i>granica</i> — a soft feminine in <b>-ca</b>. And notice the thing §3A is built on: <b>genitive = dative = locative = pracy</b>, three cases, one form. That is not an accident and it is not a hardship; it means the dative feminine costs you nothing at all, because you learned it on Day 1 as the locative.<br><i>pracować</i> was named on Day 2 as a specimen of the <b>-ować / -uję</b> class but never taught: <i>pracuję · pracujesz · pracuje · pracujemy · pracujecie · pracują</i>, past <i>pracowałem / pracowała / pracowali / pracowały</i>. <span class="pl">pracować w stoczni</span> = to work at the shipyard (<i>w</i> + locative).</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*portja</span>, and here honesty is required: the deeper derivation is <b>genuinely disputed</b> among Slavists — there is a well-known paper by Mariola Jakubowicz titled, in effect, "On the etymology of <i>praca</i>, differently", which tells you the state of the question. What is not disputed is the older meaning. In Old Polish <i>praca</i> meant <b>hardship, trouble, toil</b> before it meant employment, and the same semantic history sits inside Latin <b>labor</b> (which also meant "distress") and inside Spanish <b>trabajo</b>, traditionally derived from <i>tripalium</i>, a three-staked instrument of torture. Three languages, one opinion about work.</dd>
+        <dt>Rekcja</dt><dd>Worth memorising as chunks: <span class="pl">iść do pracy</span> = go to work (<i>do</i> + gen.) · <span class="pl">być w pracy</span> = be at work (<i>w</i> + loc.) · <span class="pl">dzień wolny od pracy</span> = a day off (<i>od</i> + gen. — Day 2) · <span class="pl">praca ciężka</span> / <span class="pl">ciężka praca</span> — and the position matters: after the noun it classifies (heavy labour as a category), before it, it merely describes (this work was hard). Day 2's rule, now with a word where both readings are real.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈpra.tsa]</span> — PRA-tsa. <b>c</b> = [ts] always; there is no Spanish [k] reading of <i>c</i> anywhere in Polish. Accusative <b>pracę</b> = <span class="mono">[ˈpra.tsɛ]</span>, final <b>ę</b> denasalised in ordinary speech. Compare <i>pracą</i> [ˈpra.tsɔ̃] (instrumental), where the nasal <b>ą</b> is <i>not</i> denasalised — that final-vowel asymmetry is real and is how Poles hear the difference between accusative and instrumental in speech.</dd>
+      </dl><div class="hook"><b>Hook:</b> praca ~ <b>trabajo</b> ~ <b>labor</b> — three words for work, and all three started out meaning <i>hardship</i>. And <i>pracy</i> is genitive, dative and locative at once, which makes it the cheapest new noun of the day.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">związek</span><span class="e">union, association; bond; chemical compound</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>związek</b> · Gen. sg. <b>związku</b> <span class="gloss">(fleeting -e- drops)</span> · <b>Cel. sg. związkowi</b> · Biern. sg. <b>związek</b> · Narz. sg. <b>związkiem</b> · Miejsc. sg. <b>związku</b> · Nom. pl. <b>związki</b> · Gen. pl. <b>związków</b> · Adj. <b>związkowy</b> · <b>związkowiec</b> = a union member</dd>
+        <dt>Uwaga</dt><dd>A <b>fleeting -e-</b> masculine, the fourth you have met after <i>statek</i>, <i>handel</i>, <i>kupiec</i> and <i>żagiel</i>: the <i>e</i> exists only when nothing follows it. <i>związ<b>e</b>k</i>, but <i>związku, związkiem, związki</i> — the vowel is a prop for an otherwise unpronounceable final cluster, and the moment an ending supplies a vowel the prop is removed.<br>The phrase you need is <span class="pl">związek zawodowy</span> = <b>trade union</b>, literally "occupational association", with <i>zawodowy</i> from <i>zawód</i> "trade, profession". Note the word order: <i>zawodowy</i> is a <b>classifying</b> adjective and therefore follows its noun — Day 2's rule, the same construction as <i>śruba okrętowa</i> and <i>koło zębate</i>. Then add a qualifying adjective in front and you get the actual historical phrase: <span class="pl">wolne związki zawodowe</span> = free trade unions, which was demand number one of the twenty-one.</dd>
+        <dt>Morfologia</dt><dd><span class="mono">z-</span> + <span class="mono">wiąz-</span> + <b>-ek</b>. The verb is <span class="pl">wiązać</span> "to tie, to bind"; <b>z-</b> is Day 3's "together" prefix; <b>-ek</b> is a diminutive-turned-nominal suffix. So a <i>związek</i> is <b>a tying-together</b> — and Polish uses the one word for a trade union, a personal relationship, and a chemical compound (<i>związek chemiczny</i>). English does the same with <i>bond</i> and <i>compound</i>; Spanish with <i>enlace</i>. The <b>ą/ę</b> family: <i>więzy</i> "bonds", <i>węzeł</i> "knot", <i>więzień</i> "prisoner" — literally "the tied one", which is worth holding onto for the twenty-one demands, of which number four was the release of political prisoners.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*vęzati</span> "to tie", from PIE <span class="mono">*h₂enǵʰ-</span> "to constrict, to tighten" (the initial <i>v-</i> is irregular and is usually explained as contamination from a neighbouring root). That PIE root is a productive one: Latin <b>angere</b> "to choke", <b>angustus</b> "narrow" → Spanish <b>angustia, angosto</b>; Greek <i>ánkhō</i>; German <i>eng, Angst</i>. Which means <i>związek</i> shares its root with <i>angustia</i> — and, by meaning if not by form, with Day 5's <i>cieśnina</i>. Narrowness, tightness, binding: one idea, two of your lessons.</dd>
+        <dt>Fakt</dt><dd><b>Solidarność</b> — <i>Niezależny Samorządny Związek Zawodowy "Solidarność"</i>, the Independent Self-Governing Trade Union — was registered on <b>10 November 1980</b> and at its height claimed around <b>10 million members</b> in a country of about 35 million. It was the first legally recognised trade union in a Warsaw Pact state that was not controlled by the ruling party, and the demand that produced it, number one of the twenty-one, was for unions <i>independent of the party and of the employers</i> — a formula whose second half quietly conceded that in a state-owned economy those were the same body.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈzvjɔn.zɛk]</span> — ZVYON-zek. Two things. <b>zw-</b> is [zv], a cluster Spanish never produces word-initially; build it from "zvi". And <b>ą</b> before <b>z</b> is a fricative context, so unlike <i>ząb</i> [ɔm] or <i>tysiąc</i> [ɔn] the nasality here stays on the vowel itself: a true nasal [ɔ̃] gliding to [n]. Genitive <b>związku</b> = <span class="mono">[ˈzvjɔ̃s.ku]</span> — and note the <b>z</b> has devoiced to [s] before the voiceless <i>k</i>, the cluster rule from Day 3.</dd>
+      </dl><div class="hook"><b>Hook:</b> związek = <i>z-</i> (together) + <i>wiązać</i> (tie) = <b>a tying-together</b>. Union, relationship, chemical compound — all the same word. And the root is that of <b>angustia</b>: to bind is to make narrow.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">władza</span><span class="e">power, authority; the authorities</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>władza</b> · Gen. sg. <b>władzy</b> · <b>Cel. sg. władzy</b> · Biern. sg. <b>władzę</b> · Narz. sg. <b>władzą</b> · Miejsc. sg. <b>władzy</b> · <b>Nom. pl. władze</b> · Gen. pl. <b>władz</b> · <b>Cel. pl. władzom</b> · <b>władca</b> = ruler · <b>władać</b> = to rule, to wield</dd>
+        <dt>Uwaga</dt><dd>Soft feminine in <b>-dza</b>, so once again <b>gen. = dat. = loc. = władzy</b>. Two usage points that matter for reading history. First, the plural <b>władze</b> is the ordinary way to say "the authorities" — <i>władze miasta</i> "the city authorities" — so a plural here is a set of officials, not several powers. Second, and this is the important one: Polish separates two things English and Spanish blur.
+        <table class="g">
+          <tr><th>Polish</th><th>Sense</th><th>Example</th></tr>
+          <tr><td>moc <span class="gloss">(Day 2)</span></td><td>physical power, capacity, output</td><td>moc silnika — the engine's power</td></tr>
+          <tr><td>władza</td><td>authority, dominion, the right to command</td><td>władza w kraju — power in the country</td></tr>
+          <tr><td>siła</td><td>force, strength</td><td>siła — the root inside <i>silnik</i></td></tr>
+        </table>
+        You cannot say <i>*moc partii</i> for the party's power, and you cannot say <i>*władza silnika</i>. Spanish <i>poder</i> and English <i>power</i> cover all three; Polish makes you choose, and choosing correctly is a reliable marker of a reader who understands what he is reading.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*volstь</span>, from <span class="mono">*volděti</span> "to rule, to have power over" ← PIE <span class="mono">*h₂welh₁-</span> "to be strong, to rule". The family is enormous and reaches you from two directions. Latin <b>valēre</b> "to be strong, to be worth" → Spanish <b>valer, valor, válido, valiente</b>. Germanic <i>*waldaną</i> → German <b>walten, Gewalt</b>, English <b>wield</b>. And within Slavic: <b>Włodzimierz</b> / Russian <b>Vladimir</b> — <i>*volděti</i> + <i>*mirъ</i>, "ruler of the world/peace" — plus Polish <i>władca, władać, właściciel</i> "owner". So the Polish word for political power and the Spanish word for <i>being worth something</i> are the same word, and the semantic bridge is that in an Indo-European society the strong man and the valuable man were not distinguished.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈvwa.dza]</span> — VWA-dza. Two traps in three letters: <b>w</b> = [v] and <b>ł</b> = [w], so the word begins [vw], a sequence that looks impossible and is merely unfamiliar — say English "v" and glide straight into "w". Then <b>dz</b> = [dz], the voiced twin of <i>c</i> [ts], a single affricate and not two sounds. Genitive <b>władzy</b> = <span class="mono">[ˈvwa.dzɨ]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> władza ~ <b>valer / valor</b> ~ <b>Vladimir</b> ~ <i>wield</i>. And keep it apart from <i>moc</i>: an engine has <b>moc</b>, a government has <b>władza</b>. The whole of today's history is the second one meeting people who had only the first.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">umowa</span><span class="e">agreement, contract</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>umowa</b> · Gen. sg. <b>umowy</b> · <b>Cel. sg. umowie</b> <span class="gloss">(w → wi!)</span> · Biern. sg. <b>umowę</b> · Narz. sg. <b>umową</b> · Miejsc. sg. <b>umowie</b> · Nom. pl. <b>umowy</b> · <b>Gen. pl. umów</b> <span class="gloss">(o → ó — the lengthening repair)</span> · <b>Cel. pl. umowom</b></dd>
+        <dt>Uwaga</dt><dd>A <b>hard</b> feminine, unlike the last three, so the dative and locative are <b>-e</b> with palatalisation: <i>umow<b>ie</b></i>, with <b>w → wi</b> [vj]. Add that to the Day 1 series (t→ci, d→dzi, b→bi, ł→l, n→ni, r→rz, st→ść) — it is the same rule and the same trigger. And the genitive plural <b>umów</b> gives you a fifth sighting of the <b>o/ó</b> lengthening: the zero ending closes the syllable, the vowel compensates.<br>Two contract phrases that recycle everything: <span class="pl">podpisać umowę</span> = to sign an agreement (accusative), and <span class="pl">umowa o pracę</span> = an employment contract (<i>o</i> + accusative).</dd>
+        <dt>Morfologia</dt><dd><span class="mono">u-</span> + <span class="mono">mowa</span>. <b>mowa</b> is "speech", from <span class="pl">mówić</span> "to speak"; the prefix <b>u-</b> carries a sense of completion or settling. So an <i>umowa</i> is <b>a talking-to-a-conclusion</b> — which is a fair description of eight days of negotiation in a shipyard canteen. The family is large and transparent once you see it: <span class="pl">rozmowa</span> "conversation" (<i>roz-</i> apart, back and forth) · <span class="pl">umówić się</span> "to arrange to meet" · <span class="pl">odmowa</span> "refusal" (<i>od-</i> away). Compare Spanish, which names the same object after the writing (<i>contrato</i> ← <i>contrahere</i>, to draw together) rather than after the talking.</dd>
+        <dt>Fakt</dt><dd>The <b>Porozumienia sierpniowe</b> — the August Accords — were signed on <b>31 August 1980</b> in the Gdańsk yard, after eight days of negotiation between the Inter-Enterprise Strike Committee and a government commission. Parallel agreements were signed at Szczecin (30 August) and Jastrzębie-Zdrój (3 September), which is why Polish says <i>porozumienia</i> in the plural. The Gdańsk text conceded the first and most consequential demand outright: independent, self-governing trade unions with the right to strike.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[uˈmɔ.va]</span> — oo-MO-va, stress penultimate. The <b>u</b> is Spanish <i>u</i>. Dative/locative <b>umowie</b> = <span class="mono">[uˈmɔ.vjɛ]</span> — three syllables, with [vj] as one soft consonant and not "vee-eh". Genitive plural <b>umów</b> = <span class="mono">[ˈumuf]</span>: <b>ó</b> = [u] and the final <b>w</b> devoices to [f], so the word sounds like "OO-moof" — two different letters, one vowel sound, plus final devoicing. It is a compact exam of Days 2 and 4.</dd>
+      </dl><div class="hook"><b>Hook:</b> umowa = <i>u-</i> + <b>mowa</b> (speech) = talk brought to a conclusion. Polish names a contract after the talking; Spanish <i>contrato</i> names it after the drawing-together. The 1980 agreement took eight days of exactly that.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żądanie</span><span class="e">demand</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>żądanie</b> · Gen. sg. <b>żądania</b> · <b>Cel. sg. żądaniu</b> <span class="gloss">(neuter dative is always -u)</span> · Biern. sg. <b>żądanie</b> · Narz. sg. <b>żądaniem</b> · Miejsc. sg. <b>żądaniu</b> · Nom. pl. <b>żądania</b> · <b>Gen. pl. żądań</b> · <b>Cel. pl. żądaniom</b> · Verb <b>żądać</b> (impf.) / <b>zażądać</b> (pf.)</dd>
+        <dt>Morfologia</dt><dd>A textbook <b>verbal noun</b> in <b>-nie</b> — Day 2's suffix, the one that gave you <i>tarcie</i>, <i>smarowanie</i>, <i>pływanie</i>. Take the verb <span class="pl">żądać</span> "to demand", build the past-participle stem <i>żąda-</i>, add <b>-nie</b>: <i>żąda-nie</i>. This is completely productive: any Polish verb can do it, and the result is always <b>neuter</b>, always declines like <i>narzędzie</i>, and always means "the act of ___-ing" or, by extension, its result. <i>budowanie</i> "the building (activity)", <i>mierzenie</i> "the measuring", <i>wodowanie</i> "the launching" — you can now generate all three from verbs you already have.<br>Note the genitive plural <b>żądań</b>: zero ending, and the stem-final <b>ń</b> surfaces in its bare form because there is no longer a following vowel to write it as <i>ni</i>.</dd>
+        <dt>Rekcja</dt><dd><span class="pl">żądać</span> takes the <b>genitive</b>, not the accusative: <i>żądali wolnych związków</i> "they demanded free unions". Add it to the small set of verbs that govern the genitive directly. The reason is old and sensible — you demand <i>some of</i> a thing not yet in your possession, which is the partitive instinct behind Day 2's genitive.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*žędati</span> "to desire, to thirst for", related to <span class="mono">*žędъ</span> and to Polish <b>żądza</b> "craving, lust" and <b>żądło</b> "a sting". The commonly proposed PIE connection is <span class="mono">*gʷʰen-</span> / <span class="mono">*gʷʰedʰ-</span> "to ask, to desire", the root behind Greek <i>théssasthai</i> "to pray for" — though this one is less securely established than most of the etymologies in this course, so hold it loosely. The <b>ą</b> is the reflex of an old nasal, which is why the family keeps it throughout.</dd>
+        <dt>Fakt</dt><dd>The <b>21 postulatów</b> — the twenty-one demands of the Inter-Enterprise Strike Committee — were written by hand on two plywood boards and hung on <b>Brama nr 2</b>, the yard's second gate, on 17 August 1980, so that the crowd outside the fence could read what was being negotiated inside it. Demand 1: free trade unions independent of party and employers. Demand 2: the right to strike. Demand 3: freedom of speech and of the press. Demand 4: the release of political prisoners. The remaining seventeen run from wage indexation to Saturdays off to increasing the supply of nursery places. The boards survive, and in <b>2003</b> UNESCO entered them on the <i>Memory of the World</i> register — one of very few twentieth-century political documents to be listed.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ʐɔnˈda.ɲɛ]</span> — zhon-DA-nyeh. <b>ż</b> = [ʐ], the same sound as <i>rz</i> (Day 1). <b>ą</b> before <b>d</b> becomes [ɔn] — Day 3's rule that a nasal vowel before a stop splits into vowel + matching nasal consonant, exactly as in <i>błąd</i>. Genitive plural <b>żądań</b> = <span class="mono">[ˈʐɔndaɲ]</span>, ending on the bare Spanish <i>ñ</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> żądanie = <i>żądać</i> + <b>-nie</b>, "a demanding". You already own the suffix from <i>tarcie</i>. Twenty-one of these went up on plywood on a shipyard gate, and are now a UNESCO document.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">brama</span><span class="e">gate, gateway</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>brama</b> · Gen. sg. <b>bramy</b> · <b>Cel. sg. bramie</b> · Biern. sg. <b>bramę</b> · Narz. sg. <b>bramą</b> · Miejsc. sg. <b>bramie</b> <span class="gloss">(m → mi)</span> · Nom. pl. <b>bramy</b> · Gen. pl. <b>bram</b> · <b>Cel. pl. bramom</b></dd>
+        <dt>Uwaga</dt><dd>A hard feminine of the <i>wojna / cieśnina / flota</i> type, and it adds one more mutation to the Day 1 palatalisation series: <b>m → mi</b> [mj] before the <b>-e</b> of the dative and locative. Set it beside today's <i>umowa → umowie</i> (<b>w → wi</b>) and you have the two labial mutations at once; together with <i>kadłub → kadłubie</i> (<b>b → bi</b>) from Day 1 the labial set is now complete.<br><span class="pl">na bramie</span> = on the gate (locative, static — Day 1) versus <span class="pl">na bramę</span> = onto the gate (accusative, motion — Day 4). The demands were hung <i>na bramie</i> and were read <i>przez bramę</i>.</dd>
+        <dt>Etymologia</dt><dd>Most Polish etymologists connect it with the older native word <span class="pl">brona</span> — which still means "harrow", but in Old Polish meant a gate or barrier — from Proto-Slavic <span class="mono">*borna</span>, from the root <span class="mono">*bor-</span> "to fight, to defend". The living relatives are unmistakable: <b>bronić</b> "to defend", <b>obrona</b> "defence", <b>broń</b> "a weapon", <b>zabronić</b> "to forbid". The <b>-m-</b> for <b>-n-</b> in <i>brama</i> is irregular and has been variously explained; you should treat the connection as the standard account rather than a settled fact. What the account gives you, though, is the right mental image: a gate is not a way in, it is <b>the thing that fights you</b> — a defensive work with a hole in it. Compare Latin <i>porta</i> → Spanish <b>puerta</b>, from the root of <i>portus</i>, a passage — the Roman named the opening, the Slav named the wall.</dd>
+        <dt>Fakt</dt><dd><b>Brama nr 2</b> of the Gdańsk shipyard is now one of the most photographed pieces of ironwork in Europe: it is where the twenty-one demands were posted, where the crowds outside gathered for sixteen days in August 1980, and where the sign of the cross was made over the strike by priests saying mass on the tarmac inside. Directly outside it stands the <b>Pomnik Poległych Stoczniowców 1970</b> — the Monument to the Fallen Shipyard Workers — unveiled on <b>16 December 1980</b>, ten years to the week after the shootings: three steel crosses <b>42 metres</b> high, each weighing 36 tonnes, with ship's anchors mounted on the crossbeams, fabricated in the yard's own workshops by the men it commemorates. It was the first monument to victims of communist repression erected anywhere in a communist state, and its existence was itself a clause of the August agreement.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈbra.ma]</span> — BRA-ma, and easy: every sound exists in Spanish, and the <b>r</b> is the Spanish tap. The one thing to get right is the locative <b>bramie</b> = <span class="mono">[ˈbra.mjɛ]</span> — <b>mi</b> here is a single palatalised [mj], one consonant, not "mee-eh". Spanish gives you a near-miss in <i>miedo</i>; start there and shorten it.</dd>
+      </dl><div class="hook"><b>Hook:</b> brama ~ <b>bronić</b>, to defend. A gate is a piece of the wall that fights you. And <b>Brama nr 2</b> is the address of the twenty-one demands — <i>na bramie</i>, locative, because they were hanging there and going nowhere.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dźwig</span><span class="e">crane; lift, elevator</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>dźwig</b> · Gen. sg. <b>dźwigu</b> · <b>Cel. sg. dźwigowi</b> · Biern. sg. <b>dźwig</b> · Narz. sg. <b>dźwigiem</b> <span class="gloss">(-iem after g)</span> · Miejsc. sg. <b>dźwigu</b> <span class="gloss">(-u after g)</span> · Nom. pl. <b>dźwigi</b> · Gen. pl. <b>dźwigów</b> · <b>Cel. pl. dźwigom</b> · <b>dźwigowy</b> = crane operator</dd>
+        <dt>Uwaga</dt><dd>Velar stem in <b>g</b>, so it behaves exactly like <i>Bałtyk</i> and <i>strajk</i> with <i>k</i>: locative <b>-u</b>, instrumental <b>-iem</b>, plural <b>-i</b>. Three velar nouns in one course and the pattern is now automatic.<br>And here is the day's best piece of continuity. Day 4 gave you <span class="pl">żuraw</span> — a crane, named after the bird, the medieval timber machine at the Gdańsk waterfront. <b>Both words mean "crane"</b>, and Polish uses them for different eras and different machines: <i>żuraw</i> for the bird, for the historic port crane, and for a well-sweep; <b>dźwig</b> for any modern powered lifting machine, including the ones on the shipyard slipways and the lift in your building. Two hundred metres apart in Gdańsk stand a <i>żuraw</i> from 1444 and a row of <i>dźwigi</i> from the 1970s, and the language marks the distance.</dd>
+        <dt>Morfologia</dt><dd>A <b>zero-suffix deverbal noun</b> — Day 3's naming device, the one behind <i>obrót, pomiar, wymiar, przewóz</i>. The verb is <span class="pl">dźwigać</span> (impf.) "to lift, to heave, to carry something heavy", perfective <span class="pl">dźwignąć</span>; strip the ending and the bare stem is the machine. Same family: <span class="pl">dźwignia</span> "a lever" (with the <b>-nia</b> suffix you met an hour ago in <i>stocznia</i>) and <span class="pl">dźwigar</span> "a girder, a beam" — three words of pure mechanical engineering from one root, and you can now read a Polish structural drawing's legend.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*dvigati</span> "to move, to set in motion, to lift" — the Russian cognate <i>двигать</i> still means simply "to move", which shows you the older sense; Polish narrowed it to lifting. The deeper Indo-European connection is uncertain and disputed, so no Spanish cognate is on offer here. What you get instead is a semantic parallel: Spanish <b>grúa</b> and English <b>crane</b> both name the machine after the long-necked bird, exactly as Polish <i>żuraw</i> does — and Polish is unusual in having then coined a second, purely mechanical word alongside it.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[dʑvik]</span> — one syllable, and it is the hardest word on today's list. Three things happen at once. <b>dź</b> = [dʑ], the voiced twin of <i>ć</i>, made with the tongue flat against the hard palate. Then <b>w</b> = [v]. Then the final <b>g</b> <b>devoices to [k]</b> — Day 4's word-final devoicing, the rule behind <i>żuraw</i> [ˈʐuraf]. So the word is written with two voiced letters that are not both pronounced voiced. Genitive <b>dźwigu</b> = <span class="mono">[ˈdʑvi.ɡu]</span>, where the <b>g</b> comes back to life because it is no longer final. Say the pair aloud together — <i>dźwig / dźwigu</i> — and you can hear the whole rule in a second and a half.</dd>
+      </dl><div class="hook"><b>Hook:</b> two cranes in one course. <b>żuraw</b> is the bird and the 1444 machine; <b>dźwig</b> is the steel one that lifts a hull section. And <i>dźwig / dźwigu</i> is the neatest demonstration of final devoicing in the language.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sierpień</span><span class="e">August</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>sierpień</b> · Gen. sg. <b>sierpnia</b> <span class="gloss">(fleeting -e- drops)</span> · <b>Cel. sg. sierpniowi</b> · Biern. sg. <b>sierpień</b> · Narz. sg. <b>sierpniem</b> · Miejsc. sg. <b>sierpniu</b> <span class="gloss">(soft ń → -u)</span> · Adj. <b>sierpniowy</b><br><span class="gloss">In dates: <b>w sierpniu</b> = in August (locative) · <b>31 sierpnia</b> = on 31 August (genitive) — the month is genitive after a day number, always.</span></dd>
+        <dt>Uwaga</dt><dd>A fifth fleeting <b>-e-</b>, and this one is doubly instructive because the stem-final consonant is soft <b>ń</b>: <i>sierpi<b>e</b>ń</i> → <i>sierpni-a</i>, where the softness that was written as the bare <b>ń</b> is written as <b>ni</b> the moment a vowel follows. The locative is <b>-u</b> and not <b>-e</b>, because a stem already soft has nothing left to palatalise — Day 4's <i>spichlerzu</i> rule.<br><b>All twelve Polish month names are native Slavic words</b>, not the Latin ones. This is genuinely unusual in Europe: Polish, Czech, Ukrainian, Croatian and Lithuanian kept their own calendars where Spanish, English, German, Russian and most others took <i>Augustus</i> and <i>Julius</i> wholesale. The two you need for today:
+        <table class="g">
+          <tr><th>Miesiąc</th><th>Z czego</th><th>Znaczenie</th></tr>
+          <tr><td>sierpień</td><td><b>sierp</b> "sickle" + <i>-eń</i></td><td>the month of the sickle — the harvest</td></tr>
+          <tr><td>grudzień</td><td><b>gruda</b> "a frozen clod" + <i>-eń</i></td><td>the month the ground freezes hard</td></tr>
+        </table>
+        And the coincidence is not a small one: the two months in which the Gdańsk shipyard changed Polish history are the month of the harvest and the month of the frozen ground. <b>Grudzień '70</b> and <b>Sierpień '80</b> are the standard Polish names for both events — the month alone, capitalised, with the year abbreviated, exactly as Spanish says <i>el 23-F</i>.</dd>
+        <dt>Etymologia</dt><dd><b>sierp</b> ← Proto-Slavic <span class="mono">*sьrpъ</span> ← PIE <span class="mono">*ser-p-</span> "sickle, reaping hook" — the same root as Latin <b>sarpere</b> "to prune" and Greek <i>hárpē</i>. Older Polish had the form <i>sirzpień</i>, which shows the original vowel more clearly. <b>gruda</b> ← <span class="mono">*gruda</span> "a lump, a clod", related to <i>gruz</i> "rubble" and <i>gruby</i> "thick, coarse". The <b>-eń</b> suffix on both is the ordinary Slavic month-forming suffix, also in <i>kwiecień</i> (April, from <i>kwiat</i> "flower") and <i>listopad</i> (November, "leaf-fall" — which needs no suffix at all because it is already a compound sentence).</dd>
+        <dt>Fakt</dt><dd><b>Grudzień 1970</b>: on 12 December the government decided a rise in food prices and announced it the following day, a Sunday, two weeks before Christmas. Gdańsk shipyard workers walked out on Monday 14 December; the protests spread to Gdynia, Elbląg and Szczecin. The worst day was Thursday <b>17 December</b> — <i>Czarny Czwartek</i>, Black Thursday — when troops fired on workers arriving for the morning shift at the Gdynia Shipyard railway station. Official figures give <b>44 killed</b> (18 of them in Gdynia) and over 1,160 wounded by gunfire. Władysław Gomułka was removed as party First Secretary within the week and replaced by Edward Gierek. <b>Sierpień 1980</b> is the sequel, and its first tactical decision — stay inside the fence — was taken by men who had been outside it in December 1970.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈɕɛr.pjɛɲ]</span> — SHER-pyen. <b>si</b> = [ɕ], the soft <i>sh</i>; <b>pi</b> = [pj], one palatalised consonant; final <b>ń</b> = [ɲ], Spanish <i>ñ</i>, and it is fully pronounced — Polish does not drop final nasal consonants. Genitive <b>sierpnia</b> = <span class="mono">[ˈɕɛrp.ɲa]</span>, and note the cluster <b>rpń</b> that appears once the <i>e</i> vanishes; Polish is entirely comfortable with it and you will be too.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>sierpień</b> = the sickle month, <b>grudzień</b> = the frozen-clod month. Polish counts its year by what the ground is doing, not by which emperor was flattered. And Polish history's two shipyard months are the harvest and the freeze.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wodować / zwodować</span><span class="e">to launch (a ship)</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>wodować</b> = niedokonany · <b>zwodować</b> = dokonany, with the empty prefix <b>z-</b>, exactly as in Day 2's <i>robić → zrobić</i>. <i>Stocznia wodowała statki</i> "the yard used to launch ships / was launching ships"; <i>stocznia zwodowała statek</i> "the yard launched the ship (and it is in the water)".</dd>
+        <dt>Odmiana</dt><dd>The <b>-ować → -uję</b> class from Day 2, the same as <i>smarować</i> and <i>pracować</i>: <i>wodu<b>ję</b> · wodu<b>jesz</b> · wodu<b>je</b> · wodujemy · wodujecie · wodują</i>. Past on the infinitive stem: <i>wodował · wodowała · wodowali · wodowały</i>. Perfective future — and this is §3B in miniature — <b>zwoduję</b> = "I will launch", a present-shaped form that can only mean the future.<br>Verbal noun: <span class="pl">wodowanie</span> "the launching", built with the <b>-nie</b> suffix exactly as today's <i>żądanie</i> was.</dd>
+        <dt>Morfologia</dt><dd>The whole point of including this verb: it is <b>built from a Day 1 word</b>. <span class="mono">wod-</span> (from <b>woda</b>, "water", the second noun you ever learned) + the verbalising suffix <b>-ować</b>. So <i>wodować</i> is literally <b>to water something</b> — to put it into the water. The suffix <b>-ować</b> is the most productive verb-forming suffix in the language and takes anything: <i>telefonować, pracować, budować, smarować, strajkować</i>. Notice that it is also the standard way Polish absorbs foreign verbs, which is why every technical borrowing you will ever meet arrives in this class.<br>Compare the other languages: Spanish <b>botar</b> (to throw), English <b>launch</b> (← French <i>lancer</i>, to hurl), German <i>vom Stapel lassen</i> (to let off the stack). Three languages emphasise the throwing; Polish emphasises the water; and Day 5's <i>stocznia</i> emphasised the rolling. Four names for one event, each picking a different half-second of it.</dd>
+        <dt>Fakt</dt><dd><i>Wodowanie</i> is the moment a hull first floats, and until the 1970s it was a genuinely violent event: the vessel was released down greased ways at some speed and stopped by drag chains. Modern yards mostly avoid it, building in dry docks and flooding them instead — which is why the vocabulary survives better than the practice. The Gdańsk yard launched over a thousand hulls in its working life.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[vɔˈdɔ.vatɕ]</span> — vo-DO-vach. Two <b>w</b>s, both [v]. Final <b>-ć</b> = [tɕ]. First person <b>woduję</b> = <span class="mono">[vɔˈdu.jɛ]</span> — note that the <b>u</b> here is written <b>u</b> and not <b>ó</b>, but sounds identical to the <b>ó</b> of <i>umów</i>; the two spellings are a purely historical distinction and Polish schoolchildren spend years on it.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>woda</i> (Day 1) + <i>-ować</i> = <b>to water a ship</b>. Spanish throws it, English hurls it, German lets it off the stack, Polish simply puts it in the water. And you built the verb yourself from the second noun you ever learned.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podpisywać / podpisać</span><span class="e">to sign</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>podpisywać</b> = niedokonany · <b>podpisać</b> = dokonany. And note the direction of travel, because it is Day 3's <b>three-step cycle</b> once more: the simple imperfective is <span class="pl">pisać</span> "to write"; prefixing it gives the perfective <span class="pl">podpisać</span>; then Polish builds a <i>secondary</i> imperfective off the perfective by inserting <b>-yw-</b>, giving <span class="pl">podpisywać</span>. Same machinery as <i>obracać/obrócić</i> and <i>przewozić/przewieźć</i>, with a third pair-forming device: the <b>-ywa-/-iwa-</b> infix, which is the commonest secondary-imperfective marker in the language.</dd>
+        <dt>Odmiana</dt><dd><b>podpisać</b>, conjugation I with a stem mutation: <i>podpi<b>sz</b>ę · podpi<b>sz</b>esz · podpisze · podpiszemy · podpiszecie · podpiszą</i> — <b>s → sz</b> throughout the present stem. Because the verb is perfective, every one of those forms is a <b>future</b>. Past: <i>podpisał · podpisała · podpisali · podpisały</i>, on the infinitive stem, with no <i>sz</i> anywhere — the two-stem principle from Day 4 in its clearest form.<br><b>podpisywać</b>, the <b>-ywać → -uję</b> pattern: <i>podpisuję · podpisujesz · podpisuje · … · podpisują</i>.</dd>
+        <dt>Morfologia</dt><dd><span class="mono">pod-</span> + <span class="mono">pisać</span> = <b>to write underneath</b>, which is exactly what a signature is — Latin <i>subscribere</i> and Spanish <b>suscribir</b> are the identical compound, morpheme for morpheme, and English <i>undersigned</i> preserves it too. <b>pod-</b> is Day 3's "under" prefix, the one in <i>podziemie</i>. The family: <span class="pl">podpis</span> "a signature" — a zero-suffix deverbal noun, Day 3's device again · <span class="pl">pisać</span> "to write" · <span class="pl">pismo</span> "writing, a document, a script" · <span class="pl">przepis</span> "a regulation; a recipe" (<i>prze-</i> across → what is written across the board).</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*pьsati</span> "to write" ← PIE <span class="mono">*peyḱ-</span> "to cut, to scratch, and hence to mark or paint". The relatives are worth knowing because they look nothing alike: Latin <b>pingere</b> "to paint" → Spanish <b>pintar, pintura, pigmento</b>; Sanskrit <i>piṃśáti</i> "he carves"; Greek <i>poikílos</i> "many-coloured". So Polish <i>pisać</i> and Spanish <i>pintar</i> are the same verb, and both descend from a time when writing and painting and scratching a mark into wood were one activity.</dd>
+        <dt>Fakt</dt><dd>Wałęsa signed the Gdańsk agreement on 31 August 1980 with an oversized souvenir ballpoint carrying an image of John Paul II — the pope elected in 1978, whose visit to Poland in June 1979 is generally taken as the immediate precondition of what followed. The pen was theatre, and deliberate: the signing was broadcast, and the object in the hand was a statement about whose authority was being invoked.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[pɔtpiˈsatɕ]</span> — pot-pee-SACH. Listen to what happens to the prefix: <b>pod-</b> is written with <b>d</b> but pronounced <b>[t]</b>, because it is followed by the voiceless <b>p</b> and Polish clusters agree in voicing — Day 3's rule, the same one behind <i>gładki</i> [ˈɡwatki]. Then <b>podpiszę</b> = <span class="mono">[pɔtˈpi.ʂɛ]</span> with <b>sz</b> = [ʂ]. Stress is penultimate throughout and the prefix never takes it.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>pod-</i> + <i>pisać</i> = <b>suscribir</b> = to write underneath. And <i>pisać</i> ~ <b>pintar</b>, from a root meaning "to scratch a mark" — which is all a signature has ever been.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dawać / dać</span><span class="e">to give</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>dawać</b> = niedokonany · <b>dać</b> = dokonany. Note that this pair runs <i>backwards</i> compared with everything you have seen: the perfective <b>dać</b> is the short, simple, unprefixed member, and the imperfective <b>dawać</b> is built from it by adding <b>-wa-</b>. A handful of very old, very frequent verbs behave this way. Do not try to derive it; learn the pair whole.</dd>
+        <dt>Odmiana</dt><dd><b>dać</b> is one of the four <b>irregular athematic verbs</b> of Polish — the survivors of an ancient class that also contains <i>być, jeść</i> "to eat" and <i>wiedzieć</i> "to know a fact":<br><i>d<b>am</b> · d<b>asz</b> · d<b>a</b> · d<b>amy</b> · d<b>acie</b> · d<b>adzą</b></i><br>All six are <b>futures</b>, because <i>dać</i> is perfective. The <b>-dzą</b> in the third plural is the giveaway of the class; compare <i>jedzą, wiedzą</i>.<br><b>dawać</b> is regular in the <b>-wać → -ję</b> pattern: <i>daję · dajesz · daje · dajemy · dajecie · dają</i>. Past for both is ordinary: <i>dał · dała · dali · dały</i> · <i>dawał · dawała · dawali · dawały</i>.</dd>
+        <dt>Rekcja</dt><dd>This is why the verb is here. <b>dać</b> takes <b>two objects at once</b>: the thing given in the <b>accusative</b>, the person given to in the <b>dative</b>. <span class="pl">Władza dała robotnikom umowę.</span> — "The authorities gave the workers an agreement." Two cases, two roles, no prepositions anywhere, and word order does not carry the information: <i>umowę dała robotnikom władza</i> means precisely the same thing and merely re-weights the emphasis. This is the construction §3A exists to explain, and it is the cleanest demonstration in the language of what a case system buys you. Compare Spanish, which needs <i>a</i> for the recipient: <i>dio el acuerdo <b>a</b> los obreros</i>.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*dati</span> ← PIE <span class="mono">*deh₃-</span> "to give" — one of the most securely reconstructed roots in the family and one you already own several times over. Latin <b>dare</b> → Spanish <b>dar, dato, dádiva, donar</b>; Greek <i>dídōmi</i> → <i>dosis, antídoto</i>; Sanskrit <i>dadāti</i>. And Latin <i>datīvus</i>, the name of today's case, is itself built on this verb — "the giving case". So <i>dać</i>, <i>dar</i> and <b>dative</b> are one word: the case is named after the verb, and Polish's own calque for it, <b>celownik</b>, was coined from <i>cel</i> "goal, target" — the case of the thing aimed at.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[datɕ]</span> — one syllable, "dach" with the soft Polish [tɕ]. <b>dawać</b> = <span class="mono">[ˈda.vatɕ]</span>, DA-vach, with <b>w</b> = [v]. And <b>dadzą</b> = <span class="mono">[ˈda.dzɔ̃]</span> — the <b>dz</b> is a single voiced affricate and the final <b>ą</b> is a genuine nasal, one of the few places where the nasality is fully audible in ordinary speech.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>dać</i> = <b>dar</b> = PIE *deh₃-, and the <b>dative</b> case is named after this very verb. Learn the frame <b>dać komuś coś</b> — "give someone something", dative + accusative — and you have §3A in three words.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>A. Celownik — the dative, the seventh and last case</h3>
+  <p>You have now met six of the seven. The dative is the last, it is the least used, and it is the
+  easiest — partly because its endings are few, and partly because half of them are forms you already
+  produce automatically for another reason.</p>
+
+  <div class="rule"><b>What the dative is for.</b> One idea covers almost everything:
+  <b>the person or thing that something is aimed at, done to the benefit of, or handed over to</b>.
+  Not the thing acted on — that is the accusative — but the party <i>affected</i> by the action. The
+  native Polish name says it exactly: <b>celownik</b>, from <i>cel</i> "goal, target". The Latin name
+  says the same thing from the other end: <i>dativus</i>, "the giving case", from <i>dare</i>, which is
+  today's verb <i>dać</i>.</div>
+
+  <h4 style="margin:18px 0 6px;font-size:16px">The endings</h4>
+  <table class="g">
+    <tr><th>Rodzaj</th><th>Końcówka</th><th>Przykłady</th></tr>
+    <tr><td>m. (nearly all)</td><td><b>-owi</b></td><td>robotnik → robotnik<b>owi</b> · statek → statk<b>owi</b> · związek → związk<b>owi</b> · dźwig → dźwig<b>owi</b> · inżynier → inżynier<b>owi</b> · kupiec → kupc<b>owi</b></td></tr>
+    <tr><td>m., a closed list</td><td><b>-u</b></td><td>pan → pan<b>u</b> · brat → brat<b>u</b> · ojciec → ojc<b>u</b> · chłop → chłop<b>u</b> · pies → ps<b>u</b> · świat → świat<b>u</b> · Bóg → Bog<b>u</b> <span class="gloss">(about twenty words, all old and frequent — memorise, do not derive)</span></td></tr>
+    <tr><td>nijaki</td><td><b>-u</b></td><td>morze → morz<b>u</b> · miasto → miast<b>u</b> · żądanie → żądani<b>u</b> · koło → koł<b>u</b> · łożysko → łożysk<b>u</b></td></tr>
+    <tr><td>żeński</td><td><b>= LOCATIVE</b></td><td>umowa → umow<b>ie</b> · brama → bram<b>ie</b> · rzeka → rzec<b>e</b> · wojna → wojn<b>ie</b> · praca → prac<b>y</b> · władza → władz<b>y</b> · stocznia → stoczn<b>i</b> · stal → stal<b>i</b> · moc → moc<b>y</b></td></tr>
+    <tr><td>liczba mnoga, wszystkie rodzaje</td><td><b>-om</b></td><td>robotnik<b>om</b> · statk<b>om</b> · stoczni<b>om</b> · miast<b>om</b> · władz<b>om</b> · żądani<b>om</b></td></tr>
+    <tr><td>przymiotnik m./n.</td><td><b>-emu</b></td><td>now<b>emu</b> statkowi · wielki<b>emu</b> dźwigowi · woln<b>emu</b> związkowi</td></tr>
+    <tr><td>przymiotnik ż.</td><td><b>-ej</b></td><td>now<b>ej</b> bramie · polsk<b>iej</b> stoczni · ciężki<b>ej</b> pracy</td></tr>
+    <tr><td>przymiotnik l. mn.</td><td><b>-ym / -im</b></td><td>now<b>ym</b> statkom · polsk<b>im</b> robotnikom</td></tr>
+  </table>
+
+  <div class="rule"><b>The free lunch.</b> The <b>feminine dative singular is identical to the
+  feminine locative singular</b>, without exception, in every declension class. You learned those
+  forms on Day 1 and have been producing them for a week: <i>w rzece</i>, <i>w wojnie</i>, <i>w
+  stoczni</i>, <i>w pracy</i>. Every one of them is also a dative. This is not a coincidence you have
+  to remember — both endings descend from the same Proto-Slavic ending <span class="mono">*-ě</span>
+  (and <span class="mono">*-i</span> for soft stems), and it is precisely that front vowel which
+  triggers the palatalisations you already drilled: <b>k→c</b> (rzece), <b>n→ni</b> (wojnie), and
+  today's two new labials <b>w→wi</b> (umowie) and <b>m→mi</b> (bramie). One ending, one sound change,
+  two case labels. The feminine dative costs you nothing.</div>
+
+  <div class="rule"><b>The masculine -owi, and a third payoff from the same source.</b> Where does
+  <i>-owi</i> come from? From the Proto-Slavic <b>*u-stem</b> declension — the small, old noun class
+  whose dative singular was <span class="mono">*-ovi</span>. You have now been paid by this class
+  three times in six days: Day 2 explained the masculine genitive <b>-u</b> (as in <i>smaru</i>) as
+  the *u-stem genitive spreading into the *o-stems; Day 5 explained the honorific virile plural
+  <b>-owie</b> (<i>inżynierowie</i>) as the *u-stem nominative plural, repurposed; and today
+  <b>-owi</b> is its dative. A class that died as a class handed three of its endings to the winner
+  and vanished. If you want one fact to carry away about Slavic nominal history, this is it.</div>
+
+  <h4 style="margin:18px 0 6px;font-size:16px">The five jobs of the dative</h4>
+  <p><b>1. The indirect object</b> — the recipient, with a verb that already has an accusative
+  object. This is the core use and the reason the case exists.</p>
+  <div class="card"><span class="pl">Władza dała robotnikom umowę.</span> <span class="gloss">The authorities gave the workers an agreement.</span><br>
+  <span class="pl">Stocznia dała miastu pracę.</span> <span class="gloss">The shipyard gave the city work.</span><br>
+  <span class="pl">Płacili kupcowi za towar.</span> <span class="gloss">They paid the merchant for the goods.</span> — Day 5's <i>płacić</i>, with the recipient it was waiting for and Day 5's <i>za</i> + accusative alongside it. One verb, three cases in one clause.</div>
+
+  <p><b>2. Verbs that govern the dative on their own</b>, with no accusative in sight. There is a
+  closed set and you simply have to know its members. The frequent ones:</p>
+  <table class="g">
+    <tr><th>Czasownik</th><th>Znaczenie</th><th>Przykład</th></tr>
+    <tr><td>pomagać / pomóc</td><td>to help</td><td>Pomagali <b>robotnikom</b>. — They helped the workers.</td></tr>
+    <tr><td>dziękować / podziękować</td><td>to thank</td><td>Dziękuję <b>panu</b>. — Thank you (to a man).</td></tr>
+    <tr><td>wierzyć / uwierzyć</td><td>to believe (someone)</td><td>Nie wierzyli <b>władzy</b>. — They did not believe the authorities.</td></tr>
+    <tr><td>ufać / zaufać</td><td>to trust</td><td>Ufali <b>Wałęsie</b>.</td></tr>
+    <tr><td>przeszkadzać</td><td>to disturb, get in the way of</td><td>Smar nie przeszkadza <b>łożysku</b>.</td></tr>
+    <tr><td>podobać się</td><td>to please, to be liked by</td><td>Umowa <b>im</b> się podobała.</td></tr>
+  </table>
+  <p class="gloss">Spanish gives you two of these free — <i>agradecer a alguien</i>, <i>ayudar a
+  alguien</i> — and its <i>me gusta</i> is <i>podoba mi się</i> built the same way, with the pleasing
+  thing as subject and the person in the dative. That is the single best bridge available: if you
+  understand why Spanish says <i>me gusta el barco</i> rather than "I like the boat", you already
+  understand the Polish dative of experience.</p>
+
+  <p><b>3. Prepositions.</b> Only four matter, and they are all useful:</p>
+  <table class="g">
+    <tr><th>Przyimek</th><th>Znaczenie</th><th>Przykład</th></tr>
+    <tr><td>dzięki</td><td>thanks to (positive cause)</td><td><b>dzięki</b> robotnikom — thanks to the workers</td></tr>
+    <tr><td>przeciw / przeciwko</td><td>against</td><td><b>przeciwko</b> władzy — against the authorities</td></tr>
+    <tr><td>wbrew</td><td>contrary to, in defiance of</td><td><b>wbrew</b> umowie — in breach of the agreement</td></tr>
+    <tr><td>ku</td><td>towards (literary/fixed)</td><td><b>ku</b> morzu — seaward</td></tr>
+  </table>
+  <p class="gloss"><b>dzięki</b> completes a set you have been assembling for three days.
+  Day 4 gave you <i>przez</i> + accusative for a <i>negative</i> cause ("because of, through the fault
+  of") and <i>z powodu</i> + genitive for a neutral one. Now <i>dzięki</i> + dative supplies the
+  <i>positive</i> one. Polish grades its causes by case, and choosing the wrong one is audible:
+  <i>przez umowę</i> means the agreement was the problem, <i>dzięki umowie</i> means it was the
+  solution.</p>
+
+  <p><b>4. The dative of interest</b> — the person to whose benefit or detriment something happens,
+  where English uses a possessive or nothing at all. <span class="pl">Zepsuł mi się silnik</span> =
+  "the engine broke down on me". This is exactly Spanish's <i>se me rompió el motor</i>, dative
+  pronoun and all, and it is one of the very few places where Polish and Spanish grammar match
+  gesture for gesture.</p>
+
+  <p><b>5. Impersonal states.</b> Polish has no "I am cold" — it has "to me it is coldly", with the
+  person in the dative and an adverb: <span class="pl">Jest mi zimno</span>. Likewise
+  <i>Było im ciężko</i> "they had a hard time of it". You will meet this constantly and it is worth
+  recognising now even though you will not produce it for months.</p>
+
+  <h4 style="margin:18px 0 6px;font-size:16px">Komu? and the pronouns</h4>
+  <p>The interrogative is <b>komu?</b> "to whom?" — the dative of <i>kto</i>, and it joins the set you
+  have been building: <b>kto/co</b> (nom.) · <b>kogo/czego</b> (gen., Day 2) · <b>komu/czemu</b>
+  (dat.) · <b>kogo/co</b> (acc., Day 4) · <b>kim/czym</b> (instr., Day 3) · <b>o kim/o czym</b> (loc.).
+  The question word carries the case the answer must be in, which makes questions the cheapest
+  possible drill: ask <i>Komu?</i> and you have forced yourself into the dative.</p>
+  <table class="g">
+    <tr><th>Osoba</th><th>Krótka (clitic)</th><th>Długa (stressed)</th></tr>
+    <tr><td>ja</td><td><b>mi</b></td><td><b>mnie</b></td></tr>
+    <tr><td>ty</td><td><b>ci</b></td><td><b>tobie</b></td></tr>
+    <tr><td>on / ono</td><td><b>mu</b></td><td><b>jemu</b></td></tr>
+    <tr><td>ona</td><td colspan="2"><b>jej</b> <span class="gloss">(one form only)</span></td></tr>
+    <tr><td>my / wy / oni</td><td colspan="2"><b>nam · wam · im</b></td></tr>
+  </table>
+
+  <div class="rule"><b>Word order, sixth instalment: the dative clitics.</b> <i>mi, ci, mu</i> are
+  <b>unstressed</b>. They cannot begin a sentence, cannot stand alone as an answer, and cannot follow
+  a preposition; they prefer to sit early in the clause, right after the first stressed element. The
+  long forms <i>mnie, tobie, jemu</i> exist precisely for the jobs the short ones cannot do:
+  emphasis, isolation, and initial position. <span class="pl">Dał mi pracę</span> = neutral. <span class="pl">Mnie dał pracę</span> = "it was to <i>me</i> that he gave the job". This is the identical
+  system to Spanish <i>me</i> versus <i>a mí</i> — <i>me lo dio</i> against <i>a mí me lo dio</i> — and
+  the identical system to Day 4's past-tense endings <b>-em/-eś</b>, which you were shown were clitics
+  by exactly these three tests. Polish has a second-position habit inherited from Proto-Indo-European
+  (linguists call it Wackernagel's law), and once you notice it you will see it everywhere: the light,
+  meaningless, unstressed material clusters near the front, and the heavy material spreads out
+  behind it.</div>
+
+  <h3>B. Czas przyszły — the future, and the completion of the tense system</h3>
+  <p>You have owned half of the Polish future since Day 2 without being told it was a tense. Here is
+  the whole thing, and it takes ten minutes because the aspect system did most of the work already.</p>
+
+  <div class="rule"><b>The rule in one line.</b> <b>Perfective verbs form the future with their
+  present-tense endings. Imperfective verbs form it with <i>będę</i> plus the verb.</b> There is no
+  third option and no overlap: because a perfective has no present tense, its present-shaped forms
+  were free to be recycled, and because <i>będę</i> means "I will be in the process of", it is
+  incompatible with a completed act. <b>*będę zrobił</b> is not merely unusual, it is
+  ungrammatical.</div>
+
+  <h4 style="margin:18px 0 6px;font-size:16px">1. The perfective future — already yours</h4>
+  <p><span class="pl">zrobię</span> I will make (and finish) · <span class="pl">zbuduję</span> I will
+  build · <span class="pl">zapłacę</span> I will pay · <span class="pl">podpiszę</span> I will sign ·
+  <span class="pl">zwoduję</span> I will launch · <span class="pl">dam</span> I will give ·
+  <span class="pl">zmierzę</span> I will measure. Every one is an ordinary present-tense conjugation
+  on a perfective stem, and every one can only be read as a future. Nothing new to learn.</p>
+
+  <h4 style="margin:18px 0 6px;font-size:16px">2. The verb <i>być</i> in the future</h4>
+  <table class="g">
+    <tr><th>Osoba</th><th>Forma</th><th></th></tr>
+    <tr><td>ja</td><td><b>będę</b></td><td>I will be</td></tr>
+    <tr><td>ty</td><td><b>będziesz</b></td><td></td></tr>
+    <tr><td>on/ona/ono</td><td><b>będzie</b></td><td></td></tr>
+    <tr><td>my</td><td><b>będziemy</b></td><td></td></tr>
+    <tr><td>wy</td><td><b>będziecie</b></td><td></td></tr>
+    <tr><td>oni/one</td><td><b>będą</b></td><td></td></tr>
+  </table>
+  <p>Note that <i>być</i> has <b>three suppletive stems</b> — <i>jest-</i> in the present, <i>by-</i>
+  in the past and infinitive, <i>będ-</i> in the future — which is normal for the verb "to be" across
+  Indo-European: Spanish has <i>es / fue / será</i> from three different roots too. The future stem is
+  Proto-Slavic <span class="mono">*bǫd-</span>, an extended form of PIE <span class="mono">*bʰuH-</span>
+  "to become, to grow" — the root behind Latin <b>fuī, futūrus</b> (hence Spanish <b>fue</b> and
+  <b>futuro</b>), English <i>be</i>, German <i>bin</i>. So Polish builds its future on the root that
+  gave Spanish its perfect <i>and</i> its word for the future. Note also that <i>będzie</i> as a plain
+  copula takes the <b>instrumental</b>, just as <i>jest</i> and <i>był</i> do:
+  <i>Będzie inżynierem</i> "He will be an engineer".</p>
+
+  <h4 style="margin:18px 0 6px;font-size:16px">3. The imperfective future — and the choice Polish gives you</h4>
+  <p>Take <b>będę</b> and add the imperfective verb in <i>either</i> of two shapes. Both are fully
+  standard, both are used by educated speakers constantly, and there is no meaning difference.</p>
+  <table class="g">
+    <tr><th></th><th>Wariant A: bezokolicznik</th><th>Wariant B: imiesłów (-ł)</th></tr>
+    <tr><td>on</td><td>będzie <b>pracować</b></td><td>będzie <b>pracował</b></td></tr>
+    <tr><td>ona</td><td>będzie <b>pracować</b></td><td>będzie <b>pracowała</b></td></tr>
+    <tr><td>ja (m.)</td><td>będę <b>budować</b></td><td>będę <b>budował</b></td></tr>
+    <tr><td>ja (f.)</td><td>będę <b>budować</b></td><td>będę <b>budowała</b></td></tr>
+    <tr><td>oni (virile)</td><td>będą <b>strajkować</b></td><td>będą <b>strajkowali</b></td></tr>
+    <tr><td>one (non-virile)</td><td>będą <b>płynąć</b></td><td>będą <b>płynęły</b></td></tr>
+  </table>
+  <div class="rule"><b>Why two forms, and which to use.</b> Variant B is the older construction:
+  <i>będę</i> plus the very same <b>l-participle</b> that builds the past tense, which is why it agrees
+  in gender and number exactly as the past does — and therefore why it carries information that
+  Variant A throws away. <i>Będę pracowała</i> tells you a woman is speaking; <i>będę pracować</i> does
+  not. Variant A, with the infinitive, is a later development and is slightly more frequent in
+  spoken Polish and in journalism. <b>Practical advice: use Variant A while you are learning</b> —
+  it removes gender agreement from a construction you are already thinking hard about — but be able to
+  recognise B, because it is everywhere in writing, and because producing it costs you nothing once
+  the past tense is automatic. It is literally the past-tense form with <i>będę</i> in front of it.</div>
+
+  <h4 style="margin:18px 0 6px;font-size:16px">4. The negative existential, completed</h4>
+  <p>A three-part pattern you have now met in full, and all three take the <b>genitive</b>:</p>
+  <div class="card"><span class="pl">nie ma portu</span> — there is no port <span class="gloss">(Day 2)</span><br>
+  <span class="pl">nie było portu</span> — there was no port <span class="gloss">(Day 4)</span><br>
+  <span class="pl">nie będzie portu</span> — there will be no port <span class="gloss">(today)</span><br>
+  All three are impersonal and invariable: <i>ma / było / będzie</i> never change for the gender or
+  number of what is missing. <i>Nie będzie statków, nie będzie pracy, nie będzie umowy.</i></div>
+
+  <div class="rule"><b>The tense system is now closed.</b> Three tenses, two aspects, and one of the
+  six boxes is empty by logic rather than by accident:
+  <table class="g">
+    <tr><th></th><th>Niedokonany</th><th>Dokonany</th></tr>
+    <tr><td>Przeszły</td><td>budował <span class="gloss">(construía)</span></td><td>zbudował <span class="gloss">(construyó)</span></td></tr>
+    <tr><td>Teraźniejszy</td><td>buduje <span class="gloss">(construye)</span></td><td><span class="gloss">— impossible —</span></td></tr>
+    <tr><td>Przyszły</td><td>będzie budował / budować</td><td>zbuduje <span class="gloss">(construirá)</span></td></tr>
+  </table>
+  Six boxes, five forms, and the missing one is missing because a finished action cannot be happening
+  now. Every Polish tense you will ever need is on this grid. What remains after this is the
+  conditional (<i>zbudowałby</i>, glimpsed on Day 4), the imperative, and the participles.</div>
+
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Six sentences. Past tense and plurals throughout, the dative in three of them, the
+  compound future in the last. Every word is either from today's list or from Days 1–5. Read the whole
+  passage aloud before you click anything.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. W Stoczni Gdańskiej robotnicy budowali statki: kadłuby ze stali, silniki i śruby okrętowe.</div>
+      <div class="t">At the Gdańsk Shipyard the workers built ships: hulls of steel, engines and propellers.</div>
+      <div class="n"><b>W Stoczni Gdańskiej</b> — locative of a soft feminine, <i>-ni</i>, with the adjective in <b>-ej</b>; and note that this same string is also the dative, as §3A explained. <b>robotnicy budowali</b> — the virile plural in both the noun (<b>k → c</b>) and the verb (<b>-li</b>), because these are male humans. <b>statki</b> is the accusative plural of a masculine inanimate, therefore identical to the nominative; <i>kadłuby, silniki, śruby</i> likewise. <b>ze stali</b> is Day 2's <i>z</i> + genitive of material, and <i>ze</i> rather than <i>z</i> because of the following cluster. <b>śruby okrętowe</b> — the classifying adjective follows its noun, Day 2's rule, now in the plural.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Wielkie dźwigi przewoziły ciężkie części kadłuba, a praca w stoczni była ciężka.</div>
+      <div class="t">Great cranes carried heavy sections of the hull, and the work at the yard was hard.</div>
+      <div class="n"><b>Wielkie dźwigi przewoziły</b> — non-virile plural throughout: cranes are not male humans, so the adjective is <i>-e</i> and the verb <i>-ły</i>. Compare sentence 1 directly: same tense, same structure, different agreement class, and the only thing that decided it was whether the subject was a man. <b>ciężkie części</b> — <i>część</i> is a feminine consonant-final noun (Day 1's closed class), whose accusative plural equals the nominative plural <i>części</i>. <b>kadłuba</b> is the genitive of the whole after the part — Day 2's rule that the genitive modifier <i>follows</i> its head. And the sentence ends on the guardrail: <b>praca była ciężka</b>, a bare adjective predicate, therefore <b>nominative</b> and not instrumental.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. W grudniu 1970 roku był tam wielki strajk, ale władza nie dała robotnikom wolności — dała im wojsko.</div>
+      <div class="t">In December 1970 there was a great strike there, but the authorities did not give the workers freedom — they gave them the army.</div>
+      <div class="n">Three dative facts in one line. <b>robotnikom</b> is the dative plural in <b>-om</b>; <b>im</b> is the dative plural pronoun; and both are recipients of <i>dać</i>, which takes dative + accusative. <b>nie dała wolności</b> — the direct object would have been the accusative <i>wolność</i>, but the verb is negated, so it converts to the <b>genitive</b> <i>wolności</i>; the dative <i>robotnikom</i>, by contrast, is untouched by negation, because negation only ever eats the accusative. That contrast, inside one clause, is worth more than a page of table. <b>W grudniu</b> is the locative of <i>grudzień</i>, soft stem so <b>-u</b>, with the fleeting <i>-e-</i> gone. <span class="gloss">Read the year as <i>tysiąc dziewięćset siedemdziesiątego roku</i> — an ordinal in the genitive; recognise it, do not yet produce it.</span> Historically: 44 dead by official count, 18 of them at Gdynia on Black Thursday, 17 December.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Dziesięć lat potem, w sierpniu, na bramie numer dwa było dwadzieścia jeden żądań.</div>
+      <div class="t">Ten years later, in August, on gate number two there were twenty-one demands.</div>
+      <div class="n">A refinement of Day 5's numeral brackets, and a genuinely new fact. <b>dwadzieścia jeden żądań</b> — a compound numeral ending in <b>jeden</b> does <i>not</i> behave like 1; it takes the <b>genitive plural</b> and a <b>neuter singular verb</b>, exactly like the 5-and-up bracket. Hence <i>żąda<b>ń</b></i> and <i>by<b>ło</b></i>, not <i>*jedno żądanie było</i> and not <i>*były</i>. Yesterday's rule said 22–24 revert to the nominative plural; 21, 31, 41 do not. <b>Dziesięć lat</b> is the same bracket with Day 5's suppletive <i>rok → lat</i>. <b>na bramie</b> is the locative with <b>m → mi</b>, static, because the boards were hanging there. <b>w sierpniu</b>, locative, soft stem, fleeting <i>-e-</i> gone again.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Trzydziestego pierwszego sierpnia władza podpisała umowę z robotnikami, a robotnicy zbudowali wolny związek zawodowy — Solidarność.</div>
+      <div class="t">On the thirty-first of August the authorities signed an agreement with the workers, and the workers built a free trade union — Solidarity.</div>
+      <div class="n"><b>podpisała umowę</b> — perfective past, one completed act, plus the feminine accusative <b>-ę</b>. <b>z robotnikami</b> is Day 3's <i>z</i> + instrumental of accompaniment, in the plural <b>-ami</b>; hold it against <i>ze stali</i> in sentence 1, which is the other <i>z</i> entirely. <b>wolny związek zawodowy</b> is the whole of Day 2's adjective-order rule in three words: the qualifying adjective <i>wolny</i> in front, the classifying adjective <i>zawodowy</i> behind, and the noun between them — and the accusative shows nothing because the noun is masculine inanimate. <b>zbudowali</b>, virile, perfective. <span class="gloss">The date phrase is an ordinal pair in the genitive plus the genitive of the month; learn it whole for now.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Dzisiaj stocznia jest mała, ale Polska będzie pamiętała ten sierpień zawsze.</div>
+      <div class="t">Today the shipyard is small, but Poland will remember that August always.</div>
+      <div class="n">The future, in the variant that carries gender. <b>będzie pamiętała</b> — <i>będzie</i> plus the l-participle, feminine singular because <i>Polska</i> is feminine. Say <i>będzie pamiętać</i> instead and the sentence is equally correct and tells you one thing less. Note that <i>pamiętać</i> is imperfective, which is why the compound future is available at all: with a perfective you would simply conjugate it. <b>ten sierpień</b> is the accusative of a masculine inanimate, so nothing happens to it — but the demonstrative <i>ten</i> tells you it is a specific August and not the month in general. And <b>stocznia jest mała</b> closes on the guardrail one last time: adjective predicate, <b>nominative</b>.</div></div>
+
+  </div>
+  <p class="gloss">Click any sentence to reveal its translation and grammar note.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <p class="gloss">Three questions. The first forces the virile past and the accusative plural, the
+  second forces the dative, the third forces the compound future. Say the full answer aloud before
+  revealing it.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Co robotnicy budowali w Stoczni Gdańskiej?</div>
+    <div class="qh">What did the workers build at the Gdańsk Shipyard?</div>
+    <div class="a"><span class="pl">Robotnicy budowali statki: kadłuby, silniki i śruby okrętowe.</span> — Three agreements have to line up and none of them is signalled by word order. <b>robotnicy</b> is the virile nominative plural with <b>k → c</b>; <b>budowali</b> is the virile past in <b>-li</b>, agreeing with it; and <b>statki</b> is the accusative plural of a masculine inanimate, which is why it looks exactly like a nominative and why you must not be tempted to add anything to it. Note the aspect: <i>budowali</i>, imperfective, because the question is about what they habitually did, not about a single finished ship — <i>zbudowali statki</i> would mean they built a specific set of ships and finished them. Spanish would make the same choice with <i>construían</i> against <i>construyeron</i>.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Komu władza nie dała wolności?</div>
+    <div class="qh">To whom did the authorities not give freedom?</div>
+    <div class="a"><span class="pl">Władza nie dała wolności robotnikom.</span> — <b>Komu</b> is the dative of <i>kto</i>, and as always in this course the question word tells you the case of the answer: it must be a dative, so <i>robotnicy → robotnik<b>om</b></i>. Everything else in the sentence is a rehearsal. <b>wolności</b> is genitive, not accusative, because the verb is negated — and notice again that the dative is entirely unaffected by that negation, which is the cleanest possible proof that the two objects of <i>dać</i> occupy genuinely different grammatical slots rather than being distinguished by position. If you want the emphasis the other way round, <i>Robotnikom władza nie dała wolności</i> is equally grammatical and fronts the workers; the endings hold everything in place while you move the words.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Co Polska będzie pamiętała zawsze?</div>
+    <div class="qh">What will Poland always remember?</div>
+    <div class="a"><span class="pl">Polska będzie pamiętała sierpień 1980 roku.</span> — The compound imperfective future. <b>będzie</b> carries the person and number; <b>pamiętała</b> carries the gender, feminine because <i>Polska</i> is a feminine noun. <i>Polska będzie pamiętać</i> is equally correct and equally standard; the two forms differ only in how much information the sentence chooses to encode. What you may <b>not</b> say is <i>*będzie pamiętać</i> with a perfective — the construction exists only for imperfectives, because <i>będę</i> means "will be in the middle of", and remembering is a state rather than an event, so imperfective is the only option this verb offers anyway. <b>sierpień</b> is an unchanged masculine-inanimate accusative.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The case system is complete.</b> Seven cases in six days: mianownik, dopełniacz, celownik, biernik, narzędnik, miejscownik, wołacz — of which you have now been taught six, the vocative being rare enough to postpone. The dative is the one that marks <b>the party aimed at</b>: the recipient, the beneficiary, the person helped, thanked, trusted or inconvenienced.</li>
+    <li><b>The feminine dative is free.</b> It is identical to the locative you have produced since Day 1, because both descend from the same front-vowel ending <span class="mono">*-ě</span> — which is also why both trigger the same palatalisations. <i>rzece, wojnie, pracy, stoczni</i> — and today's two new labial mutations, <b>w → wi</b> (umowie) and <b>m → mi</b> (bramie), which complete the labial set begun with <i>kadłubie</i>.</li>
+    <li><b>The masculine -owi is the *u-stem's third gift.</b> That dead declension class has now paid you three times: the genitive <b>-u</b> (Day 2), the honorific plural <b>-owie</b> (Day 5), and the dative <b>-owi</b> (today). One class, three endings, and it lost the war.</li>
+    <li><b>dać komuś coś</b> — dative + accusative, no prepositions, and word order carrying none of the information. This is the single sentence frame that justifies the whole case system, and negation proves it: negate the verb and the accusative becomes genitive while the dative does not move.</li>
+    <li><b>The tense system is complete too.</b> Perfectives make their future out of their present endings — you have had this since Day 2. Imperfectives use <b>będę</b> + infinitive, or <b>będę</b> + the l-participle, which agrees in gender and number because it is the same participle that builds the past. Use the infinitive while learning; recognise the other everywhere.</li>
+    <li><b>nie ma → nie było → nie będzie</b>, all three impersonal, all three invariable, all three taking the genitive. A pattern opened on Day 2 and closed today.</li>
+    <li><b>Polish grades its causes by case:</b> <i>przez</i> + acc. (negative), <i>z powodu</i> + gen. (neutral), <i>dzięki</i> + dat. (positive). Choosing wrongly is audible.</li>
+    <li><b>Clitics, second instalment.</b> The dative pronouns <i>mi, ci, mu</i> are unstressed and cluster near the front of the clause, with <i>mnie, tobie, jemu</i> held in reserve for emphasis and for after prepositions. Exactly Spanish <i>me</i> versus <i>a mí</i>, and exactly the behaviour Day 4 demonstrated for the past-tense endings <i>-em / -eś</i>.</li>
+    <li><b>Numerals, refined.</b> A compound number ending in <i>jeden</i> — 21, 31, 41 — takes the genitive plural and a neuter singular verb, like the 5-and-up bracket, and unlike 22–24. <i>Dwadzieścia jeden żądań było.</i></li>
+    <li><b>Two words you built yourself today.</b> <i>wodować</i> is <b>woda</b> + <i>-ować</i>; <i>żądanie</i> is <i>żądać</i> + Day 2's <b>-nie</b>; and <i>robotnik</i> is <i>robić</i> + <i>-ot-</i> + Day 1's <b>-nik</b>. Six days in, Polish morphology is starting to be predictive rather than descriptive, which is the point at which the language begins to get cheaper rather than more expensive.</li>
+    <li><b>The German loan layer took a seventh member — with a detour.</b> <i>strajk</i> ← German <i>Streik</i> ← English <i>strike</i> ← <i>to strike sail</i>. The word for stopping work started life in a ship's rigging and came ashore in a shipyard. Meanwhile <i>stocznia</i>, <i>dźwig</i> and <i>wodować</i> are all deliberate native coinages in exactly the semantic field where German loans were thickest — which is itself a piece of history.</li>
+    <li><b>And the history in one line.</b> A shipyard built on the rubble of two German yards, named after Lenin from 1967, employing 17,000 people. In December 1970 its workers walked out over food prices and 44 people were shot dead on the coast. Ten years later they walked out again, stayed inside the fence this time, hung twenty-one handwritten demands on Gate No. 2, and on 31 August 1980 the government signed. The union that followed had ten million members in a country of thirty-five million, and the monument the workers built to their own dead — three 42-metre crosses, cast in the yard, unveiled 16 December 1980 — was the first memorial to victims of communist repression ever raised in a communist state. The demands themselves are now a UNESCO document.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 7:</b> the rotation reaches its seventh slot,
+  <b>Review / Mixed</b>, and it lands at exactly the right moment: you have just closed both the case
+  system and the tense system, so there is nothing structurally new that needs to be added before the
+  cycle restarts. Expect no new grammar — expect instead a consolidation day that puts the seven cases
+  side by side on a single noun, runs one verb through all five tense-aspect boxes, and pulls the
+  scattered morphophonology of six days (przegłos, ą/ę, ó/o, the fleeting <i>-e-</i>, the whole
+  palatalisation series, final devoicing) into one table you can keep. The vocabulary will be mixed
+  across all six topics rather than new, and the reading passage will be longer than anything you have
+  had — a genuine paragraph rather than six engineered sentences. Tonight, drill production and not
+  recognition: take <i>robotnik</i>, <i>stocznia</i> and <i>umowa</i> and say all seven cases of each
+  aloud, singular and plural; then take <i>budować</i> and produce <i>buduję · budowałem · będę
+  budował · zbuduję · zbudowałem</i> in that order until it is one movement rather than five
+  decisions.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

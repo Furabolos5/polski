@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 100 — Blok dziesiąty na jednej stronie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 100 — Blok dziesiąty na jednej stronie <span class="en">/ The tenth block on a single page</span></h1>
+  <div class="meta">Cykl: <b>Review / Mixed</b> · Sesja <b>100</b> · Gramatyka: <b>rząd czasowników bloku na jednej siatce — kto (Mian.), komu (Cel.) / kogo (Biern.), o co / za co / na co / do czego / od czego (D89–D99); <i>być / zostać / stać się</i> + Narz. wobec Mian. (D26, D86, D93, D95, D97)</b> · Quiz: <b>nie</b> (następny w sesji 102)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>This is the <b>hundredth lesson</b>. The tenth block ran from <b>D89</b> to <b>D99</b>: the <b>flooded bathroom</b> and “what if” (D89), the review of block nine (D90), <b>auxiliary and exhaust-gas boilers</b> (D91), <b>a train journey</b> (D92), <b>deck cranes</b> (D93), <b>the Titanic and SOLAS</b> (D94), <b>launching a ship</b> (D95), <b>a fault report and a phone call</b> (D96), <b>Hipolit Cegielski</b> and HCP (D97), <b>fuel separators</b> (D98) and the <b>shadow fleet</b> in the Baltic (D99). Eleven worlds again, but one tool ran through almost all of them: the <b>verb that decides the cases around it</b>. You report a fault <i>to</i> someone (<i>zgłosić <b>komu</b></i>), inform someone <i>about</i> it (<i>poinformować <b>kogo o czym</b></i>), order someone to act (<i>kazać <b>komu</b></i>), refuse <i>something</i> (<i>odmówić <b>czego</b></i>), separate water <i>from</i> fuel (<i>oddzielić <b>co od czego</b></i>), suspect a captain <i>of</i> sabotage (<i>podejrzewać <b>kogo o co</b></i>) and sentence him <i>to</i> prison <i>for</i> it (<i>skazać <b>na</b> … <b>za</b> …</i>). The second tool is the trio <b>być / zostać / stać się</b>: Ola <i>is</i> a cadet, she <i>becomes</i> an engineer by appointment, Cegielski <i>turned</i> from a teacher into an industrialist.</p>
+  <p>Polish: <i>Sto lekcji, jedno pytanie: czego wymaga czasownik? Komu, kogo, o co, za co, na co, do czego? A potem: jest, został czy stał się? Nowe słowa są dziś tylko dwa: <b>rozkaz · rozkazać</b> i <b>przyznać się do</b>.</i></p>
+  <p>As on every review day (D62, D69, D80, D90) there is <b>no full vocabulary table</b>: only <b>two debts</b> are closed, both chosen because they sharpen today’s grid. <b><i>rozkaz · rozkazać</i></b> (met in passing in D94 <i>wydać rozkaz</i> and D97 <i>odmówił wykonania rozkazu</i>) is the formal brother of <i>kazać</i> and takes the same Celownik; <b><i>przyznawać się / przyznać się do</i></b> (met in passing in D99 <i>przyznać się do winy</i>) is the cleanest example of <b>do + Dopełniacz</b> after a verb. Everything else on this page is recycled.</p>
+
+  <h3>Jedna strona / The one-page sheet</h3>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Dzień</th><th>Temat</th><th>Trzy słowa</th><th>Gramatyka dnia</th></tr>
+    <tr><td>D89</td><td>Zalana łazienka</td><td><i>pralka, sąsiad, przeprosić</i></td><td>mowa zależna w rozmowie (<b>żebym</b> + -ł-) · <b>gdybym wiedział…</b></td></tr>
+    <tr><td>D90</td><td>Blok dziewiąty</td><td><i>powstać, niebezpieczny</i></td><td>przyczyna i skutek: cztery systemy · aspekt w cyklu i w biografii</td></tr>
+    <tr><td>D91</td><td>Kocioł pomocniczy i utylizacyjny</td><td><i>kocioł, palnik, podgrzewać</i></td><td><b>grzać / palić</b> + przedrostki · <b>im … tym</b>, <b>coraz</b></td></tr>
+    <tr><td>D92</td><td>Podróż pociągiem</td><td><i>peron, przesiadka, spóźnić się</i></td><td>godzina zegarowa (<b>o siódmej</b>) · ruch w pociągu (<b>wsiąść do</b>)</td></tr>
+    <tr><td>D93</td><td>Żurawie pokładowe</td><td><i>udźwig, wysięgnik, hak</i></td><td>imiesłów bierny, sześć szczebli (<b>zostaje / zostanie</b>) · tony i metry</td></tr>
+    <tr><td>D94</td><td>Titanic i SOLAS</td><td><i>szalupa, wezwać, przeżyć</i></td><td>noc jako oś czasu (<b>tonął przez / zatonął o</b>) · relacja ze źródłem</td></tr>
+    <tr><td>D95</td><td>Wodowanie statku</td><td><i>podpora, zsunąć się, zanurzyć</i></td><td><b>należy</b> + bezokol. vs <b>musi zostać</b> + imiesłów · <b>rufą, bokiem</b></td></tr>
+    <tr><td>D96</td><td>Zgłoszenie usterki</td><td><i>usterka, zgłosić, stwierdzić</i></td><td>raport (<b>-no/-to</b>, <b>Przyczyną było…</b>) · rząd czasowników zgłaszania</td></tr>
+    <tr><td>D97</td><td>Hipolit Cegielski i HCP</td><td><i>nauczyciel, odmówić, stać się</i></td><td>język przemiany (<b>być / zostać / stać się</b>) · <b>kazać</b> + Cel., <b>odmówić</b> + Dop.</td></tr>
+    <tr><td>D98</td><td>Wirówki paliwa</td><td><i>wirówka, oddzielić, lżejszy</i></td><td><b>oddzielać</b> co <b>od</b> czego · <b>lżejszy, cięższy</b></td></tr>
+    <tr><td>D99</td><td>Flota cieni</td><td><i>podejrzewać, skazać, twierdzić</i></td><td><b>kto kogo o co</b> · <b>według, twierdzić, podobno</b>; liczebniki złożone</td></tr>
+  </table></div>
+  <div class="card"><b>Facts.</b> Every fact on this page repeats <b>only</b> what D91–D99 already verified by search (their log entries list the sources): on the Titanic the collision came at <b>23:40</b> ship’s time on 14 April 1912 and she sank at <b>02:20</b> on 15 April; the <i>Californian</i>’s only radio operator had shut down his set and gone to bed (D94). Hipolit Cegielski, a grammar-school teacher in Poznań, refused in <b>1846</b> to carry out an order to search his pupils’ lodgings, was dismissed, and opened an iron-goods shop that grew into the HCP works (D97). A conventional purifier needs an intact <b>water seal</b>; without it oil escapes through the water outlet and the alarm and three-way valve cut the feed (D98). On <b>5 November 2026</b> the Helsinki District Court sentenced the <i>Fitburg</i>’s captain to <b>42 months</b> and its boatswain to <b>34 months</b>; both denied wrongdoing and the captain announced an appeal (D99). <b>Invented:</b> Ola’s hundred days on board, the wrong train, the bearing, the boiler check, every dialogue line and every unsourced example sentence. No web search today: no new facts.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Two table entries, both <b>debts closed</b>: <i>rozkaz · rozkazywać / rozkazać</i> (in passing in D94 and D97) and <i>przyznawać się / przyznać się do</i> (in passing in D99). <b>Links:</b> <i>kazać</i> D97 → <i>skazać</i> D99 → <b>rozkazać</b>; <i>zakazać</i> D60; <i>zarzut</i> D99 and <i>dochód</i> D99 (zero-suffix nouns) → <b>rozkaz</b>; <i>znak</i> D10, <i>znać</i> → <b>przyznać się</b>; <i>wina</i> D25, <i>błąd</i> D3 → <i>przyznać się do winy / do błędu</i>. Click a row to expand.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rozkaz · rozkazywać / rozkazać</span><span class="e">order, command · to order, to command</span><span class="tag v">rzecz. m. · czas. ndk./dk. · dług zamknięty</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>rozkaz</b> (m. inan., hard stem): Dop. <b>rozkazu</b> · Cel. rozkazowi · Biern. rozkaz · Narz. rozkazem · Miejsc. <b>o rozkazie</b> (z → zi before -e, like <i>wóz → wozie</i>) · l.mn. <b>rozkazy</b>, Dop. l.mn. <b>rozkazów</b>. <b>rozkazać</b> (dk., -ę/-esz with <b>z → ż</b> in every person, exactly like <i>kazać → każę</i> D97 and <i>skazać → skażę</i> D99): rozkażę, rozkażesz, rozkaże, rozkażemy, rozkażecie, rozkażą (future); past rozkazał/a, rozkazali. <b>rozkazywać</b> (ndk., -ywa- → -uj-, like <i>zatrzymywać</i> D99): rozkazuję, rozkazujesz, rozkazuje, rozkazujemy, rozkazujecie, rozkazują. Imperative <i>rozkaż!</i> (rare; an order is usually not ordered).</dd>
+      <dt>Użycie</dt><dd><b>RZĄD — the same as <i>kazać</i>:</b> <i>rozkazać <b>komu</b> (Cel.) + bezokolicznik</i> — <i>Kapitan rozkazał <b>załodze</b> opuścić statek</i> — or <i>rozkazać, żeby</i> + -ł- form (D89): <i>rozkazał, żeby załoga opuściła statek</i>. The noun: <b>wydać rozkaz</b> (to issue an order; D94 in passing) — <i>wydał rozkaz ewakuacji</i> (what the order is about: Dop., D25 <i>ewakuacja</i>) or <i>wydał rozkaz, żeby …</i>; <b>wykonać rozkaz</b> (to carry it out, Biern.) → under negation <b>nie wykonał rozkazu</b> (Dop., D16) → <b>odmówił wykonania rozkazu</b> (D97: the whole chain in the Dop.); <i>na rozkaz</i> + Dop. “on the orders of” (<i>na rozkaz kapitana</i>, na + Biern.). <b>Register:</b> <i>kazać</i> is everyday (a parent, a chief engineer), <i>rozkazać / rozkaz</i> is the formal, military or ship’s-command word; <i>zakazać</i> (D60) is the negative order.</dd>
+      <dt>Rozbiór</dt><dd><b>roz-kaz</b>: prefix <i>roz-</i> + <b>kaz</b>, the zero-suffix noun of <b>kazać</b> — the same way <i>zarzut</i> comes from <i>rzucić</i> and <i>dochód</i> from <i>chodzić</i> (both D99). The verb <b>roz-kaz-a-ć</b> is then rebuilt from the noun-and-prefix. What <i>roz-</i> adds here is not transparent today (in <i>rozkład</i> D92 it is “spreading out”); the semantic path is <b>UNVERIFIED</b> — learn <i>rozkazać</i> simply as the formal <i>kazać</i>. Aspect: prefix → dk.; secondary ndk. with <b>-ywa-</b> (Tablica 9, D70).</dd>
+      <dt>Rodzina</dt><dd><b>kazać</b> D97 (to tell to) · <b>zakaz, zakazać</b> D60 (ban, to forbid) · <b>skazać</b> D99 (to sentence) · today <b>rozkaz, rozkazać</b>. All four put the <b>person in the Celownik</b> except <i>skazać</i>, where the person is the one acted on (Biern.) — §3A explains why.</dd>
+      <dt>Wymowa</dt><dd><b>rozkaz</b> [ˈrɔs.kas]: <b>z → [s] twice</b> — before the voiceless <b>k</b> (regressive assimilation, as <i>wszystko</i> [fʂ]) and at the end of the word (final devoicing). <i>rozkazu</i> [rɔsˈka.zu]: the second z is voiced again before a vowel. <b>rozkazać</b> [rɔsˈka.zat͡ɕ], <b>rozkażę</b> [rɔsˈka.ʐɛ] (final -ę reduced to [ɛ]), <b>rozkazywać</b> [rɔs.kaˈzɨ.vat͡ɕ], stress on ZY.</dd>
+      <dt>Etymologia</dt><dd><i>kazać</i> ← psł. <b>*kazati</b> “to show, to say” RECALLED (D99); <i>roz-</i> ← psł. <b>*orz-/*raz-</b> RECALLED. Not related to any Latin word. The parallel with Latin <i>imperāre</i> + <b>dative</b> (<i>imperāre mīlitibus</i> “to command the soldiers”) is offered as a <b>hook only</b> — Latin and Polish both treat the person who receives an order as a <b>recipient</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>orden</i> = <b>rozkaz</b>, <i>ordenar a alguien que …</i> = <b>rozkazać komuś</b>: Spanish says <b>le</b> ordenó (dative <i>le</i>, not <i>lo</i>) — and Polish puts the same person in the <b>Celownik</b>: <i>rozkazał <b>mu</b></i>. <b>Le → Cel.</b> is today’s rule of thumb (§3A).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przyznawać się / przyznać się do</span><span class="e">to admit (to), to confess, to plead guilty</span><span class="tag v">czas. ndk./dk. · dług zamknięty</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przyznawać się</b> (ndk., the <b>-awać → -aje</b> class of <i>dawać → daje</i> D6, <i>powstawać</i> D90 — the syllable <b>-wa-</b> disappears in the present): przyznaję się, przyznajesz się, przyznaje się, przyznajemy się, przyznajecie się, <b>przyznają się</b>. <b>przyznać się</b> (dk., -am class like <i>znać → znam</i>): przyznam się, przyznasz się, przyzna się, przyznamy się, przyznacie się, <b>przyznają się</b> (future). <b>Careful:</b> the 3rd person plural <i>przyznają się</i> is the <b>same form</b> for the ndk. present and the dk. future — context decides (<i>codziennie przyznają się</i> vs <i>jutro przyznają się</i>). Past <b>przyznał się / przyznała się</b>, przyznali się. Verbal noun <b>przyznanie się</b> (<i>przyznanie się do winy</i>).</dd>
+      <dt>Użycie</dt><dd><b>RZĄD:</b> <i>przyznać się <b>do</b> czego</i> (do + <b>Dop.</b>): <i>przyznać się <b>do winy</b></i> (to admit guilt / to plead guilty, D25 <i>wina</i>), <i>do błędu</i> (D3), <i>do sabotażu</i>; or <i>przyznać się, że …</i> (+ indicative, tense unshifted — risk #5: <i>przyznała się, że <b>boi się</b> kotła</i>). Under negation the Dop. stays (it was Dop. already): <i>kapitan <b>nie przyznał się do winy</b></i>. <b>Without <i>się</i></b> the verb has two other frames, recognise only: <i>przyznać <b>komu</b> rację</i> (to admit someone is right; Cel. + Biern.), <i>przyznać komu nagrodę</i> (to award). The idea: <i>się</i> = you “acknowledge yourself” as connected to the deed, <i>do</i> = the deed you move yourself <b>towards</b>.</dd>
+      <dt>Rozbiór</dt><dd><b>przy-zna-wa-ć się</b>: <i>przy-</i> “to, near, attached to” (as in <i>przypadek</i> D99, <i>przyjąć</i> D94) + <b>znać</b> “to know” + secondary-imperfective <b>-wa-</b> (D91) + reflexive <i>się</i>. Literally “to make oneself known as attached to (something)”. Same root: <i>znak</i> (D10, a sign = what makes known), <i>poznać</i> (to get to know, in passing), <i>uznać</i> (to recognise, D94 in passing).</dd>
+      <dt>Rodzina</dt><dd><b>znać</b> · <b>znak</b> D10 · <i>poznać, uznać, zeznać</i> (in passing D94: to testify) · today <b>przyznać się</b>. Opposites in the D99 court register: <i>twierdzić, że jest niewinny</i> (to claim innocence) ↔ <i>przyznać się do winy</i>.</dd>
+      <dt>Wymowa</dt><dd><b>przyznać</b> [ˈpʂɨ.znat͡ɕ]: <b>prz = [pʂ]</b> — <i>rz</i> devoiced after the voiceless <b>p</b>; then <b>zn</b> [zn] voiced. <b>przyznaję się</b> [pʂɨˈzna.jɛ ɕɛ], stress on NA; <b>przyznają</b> [pʂɨˈzna.jɔ̃] — final ą often [ɔw̃] or plain [ɔ] in speech. Keep <i>się</i> right after the verb or after the first stressed word: <i>Nie przyznał się do winy</i>, <i>Do winy się nie przyznał</i>.</dd>
+      <dt>Etymologia</dt><dd><i>znać</i> ← psł. <b>*znati</b> ← PIE <b>*ǵneh₃-</b> “to know” RECALLED — the root of Latin <b>(g)nōscere, cognōscere</b> → Spanish <b>conocer, reconocer</b>, and of English <b>know</b>. <i>przy-</i> ← psł. <b>*pri</b> RECALLED. Whether <i>przyznać się</i> imitates any Latin model is <b>UNVERIFIED</b> — the parallel below is a hook.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <b>re-conocer</b> = <b>przy-znać</b>: both are “know” + a prefix. <i>Reconoció su culpa</i> = <i>przyznał się <b>do winy</b></i> — Spanish takes a direct object, Polish needs <b>do + Dop.</b> (*<i>przyznał winę</i> is the Spanish calque).</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p class="gloss">No new tense, case or Tablica (still eleven). §3A puts every verb government of the block on one grid (D89 <i>przeprosić za</i>, D92 <i>czekać na</i>, D94 <i>wzywać</i>, D96 <i>zgłosić, informować, prosić, zalecić</i>, D97 <i>kazać, odmówić, szukać</i>, D98 <i>oddzielać od</i>, D99 <i>podejrzewać, oskarżyć, skazać, postawić zarzut</i>) and adds today’s <i>rozkazać</i> and <i>przyznać się do</i>. §3B sets <i>być / zostać / stać się</i> side by side and asks the one question that decides the case of what follows: <b>noun or participle?</b></p>
+
+<h3>§3A. Czego wymaga czasownik? Rząd czasowników bloku na jednej siatce</h3>
+<p><b>The mechanism.</b> A Polish verb is a small machine with <b>slots</b>, and every slot comes with its case already fixed. The subject slot is always the Mianownik. The other slots answer three questions: <b>who is acted on?</b> (Biernik), <b>who receives something?</b> (Celownik), and <b>what is the deed or thing — and in which direction does the verb point at it?</b> (a preposition, whose own meaning chooses the case). You do not choose the case when you speak; you <b>choose the verb</b>, and the cases come with it. That is why the dictionary entry “<i>oskarżyć kogo o co</i>” is worth more than the translation “to accuse”.</p>
+
+<p><b>Slot 1 — the person: Celownik or Biernik?</b> The Celownik is the case of the <b>recipient</b>: something (a word, an order, a charge, a report) <b>goes to</b> the person, and the person is not changed by it. The Biernik is the case of the person <b>acted on</b>: the person is suspected, accused, sentenced, asked, informed — the action lands <b>on</b> them. Spanish hides this because its personal <b>a</b> marks both (<i>acusó <b>a</b> Juan</i>, <i>ordenó <b>a</b> Juan</i>). The pronoun gives it away: when Spanish says <b>le</b> (dative), Polish usually has the <b>Celownik</b>; when Spanish says <b>lo / la</b> (accusative), Polish usually has the <b>Biernik</b>.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Osoba w Celowniku (odbiorca)</th><th>Przykład z bloku</th><th>Osoba w Bierniku (na nią się działa)</th><th>Przykład z bloku</th></tr>
+<tr><td><b>kazać</b> komu + bezokol. (D97)</td><td><i>Marek kazał <b>jej</b> sprawdzić kocioł.</i></td><td><b>prosić</b> kogo o co (D96)</td><td><i>Marek poprosił <b>ją</b> o raport.</i></td></tr>
+<tr><td><b>rozkazać</b> komu + bezokol. (dziś)</td><td><i>Kapitan rozkazał <b>załodze</b> opuścić statek.</i></td><td><b>informować</b> kogo o czym (D96)</td><td><i>Poinformował <b>inspektora</b> o awarii.</i></td></tr>
+<tr><td><b>zakazać</b> komu czego / + bezokol. (D60)</td><td><i>Zakazano <b>kadetom</b> wchodzić do kotłowni.</i></td><td><b>przeprosić</b> kogo za co (D89)</td><td><i>Przeprosiła <b>Marka</b> za spóźnienie.</i></td></tr>
+<tr><td><b>zgłosić</b> co komu (D96)</td><td><i>Zgłosiła usterkę <b>Markowi</b>.</i></td><td><b>podejrzewać / oskarżyć</b> kogo o co (D99)</td><td><i>Podejrzewano <b>kapitana</b> o sabotaż.</i></td></tr>
+<tr><td><b>zalecić</b> komu co (D96)</td><td><i>Inspektor zalecił <b>nam</b> wymianę łożyska.</i></td><td><b>skazać</b> kogo na co za co (D99)</td><td><i>Sąd skazał <b>bosmana</b> na trzydzieści cztery miesiące.</i></td></tr>
+<tr><td><b>postawić</b> komu zarzut + Dop. (D99)</td><td><i>Postawiono <b>kapitanowi</b> zarzut sabotażu.</i></td><td><b>wzywać</b> kogo (D94)</td><td><i>Wezwano <b>hydraulika</b>.</i></td></tr>
+<tr><td><b>odmówić</b> komu czego (D97)</td><td><i>Odmówił <b>inspektorowi</b> podpisania raportu.</i></td><td colspan="2">&nbsp;</td></tr>
+</table></div>
+<p><b>Two traps where the Spanish pronoun lies:</b> <i>prosić</i> and <i>przeprosić</i> — Spanish <i><b>le</b> pidió un informe, <b>le</b> pidió perdón</i> (dative), but Polish <b>Biernik</b>: <i>poprosił <b>ją</b>, przeprosiła <b>go</b></i>. And the opposite: <i>pomagać</i> (D91) — Spanish <i><b>lo</b> ayudó</i>, Polish <b>Celownik</b>: <i>pomógł <b>mu</b></i>. Learn these three as exceptions to the le/lo test.</p>
+<p><b>Why <i>skazać</i> has the person in the Biernik although <i>kazać</i> has it in the Celownik.</b> The prefix changes the picture. <i>Kazać komuś</i> = to send an order <b>to</b> someone, who then acts (recipient → Cel.). <i>S-kazać kogoś</i> = to “order a fate <b>onto</b>” someone, who does nothing — the sentence lands on them (patient → Biern.). The same root, two roles: the case follows the role, not the root.</p>
+
+<p><b>Slot 2 — the deed or thing: which preposition, and why that case?</b> Each preposition keeps its old spatial meaning, and the case comes from that meaning:</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Przyimek + przypadek</th><th>Obraz przestrzenny</th><th>Czasowniki bloku</th><th>Pułapka hiszpańska</th></tr>
+<tr><td><b>o + Biern.</b></td><td>contact, aiming <b>at</b> a target</td><td><i>prosić o raport</i> (D96), <i>podejrzewać / oskarżyć o sabotaż</i> (D99), <i>rozbić butelkę o kadłub</i> (D95)</td><td><i>acusar <b>de</b></i> → *<i>oskarżyć z</i></td></tr>
+<tr><td><b>o + Miejsc.</b></td><td>only the <b>topic</b> (“about”)</td><td><i>informować o awarii</i> (D96), <i>mówić o sabotażu</i></td><td><i>informar <b>de</b></i> → *<i>informować od</i></td></tr>
+<tr><td><b>za + Biern.</b></td><td><b>in exchange for</b>, reason as a price</td><td><i>przeprosić za spóźnienie</i> (D89), <i>skazać za uszkodzenie kabli</i> (D99), <i>dziękować za</i></td><td><i>por</i> → <b>za</b>, never *<i>przez</i></td></tr>
+<tr><td><b>na + Biern.</b></td><td>motion <b>onto</b> a goal or a term</td><td><i>skazać na 42 miesiące</i> (D99), <i>czekać na pociąg, zdążyć na</i> (D92)</td><td><i>condenar <b>a</b></i> → *<i>skazać do</i></td></tr>
+<tr><td><b>do + Dop.</b></td><td>motion <b>towards, into</b></td><td><i>przyznać się do winy</i> (dziś), <i>dzwonić do inspektora</i> (D96), <i>doprowadzić do</i> (D78)</td><td><i>reconocer la culpa</i> → *<i>przyznać winę</i></td></tr>
+<tr><td><b>od + Dop.</b></td><td>motion <b>away from</b></td><td><i>oddzielać wodę od paliwa</i> (D98)</td><td><i>separar <b>de</b></i> → *<i>oddzielać z</i></td></tr>
+<tr><td><b>Dop.</b> bez przyimka</td><td>the thing is <b>not reached / withheld</b></td><td><i>odmówić wykonania</i> (D97), <i>szukać broni</i> (D97), <i>wzywać pomocy</i> (D94), <i>nie wystarczyło miejsc</i> (D94)</td><td><i>negarse <b>a</b></i> → *<i>odmówić wykonać</i></td></tr>
+</table></div>
+<p>The last row is the same genitive that appears after negation (D16): the old Indo-European <b>partitive genitive</b> marked something not wholly reached or affected (RECALLED). Asking for help that has not come (<i>wzywać pomocy</i>), looking for something you do not have (<i>szukać</i>), refusing what you will not hand over (<i>odmówić</i>) — in all three the thing stays <b>out of reach</b>, so it stays in the Dopełniacz. Compare <i>wezwać <b>hydraulika</b></i> (Biern.: the plumber really comes) with <i>wzywać <b>pomocy</b></i> (Dop.: help is called for, not yet there).</p>
+
+<p><b>Negation moves only the Biernik.</b> <i>Zgłosiła <b>usterkę</b></i> → <i>nie zgłosiła <b>usterki</b></i> (Biern. → Dop.); but <i>kazał <b>jej</b></i> → <i>nie kazał <b>jej</b></i> (Cel. stays), <i>przyznał się <b>do winy</b></i> → <i>nie przyznał się <b>do winy</b></i> (prepositional phrase stays), <i>podejrzewano <b>kapitana</b></i> → <i>nie podejrzewano <b>kapitana</b></i> (the form looks the same because for a male person Biern. = Dop. — but for Ola: <i>podejrzewano <b>Olę</b></i> → <i>nie podejrzewano <b>Oli</b></i>).</p>
+
+<p><b>Word order: the slots are fixed, their order is not.</b> Because the cases mark the roles, Polish can put any slot first. What moves is the <b>information</b>: the first position holds what we are already talking about (the topic), the last position holds the news (the focus). Compare one fact four ways:</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Zdanie</th><th>Answers the question</th></tr>
+<tr><td><i>Kapitan rozkazał załodze <b>opuścić statek</b>.</i></td><td>What did the captain order the crew? (neutral)</td></tr>
+<tr><td><i>Załodze rozkazał opuścić statek <b>kapitan</b>.</i></td><td>Who gave the crew that order? — the captain (focus on the subject)</td></tr>
+<tr><td><i>Opuścić statek kapitan rozkazał <b>załodze</b>, a nie pasażerom.</i></td><td>Whom did he order to leave? — contrast</td></tr>
+<tr><td><i>Do winy kapitan się <b>nie przyznał</b>.</i></td><td>And guilt? — topic fronted, the negated verb is the news</td></tr>
+</table></div>
+<p>Unstressed pronouns (<i>mi, mu, jej, go, ją, się</i>) cannot open a sentence: <i>Kazał <b>mi</b> czekać</i>, never *<i>Mi kazał czekać</i>; if the person is the topic or a contrast, use the stressed form: <i><b>Mnie</b> kazał czekać, a <b>jemu</b> — wracać.</i> Spanish puts the clitic <b>before</b> the verb (<i>me mandó</i>); Polish puts it <b>after</b> the first stressed word.</p>
+<div class="rule"><b>Rule of the block:</b> learn every verb with its slots — <i>kazać komu, prosić kogo o co, informować kogo o czym, przeprosić kogo za co, skazać kogo na co za co, przyznać się do czego, oddzielać co od czego, odmówić czego</i>. The verb chooses; you only fill in.</div>
+
+<h3>§3B. Jest, został czy stał się? Narzędnik wobec Mianownika</h3>
+<p><b>The mechanism.</b> After <i>być, zostać</i> and <i>stać się</i> a <b>noun</b> that says what the subject <b>is as a role or a kind</b> goes into the <b>Narzędnik</b> — the case of “in the capacity of” (<i>jako</i>). A <b>participle or adjective</b> that describes the subject’s <b>state</b> stays in the <b>Mianownik</b> and agrees with it like any adjective. In older Polish the Mianownik was common for nouns too (a trace survives in <i>To jest Ola</i>, where <i>to</i> identifies rather than classifies); over the centuries the Narzędnik took over the predicate noun (RECALLED). So the case question is never “which verb?” but <b>“noun or participle/adjective?”</b></p>
+<div class="scroll"><table class="g tight">
+<tr><th></th><th>+ rzeczownik → <b>Narzędnik</b></th><th>+ imiesłów / przymiotnik → <b>Mianownik</b></th></tr>
+<tr><td><b>być</b> — state</td><td><i>Marek <b>był starszym mechanikiem</b>.</i> · <i>Cegielski przez lata był <b>nauczycielem</b>.</i></td><td><i>Łożysko <b>jest gorące</b>.</i> · <i>Statek <b>jest podejrzany</b>.</i> · <i>Wyrok nie <b>jest prawomocny</b>.</i></td></tr>
+<tr><td><b>zostać</b> — at a point, often someone’s decision</td><td><i>Ola <b>została kadetką</b>.</i> · <i>W przyszłym roku może <b>zostać trzecim mechanikiem</b>.</i></td><td>passive event (D93, D95): <i>Kapitan <b>został skazany</b>.</i> · <i>Cegielski <b>został zwolniony</b>.</i> · <i>Podpora musi <b>zostać usunięta</b>.</i></td></tr>
+<tr><td><b>stać się</b> — change of nature, usually gradual</td><td><i>Z nauczyciela <b>stał się przemysłowcem</b>.</i> (D97)</td><td>— (today keep <i>stać się</i> for nouns)</td></tr>
+</table></div>
+<p><b>Three tests</b> (from D93 and D97): (1) <b>a point in time or a decision</b> (<i>w 1846 roku, w przyszłym roku, mianowano ją</i>) → <i>zostać</i>; (2) <b>a stretch of time or a lasting state</b> (<i>przez lata, od rana, teraz</i>) → <i>być</i>; (3) <b>“with time, from … into …”</b> (<i>z czasem, z nauczyciela</i>) → <i>stać się</i>. Spanish maps neatly: <i>ser</i> = <i>być</i>, <i>llegar a ser / ser nombrado</i> ≈ <i>zostać</i>, <i>convertirse en / volverse</i> ≈ <i>stać się</i> — but Spanish never changes the case, so the Polish Narzędnik is the part to drill.</p>
+<p><b>One word, two cases, two meanings.</b> A participle used as a noun (D99 <i>oskarżony, podejrzany</i>) can stand on either side of the line: <i>Kapitan <b>jest oskarżony</b> o sabotaż</i> (participle, Mian.: he is accused — a state) vs <i>Kapitan <b>jest oskarżonym</b> w tej sprawie</i> (noun, Narz.: he is the defendant — a role). The case tells the listener which one you mean.</p>
+<p><b>Do not confuse:</b> <i>zostać</i> + Narz. (to become) with <i>zostać</i> + place (to stay, D26): <i>Ola <b>została mechanikiem</b></i> vs <i>Ola <b>została na statku</b></i> (w/na + Miejsc.). And <i>jako</i> copies the case of its noun (D86, D97): <i>Pracuje <b>jako kadetka</b></i> (Mian., agreeing with the subject <i>ona</i>), <i>Znam ją <b>jako kadetkę</b></i> (Biern., agreeing with <i>ją</i>).</p>
+<p><b>Word order.</b> The neutral place of the predicate is <b>after</b> the verb and <b>at the end</b>, because the role is usually the news: <i>Ola została <b>kadetką</b></i>. Fronted, it becomes the topic and the subject becomes the news: <i><b>Starszym mechanikiem</b> był <b>Marek</b></i> (“As for chief engineer — that was Marek”), exactly the D96 frame <i>Przyczyną usterki było <b>zużycie łożyska</b></i>. The case does not change when you move it — that is why you can move it.</p>
+<div class="rule"><b>Test before you write:</b> is the word after <i>być / zostać / stać się</i> a <b>noun of role or kind</b>? → Narzędnik (<i>kadetką, mechanikiem, przemysłowcem</i>). Is it a <b>participle or adjective of state</b>? → Mianownik, agreeing (<i>skazany, zwolniony, gorące, niewinni</i>).</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue (Ola and Marek, D90–D99): Ola’s first hundred days on board, told through the whole block. Highlighted words are today’s two debts and the verbs of the grid. Click a sentence to reveal its translation and grammar note.</p>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Sto dni temu Ola wsiadła w Krakowie do pociągu i przyjechała do Gdyni z opóźnieniem dwudziestu minut.</div>
+      <div class="t">A hundred days ago Ola got on a train in Kraków and arrived in Gdynia twenty minutes late.</div>
+      <div class="n"><b>sto dni temu</b>: <i>temu</i> after the time span (D86). <b>wsiadła do</b> + Dop. (D92). <b>z opóźnieniem dwudziestu minut</b>: z + Narz. + measure in the Dop. (D92). Frame (when, where) first, the delay — the news — at the end.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Na statku <span class="sp">została kadetką</span> w maszynowni, a starszym mechanikiem <span class="sp">był</span> Marek.</div>
+      <div class="t">On the ship she became a cadet in the engine room, and the chief engineer was Marek.</div>
+      <div class="n"><b>została kadetką</b>: <i>zostać</i> + <b>Narz.</b> — taking on a role at a point (§3B). <b>starszym mechanikiem był Marek</b>: predicate noun fronted as the topic, still Narz.; the subject <i>Marek</i> at the end is the news (§3B word order).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Pierwszego dnia Marek <span class="sp">kazał jej</span> sprawdzić kocioł pomocniczy i podgrzewacze paliwa.</div>
+      <div class="t">On the first day Marek told her to check the auxiliary boiler and the fuel heaters.</div>
+      <div class="n"><b>pierwszego dnia</b>: the Dop. of time (“on the first day”, as dates, D77). <b>kazał jej</b>: <i>kazać</i> + <b>Cel.</b> + infinitive (§3A); <i>jej</i> follows the verb (no clitic at the start). <b>sprawdzić</b> dk.: one task to complete. <i>kocioł pomocniczy, podgrzewacze</i> D91.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Tydzień później zauważyła, że łożysko pompy wody chłodzącej jest gorące, i <span class="sp">zgłosiła</span> usterkę Markowi.</div>
+      <div class="t">A week later she noticed that the bearing of the cooling-water pump was hot, and reported the fault to Marek.</div>
+      <div class="n"><b>zauważyła, że … jest</b>: present <b>kept</b> after a past reporting verb — risk #5 (Spanish <i>que estaba</i>). <b>jest gorące</b>: adjective predicate in the <b>Mian.</b>, neuter like <i>łożysko</i> (§3B). <b>zgłosiła usterkę Markowi</b>: <i>zgłosić</i> co (Biern.) <b>komu (Cel.)</b> (D96), *<i>do Marka</i> is wrong. Genitive chain <i>łożysko pompy wody chłodzącej</i> (D96).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Marek <span class="sp">poprosił ją o</span> krótki raport, a potem <span class="sp">poinformował</span> inspektora <span class="sp">o</span> awarii.</div>
+      <div class="t">Marek asked her for a short report, and then informed the superintendent about the breakdown.</div>
+      <div class="n"><b>poprosił ją o raport</b>: person in the <b>Biern.</b> (<i>ją</i>, not *<i>jej</i> — the le/lo exception) + <b>o + Biern.</b> of the thing wanted. <b>poinformował inspektora o awarii</b>: Biern. + <b>o + Miejsc.</b> (topic only). Two <i>o</i>, two cases: target vs topic (§3A table).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Gdy na wirówce zapalił się alarm, Ola dolała wody, bo bez zamknięcia wodnego wirówka nie <span class="sp">oddziela</span> wody <span class="sp">od</span> paliwa.</div>
+      <div class="t">When the alarm came on at the separator, Ola added water, because without a water seal the separator does not separate water from fuel.</div>
+      <div class="n"><b>dolała wody</b>: Dop. of an unspecified amount (“some water”, D98 in passing). <b>bez</b> + Dop. <b>nie oddziela wody od paliwa</b>: <i>oddzielać</i> co od czego (D98) under <b>negation</b> → the Biern. <i>wodę</i> becomes Dop. <i>wody</i>; <i>od paliwa</i> does not change. General truth → ndk. present.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Wieczorami czytała o Titanicu: radiotelegrafiści <span class="sp">wzywali pomocy</span>, ale jedyny radiotelegrafista statku Californian już spał.</div>
+      <div class="t">In the evenings she read about the Titanic: the radio operators were calling for help, but the Californian’s only radio operator was already asleep.</div>
+      <div class="n"><b>wieczorami</b>: Narz. pl. of time = habitually in the evenings. <b>czytała o</b> + Miejsc. (topic). <b>wzywali pomocy</b>: <i>wzywać</i> + <b>Dop.</b> of what is wanted, not yet reached (§3A, D94). <b>wzywali / spał</b>: ndk. background (D94 night as time axis). Ship name after <i>statku</i> stays undeclined.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Czytała też o Cegielskim, który w 1846 roku <span class="sp">odmówił wykonania rozkazu</span>, a potem z nauczyciela <span class="sp">stał się przemysłowcem</span>.</div>
+      <div class="t">She also read about Cegielski, who in 1846 refused to carry out an order and later turned from a teacher into an industrialist.</div>
+      <div class="n"><b>odmówił wykonania rozkazu</b>: <i>odmówić</i> + <b>Dop.</b>, and the verbal noun passes its object on in the Dop. too — the whole chain in the genitive (D97; today’s <b>rozkaz</b>). <b>z nauczyciela stał się przemysłowcem</b>: <i>z</i> + Dop. (starting point) + <i>stać się</i> + <b>Narz.</b> (§3B). <i>w 1846 roku</i>: w + Miejsc. of the ordinal + <i>roku</i> (D77).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. W gazecie przeczytała, że sąd <span class="sp">skazał</span> kapitana Fitburga <span class="sp">na</span> czterdzieści dwa miesiące więzienia, ale kapitan nie <span class="sp">przyznał się do winy</span>.</div>
+      <div class="t">In the newspaper she read that the court had sentenced the Fitburg’s captain to forty-two months in prison, but the captain did not admit guilt.</div>
+      <div class="n"><b>przeczytała, że sąd skazał</b>: the sentencing came before the reading → past (risk #5 rule: earlier → past, simultaneous → present). <b>skazał kogo na co</b>: Biern. + <b>na + Biern.</b>; <i>miesiące</i> after <i>dwa</i> (D99). <b>nie przyznał się do winy</b>: today’s debt — <b>do + Dop.</b>, unchanged under negation.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Po stu dniach Marek powiedział kapitanowi, że Ola pracuje już samodzielnie i w przyszłym roku może <span class="sp">zostać</span> trzecim mechanikiem.</div>
+      <div class="t">After a hundred days Marek told the captain that Ola was already working on her own and could become third engineer next year.</div>
+      <div class="n"><b>po stu dniach</b>: po + Miejsc. (D95, three <i>po</i>), <i>stu dniach</i> Miejsc. of the numeral and noun. <b>powiedział kapitanowi</b>: <i>powiedzieć</i> komu (Cel.). <b>że Ola pracuje … może</b>: present <b>kept</b> (risk #5). <b>może zostać trzecim mechanikiem</b>: modal + <i>zostać</i> + <b>Narz.</b> (a future appointment). <i>samodzielnie</i> = independently (in passing).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. OLA: Panie Marku, muszę się <span class="sp">przyznać do</span> jednego błędu: pierwszego dnia wsiadłam do złego pociągu.</div>
+      <div class="t">OLA: Mr Marek, I have to admit one mistake: on the first day I got on the wrong train.</div>
+      <div class="n"><b>Panie Marku</b>: vocative of <i>pan</i> + name (D76). <b>muszę się przyznać do jednego błędu</b>: <i>się</i> moves forward to the modal (second position); <b>do + Dop.</b> — <i>jednego błędu</i> (D3). <b>do złego pociągu</b>: <i>wsiąść do</i> + Dop. (D92). Colon = the mistake follows as the news.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. MAREK: Wiem. Zadzwoniła pani do mnie z peronu i <span class="sp">przeprosiła</span> mnie <span class="sp">za</span> spóźnienie.</div>
+      <div class="t">MAREK: I know. You called me from the platform and apologised to me for being late.</div>
+      <div class="n"><b>zadzwoniła pani</b>: <i>pani</i> + 3rd person = formal “you” (D76). <b>do mnie</b>: <i>dzwonić do</i> + Dop. (D96). <b>przeprosiła mnie za spóźnienie</b>: person in the <b>Biern.</b> (<i>mnie</i>; Spanish <i>me pidió perdón</i> looks dative) + <b>za + Biern.</b> of the reason (D89).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. OLA: A pan nie był zły, tylko <span class="sp">kazał</span> mi przyjechać następnym pociągiem.</div>
+      <div class="t">OLA: And you weren’t angry — you just told me to come on the next train.</div>
+      <div class="n"><b>nie był zły</b>: adjective predicate in the <b>Mian.</b> (§3B), <i>zły</i> = angry / bad. <b>kazał mi</b>: Cel. + infinitive. <b>następnym pociągiem</b>: Narz. of the means of transport (D92), *<i>z następnym pociągiem</i> would mean “together with”. <i>nie …, tylko …</i> = not …, but rather ….</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. MAREK: Bo kadet, który się spóźnia, też może <span class="sp">zostać</span> dobrym mechanikiem — jeśli <span class="sp">przyznaje się do</span> błędów.</div>
+      <div class="t">MAREK: Because a cadet who is late can still become a good engineer — if he admits his mistakes.</div>
+      <div class="n"><b>który się spóźnia</b>: ndk. present for a general case (D92 <i>spóźniać się</i>). <b>może zostać dobrym mechanikiem</b>: adjective and noun both in the <b>Narz.</b> — the adjective simply agrees with its noun. <b>przyznaje się do błędów</b>: ndk. = a habit; <i>do</i> + Dop. pl. <i>błędów</i>. <i>jeśli</i> + indicative = a real condition (D89).</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three sentences before revealing). Click a question to see the model answer.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Kim została Ola na statku i co Marek kazał jej zrobić pierwszego dnia?</div>
+    <div class="qh">Sentences 2–3. <i>Kim?</i> = Narz. of <i>kto</i>; <i>zostać</i> + Narz.; <i>kazać</i> + Cel. + bezokol.</div>
+    <div class="a"><span class="pl">Ola została kadetką w maszynowni. Pierwszego dnia Marek kazał jej sprawdzić kocioł pomocniczy i podgrzewacze paliwa.</span> <b>Kim została?</b> — the question word is already in the Narz. (<i>kto → kim</i>), so the answer copies it: <b>kadetką</b>, not *<i>kadetka</i>. <b>kazał jej</b>: Cel. (Spanish <i>le mandó</i>). <b>sprawdzić</b>: dk. infinitive, one task. Also correct: <i>Została kadetką. Marek kazał jej sprawdzić kocioł.</i></div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz po polsku: (a) <i>The captain ordered the crew to leave the ship.</i> (b) <i>The boatswain did not admit guilt.</i> (c) <i>Marek said that Ola works independently.</i></div>
+    <div class="qh">Written. (a) <i>rozkazać</i> + Cel. + bezokol.; (b) <i>przyznać się do</i> + Dop. under negation; (c) <i>powiedzieć, że</i>, risk #5.</div>
+    <div class="a"><span class="pl">(a) Kapitan rozkazał załodze opuścić statek. (b) Bosman nie przyznał się do winy. (c) Marek powiedział, że Ola pracuje samodzielnie.</span> (a) <b>załodze</b>: Cel. of <i>załoga</i> (g → dz before -e, as <i>noga → nodze</i>); *<i>załogę</i> (Biern.) is the Spanish <i>a</i> read as an object. <b>opuścić statek</b>: dk. infinitive + Biern. (D85). Also correct: <i>Kapitan wydał rozkaz opuszczenia statku</i> (verbal noun + Dop. chain). (b) <b>do winy</b>: do + Dop.; negation leaves it alone; *<i>nie przyznał winy</i> is the Spanish calque. (c) <b>pracuje</b>: present kept; *<i>pracowała</i> would mean she worked there before and no longer does.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Do czego Ola przyznała się Markowi i za co przeprosiła go pierwszego dnia?</div>
+    <div class="qh">Sentences 11–12. <i>Do czego?</i> = do + Dop.; <i>za co?</i> = za + Biern.; <i>przeprosić</i> + Biern.</div>
+    <div class="a"><span class="pl">Ola przyznała się Markowi do jednego błędu: pierwszego dnia wsiadła do złego pociągu. Przeprosiła go za spóźnienie.</span> <b>do jednego błędu</b>: the question <i>do czego</i> sets the case (Dop.), the answer keeps it. <b>Markowi</b>: here the listener of the confession is in the Cel. (to whom she admitted it). <b>przeprosiła go</b>: Biern. <b>za spóźnienie</b>: za + Biern. (neuter, looks like the Mian.). Note the word order of the question: the prepositional phrase first, because it is what is asked.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Two entries, two debts closed</b>: <i>rozkaz · rozkazywać / rozkazać</i> (D94, D97 in passing; formal <i>kazać</i>, + Cel. + bezokol., <i>wydać / wykonać rozkaz</i>, <i>odmówić wykonania rozkazu</i>; z → ż: <i>rozkażę</i>; [ˈrɔs.kas]) and <i>przyznawać się / przyznać się do</i> + Dop. (D99 in passing; <i>przyznać się do winy / do błędu</i>; <i>przyznają się</i> = ndk. present and dk. future; [pʂ]). Root links: <i>kazać → zakazać → skazać → rozkazać</i>; <i>znać, znak → przyznać się</i> (= <i>re-conocer</i>).</li>
+<li><b>Grammar §3A:</b> a verb is a set of slots with fixed cases. Person as <b>recipient</b> → Celownik (<i>kazać, rozkazać, zakazać, zgłosić, zalecić, postawić zarzut, odmówić komu</i>); person <b>acted on</b> → Biernik (<i>prosić, przeprosić, informować, podejrzewać, oskarżyć, skazać, wezwać</i>); Spanish <i>le</i> → Cel., <i>lo/la</i> → Biern., except <i>prosić, przeprosić</i> (Biern.) and <i>pomagać</i> (Cel.). The deed: <b>o + Biern.</b> (target), <b>o + Miejsc.</b> (topic), <b>za + Biern.</b> (reason as price), <b>na + Biern.</b> (goal/term), <b>do + Dop.</b> (towards), <b>od + Dop.</b> (away from), bare <b>Dop.</b> (withheld / not reached: <i>odmówić, szukać, wzywać pomocy</i>). Negation moves only the Biernik. Order follows information: topic first, news last; clitics never first.</li>
+<li><b>Grammar §3B:</b> after <i>być / zostać / stać się</i>, a <b>noun of role or kind → Narzędnik</b> (<i>została kadetką, był mechanikiem, stał się przemysłowcem</i>); a <b>participle or adjective of state → Mianownik</b>, agreeing (<i>został skazany, jest gorące, nie był zły</i>). Tests: point/decision → <i>zostać</i>; stretch/state → <i>być</i>; gradual change “z … w …” → <i>stać się</i>. <i>jest oskarżony</i> (state) vs <i>jest oskarżonym</i> (role). <i>zostać</i> + Narz. (become) vs <i>zostać na</i> + Miejsc. (stay). Fronted predicate stays in its case: <i>Starszym mechanikiem był Marek.</i></li>
+<li><b>Facts:</b> none new; the page repeats D94 (Titanic: 23:40 collision, 02:20 sinking, <i>Californian</i>’s operator asleep), D97 (Cegielski’s refusal in 1846), D98 (water seal) and D99 (Fitburg verdict of 5 Nov 2026, 42 and 34 months, guilt denied, appeal announced). Ola’s hundred days are invented.</li>
+<li><b>Difficulty (predicted):</b> (1) <b>Cel. vs Biern. for the person</b> — *<i>kazał ją</i>, *<i>poprosił jej</i>, *<i>przeprosiła mu</i>; (2) <b>*przyznać winę</b> / *<i>przyznać się z</i> instead of <i>do</i> + Dop.; (3) <b>*została kadetka</b> (Mian. after <i>zostać</i> with a noun) and the reverse <b>*został skazanym</b>; (4) the two <i>o</i>: <i>prosić o raport</i> vs <i>informować o awarii</i>; (5) negation: <i>nie oddziela wody</i>, but <i>nie przyznał się do winy</i> unchanged; (6) clitic first: *<i>Mi kazał</i>; (7) risk #5 — sentences 4 and 10, Q2c; (8) sounds: <i>rozkaz</i> [s…s], <i>przyznać</i> [pʂ], <i>rozkażę</i> [ʐɛ].</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 101, Naval / Marine Engineering):</b> <i>Instalacja paliwowa i bunkrowanie</i> — after the separators of D98 we follow the fuel backwards: from the bunker barge alongside, through the bunker tanks, the settling and service tanks, to the separator and the engine; how bunkering is planned and supervised, and what the <b>bunker delivery note</b> records. The grammar returns to the <b>procedure with <i>należy</i></b> (D95) and adds the language of <b>quantity</b> — <i>ile, ilość</i> and <i>liczba</i> with units and numbers. No quiz tomorrow; the next quiz comes in session 102 and will test today’s grid.</div>
+</section>
+
+<script type="application/json" id="lesson-meta">{"day": 100, "level": "A2", "domain": "review", "topic": "Blok dziesiąty na jednej stronie", "new_words": ["rozkaz", "rozkazywać", "rozkazać", "przyznawać się", "przyznać się"], "recycled_words": ["kazać", "zakazać", "skazać", "odmówić", "prosić", "przeprosić", "informować", "zgłosić", "zalecić", "podejrzewać", "oskarżyć", "zarzut", "wzywać", "szukać", "oddzielać", "zostać", "stać się", "kadetka", "pociąg", "wsiąść", "opóźnienie", "kocioł", "podgrzewacz", "łożysko", "usterka", "wirówka", "zamknięcie wodne", "radiotelegrafista", "nauczyciel", "przemysłowiec", "wyrok", "więzienie", "wina", "błąd", "spóźnienie", "Marek", "Ola"], "grammar_topics": ["verb-government", "case-dat", "case-acc", "case-gen", "case-ins", "prepositions", "negation", "predicate-instrumental", "passive", "reported", "word-order"], "quiz": false}</script>
+
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

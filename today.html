@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dziś — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow"><span>Dziś</span><span class="sep">/</span><span id="d-date"></span></div>
+    <h1>Plan dnia <span class="en">— lekcja, powtórka, praktyka, mówienie</span></h1>
+    <p class="lead" id="d-lead">Około 30 minut. Aplikacja prowadzi Cię krok po kroku — po każdym kroku wracasz tutaj.</p>
+  </header>
+  <div id="placement"></div>
+  <section class="today-hero" id="overview" aria-label="Kroki na dziś">
+    <div class="grid-lines"></div>
+    <div class="row between" style="position:relative"><div class="eyebrow">Postęp dnia</div><div class="meta" id="d-meta"></div></div>
+    <div class="steps" id="d-steps"></div>
+    <div style="position:relative" id="d-bar"></div>
+    <div class="row" style="margin-top:18px;position:relative"><button class="btn red big" type="button" id="d-start">Zacznij →</button></div>
+  </section>
+  <section id="stage" class="section" aria-live="polite"></section>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E;
+  var ORDER = ["lesson", "review", "practice", "speak"];
+
+  function overview() {
+    var plan = E.planToday();
+    $("#d-date").textContent = PDI.fmtDate(E.today());
+    $("#d-steps").innerHTML = PDI.ui.steps(plan, { href: function (s) { return "#" + s.id; } });
+    var doneMin = plan.steps.filter(function (s) { return s.done; }).reduce(function (a, s) { return a + s.est; }, 0);
+    $("#d-meta").textContent = "~" + plan.total + " min · " + plan.doneCount + "/" + plan.steps.length;
+    $("#d-bar").innerHTML = PDI.bar(plan.total ? 100 * doneMin / plan.total : 0);
+    var next = plan.steps.filter(function (s) { return !s.done; })[0];
+    var b = $("#d-start");
+    if (!next) { b.textContent = "Podsumowanie dnia"; b.onclick = function () { go("done"); }; }
+    else { b.textContent = (plan.doneCount ? "Dalej: " : "Zacznij: ") + { lesson: "lekcja", review: "powtórki", practice: "praktyka", speak: "mówienie" }[next.id] + " →"; b.onclick = function () { go(next.id); }; }
+    if (plan.mode.mode !== "normal") $("#d-lead").textContent = plan.mode.mode === "struggling" ?
+      "Ostatnio trafność jest niższa — dziś mniej nowych słów, więcej powtórek, przykładów i gramatyki. To normalne i skuteczne." :
+      "Świetna trafność w tym tygodniu — dziś więcej zdań do zbudowania, trudniejsze słuchanie i więcej mówienia.";
+    PDI.updateBadges();
+    return plan;
+  }
+  function go(step) { if (location.hash !== "#" + step) location.hash = step; else route(); }
+  function nextStep() {
+    var plan = overview(), n = plan.steps.filter(function (s) { return !s.done; })[0];
+    go(n ? n.id : "done");
+  }
+  function stage(html) { var s = $("#stage"); s.innerHTML = html; s.scrollIntoView({ behavior: "smooth", block: "start" }); return s; }
+
+  function lessonStep() {
+    var plan = E.planToday(), st = plan.steps[0], L = st.lesson;
+    if (L) {
+      var words = L.words.length;
+      stage('<div class="card"><div class="eyebrow">Krok 1 · Lekcja · ~10 min</div><h2 style="margin:8px 0 4px">Dzień ' + L.day + " — " + esc(L.pl) + '</h2><p class="muted">' + esc(L.en) + " · " + esc(L.cycle) + "</p>" +
+        '<p>Nowy materiał: ' + words + " słów, gramatyka, tekst i pytania. " + (plan.mode.mode === "struggling" ? "Dziś do powtórek wejdzie tylko " + plan.mode.focusWords + " najważniejszych słów — reszta później." : "") + "</p>" +
+        '<div class="row"><a class="btn primary big" href="lesson.html?d=' + L.day + '&from=today">Otwórz lekcję →</a><button class="btn" type="button" id="l-done">Już przerobiona — oznacz</button></div></div>');
+      $("#l-done").onclick = function () { E.completeLesson(L.day); PDI.toast("Lekcja oznaczona. Słowa trafiły do powtórek."); nextStep(); };
+    } else {
+      // caught up: revisit the lesson that holds most weak/due words
+      var counts = {};
+      E.weakWords().concat(E.dueWords().map(function (x) { return { word: x.word }; })).forEach(function (x) { if (x.word.day) counts[x.word.day] = (counts[x.word.day] || 0) + 1; });
+      var best = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || E.currentLessonDay();
+      var R = E.data.lByDay[best];
+      var nextInfo = PDI.meta && PDI.meta.nextTopic ? "Następna lekcja (Dzień " + PDI.meta.nextDay + ": " + esc(PDI.meta.nextTopic) + ") jest w przygotowaniu." : "Następna lekcja jest w przygotowaniu.";
+      stage('<div class="card"><div class="eyebrow">Krok 1 · Lekcja · ~8 min</div><h2 style="margin:8px 0 6px">Powrót do lekcji z Twoimi słabymi słowami</h2>' +
+        '<p class="muted">' + nextInfo + " Dziś wracasz do lekcji, w której jest najwięcej słów do wzmocnienia" + (counts[best] ? " (" + counts[best] + ")" : "") + ".</p>" +
+        (R ? '<div class="row"><a class="btn primary big" href="lesson.html?d=' + R.day + '&from=today&revisit=1">Dzień ' + R.day + " — " + esc(R.pl) + " →</a>" : '<div class="row">') +
+        '<a class="btn" href="history.html">albo: moduł historii</a><a class="btn" href="reading.html">albo: czytanie</a><button class="btn ghost" type="button" id="l-skip">Oznacz jako zrobione</button></div></div>');
+      $("#l-skip").onclick = function () { E.markStep("lesson"); nextStep(); };
+    }
+  }
+  function runPlayer(kind, build, step, title, est) {
+    var saved = E.getSession(kind);
+    var items = saved ? saved.items : build();
+    if (!items.length) {
+      E.markStep(step);
+      stage('<div class="card center"><h3>Nic do zrobienia w tym kroku</h3><p class="muted">Nie masz dziś zaległych powtórek. Przechodzimy dalej.</p></div>');
+      setTimeout(nextStep, 1200); return;
+    }
+    var s = stage('<div class="label" style="margin-bottom:10px">' + title + " · ~" + (est || E.estimateMinutes(items)) + " min · " + items.length + " zadań</div><div id='pl'></div>");
+    PDI.player(s.querySelector("#pl"), items, {
+      sessionKind: kind, startAt: saved ? saved.idx : 0, results: saved ? saved.results : [],
+      onDone: function (sum) {
+        E.markStep(step);
+        stage('<div class="card center"><div class="label">' + title + ' — gotowe</div><div style="font:600 46px var(--serif);margin:8px 0">' + sum.ok + " / " + sum.n + '</div>' +
+          (sum.changes.length ? '<p class="small muted">' + sum.changes.length + " słów zmieniło stan w pamięci.</p>" : "") +
+          '<button class="btn primary big" type="button" id="cont">Dalej →</button></div>');
+        $("#cont").onclick = nextStep; $("#cont").focus();
+      },
+      onQuit: function () { location.hash = ""; route(); }
+    });
+  }
+  function speakItems() {
+    var B = E.builders, lv = E.level("speaking"), day = E.currentLessonDay();
+    var sents = E.data.sentences.filter(function (s) { return s.n >= 4 && s.n <= (lv === "A1" ? 9 : 13) && (s.day === day || s.src === "reallife"); });
+    var items = E.shuffle(sents).slice(0, 2).map(B.speakShadow);
+    var ans = E.data.production.filter(function (p) { return p.type === "answer" && E.levelOk(p.level, "speaking", true); });
+    E.shuffle(ans).slice(0, 2).forEach(function (p) { items.push(B.production(p)); });
+    return items.filter(Boolean);
+  }
+  function done() {
+    var s = E.daySummary();
+    stage(PDI.ui.summary(s) + '<div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="progress.html">Panel postępów</a><a class="btn" href="exercises.html">Więcej ćwiczeń</a><a class="btn" href="speaking.html">Porozmawiaj jeszcze</a></div>');
+  }
+  function route() {
+    var h = location.hash.replace("#", "");
+    overview();
+    if (h === "lesson") lessonStep();
+    else if (h === "review") runPlayer("review-today", function () { return E.buildReview(); }, "review", "Powtórki");
+    else if (h === "practice") runPlayer("practice-today", function () { return E.buildPractice(); }, "practice", "Praktyka · 70% bieżąca lekcja / 30% starszy materiał");
+    else if (h === "speak") runPlayer("speak-today", speakItems, "speak", "Mówienie", 5);
+    else if (h === "done") done();
+    else $("#stage").innerHTML = "";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    PDI.boot(["questions"]).then(function (eng) {
+      E = eng;
+      PDI.ui.placement($("#placement"), overview);
+      window.addEventListener("hashchange", route);
+      route();
+    }).catch(function (e) { $("#d-steps").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 41 — Blok czwarty na jednej stronie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 41 — Blok czwarty na jednej stronie <span class="en">/ Block four, on one page</span></h1>
+  <div class="meta">Cykl: <b>Review/Mixed</b> · Sesja <b>41</b> · Gramatyka: <b>konsolidacja sześciu wątków, bez nowego materiału</b> · Brak quizu (41 nie dzieli się przez 3 — następny quiz: sesja 42, dni 40–41)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>This is the last day of the D35–D43 block before D42's quiz, and it puts six sessions' worth of
+  separate material on one page.</b> D35 gave you the propeller and its shaft; D36 the diesel cycle that
+  drives that shaft; D37 the drawing conventions used to specify both; D38 the Polish Navy's own war,
+  fought with hulls and engines like the ones D35–D37 taught; D39 today's cables, cut and argued over in
+  court; D40 the merchant fleet that owns the ships the navy once escorted. Six topics, three registers
+  (engineering, history, current affairs), one connected page.</p>
+
+  <p><b>No new vocabulary today, and no new grammar.</b> Every word and every rule below has already been
+  taught. The only thing this lesson adds is the connections — a single reading passage that lets the
+  propeller shaft, the diesel cycle, the drawing that specifies both, the wartime destroyer, the cut cable
+  and the merchant fleet all appear in the same six-day story, because in the real world they are not
+  separate stories at all.</p>
+
+  <div class="rule"><b>THE SIX THREADS, IN ORDER.</b> <b>D35</b> — <i>śruba napędowa, wał śrubowy,
+  dławnica</i>: the propeller, its shaft, and the seal that keeps the sea out where the shaft leaves the
+  hull. <b>D36</b> — <i>cykl czterosuwowy</i>: ssanie → sprężanie → praca → wydech, the four-stroke cycle
+  that turns that shaft. <b>D37</b> — <i>rzuty i przekroje</i>: the drawing conventions (projection,
+  section, hatching) that put both of those machines on paper. <b>D38</b> — <i>Bitwa o Atlantyk</i>: the
+  Polish Navy's destroyers, built and driven by exactly this kind of machinery, at war 1939–1945.
+  <b>D39</b> — <i>kable podmorskie</i>: the infrastructure under the same sea the navy once fought over,
+  cut and contested in a Helsinki courtroom. <b>D40</b> — <i>Polskie Linie Oceaniczne</i>: the merchant
+  fleet, PLO, the peacetime owner of the ships that thread runs through.</div>
+
+  <p class="gloss">This block's own final day, D43, closes the D35–D43 plan and should draft the next one.
+  D42's quiz, immediately after today, covers Days 40–41 and must retest open risk #5 directly, per the
+  block's standing instruction.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / Vocabulary recap</h2>
+  <p class="gloss"><b>Zero new headwords today — this is deliberate.</b> Six cards, one per day, each with
+  its highest-value terms and the collocation the day was built around. Nothing here should feel
+  unfamiliar.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D35 — śruba napędowa i wał</span><span class="e">the propeller and its shaft line</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>łopata, piasta, gwint</b> — blade, hub, thread; <b>dławnica</b> —
+        the stern tube seal, named for what it does (<i>dławić</i> "to choke/press"); <b>skok</b> vs
+        <b>poślizg</b> — pitch vs slip, two related but distinct measurements.</dd>
+        <dt>Kolokacja</dt><dd><b>wał śrubowy</b> — "the propeller (tail) shaft", the thrust-producing end
+        of the shaft line, D28's steering end's own opposite number.</dd>
+        <dt>Przykład</dt><dd><i>Poślizg <b>śruby</b> wynosi zwykle od dwudziestu do czterdziestu
+        procent.</i> — "Propeller slip is typically 20–40%."</dd>
+      </dl></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D36 — cykl czterosuwowy</span><span class="e">the four-stroke diesel cycle</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>ssanie → sprężanie → praca → wydech</b>, the four strokes over two full
+        crankshaft revolutions; <b>samozapłon</b> — compression ignition, the reason marine main engines
+        are diesel rather than petrol; <b>korba, korbowód</b> — crank, connecting rod.</dd>
+        <dt>Kolokacja</dt><dd><b>martwy punkt (GMP/DMP)</b> — top/bottom dead centre, the piston's own
+        turning points.</dd>
+        <dt>Przykład</dt><dd><i>Najpierw <b>ssanie</b>, potem <b>sprężanie</b>, następnie <b>praca</b>, na
+        końcu <b>wydech</b>.</i> — the four-slot sequencing chain D28's adverbs were extended to carry.</dd>
+      </dl></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D37 — rzuty i przekroje</span><span class="e">projections and sections in technical drawing</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>rzut prostokątny</b> (E — first-angle, A — third-angle); <b>przekrój,
+        kreskowanie</b> — section, hatching at 45°; <b>równoległy, prostopadły</b> — parallel,
+        perpendicular; <b>wymiarowanie</b> — dimensioning.</dd>
+        <dt>Kolokacja</dt><dd><b>między obserwatorem a rzutnią</b> — "between the observer and the
+        projection plane", the single instrumental clause that defines both projection methods.</dd>
+        <dt>Przykład</dt><dd><i>W metodzie europejskiej część leży <b>między</b> obserwatorem <b>a</b>
+        rzutnią, więc rzut z góry pada poniżej rzutu głównego.</i></dd>
+      </dl></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D38 — Bitwa o Atlantyk</span><span class="e">the Battle of the Atlantic and the Polish Navy</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>niszczyciel</b> — destroyer; <b>konwój, eskorta</b> — convoy, escort;
+        <b>zatapiać/zatopić</b> vs <b>tonąć</b> — to sink (something) vs to sink (itself), the causative
+        pair from one PSl root; <b>podwodny</b> — underwater/submarine.</dd>
+        <dt>Kolokacja</dt><dd><b>wilcze stado</b> — "wolf pack", the calque of German <i>Rudeltaktik</i>.</dd>
+        <dt>Przykład</dt><dd><i>Bomba <b>zatopiła</b> ORP „Grom" w fiordzie Rombaken czwartego maja
+        tysiąc dziewięćset czterdziestego roku.</i></dd>
+      </dl></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D39 — kable podmorskie</span><span class="e">submarine cables and critical infrastructure</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>kabel, światłowód</b> — cable, fibre-optic cable; <b>uszkodzenie</b> —
+        damage; the four agentless constructions (<i>Uszkodzono kabel / Kabel został uszkodzony / Kabel
+        uległ uszkodzeniu / Doszło do uszkodzenia kabla</i>); <b>kotwiczyć</b> — to anchor;
+        <b>dowód</b> — proof, sharing <b>-wód</b> with <i>światłowód</i>.</dd>
+        <dt>Kolokacja</dt><dd><b>dowodzić</b> + narzędnik "to command" vs <b>dowodzić</b> + dopełniacz
+        "to prove" — one verb, two meanings, disambiguated by case alone.</dd>
+        <dt>Przykład</dt><dd><i>Sąd Apelacyjny w Helsinkach orzekł, że Finlandia <b>ma</b> jurysdykcję —
+        „Eagle S" ciągnął kotwicę przez prawie dziewięćdziesiąt kilometrów.</i></dd>
+      </dl></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D40 — Polskie Linie Oceaniczne</span><span class="e">the postwar Polish merchant fleet</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>rozporządzenie</b> — decree (the same Proto-Slavic root as <i>rząd</i>,
+        this course's own word for case government); <b>fuzja</b> — merger; <b>spółka</b> — company;
+        <b>tonaż</b> vs <b>nośność</b> — registered tonnage vs deadweight/carrying capacity;
+        <b>przejąć</b> — to seize, take over.</dd>
+        <dt>Kolokacja</dt><dd><b>spółka akcyjna</b> — "joint-stock company", what PLO itself became on 29
+        June 1999.</dd>
+        <dt>Przykład</dt><dd><i>Drugiego stycznia tysiąc dziewięćset pięćdziesiątego pierwszego roku
+        <b>rozporządzeniem</b> ministra powstało przedsiębiorstwo z <b>fuzji</b> trzech armatorów.</i></dd>
+      </dl></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new rule anywhere on this page. The table below compresses six sessions' grammar into one
+  reference.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Dzień</th><th>Wątek</th><th>Reguła w jednym zdaniu</th><th>Rządzi</th></tr>
+    <tr><td>D35</td><td>Przymiotnik złożony</td><td>The D19 interfix <i>-o-</i> welds two adjectives
+    (<i>wysokoprężny</i>); a closed numeral-prefix set attaches directly to an adjective
+    (<i>dwuśrubowy</i>).</td><td>—</td></tr>
+    <tr><td>D36</td><td>Sekwencja czterech kroków</td><td>D28's three sequencing adverbs
+    (<i>najpierw/następnie/na końcu</i>) extended to four steps by inserting <i>potem</i> as a
+    near-synonym — a style choice, not a new form.</td><td>—</td></tr>
+    <tr><td>D37</td><td>Przyimki przestrzenne</td><td><i>nad, pod, przed, za, między</i> all alternate
+    NARZĘDNIK (location) ↔ BIERNIK (destination) — one rule, five prepositions.</td><td>narz. / biern.</td></tr>
+    <tr><td>D38</td><td>Tło a wydarzenie</td><td>The historic present marks the EVENT, never the
+    background; <i>przez</i> + biernik forces the imperfective even for one finished act.</td><td>przez + BIERN.</td></tr>
+    <tr><td>D39</td><td>Bezosobowość</td><td>Four ways to remove the agent from a damage-report sentence —
+    biernik, mianownik (strona bierna), celownik (<i>ulec</i>), dopełniacz (nominalised event) — look at
+    the noun's case to know which.</td><td>zależy od formy</td></tr>
+    <tr><td>D40</td><td>Mowa zależna i cytat</td><td>The tense never shifts; only punctuation and deixis
+    (<i>ja→on, tu→tam</i>) change between a direct quote and a report.</td><td>że + przecinek</td></tr>
+  </table></div>
+
+  <div class="rule"><b>WHAT TIES ALL SIX TOGETHER.</b> Three are register or word-formation choices built
+  on grammar closed since D16 (D35, D36, D40); two are a single case-alternation principle applied to a
+  new domain, spatial description (D37) and impersonal reporting (D39); one, D38, is about which tense a
+  narrative reaches for and when. None is a new case, tense, or word-order instalment — Tablica numbering
+  stays closed at eleven, unchanged since D24, and the word-order thread has given nothing since
+  instalment 21 closed at D21.</div>
+
+  <p class="gloss">No new Tablica, no word-order instalment. Open risk #5 (backshifting, D18/D33/D40) is
+  serviced twice below, in the reading and the dialogue, ahead of its required direct retest at
+  session 42's quiz.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. All six threads appear at
+  least once; watch for the historic present switching on and off (sentences 4–6), the four agentless
+  damage constructions compressed into one clause (sentence 8), and two unshifted presents in reported
+  speech (sentence 9 and the dialogue).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Wał <span class="sp">śrubowy</span> przenosi moment obrotowy od silnika <span class="sp">wysokoprężnego</span> do śruby, a jej <span class="sp">poślizg</span> wynosi zwykle od dwudziestu do czterdziestu procent.</div>
+      <div class="t">The propeller shaft transmits torque from the diesel engine to the propeller, and its slip is typically 20–40%.</div>
+      <div class="n"><b>D35 + D36 in one clause.</b> <i>wał śrubowy, wysokoprężny, poślizg</i> — the
+      shaft, the engine that drives it, and the measurement that describes how well it works.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. W silniku czterosuwowym po <span class="sp">ssaniu</span> i <span class="sp">sprężaniu</span> następuje <span class="sp">samozapłon</span> paliwa w pobliżu martwego punktu, a <span class="sp">korbowód</span> przekazuje siłę na wał.</div>
+      <div class="t">In the four-stroke engine, after intake and compression comes self-ignition of the fuel near dead centre, and the connecting rod transmits force to the shaft.</div>
+      <div class="n"><b>D36's own cycle</b>, with <i>wał</i> tying it back to sentence 1 — the same shaft
+      D35 named is what the connecting rod turns.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Na rysunku technicznym śrubę i wał przedstawia się w <span class="sp">rzucie prostokątnym</span>, z <span class="sp">przekrojem</span> dławnicy zaznaczonym <span class="sp">kreskowaniem</span> pod kątem czterdziestu pięciu stopni.</div>
+      <div class="t">In a technical drawing the propeller and shaft are shown in orthographic projection, with a section of the seal marked by hatching at forty-five degrees.</div>
+      <div class="n"><b>D37 drawing this session's own machinery</b> — the exact device D35 taught, now
+      specified on paper the way D37 taught.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Dwudziestego szóstego maja tysiąc dziewięćset czterdziestego pierwszego roku ORP „Piorun" <span class="sp">atakuje</span> pancernik „Bismarck" i <span class="sp">otwiera</span> ogień w nocy.</div>
+      <div class="t">On 26 May 1941 ORP "Piorun" attacks the battleship "Bismarck" and opens fire at night.</div>
+      <div class="n"><b>Historic present switches ON — D31/D38's own device</b>, marking the EVENT.
+      <i>niszczyciel</i> reactivated below.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Niszczyciel <span class="sp">eskortował</span> konwoje przez trzy dni, zanim jego kapitan <span class="sp">zatopił</span> okręt podwodny na Atlantyku.</div>
+      <div class="t">The destroyer escorted convoys for three days, before its captain sank a submarine in the Atlantic.</div>
+      <div class="n">Historic present switches OFF — back to the plain past for background and completed
+      acts. <b>przez trzy dni</b> forces the imperfective <i>eskortował</i> (D38's boundary case).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Dziś, osiemdziesiąt pięć lat później, ten sam Atlantyk kryje na dnie tysiące kilometrów kabli, a nie okrętów podwodnych czekających w zasadzce.</div>
+      <div class="t">Today, eighty-five years later, that same Atlantic hides on its seabed thousands of kilometres of cables, not submarines waiting in ambush.</div>
+      <div class="n">The bridge sentence — D38's war-torn sea becomes D39's cable-laid one, same geography,
+      different century.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Światłowód</span> może działać jako własny czujnik: wykrywa drgania dna, zanim poczuje kotwicę.</div>
+      <div class="t">A fibre-optic cable can act as its own sensor: it detects seabed vibration before it feels the anchor.</div>
+      <div class="n">D39's closing fact, reactivated — the engineering answer to a legal problem.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. <span class="sp">Doszło do uszkodzenia kabla</span>, ale sąd musiał ustalić, czy ktoś go <span class="sp">uszkodził</span>, czy kabel <span class="sp">uległ uszkodzeniu</span> przypadkiem.</div>
+      <div class="t">Damage occurred to the cable, but the court had to establish whether someone damaged it, or the cable suffered damage by accident.</div>
+      <div class="n"><b>Three of D39's four agentless constructions in one sentence</b> — dopełniacz, then
+      biernik with an agent, then celownik with <i>ulec</i> — deliberately compressed to show all three
+      work in one breath.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Rzecznik spółki <span class="sp">oświadczył</span>, że przedsiębiorstwo <span class="sp">nie ma</span> nic wspólnego z uszkodzeniem i że dochodzenie <span class="sp">trwa</span>.</div>
+      <div class="t">The company's spokesman stated that the enterprise has nothing to do with the damage and that the investigation is ongoing.</div>
+      <div class="n"><b>OPEN RISK #5.</b> <i>oświadczył</i> past, <b>nie ma / trwa</b> unshifted present —
+      D18/D33/D40's own rule, this time on a sentence that fuses D39's cable with D40's vocabulary
+      (<i>spółka, przedsiębiorstwo</i>).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Polskie Linie Oceaniczne, <span class="sp">spółka</span> powstała z <span class="sp">fuzji</span> trzech armatorów w tysiąc dziewięćset pięćdziesiątym pierwszym roku, wciąż przewożą towary przez ten sam ocean, który raz był polem bitwy, a dziś jest siecią kabli.</div>
+      <div class="t">Polish Ocean Lines, a company formed from the merger of three shipowners in 1951, still carries cargo across the same ocean that was once a battlefield and today is a network of cables.</div>
+      <div class="n">The block's own closing sentence — D40's fleet sailing the D38 battlefield that is now
+      the D39 cable network, all six days in one image.</div></div>
+
+    <h4>Dialog — inżynier i historyk rozmawiają nad mapą Bałtyku</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">W porównaniu z</span> tysiąc dziewięćset czterdziestym rokiem, dziś zagrożeniem nie są torpedy, tylko przecięty kabel.</div>
+      <div class="t">— Compared with 1940, today the threat isn't torpedoes, but a cut cable.</div>
+      <div class="n"><b>w porównaniu z</b> + narz. — D32's connector, still doing work eight sessions
+      later.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Prawda, ale mechanizm <span class="sp">jest</span> podobny: statek, który <span class="sp">rzekomo</span> działa przypadkiem, a <span class="sp">podobno</span> nie.</div>
+      <div class="t">— True, but the mechanism is similar: a ship that supposedly acts by accident, and supposedly doesn't.</div>
+      <div class="n"><b>OPEN RISK #5, second serving.</b> <i>jest</i> stays present under an implied past
+      reporting frame; <i>rzekomo, podobno</i> — D18/D33's two hedges.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Proszę spojrzeć</span> na ten rysunek — to ten sam typ wału, jaki miał „Piorun".</div>
+      <div class="t">— Please look at this drawing — it's the same type of shaft that "Piorun" had.</div>
+      <div class="n"><b>proszę + bezokolicznik</b>, unflagged since D33. <i>rysunek, wał</i> tie D37 and
+      D35 back into the dialogue's last line.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Zgodnie z</span> normą, przekrój powinien mieć kreskowanie pod tym samym kątem co w tysiąc dziewięćset trzydziestym siódmym roku — nic się nie zmieniło.</div>
+      <div class="t">— Per the standard, the section should be hatched at the same angle as in 1937 — nothing has changed.</div>
+      <div class="n"><b>zgodnie z, powinien</b> — D26's legal register, closing the dialogue on D37's own
+      drawing convention.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Two recall questions with answers to reveal, then one written item that forces all six
+  threads into a single sentence.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Jaka jest różnica między <b>skokiem</b> a <b>poślizgiem</b> śruby?</div>
+    <div class="qh">Sends you back through D35's §2, reactivated in §2 above.</div>
+    <div class="a"><span class="pl">Skok</span> to teoretyczny postęp śruby na jeden obrót przy zerowym
+    poślizgu. <span class="pl">Poślizg</span> to różnica między tym teoretycznym postępem a postępem
+    rzeczywistym, zwykle 20–40%.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Wymień cztery sposoby powiedzenia „uszkodzono kabel" bez wskazywania sprawcy, i podaj, jaki przypadek rządzi każdym z nich.</div>
+    <div class="qh">Sends you back through D39's §3B, reactivated in §3 above.</div>
+    <div class="a"><span class="pl">Uszkodzono kabel</span> (biernik, bezosobnik -no/-to) · <span class="pl">Kabel
+    został uszkodzony</span> (mianownik, strona bierna) · <span class="pl">Kabel uległ uszkodzeniu</span>
+    (celownik) · <span class="pl">Doszło do uszkodzenia kabla</span> (dopełniacz, zdarzenie
+    znominalizowane).</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Napisz jedno zdanie, które łączy przynajmniej trzy z sześciu dni tego bloku (D35–D40) — np. maszynę, rysunek i wydarzenie historyczne w jednym zdaniu.</div>
+    <div class="qh">Written. Forces the block's own point — that the threads compose — as production rather than recognition.</div>
+    <div class="a"><span class="pl">Na rysunku technicznym niszczyciela widać przekrój wału śrubowego
+    napędzanego silnikiem czterosuwowym.</span><br>
+    <b>Gramatyka:</b> one sentence carrying D38 (<i>niszczyciel</i>), D37 (<i>rysunek, przekrój</i>), D35
+    (<i>wał śrubowy</i>) and D36 (<i>silnik czterosuwowy</i>) at once — the exercise this whole page was
+    built to make possible.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Zero new vocabulary, zero new grammar — by design.</b> Every item in §2, §3 and §4 was already
+    in the log before today; the only new thing on this page is the connections drawn across six sessions
+    (D35–D40).</li>
+
+    <li><b>The reading passage deliberately layered all six threads into one ten-sentence narrative</b>
+    rather than keeping them in separate sentences — sentence 8 alone compresses three of D39's four
+    agentless constructions into one clause, and sentence 10 sails D40's fleet across D38's battlefield,
+    now D39's cable network.</li>
+
+    <li><b>Open risk #5 (backshifting) serviced twice</b> — reading sentence 9 and the dialogue — ahead of
+    its required direct retest at session 42's quiz, which covers Days 40–41.</li>
+
+    <li><b>Nothing new admitted structurally.</b> No new case, tense, form, Tablica (still eleven) or
+    word-order instalment — the syllabus of new structure has stood closed since D16, the word-order
+    thread since D21.</li>
+
+    <li><b>The D35–D43 block has two sessions left.</b> D42 brings the quiz due on Days 40–41; D43 closes
+    the block and should draft the next plan (PLAN-D44–…) before or during that session, per this course's
+    standing practice.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 42.</b> <b>REVIEW QUIZ DUE</b> — session 42 is a multiple of three,
+  covering <b>Days 40–41</b>, and per the block's standing instruction must retest <b>open risk #5</b>
+  directly on a fresh sentence. Topic slot returns to 1 (Marine/Ocean Engineering) for the quiz's own
+  content pairing, per PLAN-D35-D43.md.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

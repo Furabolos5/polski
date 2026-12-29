@@ -1,0 +1,7 @@
+{
+  "name": "polski-dla-inzynierow-tests",
+  "private": true,
+  "description": "DOM tests for the static site (jsdom only). The site itself has no dependencies.",
+  "scripts": { "smoke": "node smoke_dom.js", "flows": "node flows_dom.js", "engine": "node test_engine.js" },
+  "devDependencies": { "jsdom": "^24.0.0" }
+}

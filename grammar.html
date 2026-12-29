@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gramatyka — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap-wide">
+  <header class="page-head">
+    <div class="eyebrow">Grammar</div>
+    <h1>Grammar, explained and practised</h1>
+    <p class="lead">Pick one topic: a short explanation, examples with sound, then practice.</p>
+  </header>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="topics" type="button">Topics</button>
+    <button role="tab" aria-selected="false" data-tab="log" type="button">Notes from the lessons</button>
+  </div>
+  <div data-pane="topics">
+    <div class="toolbar"><div class="chips" id="cats" role="group" aria-label="Category"></div></div>
+    <div id="topic-view"></div>
+    <div class="grid auto" id="topics"></div>
+  </div>
+  <div data-pane="log" class="hidden">
+    <div class="toolbar"><input class="input" id="lq" type="search" placeholder="Search the notes (aspekt, miejscownik…)" aria-label="Search"><button class="btn" type="button" id="lorder">Newest first</button></div>
+    <div class="small muted" id="lcount"></div><div id="log"></div>
+  </div>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, $$ = PDI.$$, esc = PDI.esc, E, cat = "all", newest = true;
+  function md(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(„"])\*([^*\n]+)\*/g, "$1<i>$2</i>"); }
+  function cards() {
+    var T = E.grammarTopics(), cats = {};
+    T.forEach(function (t) { cats[t.cat] = 1; });
+    $("#cats").innerHTML = '<button class="chip" type="button" data-c="all" aria-pressed="' + (cat === "all") + '">All</button>' + Object.keys(cats).map(function (c) {
+      return '<button class="chip" type="button" data-c="' + c + '" aria-pressed="' + (cat === c) + '">' + esc(E.CATEGORY_LABELS[c] || c) + "</button>";
+    }).join("");
+    $("#topics").innerHTML = T.filter(function (t) { return cat === "all" || t.cat === cat; }).map(function (t) {
+      var n = E.data.drills.filter(function (d) { return d.topic === t.id; }).length + E.data.production.filter(function (p) { return p.topic === t.id; }).length + (t.id === "gender" ? 500 : 0);
+      var src = E.data.gById[t.id];
+      return '<a class="card" href="#' + t.id + '" style="text-decoration:none;color:inherit;display:block"><div class="row between"><span class="badge outline">' + esc(t.level) + "</span>" + PDI.ring(t.mastery, 46, t.mastery >= 80 ? "var(--green)" : "var(--red)") + "</div>" +
+        '<h3 style="margin:8px 0 2px">' + esc(t.title) + '</h3><div class="small muted">' + esc(src.en || "") + "</div>" +
+        '<div class="small" style="margin-top:8px">' + (src.q ? '<span class="mono">' + esc(src.q) + "</span> · " : "") + n + " exercises" + (t.due ? ' · <span style="color:var(--red)">due</span>' : "") + "</div></a>";
+    }).join("");
+  }
+  function topic(id) {
+    var t = E.data.gById[id];
+    if (!t) { $("#topic-view").innerHTML = ""; $("#topics").classList.remove("hidden"); $("#cats").parentNode.classList.remove("hidden"); return; }
+    $("#topics").classList.add("hidden"); $("#cats").parentNode.classList.add("hidden");
+    var rec = E.col("grammar")[id], m = rec ? E.topicMastery(rec) : 0;
+    var logs = E.data.grammarLog.filter(function (g) { return (t.keys || []).some(function (k) { return g.text.toLowerCase().indexOf(k) >= 0; }); });
+    $("#topic-view").innerHTML = '<a class="small" href="#">← all topics</a>' +
+      '<div class="grid" style="grid-template-columns:minmax(0,1fr) 260px;gap:24px;margin-top:10px" id="tv-grid"><article class="prose">' +
+      '<div class="eyebrow">' + esc(E.CATEGORY_LABELS[t.cat] || t.cat) + '<span class="sep">/</span>' + esc(t.level) + "</div>" +
+      '<h2 style="margin:6px 0 4px;font-size:30px">' + esc(t.title) + ' <span class="muted" style="font-size:20px;font-weight:400">' + esc(t.q || "") + "</span></h2>" +
+      '<p class="lead">' + esc(t.en) + "</p>" +
+      '<section><h3>How it works</h3>' + t.explain + "</section>" +
+      '<section><h3>Examples</h3><div class="list">' + (t.examples || []).map(function (x) {
+        return '<div class="li"><div class="main-col"><div class="serif" style="font-size:18px">' + esc(x[0]) + '</div><div class="s">' + esc(x[1]) + "</div></div>" + PDI.sayButton(x[0], "") + "</div>";
+      }).join("") + "</div></section>" +
+      '<section><h3>Practice</h3><p>First choose the form, then type it, then build whole sentences.</p>' +
+      '<button class="btn red big" type="button" id="t-go">Practise this topic →</button><div id="t-play" style="margin-top:16px"></div></section>' +
+      (logs.length ? '<section><h3>In your lessons</h3>' + logs.slice(0, 6).map(function (g) { return '<div class="card flat" style="margin:8px 0"><a class="label" href="lesson.html?d=' + g.day + '">Day ' + g.day + " →</a><div class=\"small\" style=\"margin-top:6px\">" + md(g.text).slice(0, 700) + "</div></div>"; }).join("") + "</section>" : "") +
+      '</article><aside><div class="card" style="position:sticky;top:80px"><div class="label">Your mastery</div><div style="margin:10px 0">' + PDI.ring(m, 84, m >= 80 ? "var(--green)" : "var(--red)") + "</div>" +
+      '<dl class="kv small" style="grid-template-columns:110px 1fr"><dt>Answers</dt><dd>' + (rec ? rec.attempts : 0) + "</dd><dt>Accuracy (20)</dt><dd>" + (rec && rec.recent ? Math.round(100 * rec.recent.split("").filter(function (x) { return x === "1"; }).length / rec.recent.length) + "%" : "—") +
+      "</dd><dt>Review</dt><dd>" + (rec && rec.next_review ? PDI.fmtDate(rec.next_review) : "—") + "</dd></dl>" +
+      (t.id.indexOf("case") === 0 || t.id === "neg-gen" ? '<a class="btn small block" href="cases.html" style="margin-top:12px">Case tables</a>' : "") +
+      (/aspect|past|future|present|imperative|conditional|motion|modals/.test(t.id) ? '<a class="btn small block" href="verbs.html" style="margin-top:12px">Verb tables</a>' : "") + "</div></aside></div>";
+    if (window.innerWidth < 900) $("#tv-grid").style.gridTemplateColumns = "1fr";
+    $("#t-go").onclick = function () {
+      var drills = E.data.drills.filter(function (d) { return d.topic === id; }), B = E.builders;
+      var mc = E.shuffle(drills.filter(function (d) { return d.type === "mc"; })).slice(0, 5).map(B.drill);
+      var ty = E.shuffle(drills.filter(function (d) { return d.type === "type"; })).slice(0, 4).map(B.drill);
+      var pr = E.shuffle(E.data.production.filter(function (p) { return p.topic === id; })).slice(0, 3).map(B.production);
+      var items = mc.concat(ty, pr);
+      if (id === "gender") items = E.shuffle(E.data.vocab.filter(function (v) { return v.g; })).slice(0, 10).map(B.gender);
+      if (!items.length) { PDI.toast("This topic only has an explanation so far."); return; }
+      this.classList.add("hidden");
+      PDI.player($("#t-play"), items.filter(Boolean), { backHref: "grammar.html#" + id, backLabel: "Back to the topic", again: function () { location.reload(); }, onQuit: function () { location.reload(); } });
+    };
+    window.scrollTo(0, 0);
+  }
+  function logView() {
+    var term = PDI.plain($("#lq").value.trim()), titles = {};
+    E.data.lessons.forEach(function (l) { titles[l.day] = l.pl; });
+    var rows = E.data.grammarLog.filter(function (g) { return !term || PDI.plain(g.text).indexOf(term) >= 0; });
+    var groups = {}, days = [];
+    rows.forEach(function (g) { if (!groups[g.day]) { groups[g.day] = []; days.push(g.day); } groups[g.day].push(g); });
+    days.sort(function (a, b) { return newest ? b - a : a - b; });
+    $("#lcount").textContent = rows.length + " notes · " + days.length + " days";
+    $("#log").innerHTML = days.map(function (d) {
+      return '<div class="section-title" style="margin:24px 0 8px"><a class="label" style="color:var(--red)" href="lesson.html?d=' + d + '">Day ' + d + (titles[d] ? " — " + esc(titles[d]) : "") + " →</a></div>" +
+        groups[d].map(function (g) { return '<div class="card flat small" style="margin:8px 0">' + md(g.text) + "</div>"; }).join("");
+    }).join("") || PDI.emptyState("Nothing found", "", "grammar");
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    PDI.boot().then(function (eng) {
+      E = eng; cards();
+      $("#cats").onclick = function (e) { var b = e.target.closest("[data-c]"); if (b) { cat = b.getAttribute("data-c"); cards(); } };
+      function route() { topic(location.hash.slice(1)); }
+      window.addEventListener("hashchange", route); route();
+      $$("[data-tab]").forEach(function (b) {
+        b.onclick = function () {
+          $$("[data-tab]").forEach(function (x) { x.setAttribute("aria-selected", x === b); });
+          $$("[data-pane]").forEach(function (p) { p.classList.toggle("hidden", p.getAttribute("data-pane") !== b.getAttribute("data-tab")); });
+          if (b.getAttribute("data-tab") === "log") logView();
+        };
+      });
+      $("#lq").addEventListener("input", logView);
+      $("#lorder").onclick = function () { newest = !newest; this.textContent = newest ? "Newest first" : "Oldest first"; logView(); };
+    }).catch(function (e) { $("#topics").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 26 — Prawo morza</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 26 — Prawo morza <span class="en">/ The law of the sea</span></h1>
+  <div class="meta">Cykl: <b>Geopolityka</b> · Sesja <b>26</b> · Gramatyka: <b>powinien i skala powinności</b> · <b>bez quizu</b> (następny w sesji 27, Dni 25–26)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Yesterday was about rules written after disasters. Today is about the framework those rules sit
+  inside, and about the oldest political question the sea produces: <b>how far out does a country
+  reach?</b> For three centuries the answer was a joke that turned out to be durable — the
+  <b>cannon-shot rule</b>, three nautical miles, because that was as far as a shore battery could throw
+  an iron ball. The modern answer is a treaty of 320 articles, and the interesting thing about it is that
+  the Baltic breaks it.</p>
+
+  <p><b>Start with the money, because the law of the sea began as a toll booth.</b> From <b>1429</b>, when
+  Eric of Pomerania set it up, until <b>1857</b>, Denmark charged the <b>Sound Dues</b> —
+  <i>cło sundzkie</i> — on every foreign ship passing through the Øresund into or out of the Baltic. Not
+  a tax on Danish trade: a tax on <b>everyone else's</b>, levied because Denmark held both shores. In the
+  sixteenth and seventeenth centuries the dues were up to <b>two thirds of the entire income of the
+  Danish state</b>. They lasted 428 years and were finally bought out at a trade conference in 1857 for
+  compensation of 33.5 million rixdollars, and the <b>Copenhagen Convention</b>, in force from
+  <b>14 March 1857</b>, declared the Danish Straits open to all commercial shipping. Every ship that has
+  ever sailed to Gdańsk or Gdynia has passed through a gate that was, for four centuries, someone's
+  private revenue.</p>
+
+  <p><b>Then the treaty.</b> After nine years of negotiation, the <b>United Nations Convention on the Law
+  of the Sea</b> — <i>Konwencja Narodów Zjednoczonych o prawie morza</i>, UNCLOS — was opened for
+  signature at <b>Montego Bay</b> in Jamaica on <b>10 December 1982</b> and entered into force on
+  <b>16 November 1994</b>. Poland ratified it on <b>6 November 1998</b> and deposited the instrument on
+  <b>13 November 1998</b>. It is often called the constitution of the oceans, and its core is a set of
+  belts measured outward from the coast, each with less sovereignty in it than the one before:</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Strefa</th><th>Szerokość</th><th>Co państwo może</th></tr>
+    <tr><td><b>wody wewnętrzne</b></td><td>na lądowej stronie linii podstawowej</td><td>pełna suwerenność, jak na lądzie</td></tr>
+    <tr><td><b>morze terytorialne</b></td><td><b>12 mil morskich</b></td><td>suwerenność, ale z <b>prawem nieszkodliwego przepływu</b> dla obcych statków</td></tr>
+    <tr><td><b>strefa przyległa</b></td><td>do <b>24 mil</b></td><td>tylko kontrola celna, skarbowa, imigracyjna i sanitarna</td></tr>
+    <tr><td><b>wyłączna strefa ekonomiczna</b></td><td>do <b>200 mil</b></td><td>prawa do <b>zasobów</b> — ryby, ropa, wiatr — ale <b>nie</b> suwerenność; żegluga i kable pozostają wolne</td></tr>
+    <tr><td><b>szelf kontynentalny</b> (D19)</td><td>200 mil, w pewnych warunkach dalej</td><td>prawa do dna i tego, co pod nim</td></tr>
+    <tr><td><b>morze otwarte</b></td><td>reszta</td><td>niczyje; jurysdykcja tylko państwa bandery</td></tr>
+  </table></div>
+
+  <p><b>Now the Baltic, and this is where the arithmetic stops working.</b> A two-hundred-mile zone
+  needs <b>four hundred miles</b> of open water between two facing countries before the two entitlements
+  stop overlapping. The Baltic is nowhere close: at its widest the Baltic Proper is on the order of a
+  hundred and something miles across. Which means that <b>every square kilometre of the Baltic is claimed
+  by somebody</b>, that <b>every zone in it overlaps its neighbour</b>, and that consequently
+  <b>every single boundary has had to be settled by negotiation</b> — nine coastal states, and no
+  geometry to fall back on. The Baltic is not a sea with borders drawn on it; it is a sea that is
+  <b>nothing but</b> borders.</p>
+
+  <p><b>And the last gap was Polish.</b> South of the Danish island of <b>Bornholm</b> there was an area
+  of roughly <b>3,600 km²</b> that Denmark and Poland both claimed, and could not divide, because
+  Bornholm is a Danish island sitting a long way from Denmark and close to Poland — the classic
+  delimitation problem, an island on the wrong side of the median line. Talks began in the <b>1970s</b>
+  and ran for more than <b>forty years</b>. On <b>19 November 2018</b> the two states signed an agreement
+  fixing a single maritime boundary <b>96 nautical miles</b> long, running between the provisional
+  tripoints with Germany to the west and Sweden to the east, using equidistance and partial enclaving to
+  split the disputed area into unequal parts. It entered into force on <b>28 June 2019</b>. Forty years,
+  3,600 square kilometres, one line, and no shots fired — which is what the law of the sea looks like when
+  it works.</p>
+
+  <div class="rule"><b>Grammar today: §3A — POWINIEN, and the whole scale of obligation.</b> Yesterday
+  <i>powinien</i> appeared three times and was never explained. It is being given a section of its own
+  because it is <b>genuinely irregular in a way nothing else in the language is</b>: it has no
+  infinitive, no future, no imperative and <b>no aspect</b>, it is not really a verb at all but an old
+  participle that takes the person endings directly, and it is one of the twenty most frequent words in
+  spoken Polish. Better still, it is built on <b>wina</b>, which you learned yesterday: to be
+  <i>powinien</i> is to be <b>under fault, owing</b>. Around it we will build the full <b>skala
+  powinności</b> — <i>wolno · można · powinien · ma obowiązek · musi · nie wolno</i> — because a
+  convention is nothing but a long list of things somebody may, should or must do, and because the
+  <b>negations</b> of that scale do not line up with Spanish at all. §3B collects the <b>three devices
+  Polish uses to remove the agent</b> from a legal sentence — the passive, the impersonal, and
+  nominalisation — all of which you already own separately and have never seen sorted by register.</div>
+
+  <div class="rule"><b>What is recycled today, and it is nearly everything.</b> Ten of the fourteen
+  entries are assemblies of morphemes you own:
+  <b>prawo</b> is the <i>praw-</i> of Day 3's <i>sprawdzać</i>, Day 21's <i>naprawić</i> and Day 23's
+  <i>sprawność</i>;
+  <b>wyłączny</b> = <i>wy-</i> + <i>łączyć</i>;
+  <b>spór</b> is the same verb as Day 23's <b>opór</b> and Day 8's <b>wypór</b>, with the same ó/o
+  behaviour;
+  <b>orzekać</b> = <i>o-</i> + <i>rzec</i>, which is the root of Day 1's <b>rzecz</b> and Day 24's
+  <b>rzeczoznawca</b>;
+  <b>porozumienie</b> = <i>po-</i> + Day 7's <b>rozumieć</b> + <i>-enie</i>;
+  <b>ograniczać</b> = <i>o-</i> + Day 5's <b>granica</b>;
+  <b>odpowiedzialność</b> = <i>od-</i> + <i>powiedzieć</i>, out of Day 18's fourteen verbs of speaking;
+  <b>dostęp</b> = <i>do-</i> + <i>stąp-</i>, a zero-suffix deverbal with the ą/ę alternation;
+  <b>obowiązywać</b> is yesterday's <b>obowiązek</b> turned back into a verb;
+  <b>jurysdykcja</b> is Day 3's <i>-cja</i> class.
+  <span class="gloss">Which leaves <b>ląd, suwerenność, szkoda</b> and <b>przysługiwać</b> — and one of
+  those is a German loan you have been able to guess since Day 1.</span></div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Fourteen entries, nineteen words, and today the list has an unusual shape: it is almost
+  entirely <b>abstract nouns and verbs of authority</b>, because that is what a treaty is made of. Two
+  roots do a great deal of the work and you own both — <b>praw-</b> "straight", which gives the word for
+  law itself, and <b>rzec</b> "to say", which gives the word for a court's ruling and, four days ago, the
+  word for a surveyor. Ten of the fourteen were flagged in §1; take those apart before you open the row.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">prawo</span><span class="e">law; a right; the right-hand side</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>prawo</b> · Dop. sg. <b>prawa</b> · Cel. sg. <b>prawu</b> · <b>Miejsc. sg. prawie</b> (w→wi, D6) · Narz. sg. <b>prawem</b> · Nom./Biern. pl. <b>prawa</b> · <b>Dop. pl. praw</b> (ZERO) · Cel. pl. <b>prawom</b> · Miejsc. pl. <b>prawach</b>.<br><b>The singular and the plural mean different things.</b> <i>prawo</i> (sg.) = <b>the law</b>, the system: <i>prawo morza, prawo międzynarodowe, prawo polskie, studiować prawo</i>. <i>prawa</i> (pl.) = <b>rights</b>: <i>prawa człowieka, prawa suwerenne, prawa do zasobów</i>. And <b>mieć prawo do</b> + <b>dopełniacz</b> = "to have a right to" — the frame you will use most.<br>Adjectives: <b>prawny</b> "legal, of the law" · <b>prawniczy</b> "of lawyers" · <b>prawy</b> "right-hand; upright". Noun <b>prawnik</b> "a lawyer" (Day 6's <i>-nik</i>).</dd>
+        <dt>Rozbiór</dt><dd>Proto-Slavic <span class="mono">*pravъ</span> "straight, correct, right" — and you have been living inside this family since Day 3 without being told. <b>prawda</b> (truth) · <b>sprawdzać</b> (to check — D3, literally "to bring to truth") · <b>naprawiać</b> (to repair — D21, "to make straight again") · <b>poprawić</b> (to correct) · <b>sprawa</b> (a matter, a case) · <b>sprawność</b> (efficiency — D23) · <b>uprawnienie</b> (an entitlement) · <b>sprawiedliwość</b> (justice) · <b>prosty</b>? no — that is a different root, but <i>prawy</i>, <i>naprawa</i>, <i>przyprawa</i> and <i>zaprawa</i> are all here.<br><b>THE TRIPLE MEANING, AND SPANISH HAS EXACTLY THE SAME ONE.</b> Polish <i>prawo</i> means <b>(1)</b> law, <b>(2)</b> a right, <b>(3)</b> the right-hand side — <i>na prawo</i> "to the right", <i>prawa burta</i> "starboard" (Day 22's <i>burta</i>). Spanish <b>derecho</b> means <b>(1)</b> law, <b>(2)</b> a right, <b>(3)</b> right-hand — and it comes from Latin <i>dīrēctus</i>, "straightened". <b>Two unrelated families, the same root meaning "straight", and the same three senses on top of it.</b> German <i>Recht</i> and English <i>right</i> do it a third time. If you ever wanted proof that languages think alike, this is it.</dd>
+        <dt>Wymowa</dt><dd>[ˈpravɔ] — <b>w</b> = [v], stress on <b>PRA-</b>. Locative <b>w prawie</b> [ˈfpravjɛ] — and note that the preposition <i>w</i> devoices to [f] before the voiceless <i>p</i>, which is Day 2's rule and which makes the phrase sound like one word.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>prawo = derecho</b>, in all three senses at once, and both mean "straight". Say <i>na prawo</i> when you mean starboard and <i>prawo morza</i> when you mean UNCLOS, and remember that <i>sprawdzać</i> — a word you have had since Day 3 — is the same root.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wyłączny</span><span class="e">exclusive → wyłączać/wyłączyć, to switch off</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Adjective: m. <b>wyłączny</b> · f. <b>wyłączna</b> · n. <b>wyłączne</b> · virile pl. <b>wyłączni</b> (n→ni) · biern./narz. f. <b>wyłączną</b>. Adverb <b>wyłącznie</b> "exclusively, only" — very common in ordinary speech.<br>The phrase of the day: <b>WYŁĄCZNA STREFA EKONOMICZNA</b> — the exclusive economic zone, and it is a small monument to Day 2's rule. One noun with an adjective on <b>each side</b>: <i>wyłączna</i> <b>precedes</b> because it qualifies (which zone? the exclusive one), and <i>ekonomiczna</i> <b>follows</b> because it classifies (it names the kind of zone). Each is in its correct position for its own reason, and swapping them would be wrong twice over.</dd>
+        <dt>Rozbiór</dt><dd><b>wy-</b> "out" (D3) + <b>łącz-</b> ← <b>łączyć</b> "to join, to connect" + <b>-ny</b>. So <i>wyłączyć</i> is literally <b>"to join out"</b> = to disconnect, to exclude, to switch off — and Latin <b>ex-clūdere</b> is <i>ex-</i> "out" + <i>claudere</i> "to shut", giving Spanish <b>excluir, exclusivo</b>. Same prefix, different second half, same result.<br>The family is one you can now build yourself: <b>łączyć/połączyć</b> (to join), <b>połączenie</b> (a connection), <b>włączyć</b> (to switch <b>on</b> — <i>w-</i> "in"), <b>wyłączyć</b> (to switch off), <b>WYŁĄCZNIK</b> (a switch — Day 6's <i>-nik</i>, and now roughly the twelfth member of that series), <b>załącznik</b> (an annex to a document — which is what a convention's technical rules live in), <b>rozłączyć</b> (to disconnect).<br><span class="gloss">And <i>łącz-</i> is not the <i>łuk</i> root of Day 24, although they look alike. <i>łuk</i> ← <span class="mono">*lęk-</span> "to bend"; <i>łączyć</i> ← <span class="mono">*lǫčiti</span> "to join". Two nasal roots, similar shapes, unrelated — a good reminder that Tablica 10's decomposition has to be checked against a dictionary and not only against a hunch.</span></dd>
+        <dt>Wymowa</dt><dd>[vɨˈwɔnt͡ʂnɨ] — three things at once: <b>y</b> = [ɨ] (twice), <b>ł</b> = [w], and <b>ą before cz</b> = [ɔn], the realisation established on Day 16. Say <i>vy-WON-chny</i>. The adverb <b>wyłącznie</b> [vɨˈwɔnt͡ʂɲɛ] softens the ending.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>włączyć</b> = on, <b>wyłączyć</b> = off, one letter apart — the most useful pair on this page for daily life. And an <b>exclusive</b> zone is one where everyone else is <b>switched off</b>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">suwerenność</span><span class="e">sovereignty</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>The <b>-ość</b> class of Day 2, so it behaves exactly like <i>wytrzymałość, prędkość, jakość</i>: <b>suwerenność</b> · <b>Dop./Cel./Miejsc. suwerenności</b> — three cases one form · <b>Biern. suwerenność</b> (= mianownik, D4) · <b>Narz. suwerennością</b>.<br>Adjective <b>suwerenny</b>; noun <b>suweren</b> "a sovereign". In use: <b>suwerenność nad morzem terytorialnym</b> (+ <i>nad</i> + narzędnik) · <b>prawa suwerenne</b> — which is the exact term UNCLOS uses for what a state has in its EEZ, deliberately <b>not</b> <i>suwerenność</i>, because the zone is not territory. That distinction is the whole political content of the convention.</dd>
+        <dt>Etymologia</dt><dd>Late Latin <b>superānus</b> ← <b>super</b> "above" → Old French <i>soverain</i> → the international political vocabulary of the seventeenth century, and into Polish through French. Spanish <b>soberano, soberanía</b> is the same word by the same route. Polish then bolted its own native abstract suffix onto the borrowed stem: <b>suweren + -ność</b>. That mixture — foreign root, Slavic suffix — is the normal shape of Polish political and technical vocabulary and is worth recognising as a pattern (<i>solidarność, aktywność, elastyczność</i>).<br><span class="gloss">Spelling note: Polish writes the French <i>-ou-</i> sound as <b>-u-</b> (<i>suweren</i>, not <i>*souweren</i>), and doubles the <b>-nn-</b> at the suffix boundary because the stem ends in <i>-n</i> and the suffix begins with <i>-n</i>: <i>suwerenn-ość</i>. Both consonants are pronounced.</span></dd>
+        <dt>Wymowa</dt><dd>[suvɛˈrɛnnɔɕtɕ] — five syllables, stress on <b>-REN-</b>, and the <b>double n is real</b>: hold it, as in Italian <i>anno</i>. Spanish never lengthens consonants, so this takes practice. The <i>-ość</i> ending is [ɔɕtɕ] as always.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>soberanía</i> → <b>suwerenność</b>, borrowed root plus Slavic suffix. And the political point to remember with it: in the EEZ a state has <b>prawa suwerenne</b>, not <b>suwerenność</b> — sovereign rights, not sovereignty.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ląd</span><span class="e">land, dry land</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>ląd</b> · <b>Dop. sg. lądu</b> · Cel. sg. <b>lądowi</b> · Narz. sg. <b>lądem</b> · <b>Miejsc. sg. lądzie</b> (d→dzi, D1) · Nom./Biern. pl. <b>lądy</b> · Dop. pl. <b>lądów</b> · Miejsc. pl. <b>lądach</b>.<br>Adjective <b>lądowy</b>; verb <b>lądować/wylądować</b> "to land" (of a ship, a plane, a person). In use: <b>na lądzie</b> (ashore, on land — against Day 1's <i>na morzu</i>) · <b>zejść na ląd</b> (to go ashore) · <b>ląd stały</b> (the mainland) · <b>linia podstawowa</b> is measured from the <i>ląd</i>.<br><span class="gloss">Distinguish: <b>ląd</b> = land as opposed to sea · <b>ziemia</b> = earth, soil, the Earth · <b>kraj</b> = a country (D2) · <b>teren</b> = terrain, an area · <b>brzeg</b> = the shore, the edge · <b>wybrzeże</b> (D5) = the coast as a region.</span></dd>
+        <dt>Etymologia</dt><dd>The root is Indo-European <span class="mono">*lendʰ-</span> "land, open country, heath", and it is the <b>same root as Germanic <i>*landą</i></b> → German <b>Land</b>, English <b>land</b>. Old Prussian <i>lindan</i>, Old Church Slavonic <i>lędina</i> and Russian <i>ляда</i> are cited alongside it. Whether Polish inherited it or took it early from Germanic is argued about; either way, <b>ląd and Land are the same word</b>, which is unusual, because most of the German vocabulary in this course arrived as a technical loan in the last five hundred years and this one did not.<br>Spanish gives nothing here: <i>tierra</i> ← <i>terra</i> is a different root, which is why <b>ląd</b> is another member of the "no free ride" set named on Day 17.</dd>
+        <dt>Wymowa</dt><dd>[lɔnt] — and <b>two things change at once</b>. The <b>ą before d</b> is [ɔn] (D3's table), and the final <b>d devoices to [t]</b> (D4). So the word is said <i>lont</i>, with no nasal vowel at all and no <i>d</i>. The genitive <b>lądu</b> [ˈlɔndu] restores the [d] but keeps the [ɔn]. Say the pair together: <i>lont / LON-du</i> — exactly the <i>ząb/zęby</i>, <i>lód/lodu</i>, <i>napęd/napędu</i> behaviour you have met four times.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>ląd = Land</b>, and it is pronounced <b>[lont]</b>. Then: <i>na lądzie</i> against <i>na morzu</i> — the two halves of every sentence in this lesson.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dostęp</span><span class="e">access</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>dostęp</b> · <b>Dop. sg. dostępu</b> (abstract <b>-u</b>) · Cel. sg. <b>dostępowi</b> · Narz. sg. <b>dostępem</b> · <b>Miejsc. sg. dostępie</b> (p→pi) · Nom./Biern. pl. <b>dostępy</b> · Dop. pl. <b>dostępów</b>.<br><b>The frame is fixed: dostęp DO + DOPEŁNIACZ.</b> <i>dostęp do morza</i> · <i>dostęp do zasobów</i> · <i>dostęp do portu</i> · <i>dostęp do danych</i>. Adjective <b>dostępny</b> "available, accessible"; adverb <b>dostępnie</b>; noun <b>dostępność</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>do-</b> + <b>stęp</b>, a <b>ZERO-SUFFIX DEVERBAL</b> from <b>dostąpić/dostępować</b>, so it joins <i>napęd, ciąg, opór, obrót, przekrój, wypór, pomiar, przegląd, skrót, przepływ, przechył, wykop, odbiór, przepis</i> as the fifteenth member of that inventory. The root is <b>stąpać</b> "to tread, to step", from <b>stopa</b> "a foot" — so access is, in Polish, <b>the ability to step up to something</b>, exactly as Latin <b>accessus</b> ← <i>ad-cēdere</i> "to go towards" gives Spanish <b>acceso</b>.<br><b>And the whole family alternates ą/ę the same way</b>, which makes it worth learning as a set rather than as five words: <i>dostąpić → <b>dostęp</b></i> · <i>przystąpić → <b>przystęp</b></i> · <i>wystąpić → <b>występ</b></i> (an appearance, a performance; also a projection) · <i>ustąpić → <b>ustęp</b></i> (a passage in a text; also, politely, a lavatory) · <i>odstąpić → <b>odstęp</b></i> (a gap, a spacing). Five prefixes, one root, one alternation.<br><span class="gloss">And a word of history that is not decoration: <b>dostęp do morza</b> is the single most loaded phrase in modern Polish geopolitics. It is what the Treaty of Versailles gave Poland in 1919, what the corridor was for, and why Gdynia was built out of a fishing village in the 1920s. When a Pole says <i>dostęp do morza</i>, that is what is behind it.</span></dd>
+        <dt>Wymowa</dt><dd>[ˈdɔstɛmp] — <b>ę before p</b> is [ɛm] (D3's table: nasals take the place of articulation of the following consonant), and the final <b>p</b> is already voiceless. So: <i>DOS-temp</i>. The genitive <b>dostępu</b> [dɔˈstɛmpu]. Compare <i>ząb</i> [zɔmp], the very first example of this the course gave, on Day 2.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>do-stęp = ac-ceso</b>: a stepping-towards, in both languages. And the phrase to hold whole, for its history as much as its grammar, is <b>dostęp do morza</b>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">spór</span><span class="e">dispute</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>spór</b> · <b>Dop. sg. sporu</b> — ó → o · Cel. sg. <b>sporowi</b> · Narz. sg. <b>sporem</b> · <b>Miejsc. sg. sporze</b> (r→rz, as in <i>oporze</i> and <i>odbiorze</i>) · Nom./Biern. pl. <b>spory</b> · Dop. pl. <b>sporów</b> · Miejsc. pl. <b>sporach</b>.<br>Verb <b>spierać się o</b> + <b>biernik</b> "to argue about"; adjective <b>sporny</b> "disputed" — <b>obszar sporny</b>, the disputed area, is the phrase the 2018 agreement is about. Frames: <b>spór o</b> + biernik (<i>spór o granicę</i>) · <b>spór między</b> + narzędnik · <b>rozstrzygnąć spór</b> · <b>rozwiązać spór</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>s-</b> + <b>-pór</b>, and this was <b>named in passing on Day 23</b> inside the <i>opór</i> entry without being explained — a debt now paid. It is a <b>zero-suffix deverbal</b> from <b>sprzeć się / spierać się</b>, built on the bare verb <b>przeć</b> "to press", Proto-Slavic <span class="mono">*perti</span>. So the family, which you now hold entire: <b>opór</b> (resistance — D23, "pressing against") · <b>wypór</b> (buoyancy — D8, "pressing out") · <b>napór</b> (pressure, thrust) · <b>podpora</b> (a support) · <b>zapora</b> (a dam, a barrier) · <b>przypora</b> (a buttress) · <b>upór</b> (stubbornness) · and <b>spór</b> (a dispute — <b>two parties pressing against each other</b>).<br><b>Eight nouns, one verb, no suffixes.</b> And the ó/o diagnostic of Day 23 predicts every one of them correctly: <i>spór/sporu, opór/oporu, wypór/wyporu, napór/naporu, upór/uporu</i>, because the family has plain <i>o</i> everywhere else (<i>podpora, zapora, przeć/opierać</i>).</dd>
+        <dt>Wymowa</dt><dd>[spur] — <b>ó = [u]</b>, one syllable, and the initial <i>sp-</i> cluster needs no supporting vowel. Against <b>sporu</b> [ˈspɔru], where both the vowel and the stress change. And <b>sporze</b> [ˈspɔʐɛ], where the <i>r</i> has turned into [ʐ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a dispute is <b>two sides pressing</b> — <i>spór</i> beside <i>opór</i> and <i>wypór</i>, three words you now have from one verb you have never formally learned. Spanish gives no cognate, but <i>disputa</i> ← <i>dis-putāre</i> and <i>presión</i> are both available as scaffolding.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">orzekać / orzec</span><span class="e">to rule, to adjudicate → orzeczenie, a ruling</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>orzekać</b> (ndk.), <i>-am/-asz</i>: <i>orzekam, orzekasz, orzeka, orzekają</i>. <b>orzec</b> (dk.), a velar stem of the <i>-ę/-esz</i> class but with an <b>-n-</b> that appears throughout the present and is invisible in the infinitive: <b>orzeknę · orzekniesz · orzeknie · orzekniemy · orzekniecie · orzekną</b>. <span class="gloss">Compare yesterday's <i>ostrzec → ostrzegę, ostrzeżesz</i>, which is also a velar stem but has no <i>-n-</i> and does show the g→ż palatalisation. Two verbs that rhyme in the infinitive and conjugate differently — worth saying both paradigms aloud once, side by side.</span> Past <i>orzekł, orzekła, orzekli</i>. Impersonal <b>orzeczono</b>. Verbal noun <b>ORZECZENIE</b> — a ruling, a judgment, a decision.<br><b>Rząd: orzec, że…</b> (+ obligatory comma, D11) or <b>orzec o</b> + miejscownik. Sąd <b>orzekł, że</b> armator nie ponosi winy.</dd>
+        <dt>Rozbiór</dt><dd><b>o-</b> + <b>rzec</b> "to say" ← Proto-Slavic <span class="mono">*rekti</span>. And this root is one you have been using since Day 1 without knowing it: <b>RZECZ</b>, "a thing", is from <i>*rekti</i> and originally meant <b>"that which is spoken of, a matter"</b> — which is why Day 24's <b>rzeczoznawca</b> is "one who knows the matter" and why <i>w tej sprawie</i> and <i>w tej rzeczy</i> are both idiomatic.<br><b>And Spanish did the identical thing.</b> <i>cosa</i> "a thing" ← Latin <b>causa</b>, "a legal case, a matter at issue". <b>Both languages arrived at the word for "thing" from the word for "a matter being argued".</b> That is the fourth independent convergence this week and the neatest.<br>The rest of the family: <b>rzec</b> (archaic "to say"), <b>wyrok</b> (a verdict — <i>wy-</i> + <i>rok</i> ← <i>*rekъ</i>, "what is spoken out"), <b>zarzut</b>? no — but <b>przyrzec</b> (to promise), <b>wyrzec się</b> (to renounce), <b>rzecznik</b> (a spokesman — Day 6's <i>-nik</i>, and it appeared in yesterday's reading), <b>sprzeczny</b> (contradictory), <b>orzecznik</b> — which in grammar is the <b>predicate</b>, the thing said about the subject.</dd>
+        <dt>Wymowa</dt><dd>[ɔˈʐɛkatɕ] — the <b>rz</b> is a true digraph [ʐ]. And note <b>orzec</b> [ˈɔʐɛt͡s] against <b>orzeknie</b> [ɔˈʐɛkɲɛ]: the perfective infinitive ends in [t͡s] with no <i>k</i> audible, but the <i>k</i> reappears throughout the present. That is a velar stem behaving exactly as <i>móc/mogę</i> and <i>strzec/strzegę</i> do.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>rzecz</b> (a thing) and <b>orzec</b> (to rule) are one root, and so is <b>rzeczoznawca</b> from four days ago. A thing is a matter spoken of — and Spanish <i>cosa</i> ← <i>causa</i> says the same. <b>orzeczenie</b> is what a court produces and also what a grammarian calls a predicate.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">porozumienie</span><span class="e">agreement, understanding</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>porozumienie</b> · Dop. sg. <b>porozumienia</b> · <b>Cel./Miejsc. sg. porozumieniu</b> · Narz. sg. <b>porozumieniem</b> · Nom./Biern. pl. <b>porozumienia</b> · <b>Dop. pl. porozumień</b> · Miejsc. pl. <b>porozumieniach</b>.<br>Verb <b>porozumieć się z</b> + <b>narzędnikiem</b> "to come to an understanding with"; <b>porozumiewać się</b> "to communicate". In use: <b>osiągnąć porozumienie</b> (to reach an agreement) · <b>podpisać porozumienie</b> · <b>porozumienie graniczne</b> · <b>w porozumieniu z</b> + narz. ("in consultation with").</dd>
+        <dt>Rozbiór</dt><dd><b>po-</b> + <b>rozumieć</b> (D7) + <b>-enie</b>. And <i>rozumieć</i> is itself <b>roz-</b> + <b>um</b> "mind, intellect" — so the chain is: <i>um</i> (a mind) → <i>rozum</i> (reason, the faculty) → <i>rozumieć</i> (to understand, "to spread the mind over") → <i>porozumieć się</i> (to reach a mutual understanding) → <b>porozumienie</b> (an agreement). <b>Five steps and you own all of them.</b><br>Compare Latin: <i>com-prehendere</i> "to grasp together" → Spanish <b>comprender</b>, and <i>ad-cordāre</i> "to bring hearts together" → <b>acuerdo</b>. Spanish agrees with its <b>heart</b> (<i>cor</i>), Polish with its <b>mind</b> (<i>um</i>). Which is a nicer contrast than it has any right to be.</dd>
+        <dt>Rozróżnienie</dt><dd>The instruments again, sharpened, because the Denmark–Poland case involves three of them: <b>umowa</b> = a contract or a bilateral treaty, the ordinary word · <b>porozumienie</b> = an understanding, often less formal, often a stage on the way to a treaty · <b>konwencja</b> (D25) = a multilateral treaty on one subject · <b>traktat</b> = a treaty of the highest political weight (<i>traktat wersalski</i>) · <b>układ</b> (D9, where you met it meaning "a system") = also <b>a pact</b>, as in <i>Układ Warszawski</i>, the Warsaw Pact. That last one is worth noticing: the word for an arrangement of components and the word for a military alliance are the same word, and it is Day 15's <i>kład-</i> root once more.</dd>
+        <dt>Wymowa</dt><dd>[pɔrɔzuˈmʲɛɲɛ] — six syllables, stress on <b>-MIE-</b>. The <b>mi</b> is a softened [mʲ] and the <b>nie</b> is [ɲɛ]. Genitive plural <b>porozumień</b> [pɔrɔˈzumʲɛɲ] — zero ending, so the soft <i>-ni-</i> surfaces as <b>ń</b> and the stress moves back.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>um → rozum → rozumieć → porozumienie.</b> An agreement is what happens when two minds have been spread over the same thing. Spanish reaches an <i>acuerdo</i> with the heart; Polish reaches a <i>porozumienie</i> with the head.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ograniczać / ograniczyć</span><span class="e">to limit, to restrict</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>ograniczać</b> (ndk.), <i>-am/-asz</i>: <i>ograniczam, ograniczasz, ogranicza, ograniczają</i>. <b>ograniczyć</b> (dk.), the <i>-ę/-ysz</i> class — <b>-ysz</b> and not <i>-isz</i>, because of Day 3's rule forbidding <i>i</i> after <i>cz</i>: <b>ograniczę · ograniczysz · ograniczy · ograniczą</b>. Impersonal <b>ograniczono</b>. Participle <b>ograniczony</b>. Noun <b>OGRANICZENIE</b> — a limitation, a restriction; <i>ograniczenie prędkości</i> is a speed limit.<br><b>Rząd: + BIERNIK</b>, and <b>ograniczać się DO</b> + <b>dopełniacza</b> "to confine oneself to".</dd>
+        <dt>Rozbiór</dt><dd><b>o-</b> "around" + <b>granic-</b> ← Day 5's <b>GRANICA</b> "a border" + <b>-yć</b>. So <i>ograniczyć</i> is literally <b>"to put a border around"</b>.<br>And Latin did precisely this: <b>līmitāre</b> ← <b>līmes, līmitis</b> "a boundary" → Spanish <b>limitar, límite</b>. Same operation, same order of parts, two families. Meanwhile English <i>restrict</i> ← <i>re-stringere</i> "to draw back tight" chose a rope instead of a fence.<br>The family: <b>granica</b> (border) · <b>graniczyć z</b> + narzędnik (to border on) · <b>graniczny</b> (<i>spór graniczny</i>, a boundary dispute) · <b>pogranicze</b> (a borderland) · <b>bezgraniczny</b> (boundless — <i>bez-</i> + <i>granic-</i> + <i>-ny</i>, and you can build that one yourself).<br><span class="gloss">And <i>granica</i> itself was formed with the suffix <b>-ica</b>, the one in Day 3's <i>średnica</i>. Which means the whole word is <i>o- + gran- + -ica + -yć</i>: <b>four morphemes and you own every one</b>.</span></dd>
+        <dt>Wymowa</dt><dd>[ɔɡraɲiˈt͡ʂɨtɕ] — <b>ni</b> = [ɲ], <b>cz</b> = [t͡ʂ] hard, <b>y</b> = [ɨ]. Five syllables, stress on <b>-CZY-</b>. The noun <b>ograniczenie</b> [ɔɡraɲiˈt͡ʂɛɲɛ] keeps the stress on the same syllable of the stem.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>o-granic-zyć = li-mit-ar</b>: to put a border around it. And once you see that, <i>ograniczenie prędkości</i>, <i>bezgraniczny</i> and <i>spór graniczny</i> are all free.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odpowiedzialność</span><span class="e">responsibility, liability</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>The <b>-ość</b> class: <b>odpowiedzialność</b> · <b>Dop./Cel./Miejsc. odpowiedzialności</b> · <b>Biern. odpowiedzialność</b> · <b>Narz. odpowiedzialnością</b>.<br>Adjective <b>odpowiedzialny za</b> + <b>biernik</b>. Verb <b>odpowiadać za</b> + biernik "to be answerable for". In use: <b>ponosić odpowiedzialność za</b> + biernik (to bear liability for) · <b>odpowiedzialność karna / cywilna</b> (criminal / civil liability) · <b>pociągnąć do odpowiedzialności</b> (to hold to account, + dopełniacz after <i>do</i>).</dd>
+        <dt>Rozbiór</dt><dd><b>od-</b> + <b>powiedzieć</b> + <b>-alny</b> + <b>-ość</b>. Four morphemes, and the middle one is straight out of Day 18's table of fourteen verbs of speaking. <b>odpowiedzieć</b> = <i>od-</i> "back" + <i>powiedzieć</i> "to say" = <b>to say back</b>, i.e. to answer; <b>odpowiedź</b> = an answer; <b>odpowiedzialny</b> = <b>answerable</b>; <b>odpowiedzialność</b> = answerability.<br><b>And Latin built the identical word.</b> <b>respondēre</b> = <i>re-</i> "back" + <i>spondēre</i> "to pledge" → Spanish <b>responder, responsable, responsabilidad</b>. Prefix for prefix, and the same metaphor: to be responsible is to be <b>the one who has to answer</b>. Also <b>odpowiedni</b> "appropriate, corresponding" — literally "answering to", which is why it means suitable.<br><span class="gloss">Note the two <i>od-</i> senses running in parallel across this course: spatial "away" in <i>odejść</i> (D17) and <i>odrzucić</i> (D24), and reciprocal "back" here and in <i>odbiór</i> (D24). Latin <i>re-</i> does exactly the same double duty.</span></dd>
+        <dt>Wymowa</dt><dd>[ɔtpɔvjɛˈd͡ʑalnɔɕtɕ] — six syllables, and <b>the <i>d</i> of <i>od-</i> devoices to [t]</b> before the voiceless <i>p</i>, exactly as in <i>odpowiedź</i> [ˈɔtpɔvjɛtɕ]. The <b>dzi</b> is [d͡ʑ]. Stress on <b>-DZIAL-</b>. This is the longest word of the course so far; break it at the morpheme joints and say it in four pieces.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>od-powiedź</b> is an answer, so <b>odpowiedzialność</b> is answerability — and Spanish <i>responsabilidad</i> is built from <i>responder</i> in exactly the same way. Two long words, one idea, no memorising.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szkoda</span><span class="e">damage, harm; a pity</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>szkoda</b> · Dop. sg. <b>szkody</b> · <b>Cel./Miejsc. sg. szkodzie</b> (d→dzi) · Biern. sg. <b>szkodę</b> · Narz. sg. <b>szkodą</b> · Nom./Biern. pl. <b>szkody</b> · <b>Dop. pl. szkód</b> — note the <b>ó</b>, which appears <b>only</b> in the zero-ending genitive plural, the mirror image of the <i>spór/sporu</i> behaviour · Miejsc. pl. <b>szkodach</b>.<br>Verb <b>szkodzić</b> + <b>CELOWNIK</b> "to harm" — a new entry for Tablica 11's dative group, and a very common one: <i>palenie szkodzi zdrowiu</i>, "smoking harms health", is printed on every Polish cigarette packet. Adjective <b>szkodliwy</b> "harmful", and its negative <b>NIESZKODLIWY</b>, which is the word in <b>prawo nieszkodliwego przepływu</b>, the right of <b>innocent passage</b> — literally "harmless passage".</dd>
+        <dt>Etymologia</dt><dd>Borrowed from Old High German <b>scado</b> (modern German <i>Schaden</i>), and therefore one more member of the German layer that runs through this whole course — <i>śruba</i> (D1), <i>smar</i> (D2), <i>cło</i> (D5), <i>ster</i> and <i>waga</i> (D8), <i>rysunek</i> (D10), <i>kształt</i> (D17), <i>szlak</i> (D19), <i>blacha</i> (D21), <i>burta</i>, <i>luz</i>, <i>poler</i>, <i>kluza</i> (D22), <i>ratować</i> (D18). English <b>scathe</b> and <i>unscathed</i> are the same word; Spanish has nothing, so the loan is worth noticing rather than deriving.<br><b>And the everyday use, which you will meet before you meet any of the legal ones.</b> <b>Szkoda!</b> on its own means <b>"what a pity!"</b>, and <b>szkoda + dopełniacz</b> means "it's a waste of": <i>szkoda czasu</i> "it's a waste of time", <i>szkoda słów</i> "there's no point talking". That is one of the twenty most useful words in conversational Polish and it arrived here by accident.</dd>
+        <dt>Wymowa</dt><dd>[ˈʂkɔda] — <b>sz</b> = [ʂ], the hard retroflex, not the soft [ɕ] of <i>ś</i>. Locative <b>szkodzie</b> [ˈʂkɔd͡ʑɛ]. Genitive plural <b>szkód</b> [ʂkut] — <b>two changes at once</b>, ó = [u] and final d → [t], exactly like <i>lód</i> and <i>łódź</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Szkoda!</b> = "what a pity" — learn that first, because you will say it every day, and the legal <i>szkoda</i> "damage" will follow for free. And <b>nieszkodliwy przepływ</b> = innocent passage is <i>nie</i> + <i>szkoda</i> + <i>-liwy</i>, three pieces you now own.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">jurysdykcja</span><span class="e">jurisdiction</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>The <b>-cja</b> class of Day 3, third appearance in two days: <b>jurysdykcja</b> · <b>Dop./Cel./Miejsc. jurysdykcji</b> · <b>Biern. jurysdykcję</b> · <b>Narz. jurysdykcją</b> · pl. <b>jurysdykcje, jurysdykcji</b>.<br>In use: <b>jurysdykcja państwa bandery</b> (flag-state jurisdiction — Day 5's <i>bandera</i> at work) · <b>podlegać jurysdykcji</b> (+ <b>celownik</b> — Tablica 11) · <b>wyłączna jurysdykcja</b> · <b>poza jurysdykcją</b> (+ narzędnik).</dd>
+        <dt>Etymologia</dt><dd>Latin <b>iūrisdictiō</b> = <b>iūris</b> (genitive of <i>iūs</i> "law, right") + <b>dictiō</b> ("a saying") ← <b>dīcere</b>. So jurisdiction is literally <b>"the saying of the law"</b> — the power to declare what the law is over a given area.<br><b>Which makes today's pairing exact.</b> Polish <b>orzekać</b> is <i>o-</i> + <b>rzec</b> "to say"; Latin <b>iurisdictio</b> is <i>ius</i> + <b>dicere</b> "to say". <b>Both languages define legal authority as the right to speak.</b> And <i>dīcere</i> gives Spanish <i>decir, dicho, dictar, jurisdicción, juez, jurar</i> — while Polish gives <i>rzec, orzec, orzeczenie, rzecz, rzeczoznawca, wyrok</i>. Two complete parallel families.<br><span class="gloss">Polish spells Latin <i>i-</i> before a vowel as <b>ju-</b> and Latin <i>i</i> in <i>iuris</i> as <b>y</b>: <i>jurysdykcja, jurysta, jury</i>. The Latin layer's spelling conventions are regular enough to decode by eye once you have three examples.</span></dd>
+        <dt>Wymowa</dt><dd>[jurɨsˈdɨkt͡sja] — <b>j</b> = [j] as in Spanish <i>yo</i>, both <b>y</b>'s are [ɨ], and <b>-cja</b> = [t͡sja]. Four syllables, stress on <b>-DYK-</b>. Spanish <i>jurisdicción</i> stresses the last syllable; Polish, as always, the second from the end.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>jurisdicción</i> → <b>jurysdykcja</b>: <i>i</i> becomes <i>y</i>, <i>-ción</i> becomes <i>-cja</i>. And the idea underneath — <b>the right to say what the law is</b> — is the same idea as Polish <i>orzekać</i>, three rows above.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">obowiązywać</span><span class="e">to be in force, to apply</span><span class="tag v">ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd>The <b>-uję/-ujesz</b> class of Day 2, but with the <b>-ywa- / -uj-</b> shape change that Day 23 warned about: infinitive <b>obowiązywać</b>, present <b>obowiązuję · obowiązujesz · OBOWIĄZUJE · obowiązujemy · obowiązujecie · obowiązują</b>. In practice you will only ever need the <b>third person</b>, because the subject is a rule and not a person: <i>konwencja obowiązuje</i>, <i>przepisy obowiązują</i>.<br><b>ASPEKTOWO UŁOMNY.</b> Like <i>sterować</i> (D8), <i>musieć</i>, <i>mieć</i> and <i>kosztować</i>, it has <b>no perfective partner</b> — and for once the reason is transparent rather than arbitrary: <b>being in force is a state, and states have no completion.</b> A rule cannot "have finished being in force"; it either applies or it is repealed, and for that Polish uses a different verb (<i>przestać obowiązywać</i>, <i>uchylić</i>).<br>Participle <b>obowiązujący</b> — <i>obowiązujące przepisy</i>, "the regulations in force", is the standard phrase.</dd>
+        <dt>Rozbiór</dt><dd>Yesterday's <b>obowiązek</b> turned back into a verb: <i>ob-</i> + <i>wiąz-</i> + <i>-ywać</i>, from <i>obowiązać</i> "to bind around". So the chain is <i>wiązać</i> (D6's <i>związek</i>) → <i>obowiązać</i> → <i>obowiązek</i> (D25) → <i>obowiązywać</i>. A rule that is in force is a rule that is <b>tying you</b>.<br><b>Frames:</b> <i>Konwencja <b>obowiązuje od</b> 1994 roku</i> (in force since — <i>od</i> + dopełniacz) · <i>Przepis <b>obowiązuje na</b> wszystkich statkach</i> · <i>zakaz <b>obowiązuje</b></i> · <i>ustawa <b>weszła w życie</b></i> (entered into force — the event) against <i>ustawa <b>obowiązuje</b></i> (is in force — the state). That pair is worth learning together, because Spanish <i>entrar en vigor</i> / <i>estar en vigor</i> makes exactly the same split.</dd>
+        <dt>Wymowa</dt><dd>[ɔbɔvjɔ̃ˈzɨvatɕ] — five syllables; the <b>ą before z</b> is a true nasal glide, as in <i>obowiązek</i>. The third-person <b>obowiązuje</b> [ɔbɔvjɔ̃ˈzujɛ] is the form to drill, since it is the only one you will use.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>obowiązek</b> (a duty) → <b>obowiązywać</b> (to be in force). A regulation in force is a rope currently tied around you. And <i>obowiązujące przepisy</i> is the phrase you will see at the top of every Polish notice board.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przysługiwać</span><span class="e">to be due to (someone), to vest in</span><span class="tag v">ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd>The <i>-uję/-ujesz</i> class again, and again effectively <b>third person only</b>: <b>PRZYSŁUGUJE</b> (sg.) · <b>PRZYSŁUGUJĄ</b> (pl.). Past <i>przysługiwało / przysługiwały</i>. It has <b>no perfective partner</b> in practice — another aspectually defective verb, and for the same reason as <i>obowiązywać</i>: having a right is a state, and states do not complete.</dd>
+        <dt>Rząd</dt><dd><b>CO przysługuje KOMU</b> — the <b>thing</b> is the grammatical <b>subject</b> in the mianownik, and the <b>person</b> goes in the <b>CELOWNIK</b>. This is the most important sentence pattern in Polish legal writing and it inverts the Spanish one completely:<br>
+        <span class="mono">Każdemu państwu <b>przysługuje</b> prawo nieszkodliwego przepływu.</span><br>
+        Literally "to every state there-is-due the right of innocent passage" — where Spanish says <i>todo Estado <b>tiene</b> derecho a…</i>, with the state as subject and the right as object. <b>Polish makes the right the subject and the holder the recipient</b>, which is exactly the same architecture as Day 6's <i>dać komuś coś</i> and as Spanish <i>me gusta</i>. If you can already feel why <i>me gusta el libro</i> has the book as subject, you can feel this.<br>Neighbours in the same dative group: <b>podlegać</b> + cel. (to be subject to), <b>ulegać</b> + cel. (D23), <b>szkodzić</b> + cel. (above), <b>należeć się</b> + cel. (to be owed). Together with <i>przysługiwać</i> they are the backbone of Tablica 11's dative field.</dd>
+        <dt>Rozbiór</dt><dd><b>przy-</b> "at, alongside" + <b>służ-</b> ← <b>służyć</b> "to serve" + <b>-iwać</b>. So a right that <i>przysługuje</i> you is one that <b>attends</b> you, serves at your side. Family: <b>służyć</b> (to serve — also + celownik), <b>służba</b> (service, duty — <i>służba na mostku</i>), <b>usługa</b> (a service rendered), <b>przysługa</b> (a favour — <i>wyświadczyć przysługę</i>), <b>zasługa</b> (a merit), <b>obsługa</b> (operation, servicing — <i>obsługa maszyny</i>).<br><span class="gloss">And Latin agrees again: <i>com-petere</i> "to seek together" gives Spanish <b>competer</b> / <b>corresponder a alguien</b> — "el derecho <b>le corresponde</b>" — which is a dative construction too. So the pattern is not exotic; Spanish simply prefers the other one.</span></dd>
+        <dt>Wymowa</dt><dd>[pʂɨswuˈɡivat͡ɕ] — the opening <b>przysł-</b> is [pʂɨsw], four consonant sounds and a [ɨ]. The key form <b>przysługuje</b> [pʂɨswuˈɡujɛ]. Say it slowly at the joints: <i>pshy-swu-GU-ye</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Prawo przysługuje państwu.</b> The right is the subject; the state is in the dative. Think <i>me gusta</i>, and think of Day 6's <i>dać komuś coś</i> — you already have the shape, you just have never used it for rights.</div>
+      </div>
+    </div>
+  </div>
+  <p class="gloss" style="margin-top:14px"><b>Poznane mimochodem, NIE liczone jako nowe słowa:</b>
+  <i>strefa</i>, <i>linia podstawowa</i>, <i>wody wewnętrzne</i>, <i>morze terytorialne</i>,
+  <i>morze otwarte</i>, <i>mila morska</i>, <i>zasoby</i>, <i>przepływ</i> (D9, here in
+  <i>nieszkodliwy przepływ</i>), <i>ratyfikować</i>, <i>wejść w życie</i>, <i>uchylić</i>,
+  <i>państwo bandery</i>, <i>obszar sporny</i>, <i>rozstrzygnąć</i>, <i>trójstyk</i> (a tripoint),
+  <i>ekwidystanta</i>, <i>traktat</i>, <i>ustawa</i>, <i>rzecznik</i>, <i>sąd</i>, <i>trybunał</i>,
+  <i>cło sundzkie</i>, <i>wyłącznik</i>, <i>załącznik</i>, <i>włączyć</i>, <i>ograniczenie</i>,
+  <i>odpowiedź</i>, <i>odpowiedni</i>, <i>szkodliwy</i>, <i>szkodzić</i>, <i>służba</i>,
+  <i>przysługa</i>, <i>obsługa</i>, <i>sporny</i>, <i>orzecznik</i>, <i>wyrok</i>, <i>prawnik</i>,
+  <i>prawny</i>, <i>uprawnienie</i>, <i>lądować</i>, <i>ląd stały</i>, <i>pogranicze</i>,
+  <i>bezgraniczny</i>, <i>występ</i>, <i>ustęp</i>, <i>odstęp</i>, <i>napór</i>, <i>upór</i>,
+  <i>zapora</i>, <i>podpora</i>.
+  Almost all of these are one prefix or one suffix from something in today's list; that is the point of
+  the list.</p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — POWINIEN I SKALA POWINNOŚCI</h3>
+  <p>Yesterday <i>powinien</i> appeared three times and was deliberately left unexplained. It gets a
+  section of its own for three reasons: it is <b>irregular in a way nothing else in Polish is</b>, it is
+  among the commonest words in the spoken language, and it is <b>built on a word you learned yesterday</b>.</p>
+
+  <div class="rule"><b>WHAT IT IS, AND THIS IS THE WHOLE EXPLANATION.</b> <i>powinien</i> is not really a
+  verb. It is an <b>old short adjective</b> — a participle — from <b>wina</b>, "fault, debt": <i>po-win-ien</i>
+  = "being under fault, owing". Which is why it behaves as it does. It <b>agrees like an adjective</b>
+  (gender and number), and it takes the <b>past-tense person clitics</b> of Day 4 directly onto itself,
+  exactly as a past participle does. <b>It has no infinitive, no future, no imperative, no aspect and no
+  participles.</b> There is nothing else in the language like it, and once you see that it is an
+  adjective wearing a verb's clitics, the paradigm stops looking arbitrary.<br>
+  <span class="gloss">Spanish did the same thing from the other end: <i>deber</i> "to owe" became the verb
+  of obligation, so <i>debe</i> is literally "he owes". Polish froze the participle instead of the verb.
+  Both languages agreed that <b>obligation is debt</b>.</span></div>
+
+  <h4>Odmiana — the full paradigm, and it is short</h4>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Osoba</th><th>rodzaj męski</th><th>rodzaj żeński</th><th>rodzaj nijaki</th></tr>
+    <tr><td>ja</td><td><b>powinienem</b></td><td><b>powinnam</b></td><td>powinnom</td></tr>
+    <tr><td>ty</td><td><b>powinieneś</b></td><td><b>powinnaś</b></td><td>powinnoś</td></tr>
+    <tr><td>on / ona / ono</td><td><b>powinien</b></td><td><b>powinna</b></td><td><b>powinno</b></td></tr>
+    <tr><td>my</td><td><b>powinniśmy</b> (męskoosob.)</td><td colspan="2"><b>powinnyśmy</b> (niemęskoosob.)</td></tr>
+    <tr><td>wy</td><td><b>powinniście</b></td><td colspan="2"><b>powinnyście</b></td></tr>
+    <tr><td>oni / one</td><td><b>powinni</b></td><td colspan="2"><b>powinny</b></td></tr>
+  </table></div>
+  <p><b>Three things to notice.</b> (1) The stem alternates <b>powinien- / powinn-</b>: the masculine
+  singular keeps the fleeting <i>-e-</i> exactly as <i>obowiązek/obowiązku</i> does, and everywhere else
+  it drops and the <b>-nn-</b> doubles. (2) The person endings are the <b>Day 4 clitics</b>, and all three
+  of Day 4's clitic tests apply — they are mobile (<i>ty powinieneś</i> ~ <i>tyś powinien</i>), invisible
+  to stress, and they can hop onto another word. (3) The <b>virile/non-virile split</b> (D4) runs through
+  the plural: <i>powinni</i> for a group with at least one male human, <i>powinny</i> for everything else,
+  including a group of ships.</p>
+
+  <div class="rule"><b>THE PAST, AND IT IS THE FORM YOU WILL ACTUALLY NEED.</b> Because <i>powinien</i>
+  has no tense of its own, the past is made by adding <b>był / była / było / byli / były</b>, agreeing:<br>
+  <span class="mono">Kapitan <b>powinien był</b> ostrzec pasażerów.</span> — "The captain ought to have warned the passengers."<br>
+  <span class="mono">Komisja <b>powinna była</b> orzec wcześniej.</span> · <span class="mono">Państwa <b>powinny były</b> ratyfikować konwencję.</span><br>
+  This is Spanish <b>debería haber avisado</b> and English <b>ought to have warned</b>: a duty that
+  existed and was not discharged. <b>It is the standard sentence of every accident report ever written</b>,
+  and it is why yesterday's reading carried three of them.<br>
+  <span class="gloss">The alternative <i>powinienem był</i> with the clitic on <i>powinien</i> is also
+  correct. And note there is <b>no future</b>: for "he will have to", Polish switches to
+  <i>będzie musiał</i> or <i>będzie miał obowiązek</i>. The word simply runs out of forms, and Polish
+  substitutes another word without embarrassment.</span></div>
+
+  <h4>SKALA POWINNOŚCI — the full ladder, weakest to strongest</h4>
+  <div class="scroll"><table class="g">
+    <tr><th>Wyrażenie</th><th>Siła</th><th>Konstrukcja</th><th>Po hiszpańsku</th></tr>
+    <tr><td><b>wolno</b> (D15)</td><td>permitted</td><td>bezosobowe + <b>celownik</b> + bezokolicznik — <i>Statkom wolno przepływać.</i></td><td>está permitido</td></tr>
+    <tr><td><b>można</b> (D15)</td><td>possible / allowed</td><td>bezosobowe + bezokolicznik — <i>Można zawinąć do portu.</i></td><td>se puede</td></tr>
+    <tr><td><b>ma prawo do</b> + dop.</td><td>is entitled</td><td>osobowe — <i>Państwo ma prawo do zasobów.</i></td><td>tiene derecho a</td></tr>
+    <tr><td><b>przysługuje</b> + celownik</td><td>is entitled (formal)</td><td>the RIGHT is the subject — <i>Państwu przysługuje prawo.</i></td><td>le corresponde</td></tr>
+    <tr><td><b>powinien</b></td><td><b>ought</b></td><td>agrees + bezokolicznik — <i>Kapitan powinien ostrzec.</i></td><td>debería</td></tr>
+    <tr><td><b>należy</b> (D15)</td><td>one is to</td><td>bezosobowe + bezokolicznik — <i>Należy zgłosić wypadek.</i></td><td>se debe / hay que</td></tr>
+    <tr><td><b>trzeba</b> (D15)</td><td>it is necessary</td><td>bezosobowe + bezokolicznik</td><td>hay que</td></tr>
+    <tr><td><b>ma obowiązek</b> + dop./bezok.</td><td>has a duty</td><td>osobowe — <i>Armator ma obowiązek zgłoszenia.</i></td><td>tiene la obligación de</td></tr>
+    <tr><td><b>jest zobowiązany do</b> + dop.</td><td>is bound</td><td>osobowe, bierne w formie</td><td>está obligado a</td></tr>
+    <tr><td><b>musi</b></td><td><b>must</b></td><td>osobowe + bezokolicznik</td><td>tiene que / debe</td></tr>
+    <tr><td><b>nie wolno</b> (D15)</td><td><b>forbidden</b></td><td>bezosobowe + <b>celownik</b> + bezokolicznik</td><td>está prohibido</td></tr>
+  </table></div>
+
+  <div class="rule"><b>THE NEGATIONS, AND THIS IS THE PART THAT WILL CATCH YOU.</b> Day 15 gave you
+  <i>nie trzeba</i> against <i>nie wolno</i>. Now the same trap opens under <i>powinien</i> and
+  <i>musieć</i>, and Spanish gives you no warning at all, because <i>no debe</i> covers three different
+  Polish sentences:<br>
+  <table class="g tight" style="margin-top:10px">
+    <tr><th>Polski</th><th>Znaczy</th><th>Po hiszpańsku</th></tr>
+    <tr><td><b>nie powinien</b> wychodzić w morze</td><td>it is <b>inadvisable</b>, he oughtn't</td><td>no debería salir</td></tr>
+    <tr><td><b>nie musi</b> wychodzić w morze</td><td>he is <b>not obliged</b> to — he may if he wants</td><td>no tiene que salir</td></tr>
+    <tr><td><b>nie wolno mu</b> wychodzić w morze</td><td>it is <b>forbidden</b></td><td>no le está permitido / le está prohibido</td></tr>
+    <tr><td><b>nie trzeba</b> wychodzić w morze</td><td>it is <b>not necessary</b></td><td>no hace falta salir</td></tr>
+  </table>
+  <b>Two of these permit the action and two forbid or discourage it, and Spanish <i>no debe</i> is
+  ambiguous between them.</b> The one to burn in is that <b>musieć negated does NOT mean "must not"</b>.
+  <i>Nie musisz</i> = "you don't have to". If you mean "you must not", you need <b>nie wolno ci</b> — and
+  note that it takes the <b>celownik</b>.</div>
+
+  <div class="rule"><b>Why a convention uses this scale rather than the imperative.</b> Day 22 established
+  that the imperative <b>has a person</b> and therefore an addressee and therefore a power relation. A
+  treaty between sovereign states cannot afford one — nobody is entitled to give anybody an order — so it
+  writes in the <b>third person of the deontic scale</b> instead: <i>państwo nadbrzeżne ma prawo</i>,
+  <i>statki obce mają obowiązek</i>, <i>nie wolno</i>. And the English text does exactly the same with
+  <i>shall</i>. <b>The grammar of a treaty is chosen to avoid anyone appearing to command anyone.</b></div>
+
+  <h3>§3B — TRZY SPOSOBY USUNIĘCIA SPRAWCY</h3>
+  <p>Legal and technical Polish is written almost without agents. Nobody does anything; things are done,
+  or simply are. You already own all three devices for this separately — this section sorts them by
+  register and tells you which one to reach for.</p>
+
+  <div class="scroll"><table class="g">
+    <tr><th>Urządzenie</th><th>Skąd</th><th>Przykład</th><th>Rejestr</th></tr>
+    <tr><td><b>1. STRONA BIERNA</b><br><i>zostać/być</i> + imiesłów bierny</td><td>D10</td><td>Granica <b>została ustalona</b> w 2018 roku.</td><td>Neutral-formal. Poles avoid it where English reaches for it, but it is <b>normal</b> when the agent is genuinely unknown or irrelevant, and it is the only device that lets you name the agent afterwards (<i>przez</i> + biernik).</td></tr>
+    <tr><td><b>2a. BEZOSOBNIK -no / -to</b></td><td>D10</td><td><b>Ustalono</b> granicę w 2018 roku.</td><td><b>The historian's and the report-writer's form.</b> Past only, no subject, no gender, and the object stays in the <b>biernik</b> — which is the tell that it is not a passive.</td></tr>
+    <tr><td><b>2b. BEZOSOBOWE <i>się</i></b></td><td>D20</td><td>Granicę <b>ustala się</b> w drodze umowy.</td><td><b>The lawmaker's form.</b> Present, general, timeless. This is the tense a convention is written in, because law speaks in a permanent present.</td></tr>
+    <tr><td><b>3. NOMINALIZACJA</b></td><td>D23, D24</td><td><b>Ustalenie granicy</b> nastąpiło w 2018 roku.</td><td><b>The heaviest and the most official.</b> The verb becomes a noun, its object becomes the objective genitive, and the sentence now needs a colourless verb (<i>nastąpiło, ma miejsce, następuje</i>) to carry the tense.</td></tr>
+  </table></div>
+
+  <div class="rule"><b>The one that is not a passive, and why it matters.</b> Compare:<br>
+  <span class="mono">Granica <b>została ustalona</b>.</span> — passive: <i>granica</i> is the <b>subject</b>, in the mianownik, and the participle agrees with it.<br>
+  <span class="mono"><b>Ustalono</b> granicę.</span> — impersonal: there is <b>no subject at all</b>, and <i>granicę</i> is still an <b>accusative object</b>. The verb has no gender because there is nobody for it to agree with.<br>
+  <b>The accusative is the diagnostic.</b> If the noun is in the biernik, you are looking at a <i>-no/-to</i> impersonal, not a passive — and under negation it converts to the genitive like any other accusative (<i>nie ustalono granicy</i>), which is Day 23's first outcome and a good way to check yourself.</div>
+
+  <div class="rule"><b>The register ladder, as one sentence said four ways.</b> Take
+  <i>Komisja rozstrzygnęła spór</i>, "The commission settled the dispute", and remove the commission:<br>
+  · <b>Spór został rozstrzygnięty.</b> — passive, neutral.<br>
+  · <b>Rozstrzygnięto spór.</b> — impersonal, a report of a past event.<br>
+  · <b>Spory rozstrzyga się w drodze porozumienia.</b> — impersonal <i>się</i>, general rule; note the plural and the present, because this is now a statement about how disputes are settled in general.<br>
+  · <b>Rozstrzygnięcie sporu nastąpiło w 2018 roku.</b> — nominalisation, and here is Day 24's <b>objective genitive</b> doing its work: <i>rozstrzygnąć <b>spór</b></i> (biernik) becomes <i>rozstrzygnięcie <b>sporu</b></i> (dopełniacz).<br>
+  <b>Four sentences, one event, four different registers, and no agent in any of them.</b> Being able to move up and down that ladder deliberately is the difference between reading Polish official prose and writing it.</div>
+
+  <p class="gloss"><b>No word-order instalment</b> — that thread closed on Day 21. And no new
+  <b>Tablica</b>: §3A adds new <b>forms</b> but not a new system, and the eleven sheets stand as they are
+  (D7 = 1–3, D14 = 4–6, D17 = 7, D20 = 8, D21 = 9 and 10, D24 = 11). Today's two tables — the deontic
+  scale and the three agent-removing devices — belong under Tablica 6 and Tablica 11 respectively, and
+  are cross-referenced there rather than renumbered.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss"><b>Ten sentences plus a four-line exchange on the bridge.</b> The sentences are again
+  long, because yesterday's §3A is now a working tool and this is the prose it was built for — run the
+  five steps on 4, 7 and 10 before you look. Watch for: <b>powinien</b> in three different forms
+  (sentences 6, 7 and 10); <b>przysługiwać + celownik</b> in 3; all three agent-removing devices of §3B
+  (2, 5, 8 and 9); an <b>unshifted present</b> in 6 and two more in the dialogue; and the
+  <b>distributive po</b> in the last dialogue line.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Przez czterysta dwadzieścia osiem lat Dania pobierała cło od każdego statku, który wchodził na Bałtyk, ponieważ trzymała oba brzegi cieśniny.</div>
+      <div class="t">For four hundred and twenty-eight years Denmark collected a toll from every ship that entered the Baltic, because it held both shores of the strait.</div>
+      <div class="n"><b>Przez czterysta dwadzieścia osiem lat</b> — <i>przez</i> + biernik of <b>duration</b> (D18), = Spanish <i>durante</i>. And <i>lat</i> is the genitive plural of <i>rok</i>, which is suppletive: <i>rok / lata / lat</i>, one of the small handful of nouns whose plural comes from a different word entirely.<br><b>pobierała</b> — imperfective past, because this is a <b>habit over four centuries</b>, not an event. Spanish <i>cobraba</i>, not <i>cobró</i>; this is Day 4's aspect-in-the-past mapping doing exactly what it promised.<br><b>od każdego statku</b> — <i>od</i> + dopełniacz for the source. <b>oba brzegi</b> — <i>oba</i> "both", which takes the plural, and <i>brzegi</i> is the accusative (= nominative, masculine inanimate).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Cło zniesiono dopiero w tysiąc osiemset pięćdziesiątym siódmym roku, a Danii wypłacono za to odszkodowanie.</div>
+      <div class="t">The toll was only abolished in 1857, and Denmark was paid compensation for it.</div>
+      <div class="n"><b>zniesiono … wypłacono</b> — the <b>BEZOSOBNIK -no</b> twice (§3B, device 2a). No subject, no gender, nobody named — and this is exactly the register in which history is written in Polish. Note that <i>cło</i> stays in the <b>biernik</b>, which is the diagnostic that separates this from a passive.<br><b>Danii wypłacono</b> — and here the impersonal takes a <b>celownik</b>, because <i>wypłacić</i> is a <i>dać</i>-type verb with two objects (Tablica 11): you pay something <b>to</b> somebody. <i>Dania → Danii</i>, the soft <i>-ia</i> class, where dopełniacz, celownik and miejscownik are all one form.<br><b>dopiero</b> = "only, not until", a word about lateness, quite different from <i>tylko</i> = "only, no more than". Spanish uses <i>solo</i> for both and the difference has to be learned.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Każdemu państwu <span class="sp">przysługuje</span> na morzu terytorialnym innego państwa <span class="sp">prawo</span> nieszkodliwego przepływu.</div>
+      <div class="t">Every state is entitled, in the territorial sea of another state, to the right of innocent passage.</div>
+      <div class="n"><b>Każdemu państwu przysługuje prawo</b> — the construction of §2, and read the cases before the words: <b>prawo</b> is the <b>MIANOWNIK</b> and therefore the grammatical <b>subject</b>; <b>państwu</b> is the <b>CELOWNIK</b> and therefore the recipient. Spanish <i>todo Estado tiene derecho</i> reverses both roles. Think <i>me gusta</i>.<br><b>The subject is at the very END of the sentence</b>, eight words after its verb, and this is not odd at all — it is Day 1's information structure. Known first (every state), new last (the right of innocent passage). The endings make it safe.<br><b>nieszkodliwego przepływu</b> — <i>nie</i> + <i>szkodliwy</i>, written <b>RAZEM</b> because <i>nie</i> joins to an adjective (D16), and the whole phrase in the dopełniacz after <i>prawo do</i>… — except that here it is a bare genitive of definition, <i>prawo nieszkodliwego przepływu</i>, without <i>do</i>. Both are correct; the bare genitive is the treaty's own wording.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. <span class="sp">Wyłączna strefa ekonomiczna</span>, która sięga dwustu mil od linii podstawowej, daje państwu <span class="sp">prawa</span> do zasobów, ale nie daje mu <span class="sp">suwerenności</span>, ponieważ żegluga i kable pozostają wolne.</div>
+      <div class="t">The exclusive economic zone, which extends two hundred miles from the baseline, gives a state rights to resources, but does not give it sovereignty, because navigation and cables remain free.</div>
+      <div class="n"><b>Four finite verbs</b> — <i>sięga · daje · nie daje · pozostają</i>. Krok 4: the clause with no conjunction is <b>Wyłączna strefa ekonomiczna … daje państwu prawa</b>, split by the relative.<br><b>sięga dwustu mil</b> — <i>sięgać</i> + <b>dopełniacz</b>, another entry for Tablica 11's genitive group, and the numeral declines with it: <i>dwieście → dwustu</i>.<br><b>nie daje mu suwerenności</b> — <b>the genitive of negation</b> (D16) converting what would have been <i>suwerenność</i> (biernik = mianownik for a consonant-final feminine). Compare the positive half of the same sentence, <i>daje prawa</i>, where the accusative survives. <b>One sentence, both outcomes.</b><br><b>pozostają wolne</b> — <i>pozostawać</i> + <b>przymiotnik</b> in the <b>mianownik</b>, like <i>być</i> and <i>stawać się</i> (D22). Had it been a noun it would have taken the narzędnik.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Ponieważ Bałtyk nigdzie nie jest szeroki na czterysta mil, strefy nakładają się wszędzie i dlatego każdą granicę na tym morzu trzeba było ustalić w drodze <span class="sp">porozumienia</span>.</div>
+      <div class="t">Because the Baltic is nowhere four hundred miles wide, the zones overlap everywhere, and therefore every boundary in this sea has had to be established by agreement.</div>
+      <div class="n"><b>nigdzie nie jest</b> — obligatory <b>multiple negation</b> (D16), and <i>nigdzie</i> is the negative adverb of place. Spanish <i>en ninguna parte es</i> does the same.<br><b>szeroki na czterysta mil</b> — the dimension frame of Day 19: <i>szeroki <b>na</b></i> + <b>biernik</b> of extent. Three frames were given that day and this is the second.<br><b>trzeba było ustalić</b> — the <b>past of an impersonal predicative</b> (D15): <i>trzeba</i> has no person, so its past is made with the neuter <i>było</i>. There is no subject anywhere in the clause, and none can be added.<br><b>w drodze porozumienia</b> — a fixed official phrase, "by way of agreement", with <i>droga</i> in the miejscownik and then the objective genitive after it. It is the exact equivalent of Spanish <i>por vía de acuerdo</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Rzecznik ministerstwa powiedział wczoraj, że umowa z Danią obowiązuje od dwa tysiące dziewiętnastego roku i że żaden <span class="sp">spór</span> graniczny na Bałtyku już nie pozostaje otwarty.</div>
+      <div class="t">The ministry spokesman said yesterday that the agreement with Denmark has been in force since 2019 and that no boundary dispute in the Baltic remains open any longer.</div>
+      <div class="n"><b>powiedział wczoraj, że umowa OBOWIĄZUJE</b> — <b>no backshift</b> (D18). He said "it is in force"; the report keeps <i>obowiązuje</i>. Writing <i>*obowiązywała</i> would report him as saying it <b>used to be</b> in force, which is the opposite of his point.<br><b>obowiązuje od … roku</b> — the state (<i>obowiązuje</i>) against the event (<i>weszła w życie</i>), the pair flagged in §2; <i>od</i> + dopełniacz for the starting point.<br><b>żaden spór … już nie pozostaje</b> — <i>żaden</i> is a negative determiner and therefore <b>requires <i>nie</i></b> on the verb (D16), and <i>już nie</i> = "no longer" (D16's neighbouring frames). Three negative words, one negative meaning.<br><b>i że</b> — the second <i>że</i> repeated, no comma before <i>i</i>, exactly as in yesterday's sentence 6.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Obszar sporny na południe od Bornholmu miał około trzech tysięcy sześciuset kilometrów kwadratowych, a rozmowy trwały ponad czterdzieści lat, chociaż obie strony wiedziały, że <span class="sp">spór</span> powinien był zostać rozstrzygnięty znacznie wcześniej.</div>
+      <div class="t">The disputed area south of Bornholm was about 3,600 square kilometres, and the talks lasted more than forty years, although both sides knew that the dispute ought to have been settled considerably earlier.</div>
+      <div class="n"><b>Four finite verbs</b> — <i>miał · trwały · wiedziały · powinien był zostać</i>. Krok 4 gives two coordinated main clauses joined by the contrastive <i>a</i>.<br><b>miał około trzech tysięcy sześciuset</b> — Day 19's first frame, <i>mieć</i> + biernik of extent; but <b>około</b> is a <b>preposition governing the dopełniacz</b> (D19), so the whole numeral declines: <i>trzy tysiące sześćset → trzech tysięcy sześciuset</i>. Contrast <b>ponad czterdzieści lat</b> in the same sentence, where <i>ponad</i> is <b>transparent</b> and nothing declines. <b>Both approximators, one sentence, and they behave in opposite ways</b> — the delete test from Day 21's quiz separates them.<br><b>obie strony wiedziały</b> — <i>obie</i> is the non-virile "both", hence <i>wiedziały</i> and not <i>wiedzieli</i>; <i>strona</i> here means <b>a party to an agreement</b>, not a side or a page.<br><b>powinien był zostać rozstrzygnięty</b> — <b>the past of <i>powinien</i> plus a passive infinitive</b>: "ought to have been settled". Three of today's grammar points stacked in four words. <i>trwały</i> is yesterday's <i>trwać</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Granicę ustalono dziewiętnastego listopada dwa tysiące osiemnastego roku, a <span class="sp">porozumienie</span> weszło w życie siedem miesięcy później.</div>
+      <div class="t">The boundary was established on 19 November 2018, and the agreement entered into force seven months later.</div>
+      <div class="n"><b>Granicę ustalono</b> — the impersonal again, and here you can see the diagnostic clearly: <i>granicę</i> is in the <b>BIERNIK</b>. Rewrite it as a passive and the case changes: <i>Granica została ustalona</i>, mianownik. Same event, two devices, two cases (§3B).<br><b>dziewiętnastego listopada dwa tysiące osiemnastego roku</b> — the whole date in the <b>dopełniacz</b> (D13), with <i>dwa tysiące</i> a frozen cardinal and only <i>osiemnastego</i> made ordinal.<br><b>weszło w życie</b> — literally "entered into life", the fixed phrase for a treaty taking effect; <i>w</i> + <b>biernik</b> because it is movement into a state (D4's <i>dokąd?</i> against <i>gdzie?</i>). The subject <i>porozumienie</i> is neuter, hence <i>weszło</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Zgodnie z konwencją państwo nadbrzeżne ponosi <span class="sp">odpowiedzialność</span> za <span class="sp">szkody</span>, które jego statki wyrządzą w wyłącznej strefie sąsiada.</div>
+      <div class="t">In accordance with the convention, a coastal state bears liability for damage which its ships cause in a neighbour's exclusive zone.</div>
+      <div class="n"><b>Zgodnie z konwencją</b> — <i>zgodny z</i> + <b>narzędnik</b> from Day 24's §3B, here in its adverbial form <i>zgodnie z</i>, which is the standard opening of a Polish regulation.<br><b>ponosi odpowiedzialność ZA</b> + <b>biernik</b> — the fixed frame; the adjective <i>odpowiedzialny</i> takes the same <i>za</i> + biernik, which is the inheritance rule of Day 24 working again.<br><b>szkody, które … wyrządzą</b> — a relative clause with a <b>perfective present</b>, i.e. a <b>future</b>, used for a general hypothetical: "damage which they may cause". Spanish would reach for a subjunctive (<i>que causen</i>); Polish has none and uses the perfective future instead. <b>That substitution is worth storing</b> — it is how Polish handles most of what Spanish does with the subjunctive.<br><b>wyrządzić szkodę</b> is a light verb of exactly Day 23's kind: not <i>*robić szkodę</i>, not <i>*dać szkodę</i>. Learn it attached to its noun.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. <span class="sp">Ograniczenie</span> żeglugi w cieśninie nie jest dozwolone, a państwo, które chciałoby ją ograniczyć, powinno wcześniej uzyskać zgodę pozostałych stron, chociaż w praktyce nikt nigdy o taką zgodę nie wystąpił.</div>
+      <div class="t">A restriction of navigation in a strait is not permitted, and a state which would like to restrict it ought first to obtain the agreement of the remaining parties, although in practice nobody has ever applied for such consent.</div>
+      <div class="n"><b>Five finite verbs</b> — <i>nie jest · chciałoby · powinno · wystąpił</i>, plus the infinitives which do not count. Krok 4 gives two coordinated main clauses again, the second split by a relative.<br><b>Ograniczenie żeglugi</b> — <b>nominalizacja</b> (§3B, device 3) with the <b>objective genitive</b>: <i>ograniczyć <b>żeglugę</b></i> (biernik) → <i>ograniczenie <b>żeglugi</b></i> (dopełniacz). And the second half of the sentence gives you the verb form back, <i>ograniczyć ją</i>, so you can see the conversion in both directions inside one sentence.<br><b>które chciałoby</b> — the <b>conditional</b> (D12), neuter because <i>państwo</i> is neuter, with <i>by</i> wedged in and the person ending after it.<br><b>powinno</b> — the neuter of <i>powinien</i>, agreeing with <i>państwo</i>. Not <i>powinien</i>, not <i>powinna</i>: it is an adjective and it agrees.<br><b>nikt nigdy … nie wystąpił</b> — triple negation, obligatory (D16); <i>wystąpić <b>o</b></i> + biernik = "to apply for".</div></div>
+
+  </div>
+
+  <h4>Dialog — na mostku, przy przejściu przez cieśninę</h4>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Drugi oficer:</b> Panie kapitanie, wchodzimy na morze terytorialne. Czy powinniśmy zgłosić przejście?</div>
+      <div class="t">Second officer: Captain, we are entering territorial waters. Should we report the passage?</div>
+      <div class="n"><b>Panie kapitanie</b> — the <b>WOŁACZ</b> (D7), and both words take it: <i>pan → panie</i>, <i>kapitan → kapitanie</i>. This is the standard address on a Polish bridge and using the nominative instead would be a real discourtesy.<br><b>powinniśmy</b> — the <b>virile</b> plural of <i>powinien</i> with the Day 4 clitic <i>-śmy</i> attached. A mixed or all-male bridge team takes <i>powinniśmy</i>; an all-female one <i>powinnyśmy</i>.<br><b>wchodzimy</b> — a present used for an action in progress; and note <i>wchodzić <b>na</b></i> + biernik, because it is movement into (D4), against <i>być <b>na</b></i> + miejscownik for being there.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Kapitan:</b> Nie musimy, bo <span class="sp">przysługuje</span> nam <span class="sp">prawo</span> nieszkodliwego przepływu. Ale nie wolno nam łowić ani zatrzymywać się bez zgody.</div>
+      <div class="t">We don't have to, because we are entitled to the right of innocent passage. But we are not allowed to fish or to stop without permission.</div>
+      <div class="n"><b>Nie musimy</b> against <b>nie wolno nam</b> — <b>the two halves of §3A's negation trap in consecutive sentences</b>, and they mean opposite things. <i>Nie musimy</i> = we are not obliged (but we may). <i>Nie wolno nam</i> = we are forbidden. Spanish <i>no debemos</i> would cover both and tell you nothing.<br><b>przysługuje nam prawo</b> — <i>prawo</i> is the subject, <i>nam</i> the dative. Exactly reading sentence 3, now with a pronoun.<br><b>ani</b> — a <b>single</b> <i>ani</i>, joining two infinitives under one <i>nie wolno</i>. This is not the <i>ani … ani</i> correlative of yesterday's §3B, which needs both halves; one <i>ani</i> after an already-negated verb simply means "or" in a negative sentence. Both infinitives go <b>imperfective</b> (<i>łowić, zatrzymywać się</i>) because that is what a prohibition takes (D22).<br><b>bez zgody</b> — <i>bez</i> + dopełniacz, the first preposition of the course still at work.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Drugi oficer:</b> Kapitan mówił rano, że straż przybrzeżna kontroluje dziś każdy statek i że mamy mieć dokumenty gotowe.</div>
+      <div class="t">The captain said this morning that the coastguard is checking every ship today and that we are to have our papers ready.</div>
+      <div class="n"><b>Two unshifted presents</b> (D18): <i>mówił rano, że … <b>kontroluje</b></i> and <i>że <b>mamy</b> mieć</i>. Spanish would give <i>dijo que controlaba</i> and <i>que teníamos que tener</i>; Polish shifts nothing at all.<br><b>mamy mieć</b> — <i>mieć</i> + bezokolicznik meaning "to be to, to be supposed to", which is Spanish <i>hemos de tener</i>. It sits on the deontic scale just below <i>musimy</i>, and it carries an implication that somebody else decided. Note that Polish is quite happy to say <i>mamy mieć</i>, the same verb twice.<br><b>straż przybrzeżna</b> — yesterday's <i>straż</i>, from <i>strzec</i>, with <i>przy-</i> + <i>brzeg</i> + <i>-ny</i>: "at-the-shore". Both halves are yours.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Kapitan:</b> Proszę przygotować po jednym komplecie dokumentów na każdą wachtę i proszę nie schodzić z kursu, dopóki nie miniemy cieśniny.</div>
+      <div class="t">Please prepare one set of documents for each watch, and please don't leave the course until we have passed the strait.</div>
+      <div class="n"><b>po jednym komplecie</b> — the <b>DISTRIBUTIVE PO</b> + miejscownik (D19). Drop <i>po</i> and you get "one set for each watch" read as one set in total. <b>The failure mode is omission.</b><br><b>Proszę przygotować … proszę nie schodzić</b> — <i>proszę</i> + bezokolicznik twice (D22), the second negated and therefore <b>imperfective</b> (<i>schodzić</i>, not <i>zejść</i>).<br><b>dopóki nie miniemy</b> — the pleonastic <i>nie</i> after <i>dopóki</i> that carries no negative meaning: "until we pass" is literally "as long as we do not pass". Spanish <i>hasta que (no) pasemos</i> has the same optional <i>no</i>, so this is one of the few places Spanish helps rather than hinders. <i>miniemy</i> is a perfective present = a <b>future</b>.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <p class="gloss">Three questions. Q1 is content and geometry. Q2 is the negation trap of §3A, which is
+  the single most consequential thing in today's lesson. Q3 is written and puts <b>powinien był</b>,
+  the objective genitive and the distributive <i>po</i> together.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Dlaczego <b>każdą granicę</b> na Bałtyku trzeba było ustalić w drodze <b>porozumienia</b>?</div>
+    <div class="qh">Answer in Polish in two sentences. The arithmetic is the answer.</div>
+    <div class="a"><span class="pl">Ponieważ wyłączna strefa ekonomiczna sięga dwustu mil, a Bałtyk nigdzie nie jest szeroki na czterysta mil. Dlatego strefy sąsiadów nakładają się wszędzie i żadnej granicy nie da się wyznaczyć samą geometrią.</span><br>
+    <b>Grammar in the answer:</b> <i>sięgać</i> + <b>dopełniacz</b> (Tablica 11), so <i>dwustu</i>. <i>szeroki <b>na</b></i> + biernik of extent (D19). <b>nigdzie nie jest</b> and <b>żadnej granicy nie da się</b> — multiple negation, obligatory both times, and in the second the genitive of negation converts <i>żadną granicę</i> to <i>żadnej granicy</i>. <b>nie da się</b> + bezokolicznik = "it cannot be done", an impersonal construction of exactly Day 15's family. <b>samą geometrią</b> — the bare instrumental of means (D3).<br>
+    <span class="gloss">The arithmetic, in case it slipped: two facing states each claim <b>200</b> miles, so you need <b>400</b> miles of water for the claims not to touch. The Baltic Proper is on the order of a hundred and something miles across at its widest. Every zone therefore overlaps its neighbour, there is no geometry to appeal to, and <b>every single boundary is a negotiated line</b>. The last of them — 3,600 km² south of Bornholm — took <b>more than forty years</b> and was signed on <b>19 November 2018</b>.</span></div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Przetłumacz na polski i wyjaśnij różnicę:
+    <span class="gloss">(a) "The ship doesn't have to report the passage." · (b) "The ship must not report the passage." · (c) "The ship oughtn't to report the passage." · (d) "It isn't necessary to report the passage."</span></div>
+    <div class="qh">Four English sentences, and Spanish would give you <i>no debe</i> for at least two of them. Write all four, then say which ones permit the action and which forbid it.</div>
+    <div class="a"><b>(a)</b> <span class="pl">Statek nie musi zgłaszać przejścia.</span> — <b>not obliged.</b> He may report it if he wants. <i>musieć</i> negated is <b>not</b> "must not".<br>
+    <b>(b)</b> <span class="pl">Statkowi nie wolno zgłaszać przejścia.</span> — <b>forbidden.</b> Note the <b>CELOWNIK</b>: <i>nie wolno</i> is impersonal and the person or thing forbidden goes in the dative, exactly as on Day 15.<br>
+    <b>(c)</b> <span class="pl">Statek nie powinien zgłaszać przejścia.</span> — <b>inadvisable.</b> <i>powinien</i> agrees with <i>statek</i> and is masculine singular.<br>
+    <b>(d)</b> <span class="pl">Nie trzeba zgłaszać przejścia.</span> — <b>not necessary</b>, and there is <b>no subject at all</b>; you cannot put <i>statek</i> in the nominative here.<br>
+    <b>Permit the action: (a) and (d). Forbid or discourage it: (b) and (c).</b><br>
+    <b>And notice what all four share:</b> the infinitive is <b>imperfective</b> (<i>zgłaszać</i>, not <i>zgłosić</i>) in every case, because they are all negated (D22's rule for prohibitions, generalised).<br>
+    <div class="hook"><b>The one to burn in:</b> <i>nie musisz</i> = "you don't have to". If you mean "you must not", you must switch words entirely and say <b>nie wolno ci</b> — with the dative. This is the same trap Day 15 set with <i>nie trzeba</i> against <i>nie wolno</i>, now enlarged to four members, and Spanish <i>no debe</i> gives you no warning whatever.</div></div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>ZAPISZ</b> po polsku: "The commission ruled that the agreement is in force. The delimitation of the boundary ought to have been settled earlier, because both sides had one expert for each disputed area. A coastal state is not allowed to restrict navigation without the consent of the other parties."</div>
+    <div class="qh">Written. Five things are tested: <b>no backshift</b>, <b>powinien był</b>, <b>the objective genitive</b>, <b>the distributive po</b>, and <b>nie wolno + celownik</b>. One point each.</div>
+    <div class="a"><span class="pl">Komisja orzekła, że umowa obowiązuje. Wyznaczenie granicy powinno było zostać rozstrzygnięte wcześniej, ponieważ obie strony miały po jednym rzeczoznawcy na każdy obszar sporny. Państwu nadbrzeżnemu nie wolno ograniczać żeglugi bez zgody pozostałych stron.</span><br>
+    <b>1. że umowa OBOWIĄZUJE</b> — <b>present</b>, not <i>obowiązywała</i>. The commission ruled "it is in force"; the report keeps the tense the speaker used (D18).<br>
+    <b>2. Wyznaczenie GRANICY</b> — the <b>objective genitive</b> (D24 §3B): <i>wyznaczyć <b>granicę</b></i> (biernik) becomes <i>wyznaczenie <b>granicy</b></i> (dopełniacz). <span class="gloss">And notice the knock-on: the sentence now needs a colourless verb to carry the tense, which is why §3B called nominalisation the heaviest device.</span><br>
+    <b>3. powinno było zostać rozstrzygnięte</b> — the <b>past of <i>powinien</i></b>, neuter to agree with <i>wyznaczenie</i>, plus a passive infinitive. If you wrote <i>*powinien był</i> you agreed it with the wrong noun; <i>powinien</i> is an adjective and it agrees with its subject. <span class="gloss">A simpler and equally correct version: <i>Granicę powinno się było wyznaczyć wcześniej</i> — impersonal <i>się</i>, and then the object goes back into the accusative.</span><br>
+    <b>4. po jednym rzeczoznawcy na każdy obszar</b> — the <b>distributive po</b> + miejscownik, with Day 24's <i>rzeczoznawca</i> in its locative, which for this class is <i>rzeczoznawcy</i>. Leave <i>po</i> out and you have said they had one expert in total.<br>
+    <b>5. Państwu nadbrzeżnemu nie wolno ograniczać</b> — <b>CELOWNIK</b> on both words, and the infinitive <b>imperfective</b> because it is a prohibition. If you wrote <i>*Państwo nadbrzeżne nie wolno</i> you used a nominative with an impersonal, which is the single commonest error with this construction.<br>
+    <b>bez zgody pozostałych stron</b> — <i>bez</i> + dopełniacz, then a second genitive depending on <i>zgody</i>. Two stacked genitives again.<br>
+    <span class="gloss">Equally correct alternatives worth knowing: <i>Według komisji umowa obowiązuje</i> (D18's reporting without a verb of saying); and <i>Państwo nadbrzeżne nie ma prawa ograniczać żeglugi</i>, which moves the same meaning from the impersonal <i>nie wolno</i> to the personal <i>mieć prawo</i> and therefore takes a nominative subject. Being able to choose between the two is what §3A was for.</span></div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The law of the sea began as a toll booth.</b> From <b>1429</b> to <b>1857</b> Denmark charged
+    the <b>Sound Dues</b> on every foreign ship entering or leaving the Baltic, because it held both
+    shores of the Øresund. In the sixteenth and seventeenth centuries those dues were up to
+    <b>two thirds of the entire income of the Danish state</b>. They were bought out at a trade
+    conference in 1857 for 33.5 million rixdollars, and the <b>Copenhagen Convention</b>, in force from
+    <b>14 March 1857</b>, opened the Danish Straits to all commercial shipping.</li>
+
+    <li><b>UNCLOS is the constitution of the oceans and it is a set of belts.</b> Opened for signature at
+    <b>Montego Bay</b> on <b>10 December 1982</b>, in force from <b>16 November 1994</b>, ratified by
+    Poland on <b>6 November 1998</b>. Territorial sea <b>12 miles</b> — sovereignty, but subject to
+    <b>innocent passage</b>. Contiguous zone <b>24</b>. Exclusive economic zone <b>200</b> — rights to
+    resources, <b>not</b> sovereignty, with navigation and cables staying free. Continental shelf, and
+    then the high seas, which belong to nobody.</li>
+
+    <li><b>The Baltic breaks the arithmetic, and that is the whole geopolitics of it.</b> Two facing
+    states each claim two hundred miles, so you need <b>four hundred</b> miles of water for the claims not
+    to touch, and the Baltic has nothing like that anywhere. Every zone overlaps its neighbour, there is
+    no geometry to appeal to, and <b>every single boundary in the sea is a negotiated line</b> among nine
+    coastal states.</li>
+
+    <li><b>And the last gap was Polish.</b> Roughly <b>3,600 km²</b> south of <b>Bornholm</b> — a Danish
+    island a long way from Denmark and close to Poland, which is the classic delimitation problem. Talks
+    began in the <b>1970s</b>, ran for more than <b>forty years</b>, and on <b>19 November 2018</b> the
+    two states signed a single maritime boundary <b>96 nautical miles</b> long between the tripoints with
+    Germany and Sweden, using equidistance and partial enclaving. It entered into force on
+    <b>28 June 2019</b>.</li>
+
+    <li><b>powinien is not a verb.</b> It is an old participle from yesterday's <b>wina</b> — "being under
+    fault, owing" — which is why it <b>agrees like an adjective</b> and takes Day 4's <b>past-tense person
+    clitics</b> directly. No infinitive, no future, no imperative, <b>no aspect</b>. Stem
+    <i>powinien-/powinn-</i>, virile <i>powinni</i> against non-virile <i>powinny</i>. Spanish arrived at
+    the same idea from the other end: <i>deber</i> is "to owe".</li>
+
+    <li><b>Its past is the sentence every accident report is made of.</b> <i>powinien</i> + <b>był</b>,
+    agreeing: <b>Kapitan powinien był ostrzec pasażerów</b> = <i>debería haber avisado</i>. There is no
+    future at all; for that Polish switches to <i>będzie musiał</i>.</li>
+
+    <li><b>The deontic ladder, weakest to strongest:</b> <i>wolno</i> → <i>można</i> → <i>ma prawo do</i>
+    / <i>przysługuje</i> → <b>powinien</b> → <i>należy</i> / <i>trzeba</i> → <i>ma obowiązek</i> /
+    <i>jest zobowiązany do</i> → <i>musi</i> → <b>nie wolno</b>. A treaty is written on this ladder in the
+    <b>third person</b> rather than in the imperative, because the imperative has an addressee and
+    therefore a power relation, and sovereign states cannot have one.</li>
+
+    <li><b>The negation trap, which is the most consequential thing here.</b> <b>nie musi</b> = is not
+    obliged (and may) · <b>nie wolno mu</b> = is forbidden · <b>nie powinien</b> = ought not · <b>nie
+    trzeba</b> = is not necessary. <b>Two of those permit the action and two do not, and Spanish <i>no
+    debe</i> is ambiguous between them.</b> <i>musieć</i> negated never means "must not".</li>
+
+    <li><b>Three ways to remove the agent, sorted by register.</b> <b>Passive</b> (<i>granica została
+    ustalona</i>) — neutral, and the only one that can name the agent afterwards. <b>Impersonal -no/-to</b>
+    (<i>ustalono granicę</i>) — the historian's form, past only, <b>and the object stays accusative</b>,
+    which is the diagnostic that it is not a passive. <b>Impersonal się</b> (<i>granicę ustala się</i>) —
+    the lawmaker's form, a permanent present. <b>Nominalisation</b> (<i>ustalenie granicy nastąpiło</i>) —
+    the heaviest, and it triggers Day 24's objective genitive.</li>
+
+    <li><b>Two roots did most of today's vocabulary and you owned both.</b> <b>praw-</b> "straight" gives
+    <i>prawo, prawda, sprawdzać</i> (D3), <i>naprawiać</i> (D21), <i>sprawność</i> (D23) — and
+    <b>prawo</b> means law, a right and the right-hand side, exactly as Spanish <b>derecho</b> ←
+    <i>dīrēctus</i> "straightened" does all three. <b>rzec</b> "to say" gives <i>orzec, orzeczenie,
+    wyrok</i> and — the surprise — <b>rzecz</b>, "a thing", which originally meant "a matter spoken of";
+    Spanish <i>cosa</i> ← Latin <b>causa</b>, "a legal case", made the identical journey.</li>
+
+    <li><b>And two more independent convergences, because this week has been full of them.</b>
+    <b>ograniczyć</b> = <i>o-</i> + <i>granica</i> "to put a border around" beside Latin <b>limitāre</b> ←
+    <i>līmes</i>. <b>odpowiedzialność</b> = <i>od-</i> "back" + <i>powiedzieć</i> "to say" beside
+    <b>respondēre</b> ← <i>re-</i> + <i>spondēre</i>. And <b>jurysdykcja</b> ← <i>iūris</i> + <i>dīcere</i>
+    "the saying of the law" is the Latin twin of Polish <b>orzekać</b>: both languages define legal
+    authority as <b>the right to speak</b>.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 27: Powtórka / Review, slot 7, and a REVIEW QUIZ is due.</b>
+  Session 27 is a multiple of three, so the quiz returns and it covers <b>Days 25 and 26</b>: the reading
+  procedure for multi-clause sentences, the correlative pairs and their commas, <b>powinien</b> in all
+  three genders and in the past, the four-way negation trap (<i>nie musi / nie wolno / nie powinien /
+  nie trzeba</i>), the three agent-removing devices, and the vocabulary of casualty and law. Expect at
+  least two <b>written</b> items on the three problems your ear cannot hear, the <b>distributive po</b>
+  as production, and one item that hands you a five-clause sentence and asks you to find the main clause.
+  The day itself will be a mixed review across all three cycles of the block — <b>this is the last day of
+  the D17–D25 plan and the first of whatever follows</b>, so it will also set the topics for the next
+  nine days.
+  <span class="gloss">Tonight, twenty minutes, and split it. Ten on <b>powinien</b>: write the six
+  masculine and six feminine forms out longhand, then write four sentences in the past — one for each
+  gender and both plurals. Ten on the negation ladder: take the sentence <i>Statek zgłasza przejście</i>
+  and negate it four different ways, saying out loud each time whether the ship may or may not do it.
+  Those two exercises are the whole of tomorrow's quiz.</span></div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 10 — Rysunek i norma</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 10 — Rysunek i norma <span class="en">/ The drawing and the standard</span></h1>
+  <div class="meta">Cykl: <b>Technika ogólna</b> · Sesja <b>10</b> · Gramatyka: <b>strona bierna + bezosobnik</b> · <b>Bez quizu</b> (następny: sesja 12)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Day 3 taught you to measure. Today is what happens to a measurement once it has to be
+  <b>communicated</b>: the drawing, the section, the scale, the standard. An engineer's real output is
+  almost never an object; it is a document that says how an object must be, and the whole point of a
+  <i>norma</i> is that the document means the same thing to a stranger a thousand kilometres away.</p>
+  <p>The grammar assembles the machine you built yesterday. You now know how to make a passive
+  participle — <i>zbudowany</i>, <i>zmierzony</i>, <i>zamknięty</i>. Put <b>być</b> or <b>zostać</b> in
+  front of it and you have the <b>strona bierna</b>, the passive voice, with a distinction Spanish
+  makes with <i>ser</i> and <i>estar</i> and which Polish makes with two different verbs for the same
+  reason.</p>
+  <p>Then the strange one. Polish has a verb form with <b>no subject, no gender, no number and no
+  person</b> — the <b>bezosobnik</b> in <span class="mono">-no / -to</span>: <i>zbudowano statek</i>,
+  "a ship was built", or more exactly "one built a ship", with nobody named and nothing agreeing. It is
+  the standard voice of Polish historical and technical prose, it is on half the signs in the country,
+  and no Romance language has anything quite like it. It is also, quietly, the most useful thing in
+  this week's lessons: once you can read <i>zbudowano</i>, <i>otwarto</i>, <i>podpisano</i>,
+  <i>zamknięto</i>, whole registers of written Polish open up.</p>
+  <p class="gloss">No quiz today — session 10 is not a multiple of three. The next falls on session 12
+  and will cover Days 10 and 11, so today's passive and tomorrow's relative clauses will be on it.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Fourteen items. Three flagged for honest bookkeeping: <b>kroić</b> (under
+  <i>przekrój</i>) was named on Day 5 in the etymology of <i>kraj</i>; <b>liczba</b> (under
+  <i>obliczać</i>) has been on the page as metalanguage since Day 5's <i>liczba mnoga</i>; and
+  <b>znać</b> was met in passing on Day 4.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rysunek</span><span class="e">drawing</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>rysunek</b> · <b>Dop. sg. rysunku</b> <span class="gloss">(fleeting -e-, dziesiąte wystąpienie)</span> · Cel. sg. <b>rysunkowi</b> · Narz. sg. <b>rysunkiem</b> · Miejsc. sg. <b>rysunku</b> · Nom. pl. <b>rysunki</b> · Dop. pl. <b>rysunków</b> · Verb <b>rysować / narysować</b> · Noun <b>rysownik</b> "draughtsman"</dd>
+        <dt>Uwaga</dt><dd>The suffix <b>-unek</b> is worth a moment: it forms concrete result-nouns from verbs, and it is itself a <b>borrowing of the German -ung</b>, adapted to Polish shape. Compare <i>rysunek</i> ← <i>rysować</i>, <i>ratunek</i> "rescue" ← <i>ratować</i>, <i>kierunek</i> "direction" ← <i>kierować</i>, <i>pakunek</i>, <i>meldunek</i>, <i>rachunek</i> "a bill". So a whole productive Polish suffix is German machinery, exactly as <i>waga</i> on Day 8 turned out to be a German root fathering native-looking abstractions.<br>Note the genitive <b>rysunku</b> loses the <i>-e-</i>, which is what tells you the <i>-ek</i> is a suffix and not part of the root — the same test as <i>statek/statku</i> and <i>związek/związku</i>.<br>And <b>rysownik</b> is your sixth <b>-nik</b> noun, after <i>silnik, robotnik, tygodnik, sternik, zbiornik</i>.</dd>
+        <dt>Etymologia</dt><dd>From <b>rysować</b>, which is usually derived from Middle High German <b>rīzen</b> "to scratch, to draw" — modern German <i>reißen</i>, <i>Riss</i> "a crack; a draft", and <i>Reißbrett</i>, "a drawing board". Some authorities connect it instead to the native <b>ryć</b> "to dig, to engrave" (whence <i>ryj</i>, <i>rów</i> "a ditch"), and the two may well have reinforced each other. Either way the metaphor is the same one Latin used: <i>scrībere</i> also began as "to scratch", which is why Spanish <i>escribir</i> and English <i>scratch</i> are relatives.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[rɨˈsu.nɛk]</span> — ry-SOO-nek. The first vowel is <b>y</b> = [ɨ]. Genitive <b>rysunku</b> = <span class="mono">[rɨˈsun.ku]</span>, and note the stress stays penultimate as the vowel drops out from under it.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>-unek</b> is German <b>-ung</b> in Polish clothes: <i>rysunek, kierunek, ratunek, rachunek</i>. And a drawing, like a <i>scriptum</i>, began life as a scratch.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">norma</span><span class="e">standard, norm</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>norma</b> · Dop. sg. <b>normy</b> · <b>Cel./Miejsc. sg. normie</b> <span class="gloss">(m → mi)</span> · Biern. sg. <b>normę</b> · Narz. sg. <b>normą</b> · Nom. pl. <b>normy</b> · Dop. pl. <b>norm</b> · Adj. <b>normalny</b> · Verb <b>normować</b></dd>
+        <dt>Uwaga</dt><dd>Declines like <i>brama</i> (D6) — same <b>m → mi</b> in the dative and locative. Nothing new grammatically; the entry is here for the concept and the phrases.<br><b>Polska Norma</b>, abbreviated <b>PN</b>, is the Polish national standard, published by the <i>Polski Komitet Normalizacyjny</i>; most are now adoptions of European standards and carry the form <b>PN-EN ISO</b> plus a number. When you see <i>PN-EN ISO 128</i> on a drawing, you are reading three layers of authority stacked: the Polish adoption of the European adoption of the international standard for technical drawing.<br>Phrases: <span class="pl">zgodnie z normą</span> "in accordance with the standard" — <i>zgodnie z</i> + <b>narzędnik</b>, and note <i>zgodnie</i> is built on <b>zgoda</b>, which Day 7 gave you inside the family of <i>godzina</i> · <span class="pl">norma wymaga</span> "the standard requires" (+ genitive, see <i>wymagać</i> below) · <span class="pl">spełniać normę</span> "to meet the standard".</dd>
+        <dt>Etymologia</dt><dd>Latin <b>norma</b>, which meant a <b>carpenter's square</b> — the physical L-shaped tool for checking a right angle — before it meant a rule. Hence <i>normalis</i> "at right angles", which is why <i>normal</i> in mathematics still means perpendicular, and why Spanish has both <i>norma</i> and <i>normal</i> from the same object. The Latin word is itself probably a borrowing of Greek <i>gnṓmōn</i>, the pointer of a sundial and the carpenter's square both — which would make <i>norma</i> a distant relative of <i>znak</i> below, since <i>gnṓmōn</i> is from the same PIE root as <i>znać</i>. That link is plausible and widely repeated but not certain.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈnɔr.ma]</span> — identical to Spanish. Locative <b>normie</b> = <span class="mono">[ˈnɔr.mʲɛ]</span> with the palatalised <i>m</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> a <b>norma</b> was a carpenter's square. That is why "normal" means perpendicular in geometry — the word remembers the tool.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przekrój</span><span class="e">cross-section</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>przekrój</b> · <b>Dop. sg. przekroju</b> <span class="gloss">(ó → o; temat miękki na -j)</span> · Cel. sg. <b>przekrojowi</b> · Narz. sg. <b>przekrojem</b> · Miejsc. sg. <b>przekroju</b> · Nom. pl. <b>przekroje</b> <span class="gloss">(-e: temat miękki)</span> · Dop. pl. <b>przekrojów</b></dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Honest bookkeeping: <i>kroić</i> and <i>krawiec</i> were named on Day 5 inside the etymology of <i>kraj</i>. Here the root is given properly.</span><br>A <b>soft-stem masculine</b> ending in <i>-j</i>, which is the <i>kraj</i> pattern from Day 5: nominative plural in <b>-e</b> rather than <i>-y</i>, locative in <b>-u</b>, and the genitive singular also <b>-u</b>. If you can decline <i>kraj</i> you can decline this.<br>And it shows the <b>ó/o alternation</b> for the eleventh time — <i>przekrój → przekroju</i> — this time on a soft stem, which proves the rule is about syllable shape and not about the consonant.<br>Types on a drawing: <span class="pl">przekrój poprzeczny</span> "transverse section" · <span class="pl">przekrój podłużny</span> "longitudinal section" · <span class="pl">przekrój poprzeczny kadłuba</span>, with Day 1's hull in the genitive. Also <b>pole przekroju</b> "cross-sectional area", which is the quantity you actually calculate with.</dd>
+        <dt>Morfologia</dt><dd><b>prze-</b> "through, across" + <b>krój</b>, a zero-suffix noun from <b>kroić</b> "to cut" ← Proto-Slavic <span class="mono">*krojiti</span>. A section is literally "a cutting-through", exactly as Latin <i>sectiō</i> ← <i>secāre</i> "to cut" and Spanish <i>corte</i> ← <i>cortar</i>. Three languages, one metaphor, independently.<br>The family: <b>kraj</b> "country" (D5) — originally "an edge", i.e. where the cutting stopped · <b>krawiec</b> "a tailor", the man who cuts · <b>krój</b> "a cut, a typeface" · <b>skraj</b> "the margin" · <b>Ukraina</b>, "the borderland". So Day 5's geopolitics and today's drafting notation are the same word.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈpʂɛ.kruj]</span> — PSHE-krooy, one <i>y</i>-glide at the end. <b>prz</b> = [pʂ], <b>ó</b> = [u], final <b>j</b> = [j]. Genitive <b>przekroju</b> = <span class="mono">[pʂɛˈkrɔ.ju]</span>, three syllables, with the vowel back to [ɔ].</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>kroić</i> = to cut. Hence <b>przekrój</b> (a cut-through), <b>krawiec</b> (a cutter), <b>kraj</b> (where the cut stops) and <b>Ukraina</b>. Day 5 and Day 10 are one root.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">skala</span><span class="e">scale (ratio)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>skala</b> · Dop. sg. <b>skali</b> <span class="gloss">(-i po miękkim l)</span> · Cel./Miejsc. sg. <b>skali</b> · Biern. sg. <b>skalę</b> · Narz. sg. <b>skalą</b> · Nom. pl. <b>skale</b> · Dop. pl. <b>skal</b></dd>
+        <dt>Uwaga</dt><dd>Note the <b>l</b>: Polish <i>l</i> counts as a <b>soft</b> consonant, so <i>skala</i> takes <b>-i</b> in the genitive, dative and locative where a hard stem would take <i>-y</i> or <i>-e</i>. Compare <i>rzeka → rzece</i> (hard, mutating) with <i>skala → skali</i> (soft, no mutation at all). Three cells identical again, which is the standard soft-feminine shape.<br><b>How Poles say a scale:</b> <span class="pl">w skali 1:50</span> — read aloud as <i>w skali jeden do pięćdziesięciu</i>, with <i>do</i> + <b>dopełniacz</b>. <span class="pl">skala 1:1</span> is <i>naturalna</i>; a drawing can be <i>w powiększeniu</i> (enlarged) or <i>w pomniejszeniu</i> (reduced) — both verbal nouns you can now take apart. <span class="pl">rysunek nie jest w skali</span> "the drawing is not to scale", which is the most important sentence on any drawing that lacks dimensions.</dd>
+        <dt>Etymologia</dt><dd>Latin <b>scāla</b>, usually plural <i>scālae</i>, "a ladder, a flight of steps", from <b>scandere</b> "to climb". Spanish took it twice: <b>escala</b> for the abstract scale and <b>escalera</b> for the actual stairs, plus <i>escalar</i>, <i>escalón</i>. English has <i>scale</i>, <i>escalate</i> and — from the same <i>scandere</i> — <i>ascend</i>, <i>descend</i>, <i>transcend</i>. So a scale is a ladder: a set of evenly spaced rungs you count along. Once you see that, <i>podziałka</i> below makes obvious sense.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈska.la]</span> — nearly Spanish <i>escala</i> minus the initial <i>e</i>, and that missing vowel is the point: Spanish inserted a prosthetic <i>e</i> because it cannot begin a word with <i>s</i> + consonant, while Polish begins words with <i>skl-</i>, <i>szcz-</i> and worse without blinking. Do not say <i>*eskala</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>escala</b> without the <i>e</i>. And it is Latin for "a ladder" — a scale is rungs you count along.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podziałka</span><span class="e">graduated scale, division (on an instrument)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>podziałka</b> · Dop. sg. <b>podziałki</b> · <b>Cel./Miejsc. sg. podziałce</b> <span class="gloss">(k → c)</span> · Biern. sg. <b>podziałkę</b> · Narz. sg. <b>podziałką</b> · Nom. pl. <b>podziałki</b> · Dop. pl. <b>podziałek</b> <span class="gloss">(wstawione -e-)</span></dd>
+        <dt>Uwaga</dt><dd>Keep this apart from <i>skala</i>: <b>skala</b> is the <i>ratio</i> a drawing is made at; <b>podziałka</b> is the <i>physical set of marks</i> on a ruler, a caliper or a dial. Day 3's <i>suwmiarka</i> has a <b>podziałka noniusza</b>, a vernier scale.<br>The genitive plural <b>podziałek</b> is a nice test of Day 5: the ending is zero, and the stem <i>-łk-</i> could not stand, so an <b>-e-</b> is inserted — the same repair as <i>wojna → wojen</i> and <i>cło → ceł</i>. Meanwhile the dative and locative show <b>k → c</b>, the second palatalisation, as in <i>suwmiarce</i> and <i>rzece</i>.</dd>
+        <dt>Morfologia</dt><dd><b>pod-</b> + <b>dział</b> + <b>-ka</b>, i.e. "a little sub-division". The root is <b>dział</b> "a division", from yesterday's <b>działać</b> ← <i>dziać</i> "to do, to make" ← PIE <span class="mono">*dʰeh₁-</span> = Latin <i>facere</i> = Spanish <b>hacer</b>.<br>So yesterday's verb has already produced today's noun, and the family keeps going: <b>dzielić</b> "to divide", <b>dzielnica</b> "a district", <b>oddział</b> "a unit, a ward", <b>udział</b> "a share", <b>wydział</b> "a faculty", <b>podzielny</b> "divisible", <b>dzielna</b> "the dividend" in arithmetic. The suffix <b>-ka</b> is the ordinary feminine diminutive, the same one in <i>suwmiarka</i>, <i>miarka</i>, <i>rurka</i>, <i>pompka</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[pɔˈdʑaw.ka]</span> — po-DZHAW-ka. <b>dzi</b> = [dʑ], <b>ł</b> = [w]. Locative <b>podziałce</b> = <span class="mono">[pɔˈdʑaw.tsɛ]</span> with <b>c</b> = [ts].</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>skala</b> is the ratio; <b>podziałka</b> is the marks. And <i>podziałka</i> is yesterday's <i>działać</i> with a prefix and a diminutive — "a little sub-division".</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">powierzchnia</span><span class="e">surface; area</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>powierzchnia</b> · <b>Dop./Cel./Miejsc. sg. powierzchni</b> · Biern. sg. <b>powierzchnię</b> · Narz. sg. <b>powierzchnią</b> · Nom. pl. <b>powierzchnie</b> · <b>Dop. pl. powierzchni</b> · Adj. <b>powierzchniowy</b>; <b>powierzchowny</b> "superficial"</dd>
+        <dt>Uwaga</dt><dd>A <b>soft feminine in -nia</b> — the fourth of the course, after <i>stocznia</i> (D6), <i>pochylnia</i> and <i>tłocznia</i> (met in passing). And it does the same four-way collapse as <i>stocznia</i> in Tablica 1: <b>powierzchni</b> is genitive singular, dative singular, locative singular <b>and</b> genitive plural. Four cells, one form, and only the preposition tells you which.<br><b>Two senses, and Polish keeps them together:</b> the surface of a thing (<i>powierzchnia kadłuba</i>) and the area of a figure in m² (<i>powierzchnia przekroju</i>, cross-sectional area). Spanish splits them into <i>superficie</i> and <i>área</i>; Polish uses one word for both, which occasionally requires a moment's care in reading.<br>Note also <b>powierzchowny</b>, "superficial" in the figurative sense — the same derivation as Spanish <i>superficial</i> and English <i>superficial</i>, made independently out of native parts.</dd>
+        <dt>Morfologia</dt><dd><b>po-</b> + <b>wierzch</b> + <b>-nia</b>. The root is <b>wierzch</b> "the top, the upper side", Proto-Slavic <span class="mono">*vьrxъ</span>, from PIE <span class="mono">*wers-</span> "height, top". Family: <b>wierzchołek</b> "a summit, a vertex", <b>na wierzchu</b> "on top", <b>zwierzchnik</b> "a superior".<br>The PIE root also gives Latin <b>verrūca</b> — which meant "a height, a steep place" before it meant a wart, hence Spanish <b>verruga</b> — and Russian <i>верх</i>. And the suffix <b>-nia</b> is Day 6's place-suffix, the same one in <i>stocznia</i>, <i>kuchnia</i>, <i>pralnia</i>, <i>pochylnia</i>, <i>tłocznia</i>. So a surface is "the place at the top".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[pɔˈvjɛʂ.xɲa]</span> — po-VYESH-hnya, and the middle of it is a real cluster: <b>rzch</b> = [ʂx], a retroflex fricative followed by the Spanish <i>jota</i>. Take it in two pieces: <i>po-wierzch</i> then <i>-nia</i>. Genitive <b>powierzchni</b> = <span class="mono">[pɔˈvjɛʂx.ɲi]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>wierzch</i> = the top + <i>-nia</i> = the place → <b>powierzchnia</b>, "the place on top". Same PIE root as Spanish <b>verruga</b>, which also began as "a height".</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">grubość</span><span class="e">thickness</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>grubość</b> · Dop./Cel./Miejsc. sg. <b>grubości</b> · Narz. sg. <b>grubością</b> · Nom. pl. <b>grubości</b> · Adj. <b>gruby / gruba / grube</b> · Stopniowanie <b>grubszy · najgrubszy</b></dd>
+        <dt>Uwaga</dt><dd>Your seventh <b>-ość</b> noun — <i>wytrzymałość, długość, dokładność, wolność, stateczność, wyporność</i>, and now this — so the declension is entirely free and the entry is about the adjective.<br><b>gruby</b> means "thick" of a plate or a wall and "fat" of a person, exactly as Spanish <i>grueso</i> and <i>gordo</i> divide the job between them; Polish uses the one word and lets context decide, which occasionally produces an awkward sentence.<br>Its comparative is <b>grubszy</b> — a plain <i>-szy</i> on a stem ending in <i>b</i>, no mutation, no <i>-ejszy</i>, exactly per Day 8. Its antonym <b>cienki</b> is below.<br>On a drawing: <span class="pl">grubość blachy</span> "plate thickness" · <span class="pl">grubość ścianki</span> "wall thickness" of a pipe · <span class="pl">o grubości 10 mm</span> "of 10 mm thickness", with <i>o</i> + <b>miejscownik</b>, the property-describing frame you met yesterday in <i>statek o dużym zanurzeniu</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈɡru.bɔɕtɕ]</span> — GROO-boshch. The initial <b>gr-</b> is easy; the ending <b>-ość</b> = [ɔɕtɕ] is the two-soft-consonant cluster you have been drilling since Day 2. Instrumental <b>grubością</b> = <span class="mono">[ɡru.bɔɕˈtɕɔ̃]</span>, four syllables.</dd>
+      </dl><div class="hook"><b>Hook:</b> the seventh <b>-ość</b> noun. By now you should be able to build one from any adjective on sight — and Day 8 already had you do it with <i>ciężkość</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">cienki</span><span class="e">thin</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. <b>cienki</b> · Ż. <b>cienka</b> · N. <b>cienkie</b> · Dop. m. <b>cienkiego</b> · Narz. m./n. <b>cienkim</b> · Biern. ż. <b>cienką</b> · Mn. niemęskoosob. <b>cienkie</b> · <b>Mn. męskoosob. cieńcy</b> · Stopniowanie: <b>cieńszy · najcieńszy</b> · Adv. <b>cienko</b> · Noun <b>cienkość</b></dd>
+        <dt>Uwaga</dt><dd>Here for the comparative, which is a small trap and a good test of Day 8. <b>cienki → cieńszy</b>: the <i>-k-</i> drops, exactly as in <i>ciężki → cięższy</i> and <i>gładki → gładszy</i>, and the exposed <b>n</b> then <b>softens to ń</b> before the suffix. So you get <i>cień-szy</i>, not <i>*cienszy</i>. This is the first palatalisation environment again — the suffix began with a palatal <i>j</i> — and it is the same softening as <i>trudny → trudniejszy</i>.<br><span class="gloss">Do not confuse <b>cienki</b> "thin" with the noun <b>cień</b> "a shadow", which is a different word that happens to look like the comparative stem.</span><br>Pairs worth owning together: <i>gruby / cienki</i> (thick/thin), <i>ciężki / lekki</i> (heavy/light), <i>duży / mały</i>, <i>wysoki / niski</i>, <i>szeroki / wąski</i> (wide/narrow) — and note that <i>wąski → węższy</i> shows the <b>ą/ę</b> alternation inside a comparative, which is its twelfth sighting.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈtɕɛn.ki]</span> — CHEN-ki, with the soft [tɕ] at the front. Comparative <b>cieńszy</b> = <span class="mono">[ˈtɕɛɲ.ʂɨ]</span>, where the <b>ń</b> is [ɲ] and the <b>sz</b> is the hard [ʂ] — a soft consonant and a hard one back to back, which is the whole difficulty of the word.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>cienki → cieńszy</b>: the <i>-k-</i> falls out and the <i>n</i> softens. Same machinery as <i>ciężki → cięższy</i>. Day 8's rule, applied without a table.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">znak</span><span class="e">sign, mark, symbol</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>znak</b> · Dop. sg. <b>znaku</b> · Cel. sg. <b>znakowi</b> · Narz. sg. <b>znakiem</b> · Miejsc. sg. <b>znaku</b> · Nom. pl. <b>znaki</b> · Dop. pl. <b>znaków</b> · Verb <b>znaczyć</b> "to mean; to mark" · <b>oznaczenie</b> "a designation" · Dim. <b>znaczek</b> "a postage stamp"</dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Honest bookkeeping: <i>znać</i> "to know" was met in passing on Day 4 and used again on Day 7 in the contrast <i>zna język polski</i> against <i>uczy się języka</i>.</span><br><b>znaczyć</b> is one of the highest-frequency verbs in the language: <i>Co to znaczy?</i> "What does that mean?" is the sentence a learner uses most. It is conjugation II — <i>znaczę, znaczysz, znaczy</i> — and it also means "to mark" physically, which is the sense on a drawing.<br>On a drawing: <span class="pl">znak chropowatości</span> "surface roughness symbol" (with Day 3's <i>chropowaty</i>) · <span class="pl">znaki wymiarowe</span> · <span class="pl">znak towarowy</span> "a trademark", built on Day 5's <i>towar</i>.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*znakъ</span>, from <b>znać</b> ← PIE <span class="mono">*ǵneh₃-</span> "to know" — and this is one of the richest cognate sets you will ever be handed. Latin <b>(g)nōscere</b> → Spanish <b>conocer</b>, <i>noción</i>, <i>notar</i>, <i>ignorar</i>, <i>noble</i> (< <i>gnōbilis</i>, "knowable"); Greek <i>gignṓskein</i> → <i>diagnóstico</i>, <i>gnóstico</i>; English <i>know</i>, <i>can</i>, <i>cunning</i>; and Sanskrit <i>jñā-</i>.<br>The Polish family is equally large: <b>znać</b>, <b>znany</b> "known" (a passive participle — you built that suffix yesterday), <b>nieznany</b> "unknown", <b>znajomy</b> "an acquaintance", <b>poznać</b> "to get to know", <b>uznać</b> "to acknowledge", <b>oznaczać</b> "to denote", <b>zniknąć</b>... no, that last one is a different root. Stay with the first seven.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[znak]</span> — one syllable, and the initial <b>zn-</b> cluster is the difficulty: Spanish has no word beginning <i>zn-</i>, so the temptation is to insert a vowel. Do not. Final <b>k</b> is voiceless anyway.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>znać</b> = PIE <b>*ǵneh₃-</b> = <i>conocer</i> = <i>know</i> = <i>diagnóstico</i>. A <b>znak</b> is "a knowing-thing", and <i>Co to znaczy?</i> is the most useful question in the language.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">projekt</span><span class="e">design, project, draft</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>projekt</b> · Dop. sg. <b>projektu</b> · Cel. sg. <b>projektowi</b> · Narz. sg. <b>projektem</b> · <b>Miejsc. sg. projekcie</b> <span class="gloss">(t → ci)</span> · Nom. pl. <b>projekty</b> · Dop. pl. <b>projektów</b> · Verb <b>projektować / zaprojektować</b> · Noun <b>projektant</b> "designer"</dd>
+        <dt>Uwaga</dt><dd><b>A false friend, and an important one.</b> Polish <i>projekt</i> most often means <b>the design</b> — the drawings and calculations for a thing — not "a project" in the managerial sense, though that sense has been arriving through English. A <i>biuro projektowe</i> is a design office. <i>Projekt ustawy</i> is a draft bill. If you mean a project with a schedule and a budget, Poles increasingly say <i>projekt</i> too, but the primary sense is the drawing.<br>Note <b>projektant</b>, "designer": the suffix <b>-ant</b> is the Latin present participle you met yesterday, borrowed wholesale — the same <i>-ant</i> as Spanish <i>proyectante</i>, <i>estudiante</i>, <i>comerciante</i>. So Polish has both the native participle in <i>-ący</i> and the borrowed one in <i>-ant</i>, doing the same job in different registers.</dd>
+        <dt>Etymologia</dt><dd>Latin <b>prōiectum</b>, the neuter passive participle of <b>prōicere</b> = <i>prō-</i> "forward" + <b>iacere</b> "to throw". A project is "a thing thrown forward" — into the future. Spanish <b>proyecto</b>, <i>proyectar</i>, <i>proyectil</i> are the same word, and the <i>iacere</i> family also gives <i>sujeto</i> (thrown under), <i>objeto</i> (thrown against), <i>inyectar</i>, <i>rechazar</i>. Once you see <i>-ject-</i> = "throw", a dozen words in both languages take themselves apart.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈprɔ.jɛkt]</span> — PRO-yekt. The <b>j</b> is [j] as in Spanish <i>yo</i>, never the <i>jota</i>. The final cluster <b>-kt</b> is genuinely hard for a Spanish speaker; practise it against <i>projekcie</i> <span class="mono">[prɔˈjɛk.tɕɛ]</span>, where the cluster breaks apart across syllables.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>proyecto</b> — "thrown forward". But in Polish it usually means <b>the design</b>, not the schedule. And <i>-iacere</i> gives you <i>sujeto</i>, <i>objeto</i>, <i>inyectar</i> for free.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wzór</span><span class="e">pattern, model; a formula</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>wzór</b> · <b>Dop. sg. wzoru</b> <span class="gloss">(ó → o, dwunaste wystąpienie)</span> · Cel. sg. <b>wzorowi</b> · Narz. sg. <b>wzorem</b> · <b>Miejsc. sg. wzorze</b> <span class="gloss">(r → rz)</span> · Nom. pl. <b>wzory</b> · Dop. pl. <b>wzorów</b> · Adj. <b>wzorowy</b> "exemplary"</dd>
+        <dt>Uwaga</dt><dd>Structurally the third clone of <i>wypór / zawór</i>: masculine, zero-suffix, ó/o in the genitive, <i>r → rz</i> in the locative. You should be able to decline it without reading the table, and if you can, that is what nine days of morphology were for.<br><b>Two senses that matter to an engineer.</b> A <i>wzór</i> is a <b>pattern or model</b> to be copied — <i>wzór podpisu</i>, a specimen signature. And it is a <b>mathematical or chemical formula</b> — <i>wzór na pole przekroju</i>, "the formula for the cross-sectional area", with <i>na</i> + biernik. Spanish uses <i>fórmula</i> for the second and <i>modelo</i> or <i>patrón</i> for the first; Polish sees them as one idea, the thing other things are made to match.<br>Useful: <span class="pl">na wzór</span> "on the model of" · <span class="pl">według wzoru</span> "according to the formula", with <i>według</i> + <b>dopełniacz</b>.</dd>
+        <dt>Morfologia</dt><dd><b>wz-</b> (= <i>w</i> + <i>z</i>, "up") + <b>-ór</b>, from the old verb <b>zrzeć / -zierać</b> "to look", Proto-Slavic <span class="mono">*zьrěti</span>. A <i>wzór</i> is "what you look up at", the thing held up to be copied.<br>The verb survives only in its prefixed descendants, exactly like the <span class="mono">*verti</span> of yesterday's <i>zawór</i>: <b>wzrok</b> "eyesight", <b>spojrzeć</b> "to glance", <b>dozór</b> "supervision", <b>nadzór</b> "oversight", <b>zorza</b> "the dawn glow", <b>zwierciadło</b> "a mirror", <b>pozór</b> "an appearance" — and <i>na pozór</i>, "apparently". Learn the root once and eight nouns fall out. <span class="gloss">The deeper PIE connection, usually given as a root meaning "to shine, to gleam" with Lithuanian <i>žėrėti</i> as the best comparison, is reasonable but not beyond argument, so hold it loosely.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[vzur]</span> — one syllable, "vzoor", and the initial <b>wz-</b> = [vz] is a voiced cluster Spanish never forms. Locative <b>wzorze</b> = <span class="mono">[ˈvzɔ.ʐɛ]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>zrzeć</i> = to look → <b>wzór</b> is "what you look up at". Same dead root as <i>wzrok</i>, <i>nadzór</i>, <i>zorza</i> and <i>zwierciadło</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">obliczać / obliczyć</span><span class="e">to calculate</span><span class="tag v">para aspektowa</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>obliczać</b> (ndk., III): obliczam · obliczasz · <b>obliczają</b> → rozkaz. <b>obliczaj!</b><br><b>obliczyć</b> (dk., II): obliczę · obliczysz · <b>obliczą</b> → rozkaz. <b>oblicz!</b><br>Imiesłowy: czynny <b>obliczający</b> · bierny <b>obliczany / obliczony</b><br>Noun: <b>obliczenie</b> "a calculation" · <b>obliczenia</b> "calculations, computation"</dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Honest bookkeeping: <i>liczba</i> has been on the page since Day 5 as metalanguage — <i>liczba mnoga</i>, "the plural number". It means <b>number</b>, and it is the root of this verb.</span><br>The Day 2 pattern once more: <b>-ać</b> imperfective in conjugation III, <b>-yć</b> perfective in conjugation II. That is now the fifth pair of this shape (<i>obracać/obrócić</i>, <i>sprawdzać/sprawdzić</i>, <i>przechylać/przechylić</i>, <i>wracać/wrócić</i>, <i>obliczać/obliczyć</i>) and it should no longer need explaining.<br>The family: <b>liczba</b> "a number", <b>liczyć</b> "to count", <b>liczyć na</b> + biernik "to count on", <b>policzyć</b> "to count up", <b>rozliczenie</b> "a settlement", <b>licznik</b> "a meter, a numerator" — your seventh <b>-nik</b> noun — and <b>liczny</b> "numerous". Note that <i>obliczenia</i> in the plural is the standard word for the calculation package that accompanies a <i>projekt</i>.</dd>
+        <dt>Etymologia</dt><dd><b>ob-</b> ("around, over") + <b>liczyć</b> ← <b>lik</b>, an old word for "a count, a number", Proto-Slavic <span class="mono">*likъ</span>. To calculate is to go around a thing counting — the same gesture as Latin <i>computāre</i> = <i>com-</i> "together" + <i>putāre</i> "to reckon", which gives Spanish <b>computar</b> and <i>contar</i>. And <i>putāre</i>, as Day 7 noted under <i>pytanie</i>, originally meant "to prune".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ɔbˈli.tʂatɕ]</span> — ob-LEE-chach, with the hard <b>cz</b> = [tʂ]. Perfective imperative <b>oblicz</b> = <span class="mono">[ˈɔb.litʂ]</span>, and note the <b>b</b> devoices to [p] before the voiceless cluster in fast speech.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>liczba</b> = number, and you have been reading it since Day 5 in <i>liczba mnoga</i>. <b>Obliczyć</b> is to go around a thing counting — exactly what <i>computar</i> means.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przedstawiać / przedstawić</span><span class="e">to represent, to depict; to introduce</span><span class="tag v">para aspektowa</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>przedstawiać</b> (ndk., III): przedstawiam · przedstawiasz · <b>przedstawiają</b><br><b>przedstawić</b> (dk., II): przedstawię · przedstawisz · <b>przedstawią</b> → rozkaz. <b>przedstaw!</b><br>Imiesłów bierny: <b>przedstawiony</b> <span class="gloss">(w → wi, potem -ony)</span> · Noun <b>przedstawienie</b> "a representation; a performance"</dd>
+        <dt>Uwaga</dt><dd>This is the verb a drawing does. <span class="pl">Rysunek przedstawia przekrój kadłuba.</span> "The drawing shows a section of the hull." It governs a plain <b>biernik</b>, and it is the standard word in captions, specifications and figure legends: <i>Na rysunku 3 przedstawiono…</i> — a sentence you will be able to parse completely by the end of §3B.<br>The second sense is social: <i>przedstawić kogoś komuś</i>, "to introduce someone to someone", with <b>biernik</b> for the person introduced and <b>celownik</b> for the person met — a double-object frame identical to Day 6's <i>dać komuś coś</i>.</dd>
+        <dt>Morfologia</dt><dd><b>przed-</b> "before, in front of" + <b>stawiać</b> "to place, to stand (something) up" ← <b>stać</b> "to stand". So to represent is <b>to place a thing before someone</b> — which is precisely the metaphor of Latin <i>re-praesentāre</i> "to make present again" → Spanish <b>representar</b>, and of German <i>darstellen</i> = <i>dar-</i> "there" + <i>stellen</i> "to place". Three languages built the same word out of their own parts.<br>And the root is Day 8's: <b>stać</b> gave <i>statek</i>, <i>stateczność</i>, <i>dostatek</i>, and now <i>stawiać</i>, <i>przedstawić</i>, <b>ustawa</b> "a statute" (what is set up), <b>postawa</b> "a stance", <b>zastaw</b> "a pledge". Notice that Latin did exactly the same thing with <i>stāre</i>: <i>estar</i>, <i>estado</i>, <i>estatuto</i>, <i>estatua</i>, <i>constar</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[pʂɛtˈsta.vjatɕ]</span> — note that the <b>d</b> of <i>przed-</i> <b>devoices to [t]</b> before the voiceless <i>s</i>, by Day 3's assimilation rule. It is written <i>przed-</i> and said <i>przet-</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>przed-</i> + <i>stawiać</i> = to place before = <b>representar</b> = <i>darstellen</i>. And the root <i>stać</i> is Day 8's <i>statek</i> — a ship, a statute and a statue are all things that stand.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wymagać</span><span class="e">to require, to demand <i>(+ genitive)</i></span><span class="tag v">czasownik ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd>Czas teraź.: <b>wymagam · wymagasz · wymaga · wymagamy · wymagacie · wymagają</b> <span class="gloss">(koniugacja III)</span><br>Przeszły: <b>wymagał / wymagała / wymagali</b> · Imiesłów czynny <b>wymagający</b> "demanding"<br>Noun: <b>wymaganie / wymagania</b> "requirement(s)" — <i>wymagania techniczne</i></dd>
+        <dt>Rekcja</dt><dd><b>wymagać + DOPEŁNIACZ.</b> <span class="pl">Norma wymaga dokładności.</span> "The standard requires accuracy." Never <i>*wymaga dokładność</i>.<br>This joins the government list you have been building since Day 6: <i>żądać</i> + dop. (D6), <i>uczyć się</i> + dop. (D7), <i>dziękować</i> + cel. (D6), <i>sterować</i> + narz. (D8), <i>działać na</i> + biern. (D9), and now <i>wymagać</i> + dop. Note that <i>wymagać</i> and <i>żądać</i> take the same case and mean almost the same thing — <i>żądać</i> is a person demanding, <i>wymagać</i> is a rule requiring — so learning the second costs nothing.<br>With a clause: <i>wymagać, żeby…</i> + past-form, which is Day 12's grammar and can wait.</dd>
+        <dt>Morfologia</dt><dd><b>wy-</b> + <b>magać</b>, from <b>móc</b> "to be able" ← Proto-Slavic <span class="mono">*mogti</span>. So the family is: <b>móc</b> "can", <b>moc</b> "power" (D2), <b>pomagać / pomóc</b> "to help" (D6, + celownik), <b>wspomagać</b> "to assist", <b>wymagać</b> "to require", <b>przemoc</b> "violence", <b>możliwy</b> "possible", <b>można</b> "one may".<br>To <i>require</i> is therefore "to draw the ability out of" someone — a demand measured against what they can do. And the PIE root <span class="mono">*megʰ-</span> gives English <b>may</b> and <b>might</b>, German <i>mögen</i> and <i>Macht</i>. Day 2 told you <i>moc : móc :: might : may</i>; today the rest of the family arrives.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[vɨˈma.ɡatɕ]</span> — vy-MA-gach. Third person <b>wymaga</b> = <span class="mono">[vɨˈma.ɡa]</span>. The <b>g</b> is always hard [ɡ] in Polish, never the Spanish soft <i>g</i> of <i>gente</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>móc</i> → <i>moc</i> → <i>pomagać</i> → <b>wymagać</b>. One root: <b>may</b>, <b>might</b>, <i>Macht</i>. A requirement is what is drawn out of what you can do.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — Strona bierna / The passive voice</h3>
+  <p>Yesterday you learned to build <b>zbudowany</b>, <b>zmierzony</b>, <b>zamknięty</b>. A passive
+  participle on its own is just an adjective. Put a verb of being in front of it and it becomes a
+  <b>clause</b> — and Polish gives you two verbs to choose from, which is where the whole of today's
+  first grammar section lives.</p>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>być + participle</b> = a <b>state</b>. Something is in the condition of
+    having been X-ed, or is undergoing X.<br>
+    <b>zostać + participle</b> = an <b>event</b>. Something underwent X at a moment.</p>
+    <p style="margin:8px 0 4px"><b>If you know <i>ser</i> and <i>estar</i>, you already know this
+    distinction.</b> Polish <i>zostać</i> ≈ Spanish <i>ser</i> in the passive (the action);
+    Polish <i>być</i> ≈ <i>estar</i> (the resulting state).</p>
+  </div>
+
+  <div class="scroll">
+  <table class="g tight">
+    <tr><th>Konstrukcja</th><th>Przykład</th><th>Znaczenie</th><th>Po hiszpańsku</th></tr>
+    <tr><td>jest + ndk.</td><td><b>Statek jest budowany.</b></td><td>is being built</td><td>está siendo construido</td></tr>
+    <tr><td>jest + dk.</td><td><b>Zawór jest zamknięty.</b></td><td>is closed <span class="gloss">(state)</span></td><td><b>está cerrado</b></td></tr>
+    <tr><td>był + ndk.</td><td><b>Statek był budowany.</b></td><td>was being built</td><td>estaba siendo construido</td></tr>
+    <tr><td>został + dk.</td><td><b>Statek został zbudowany.</b></td><td>was built <span class="gloss">(event)</span></td><td><b>fue construido</b></td></tr>
+    <tr><td>zostanie + dk.</td><td><b>Statek zostanie zbudowany.</b></td><td>will be built</td><td>será construido</td></tr>
+    <tr><td>zostaje + dk.</td><td><b>Zawór zostaje zamknięty.</b></td><td>gets closed <span class="gloss">(each time)</span></td><td>se cierra</td></tr>
+  </table>
+  </div>
+
+  <p><b>Three things follow automatically and none of them is new.</b></p>
+  <p><b>1. The participle agrees with the subject and stands in the MIANOWNIK.</b> It is an adjective,
+  and Day 3's guardrail covers it: <i>rura została wymieniona</i> (feminine), <i>zawory zostały
+  zamknięte</i> (non-virile plural), <i>robotnicy zostali zatrudnieni</i> (virile plural). Never an
+  instrumental. If you have been producing <i>*jest zamkniętym</i>, that is the same error as
+  <i>*jest statecznym</i>, thirteen days running.</p>
+  <p><b>2. The agent, if named, takes <span class="mono">przez</span> + BIERNIK.</b>
+  <i>Statek został zbudowany <b>przez robotników</b></i>. This is Day 4's <i>przez</i>, the same
+  preposition as in "across" and in "because of", now doing a third job. Note that the <b>instrument</b>
+  still takes the bare instrumental, so both can appear at once: <i>zmierzony <b>przez inżyniera</b>
+  <b>suwmiarką</b></i> — "measured by the engineer with a caliper". Two different roles, two different
+  cases, no ambiguity at all.</p>
+  <p><b>3. Only transitive verbs can do this</b>, for the ordinary reason that only they have a passive
+  participle. And note the aspect pairs the two auxiliaries prefer: <b>być</b> naturally takes an
+  <i>imperfective</i> participle for a process (<i>jest budowany</i>) or a <i>perfective</i> one for a
+  resulting state (<i>jest zbudowany</i>), while <b>zostać</b> is itself perfective and takes a
+  perfective participle. <i>*Został budowany</i> is as odd as <i>*fue siendo construido</i>.</p>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>A warning about frequency.</b> Polish uses the passive <b>far less</b>
+    than English does, and somewhat less than Spanish. Where English writes "the valve was closed by
+    the engineer", Polish overwhelmingly prefers either the plain active with the object fronted —
+    <i>Zawór zamknął inżynier</i>, which the case endings make perfectly clear — or the impersonal form
+    in §3B. Building a correct passive is easy; knowing that a Pole would not have used one is the
+    harder half. <b>If you find yourself writing <i>przez</i> + accusative, ask whether you needed the
+    passive at all.</b></p>
+  </div>
+
+  <h3>§3B — Bezosobnik <span class="mono">-no / -to</span> / The impersonal past</h3>
+  <p>Now the form that has no equivalent in Spanish, English, French or German, and which you will meet
+  on your first day of reading a Polish technical document or a museum caption.</p>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>Take the passive participle, strip the adjective ending, and put
+    <span class="mono">-o</span>.</b><br>
+    <i>zbudowany</i> → <b>zbudowano</b> · <i>zamknięty</i> → <b>zamknięto</b> ·
+    <i>zmierzony</i> → <b>zmierzono</b> · <i>otwarty</i> → <b>otwarto</b> ·
+    <i>podpisany</i> → <b>podpisano</b> · <i>przedstawiony</i> → <b>przedstawiono</b></p>
+  </div>
+
+  <p>What you get is a finite verb form that is <b>invariable</b>. No gender. No number. No person. It
+  is the only form in the Polish verb system that agrees with nothing whatsoever, and it is always
+  <b>past</b>.</p>
+
+  <table class="g tight">
+    <tr><th>Zdanie</th><th>Dosłownie</th><th>Naturalnie</th></tr>
+    <tr><td><b>Zbudowano statek.</b></td><td>[someone] built a-ship</td><td>A ship was built.</td></tr>
+    <tr><td><b>Zbudowano statki.</b></td><td>— <span class="gloss">forma się nie zmienia</span></td><td>Ships were built.</td></tr>
+    <tr><td><b>Otwarto stocznię w 1947 roku.</b></td><td>—</td><td>The shipyard was opened in 1947.</td></tr>
+    <tr><td><b>Na rysunku przedstawiono przekrój.</b></td><td>—</td><td>The drawing shows a section.</td></tr>
+    <tr><td><b>Nie zbudowano statku.</b></td><td>—</td><td>No ship was built.</td></tr>
+  </table>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>The astonishing bit, and the thing to actually learn: it keeps its
+    ACCUSATIVE object.</b></p>
+    <p style="margin:6px 0">Compare the two ways of saying that a ship got built:<br>
+    <b>Passive:</b> <i>Statek został zbudowany.</i> — <i>statek</i> is the <b>subject</b>, in the
+    mianownik, and the participle agrees with it.<br>
+    <b>Impersonal:</b> <i>Zbudowano <b>statek</b>.</i> — <i>statek</i> is still the <b>object</b>, in
+    the biernik, and nothing agrees with anything. There is no subject in the sentence at all.</p>
+    <p style="margin:6px 0">That combination — a subjectless verb that still governs a direct object —
+    is genuinely unusual among European languages. Spanish <i>se construyó un barco</i> looks similar
+    but is not: the Spanish verb still agrees, which is why you must say <i>se construy<b>eron</b>
+    barcos</i> in the plural. Polish <i>zbudowano</i> never changes. Ever.</p>
+    <p style="margin:6px 0">And because the object really is an accusative, <b>negation converts it to
+    the genitive</b>, exactly as everywhere else: <i>zbudowano statek</i> → <i>nie zbudowano
+    <b>statku</b></i>.</p>
+  </div>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">Where it came from, and where you will meet it</h4>
+  <p>Historically this is the <b>neuter singular short passive participle</b> — <i>zbudowano</i> was
+  once "[it is] built", with a neuter dummy subject and the copula dropped. Old Church Slavonic had it
+  as a genuine participle. What Polish (and Ukrainian) then did, uniquely, was <b>reanalyse it as an
+  active verb</b>, which is why it took an accusative object back. The form is a participle that
+  changed sides.</p>
+  <p>Register matters. You will find <i>-no/-to</i>:</p>
+  <ul>
+    <li><b>Historical writing</b>, where it is close to obligatory: <i>Podpisano porozumienia
+    sierpniowe</i>, "the August Accords were signed" (Day 6) · <i>Zbudowano port w Gdyni</i> (Day 5).</li>
+    <li><b>Technical documents and figure captions</b>: <i>Na rysunku 3 przedstawiono przekrój
+    poprzeczny</i> · <i>Obliczono grubość ścianki</i> · <i>Zastosowano normę PN-EN ISO 128</i>.</li>
+    <li><b>Signs and notices</b>: <i>Zamknięto</i> "Closed" · <i>Otwarto nową halę</i>.</li>
+    <li><b>Newspaper headlines</b>, where the subject is unknown or irrelevant: <i>Znaleziono wrak</i>,
+    "A wreck has been found".</li>
+  </ul>
+  <p>It is <b>past only</b>. For the same idea in the present, Polish uses an impersonal construction
+  with <i>się</i> — <i>buduje się statki</i>, "ships are built" — which is Day 16's grammar and is
+  deliberately being kept apart from this one for another week, because the two are easy to confuse and
+  hard to disentangle once confused.</p>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">Word order, instalment ten</h4>
+  <p>Both of today's constructions exist for the same reason: <b>to get a patient into first position
+  without a subject pronoun</b>. Polish could always front an object — Day 2 established that the case
+  endings make <i>Zawór zamknął inżynier</i> unambiguous — but that leaves the agent standing at the
+  end, emphasised, which is often exactly what you do not want. The passive removes the agent to an
+  optional <i>przez</i>-phrase; the impersonal removes it from the sentence entirely. Choosing between
+  the three is a question of what you want the reader to notice, and in technical prose the answer is
+  almost always "not the person".</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Six sentences written the way a Polish specification actually reads, then four lines
+  in a design office. Every sentence carries a passive or an impersonal, and two carry both.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Na rysunku przedstawiono przekrój poprzeczny kadłuba w skali 1:50.</div>
+      <div class="t">The drawing shows a cross-section of the hull at a scale of 1:50.</div>
+      <div class="n">The caption sentence of Polish technical writing, and worth memorising whole. <b>przedstawiono</b> is the impersonal: no subject, no gender, invariable — and <b>przekrój</b> after it is a <b>biernik</b>, an accusative object of a verb that has no subject. <b>poprzeczny</b> is a classifying adjective and therefore follows (Day 2). <b>kadłuba</b> is a genitive modifier hanging off <i>przekrój</i> and follows it in turn, so the noun phrase branches rightward twice. <b>w skali</b> — locative of the soft feminine, and the ratio is read <i>jeden do pięćdziesięciu</i>, with <i>do</i> + genitive.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Grubość ścianki rury została obliczona przez inżyniera i sprawdzona przez drugiego projektanta.</div>
+      <div class="t">The wall thickness of the pipe was calculated by an engineer and checked by a second designer.</div>
+      <div class="n">A full passive with two agents. <b>została obliczona</b> and <b>sprawdzona</b> are both feminine singular, agreeing with <i>grubość</i> — and both are in the <b>mianownik</b>, because a participle is an adjective. <b>przez inżyniera</b> and <b>przez drugiego projektanta</b> are <i>przez</i> + <b>biernik</b>, and since both nouns are masculine <b>personal</b>, their accusative is borrowed from the genitive (Day 4): <i>inżyniera</i>, <i>drugiego projektanta</i>, adjective and all. <b>Grubość ścianki rury</b> is a genitive chain three deep — thickness of the wall of the pipe — with every modifier trailing behind its head, exactly like Day 2's <i>moc silnika statku</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Zastosowano normę PN-EN ISO 128, która wymaga dokładności większej niż 0,1 mm.</div>
+      <div class="t">Standard PN-EN ISO 128 was applied, which requires an accuracy better than 0.1 mm.</div>
+      <div class="n"><b>Zastosowano</b> — impersonal again, and <b>normę</b> is its accusative object with the feminine <b>-ę</b>. <b>wymaga dokładności</b> is today's government rule: <i>wymagać</i> takes the <b>dopełniacz</b>, so <i>dokładności</i>, never <i>*dokładność</i>. And because the noun is genitive, the comparative adjective agreeing with it must be genitive too — <b>większej</b>, feminine genitive <i>-ej</i>. That is the kind of chain that makes Polish look hard and is in fact just agreement doing its job. <span class="gloss"><i>Która</i> is a relative pronoun and is tomorrow's grammar; take it as a whole for now.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Zawór jest zamknięty, ale nie został zamknięty przez operatora — zamknęła go sprężyna.</div>
+      <div class="t">The valve is closed, but it was not closed by the operator — a spring closed it.</div>
+      <div class="n">The whole of §3A in one sentence. <b>jest zamknięty</b> = the <b>state</b>, Spanish <i>está cerrado</i>. <b>został zamknięty</b> = the <b>event</b>, Spanish <i>fue cerrado</i>. The sentence asserts the first and denies the second, which is only possible because Polish, like Spanish, has two verbs here and English has one. Then the third clause switches to the plain <b>active</b>, with the object fronted as a clitic pronoun: <b>zamknęła go sprężyna</b>, literally "closed it the-spring". Note <i>zamknęła</i> is feminine to agree with <i>sprężyna</i>, and note the <b>ą → ę</b> of the <i>-nąć</i> class. <span class="gloss">This last clause is exactly the construction §3A said Poles prefer to the passive.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Nie obliczono powierzchni przekroju, więc projekt nie został przyjęty.</div>
+      <div class="t">The cross-sectional area was not calculated, so the design was not accepted.</div>
+      <div class="n">Both negatives behave differently and both are correct. <b>Nie obliczono powierzchni</b> — the impersonal keeps an accusative object, so negation converts it to the <b>dopełniacz</b>: <i>powierzchni</i>, not <i>powierzchnię</i>. <b>Projekt nie został przyjęty</b> — the passive has a <b>subject</b>, and negation has no power over a nominative, so <i>projekt</i> is untouched. One sentence, two negations, two entirely different outcomes, and the difference is exactly whether the noun is a subject or an object.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Rysunek nie jest w skali — wymiary są podane w milimetrach.</div>
+      <div class="t">The drawing is not to scale — dimensions are given in millimetres.</div>
+      <div class="n">The most important sentence on any drawing. <b>są podane</b> is a <i>być</i>-passive with a plural participle: <i>wymiary</i> is masculine inanimate plural, so the participle takes the <b>non-virile -e</b>, <i>podane</i>. Had the subject been men it would be <i>podani</i>. <b>w milimetrach</b> — locative plural in <b>-ach</b>, one of the three gender-blind plural endings from Day 7's Tablica 1. And <i>w skali</i> in the first clause is locative singular of a soft feminine, so the same preposition governs two different-looking forms in one line.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p" style="margin-top:16px"><span class="sp">W biurze projektowym / In the design office</span></div>
+      <div class="t">&nbsp;</div><div class="n">&nbsp;</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Kto zrobił ten rysunek? Nie ma na nim żadnego znaku.</div>
+      <div class="t">— Who did this drawing? There's no symbol on it at all.</div>
+      <div class="n"><b>Kto zrobił</b> — the plain active, which is what you use when you actually want to know the person. <b>ten rysunek</b> is a masculine inanimate accusative, invisible. <b>Nie ma … żadnego znaku</b> is Day 2's <i>nie ma</i> + <b>dopełniacz</b>, with <i>żaden</i> "no, not any" declining like an adjective and agreeing in the genitive. <span class="gloss"><i>Na nim</i> is a prepositional pronoun and gets its full explanation on Day 14; for now, note only that <i>on</i> becomes <i>nim</i> after a preposition.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Rysunek zrobiono w zeszłym roku. Nie wiadomo kto.</div>
+      <div class="t">— The drawing was done last year. Nobody knows who.</div>
+      <div class="n">And here is why the impersonal exists. He does not know the agent, so he does not supply one — <b>zrobiono</b>, with <i>rysunek</i> fronted as the accusative object. Note that fronting the object of an impersonal is completely normal and changes nothing, because there is no subject for it to be confused with. <b>Nie wiadomo</b> is another subjectless form, "it is not known", built on <i>wiadomo</i> — a fossilised short participle of <i>wiedzieć</i>, and a close relative of today's <i>-no/-to</i>. <b>w zeszłym roku</b> — locative, a fixed time phrase worth learning whole.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Norma wymaga podpisu. Niech pani przedstawi ten projekt jeszcze raz.</div>
+      <div class="t">— The standard requires a signature. Please submit this design once more.</div>
+      <div class="n"><b>wymaga podpisu</b> — the genitive government, on Day 6's <i>podpis</i>. <b>Niech pani przedstawi</b> — Day 8's polite imperative with a woman: particle, noun, third person singular present, and the verb perfective because the request has an endpoint. <b>ten projekt</b> is again an invisible masculine inanimate accusative, and <i>jeszcze raz</i> "once more" is a fixed adverbial phrase.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Dobrze. Obliczenia zostaną sprawdzone jutro i rysunek zostanie podpisany.</div>
+      <div class="t">— All right. The calculations will be checked tomorrow and the drawing will be signed.</div>
+      <div class="n">Two future passives with <b>zostać</b>, which is the right auxiliary because both are single completed events. <b>obliczenia zostaną sprawdzone</b> — <i>obliczenia</i> is a neuter plural, so the verb is plural and the participle takes neuter plural <b>-e</b>. <b>rysunek zostanie podpisany</b> — masculine singular throughout. Note that <i>zostaną</i> and <i>zostanie</i> are present-shaped forms of a <b>perfective</b> verb and are therefore futures, which is Day 2's rule still generating tense ten days later without any auxiliary at all.</div></div>
+
+  </div>
+  <p class="gloss">Click any sentence to reveal its translation and grammar note.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <p class="gloss">Three questions: one forcing the impersonal with its accusative, one forcing the
+  <i>być</i>/<i>zostać</i> split, one forcing genitive government under negation.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Co przedstawiono na rysunku?</div>
+    <div class="qh">What is shown on the drawing?</div>
+    <div class="a"><span class="pl">Na rysunku przedstawiono przekrój poprzeczny kadłuba.</span> — The question is already in the impersonal and the answer must stay there. <b>przedstawiono</b> does not change for anything: not for gender, not for number, not for person. And <b>przekrój</b> is an <b>accusative</b> — the object of a verb with no subject, which is the whole oddity of the form. <span class="gloss">Test yourself: if the answer were "sections" in the plural, the verb would be identical — <i>przedstawiono przekroje</i>. Spanish cannot do this; <i>se representó / se representaron</i> must agree.</span><br>Note also that you could have said it three other ways — <i>Rysunek przedstawia przekrój</i> (active), <i>Przekrój jest przedstawiony na rysunku</i> (state passive), <i>Przekrój został przedstawiony</i> (event passive) — and a Polish specification would choose the impersonal every time.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Zawór jest zamknięty. Kto go zamknął?</div>
+    <div class="qh">The valve is closed. Who closed it?</div>
+    <div class="a"><span class="pl">Nikt. Zawór nie został zamknięty przez operatora — zamknęła go sprężyna.</span> — The point of the question is the contrast between the two auxiliaries, and if you can hold it you have the section. <b>jest zamknięty</b> describes the <b>state</b> the valve is in now (<i>está cerrado</i>); <b>został zamknięty</b> would describe the <b>event</b> of its being closed (<i>fue cerrado</i>). The two are independent: a valve can be in the closed state without any event of anyone closing it.<br><b>przez operatora</b> — <i>przez</i> + biernik, and <i>operator</i> is masculine personal, so its accusative is the genitive form <i>operatora</i>. <b>zamknęła go sprężyna</b> is the plain active with a fronted pronoun object, which is what a Pole would say instead of a passive.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Dlaczego projekt nie został przyjęty?</div>
+    <div class="qh">Why was the design not accepted?</div>
+    <div class="a"><span class="pl">Projekt nie został przyjęty, bo nie obliczono powierzchni przekroju.</span> — Two negations in one sentence, behaving in opposite ways, and this is the item that separates understanding from memorisation.<br><b>Projekt nie został przyjęty</b> — the passive has a subject, <i>projekt</i>, in the <b>mianownik</b>. Negation converts <i>accusatives</i> to genitives; it has no power whatever over a subject. So <i>projekt</i> does not move.<br><b>nie obliczono powierzchni</b> — the impersonal has no subject at all, and its object is a genuine <b>biernik</b>. So negation does convert it, and <i>powierzchnię</i> becomes <b>powierzchni</b>. <span class="gloss">Since <i>powierzchni</i> is also the genitive plural and the dative and locative singular, the form itself tells you nothing — only the rule does.</span> And <i>przekroju</i> after it is a further genitive, this time a plain modifier: "the area of the section".</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The passive is yesterday's participle plus a verb of being.</b> <b>być</b> for a state,
+    <b>zostać</b> for an event — and if you know when Spanish says <i>está cerrado</i> against
+    <i>fue cerrado</i>, you already know when Polish says which. The participle agrees with the subject
+    and stands in the <b>mianownik</b>, because it is an adjective and Day 3's guardrail has never
+    stopped applying.</li>
+    <li><b>The agent takes <span class="mono">przez</span> + biernik</b>, which is Day 4's preposition
+    doing its third job. The <i>instrument</i> keeps the bare instrumental, so both can stand in one
+    clause without ambiguity: <i>zmierzony przez inżyniera suwmiarką</i>.</li>
+    <li><b>But Poles avoid the passive.</b> Where English reaches for it automatically, Polish fronts
+    the object in an active clause — <i>Zawór zamknął inżynier</i> — because the endings make that
+    unambiguous. Knowing how to build a passive is easy; knowing that a native would not have built one
+    is the useful half.</li>
+    <li><b>The <span class="mono">-no/-to</span> form is the real prize of the day.</b> Take the passive
+    participle, strip the ending, add <b>-o</b>: <i>zbudowano, otwarto, podpisano, przedstawiono,
+    zamknięto</i>. It is <b>past</b>, it is <b>invariable</b>, and it has <b>no subject</b> — the only
+    finite form in Polish that agrees with nothing at all.</li>
+    <li><b>And it keeps its accusative object.</b> <i>Zbudowano <b>statek</b></i>, with <i>statek</i>
+    still an object. A subjectless verb that governs a direct object is rare in Europe, and it is not
+    what Spanish <i>se construyó</i> does, because the Spanish verb still agrees:
+    <i>se construy<b>eron</b> barcos</i> against Polish <i>zbudowano statki</i>, unchanged. Negation
+    converts the object as always: <i>nie zbudowano statku</i>.</li>
+    <li><b>Historically it is a participle that changed sides.</b> It began as a neuter short passive
+    participle with a dropped copula, and Polish and Ukrainian alone reanalysed it as an active verb,
+    which is why the accusative came back.</li>
+    <li><b>Read it everywhere.</b> Historical prose (<i>Podpisano porozumienia sierpniowe</i>),
+    figure captions (<i>Na rysunku 3 przedstawiono…</i>), signs (<i>Zamknięto</i>), headlines
+    (<i>Znaleziono wrak</i>). Once you can read four of these you can read a register.</li>
+    <li><b>Today's vocabulary kept handing back old roots.</b> <i>Przekrój</i> is Day 5's <i>kraj</i>
+    and <i>Ukraina</i>. <i>Podziałka</i> is yesterday's <i>działać</i>. <i>Przedstawiać</i> is Day 8's
+    <i>stać</i>, the root of <i>statek</i> — and Latin did the identical thing with <i>stāre</i> in
+    <i>estatuto</i> and <i>estatua</i>. <i>Wymagać</i> is Day 2's <i>moc</i> and Day 6's
+    <i>pomagać</i>. <i>Obliczać</i> is the <i>liczba</i> you have been reading since Day 5.</li>
+    <li><b>Two suffixes worth keeping.</b> <b>-unek</b> (<i>rysunek, kierunek, ratunek, rachunek</i>) is
+    German <b>-ung</b> naturalised — the same story as <i>waga</i> on Day 8. And <b>-nik</b> reached
+    its sixth and seventh members today in <i>rysownik</i> and <i>licznik</i>.</li>
+    <li><b>Two etymologies worth the story.</b> A <b>norma</b> was a carpenter's square, which is why
+    "normal" still means perpendicular. And <b>znak</b> sits on PIE <span class="mono">*ǵneh₃-</span>,
+    giving <i>conocer</i>, <i>noción</i>, <i>ignorar</i>, <i>noble</i>, <i>diagnóstico</i> and English
+    <i>know</i> — so <i>Co to znaczy?</i>, the learner's most-used question, is built from one of the
+    oldest words in the family.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 11:</b> slot 4, <b>Maritime History</b>, and the subject
+  is the one naval battle the Commonwealth ever decisively won: <b>bitwa pod Oliwą</b>, fought on the
+  Gdańsk roadstead on 28 November 1627, when ten small Polish ships broke a Swedish blockade and lost
+  their admiral in the moment of victory. It brings the vocabulary of ships at war — <i>okręt</i> as
+  against <i>statek</i>, <i>działo</i>, <i>bitwa</i>, <i>zwycięstwo</i>, <i>dowódca</i>, <i>flaga</i> —
+  and it reaches back to Day 4's Gdańsk and Day 5's Baltic. Grammar takes the thing today's reading
+  used twice without explaining: the relative pronoun <b>który</b>, which agrees in gender and number
+  with the noun it points back to but takes its <b>case from its own clause</b> — the single most
+  useful piece of syntax left in the language — together with the subordinating conjunctions
+  (<i>że, żeby, ponieważ, gdy, chociaż, jeśli</i>) that make connected narrative possible.
+  <span class="gloss">A review quiz falls on session 12, covering Days 10 and 11.</span> Tonight: take
+  the six sentences of §4 and rewrite each one in a different voice — active, passive, impersonal —
+  and notice which of the three a Pole would actually have written.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 98 — Wirówki paliwa i oleju: oczyszczanie paliwa ciężkiego</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 98 — Wirówki paliwa i oleju: oczyszczanie paliwa ciężkiego <span class="en">/ Fuel and oil separators: cleaning heavy fuel oil</span></h1>
+  <div class="meta">Cykl: <b>Mechanical / General Engineering</b> · Sesja <b>98</b> · Gramatyka: <b>rozdzielanie jako proces — <i>oddzielać</i> + Biern. <i>od</i> + Dop. w pięciu stronach (D83, D93), aspekt procesu ciągłego i zdarzenia powtarzanego (D90); stopień wyższy ze zmianą tematu — <i>lżejszy, cięższy, bliższy</i>, <i>od</i> + Dop. / <i>niż</i> (D8), <i>im … tym</i> (D91)</b> · Quiz: <b>nie</b> (następny w sesji 99)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+<p>Yesterday’s HCP engine cannot burn heavy fuel oil straight from the bunker tank. Heavy fuel (<i>paliwo ciężkie</i>) is a refinery residue: thick, dark, and carrying <b>water</b>, <b>sludge</b> and tiny, extremely hard <b>catalyst particles</b> — oxides of <b>aluminium and silicon</b> left over from the refinery’s catalytic cracker (“cat fines”). Before the fuel reaches the injection pumps it passes through <b>centrifugal separators</b> (<i>wirówki</i>): steam heaters bring it to about <b>95–98 °C</b> to lower its viscosity, and a bowl (<i>bęben</i>, D93) spinning at high speed throws everything denser than oil outward, against the bowl wall, while the clean oil moves inward and leaves at the top. Inside the bowl a <b>stack of conical discs</b> (<i>pakiet talerzy</i>) divides the liquid into thin layers so that each droplet has only a short way to go.</p>
+<p>Two arrangements are used. A <b>purifier</b> separates <b>two liquids and solids</b>: oil and water leave through separate outlets, and the position of the boundary between them (<i>granica faz</i>) is set by a ring with a chosen hole, the <b>gravity disc</b>; a <b>water seal</b> in the bowl stops the oil escaping through the water outlet — if it breaks, an alarm goes off and a valve cuts off the oil feed. A <b>clarifier</b> has its water outlet blocked and removes mainly <b>solids</b>. In both, the sludge collected at the wall is <b>discharged</b> every so often when the bowl opens for a moment (or removed by hand in simple solids-retaining bowls). The method has a limit: a conventional purifier works only while the oil is clearly lighter than water — the accepted maximum is <b>991 kg/m³ at 15 °C</b>; and since hot water is lighter than cold, an oil of 1017 kg/m³ at 15 °C would weigh the same as fresh water at 98 °C, and there would be nothing left to separate.</p>
+<p>The grammar follows the machine. <b>§3A</b> is the language of separation as a process: <i>wirówka <b>oddziela</b> wodę <b>od</b> paliwa</i> (Biern. + <i>od</i> + Dop.), the same event as a <i>się</i>-verb, a passive and a verbal noun, and the aspect of a continuous process vs a periodic discharge. <b>§3B</b> is comparison with stem changes — <i>lekki → <b>lżejszy</b></i>, <i>ciężki → <b>cięższy</b></i>, <i>gęsty → gęstszy</i> — with <i>od</i> + Dop. vs <i>niż</i> (D8) and the difference that drives the whole machine.</p>
+<p>Polish: <i>Wirówka oddziela od paliwa wodę i szlam. Cięższa woda płynie na zewnątrz, a lżejsze, czyste paliwo — do środka.</i></p>
+<div class="card"><b>What is verified and what is not.</b> <b>Verified by search on 2026-12-16</b> (Alfa Laval product pages for the MAB separator and the MOPX system brochure; an Alfa Laval technical document on conventional purifiers (Scribd copy); a CIMAC Recommendation 25 copy (Scribd); ExxonMobil Marine technical topics on cat fines; Skuld “Cat fines causing claims” (2018); UK P&amp;I Club bulletin on cat fines; Ship &amp; Bunker; GEA’s Polish-language product pages): contaminated oil is fed in at the centre and the heaviest phase (sludge and water) is forced to the periphery of the bowl; a <b>purifier</b> separates sludge and water from the oil, discharging water continuously; in a <b>clarifier</b> the water outlet is blocked; sludge is discharged <b>intermittently</b> (self-cleaning bowls) or removed <b>by hand</b> (solids-retaining bowls); a <b>liquid seal</b> stops oil escaping through the water outlet, an alarm sounds if it breaks and a three-way valve shuts off the oil feed; separators come with a <b>set of gravity discs</b> and a <b>disc stack</b>; the generally accepted density limit for conventional purifiers is <b>991 kg/m³ at 15 °C</b>; at 1017 kg/m³ (15 °C) the oil would equal the density of fresh water at the separation temperature of <b>98 °C</b>; cat fines are <b>aluminium and silicon oxides</b>, nearly as hard as diamond; ISO 8217 limits Al + Si to <b>60 mg/kg</b> (since the 2012 edition; 80 mg/kg in 2005); engine makers recommend about <b>15 mg/kg</b> at the engine inlet (CIMAC: 7–15); in-service separator efficiency is often <b>75 % at best</b> (UK P&amp;I). Polish terms seen on manufacturers’ pages: <i>wirówka talerzowa</i>, <i>bęben</i>, <i>frakcja stała</i>, <i>oddzielenie wody</i>. <b>Sources disagree:</b> the best inlet temperature — 95 °C (ExxonMobil) vs 98 °C (Gard, CIMAC); the lesson says <i>około dziewięćdziesięciu ośmiu stopni</i> and §1 says 95–98 °C. <b>Not verified, not used as fixed terms:</b> Polish engine-room names for purifier and clarifier (<i>puryfikator, klaryfikator</i> are heard but I found no source) and <i>tarcza grawitacyjna</i> (given as a transparent translation); bowl speeds in rpm. <b>Invented:</b> the dialogue (Ola and Marek, D90–D97) and the alarm on separator no. 2.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen table entries (about twenty-eight words). <b>Two debts closed:</b> <i>wirówka</i> (named in D16’s etymology of <i>wirnik</i>, never tabled) and <i>lekki</i> (named at D92 beside <i>ulga</i>). Links to old material: <i>wirnik</i> D16, <i>pompa wirowa</i> D9, <i>lodówka</i> D88 → <i>wirówka</i>; <i>dzielić</i> D81, <i>rozdzielić</i> D71 → <i>oddzielić</i>; <i>ulga</i> D92, <i>ciężki</i> D1 → <i>lekki, lżejszy, cięższy</i>; <i>czyścić</i> D57, <i>oczyścić</i> D63, <i>zanieczyszczać</i> D73 → <i>czysty</i>; <i>pakiet</i> D79 → <i>pakiet talerzy</i>; <i>hamulec</i> D93 → <i>tarcza hamulcowa</i>; <i>zamknąć</i> D9, <i>zamknięty</i> D93 → <i>zamknięcie</i>; <i>rzucić</i> D22 → <i>wyrzucić</i>; <i>granica</i> D5 → <i>granica faz</i>; <i>trzeć, wytrzeć</i> D89, <i>tarcie</i> D2 → <i>ścierać, zetrzeć</i>; <i>tlen, azot</i> D83 → <i>krzem, glin</i>; <i>wewnątrz</i> D29 → <i>na zewnątrz</i>. Already tabled and reused, <b>not</b> new: <i>odśrodkowy</i> D29, <i>bęben</i> D93, <i>osad · szlam, separator, oczyszczać, zawartość, stężenie</i> D63, <i>gęstość</i> D58, <i>gęsty, lepkość, cząstka, obroty, zużycie</i> D73/D21, <i>ciecz, przepływ</i> D9, <i>podgrzewacz</i> D91, <i>warstwa</i> D51, <i>powierzchnia</i> D10, <i>kropla</i> D85, <i>zasilać</i> D20, <i>odciąć</i> D85, <i>wydajność</i> D29, <i>zalecać, producent</i> D96, <i>produkować, silnik</i> D97/D1.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wirówka · wirować · wir</span><span class="e">centrifuge, separator · to spin, whirl · whirl, eddy</span><span class="tag v">rzecz. ż. · czas. ndk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wirówka</b> (f.): Dop. <b>wirówki</b> · Cel./Miejsc. <b>wirówce</b> (k → c before -e, like <i>lodówce</i>) · Biern. wirówkę · Narz. wirówką · l.mn. wirówki, Dop. l.mn. <b>wirówek</b> (fleeting <i>-e-</i>). <i>wirówka paliwa, wirówka oleju</i> (Dop.: what it cleans); <i>wirówka talerzowa</i> (disc-stack type). <b>wirować</b> (ndk., -uję): wiruję, wirujesz, wiruje, wirujemy, wirujecie, wirują; perfective <i>odwirować</i> (to spin something out). Noun <i>wirowanie</i> — also the spin cycle of D89’s <i>pralka</i>. <b>wir</b> (m.): Dop. wiru, l.mn. wiry — an eddy, a whirlpool.</dd><dt>Rozbiór</dt><dd><b>wir-ówka</b>: the root <b>wir-</b> “whirl” + <b>-ówka</b>, the suffix of everyday machines named after what they do: <i>lodówka</i> (D88, from <i>lód</i>) — a fridge is “an ice-thing”, a centrifuge is “a whirl-thing”. <b>wir-owa-ć</b>: root + <i>-owa-</i>, the productive verb class (present <i>-uję</i>), like <i>produkować</i> (D97). The same root sits in D16’s <b>wirnik</b> (rotor, impeller) and D9’s <i>pompa wirowa</i>.</dd><dt>Wymowa</dt><dd>[viˈruf.ka] — <b>w = [v]</b>; <b>ó = [u]</b>; <i>w</i> before <i>k</i> is devoiced to <b>[f]</b> (assimilation: <i>wirówka</i> sounds “wiRUFka”). Stress on RÓW. <i>wirówek</i> [viˈru.vɛk] — now <i>w</i> is before a vowel and stays [v]. <i>wiruje</i> [viˈru.jɛ].</dd><dt>Etymologia</dt><dd>← psł. *virъ “whirl, seething” (RECALLED; the D16 note on <i>wirnik</i> already named <i>wirówka</i> in passing, from the family of <i>wrzeć</i> “to boil”, D58). <b>DŁUG ZAMKNIĘTY</b>: named inside D16’s etymology, tabled only today.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>centrifugadora</i> describes the physics (flee the centre); Polish names the motion: <b>a whirl</b>. Your washing machine has <i>wirowanie</i> on its dial — the same machine, cleaning clothes instead of fuel.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">oddzielać / oddzielić · oddzielny</span><span class="e">to separate (one thing from another) · separate</span><span class="tag v">czas. ndk/dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>oddzielić</b> (dk., -ę/-isz): oddzielę, oddzielisz, oddzieli, oddzielimy, oddzielicie, oddzielą; past oddzielił/oddzieliła; participle <b>oddzielony</b>. <b>oddzielać</b> (ndk., -am): oddzielam, oddzielasz, oddziela, oddzielamy, oddzielacie, oddzielają. <b>Government (§3A): oddzielać co (Biern.) od czego (Dop.)</b> — <i>wirówka oddziela <b>wodę od paliwa</b></i>; reflexive <i>woda oddziela się od paliwa</i>. Verbal noun <i>oddzielenie</i> / <i>oddzielanie</i>. Adjective <b>oddzielny</b> (separate, distinct): <i>oddzielny zbiornik</i>.</dd><dt>Rozbiór</dt><dd><b>od-</b> (“away from”, the prefix that echoes the preposition <i>od</i> it governs, D80’s rule: prefix echoes preposition) + <b>dziel-</b> (<i>dzielić</i> “to divide”, D81) + <b>-ić</b>. Imperfective by the class switch <i>-i- → -a-</i> (<i>oddziel-i-ć → oddziel-a-ć</i>), as <i>rozpalić/rozpalać</i> (D91). Compare D71’s <b>rozdzielić</b>: <i>roz-</i> = into several parts (to distribute); <i>od-</i> = one thing away from another (to separate).</dd><dt>Wymowa</dt><dd>[ɔdˈd͡ʑɛ.lit͡ɕ] — the <i>d</i> of <i>od-</i> and the <i>dź</i> of <i>dziel-</i> are both pronounced: a short stop and then [d͡ʑ] (od-DZIE-lić), never *[ɔˈd͡ʑɛ]. Stress on DZIE. <i>oddzielają</i> [ɔd.d͡ʑɛˈla.jɔ̃] — final <b>ą</b> = nasal [ɔ̃].</dd><dt>Etymologia</dt><dd><i>dzielić</i> ← psł. *děliti, from *dělъ “a part” (RECALLED; Polish <i>dział</i> “department”).</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>separar <b>de</b></i> = Polish <i>oddzielić <b>od</b></i>: the same logic — the thing removed in the direct object, the thing left behind after “from”. Only the case is extra: <i>od</i> always wants the Dopełniacz.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">lekki · lżejszy · lekko</span><span class="e">light (in weight) · lighter · lightly</span><span class="tag">przym. · przysł.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>lekki</b>: lekka, lekkie; l.mn. m.os. <b>lekcy</b> (k → c), others lekkie. Comparative <b>lżejszy</b> (lżejsza, lżejsze), superlative <b>najlżejszy</b>; adverb <b>lekko</b>, comparative <b>lżej</b>. Its partner is D1’s <b>ciężki</b> → comparative <b>cięższy</b>, adverb <i>ciężko</i> → <i>ciężej</i> (§3B).</dd><dt>Rozbiór</dt><dd>The stem changes in the comparative: <b>lek- → lż-</b>. Historically the root is *lьg- (the <i>g</i> shows in <i>ulga</i>, D92, and <i>ulżyć</i> “to relieve”): in <i>lekki</i> the <i>g</i> was devoiced to <i>k</i> before the suffix <i>-ki</i>; in the comparative it was softened to <b>ż</b> before the old <i>-j-</i> of the suffix, and the weak vowel ь disappeared — leaving the hard cluster <b>lż</b>. The same softening gives <i>ciężki → cięższy</i> (żk → ż), <i>wąski → węższy</i>, <i>bliski → bliższy</i>.</dd><dt>Wymowa</dt><dd><i>lekki</i> [ˈlɛk.ki] — <b>both k’s are heard</b>: a held k, then the second one (lek-ki). <i>lżejszy</i> [ˈlʐɛj.ʂɨ] — <b>lż</b> at the start of a word: tongue on the ridge for <i>l</i>, then straight into [ʐ]; <i>sz</i> = [ʂ]. <i>lżej</i> [lʐɛj]. <i>cięższy</i> [ˈt͡ɕɛ̃w̃.ʂɨ] — <b>ę</b> before <i>ż/sz</i> stays nasal.</dd><dt>Etymologia</dt><dd>← psł. *lьgъkъ ← PIE *h₁lengʷʰ- (RECALLED), the root of Latin <i>levis</i> (→ Sp. <i>leve, aliviar</i>, Eng. <i>levity, alleviate</i>) and English <i>light</i>. <b>DŁUG ZAMKNIĘTY</b>: named at D92 beside <i>ulga</i>, never tabled.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>ulga</i> (D92) is literally “lightening” — the reduced ticket is the light one, and Spanish <i>alivio</i> is the same picture from Latin <i>levis</i>. In a centrifuge, the <b>lżejsza faza</b> (the oil) goes to the middle.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">czysty · brudny · brud</span><span class="e">clean, pure · dirty · dirt</span><span class="tag">przym. · rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>czysty</b>: czysta, czyste; l.mn. m.os. <b>czyści</b> (st → ść); comparative <b>czystszy</b>; adverb <i>czysto</i>. <b>brudny</b>: brudna, brudne; comparative <b>brudniejszy</b> (<i>-ejszy</i> after the cluster <i>dn</i>, D8). <b>brud</b> (m.): Dop. <b>brudu</b>, Miejsc. brudzie (d → dzi), l.mn. brudy. On a separator: <i>wlot brudnego oleju</i> / <i>wylot czystego oleju</i> (Alfa Laval’s “dirty oil inlet / clean oil outlet”).</dd><dt>Rozbiór</dt><dd><b>czyst-y</b> is the base of a whole family you already use: <i>czyścić</i> (D57), <i>oczyścić / oczyszczać</i> (D63, today’s process: <b>o-czyszcz-anie</b> “cleaning all round”), <i>zanieczyszczać</i> (D73, <i>za-nie-czyst-</i> “make un-clean”). <b>brud-ny</b>: noun + <i>-ny</i>, the commonest adjective suffix (<i>wodny</i>, today).</dd><dt>Wymowa</dt><dd><i>czysty</i> [ˈt͡ʂɨs.tɨ] — <b>cz = [t͡ʂ]</b>, <b>y = [ɨ]</b> (no Spanish equivalent: say [i] with the tongue pulled back). <i>czyści</i> [ˈt͡ʂɨɕ.t͡ɕi]. <i>brud</i> [brut] — <b>final devoicing</b>, d → [t]; <i>brudu</i> [ˈbru.du] restores it.</dd><dt>Etymologia</dt><dd><i>czysty</i> ← psł. *čistъ (RECALLED, as in D63). <i>brud</i>: origin <b>UNVERIFIED</b>; no cognate claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> The separator drawing has exactly two labels for the oil: <b>brudny</b> in, <b>czysty</b> out. Everything between is what this lesson is about.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">talerz · pakiet talerzy · talerzowy</span><span class="e">disc (in a separator); plate · disc stack · disc-type</span><span class="tag">rzecz. m. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>talerz</b> (m. nieżyw., soft -rz): Dop. <b>talerza</b> · Cel. talerzowi · Narz. talerzem · Miejsc. talerzu · l.mn. <b>talerze</b>, Dop. l.mn. <b>talerzy</b> (soft stem → <i>-y</i>, not *-ów). <i>pakiet talerzy</i> (Dop. pl.: a package <b>of</b> discs; <i>pakiet</i> D79). Adjective <b>talerzowy</b>: <i>wirówka talerzowa</i> (the term used on Polish manufacturers’ pages).</dd><dt>Rozbiór</dt><dd><b>talerz</b> is a single morpheme in Polish (a loan); <b>talerz-owy</b> = noun + <i>-owy</i>, the “made of / of the type of” suffix of <i>skrzynia biegów</i>-type technical adjectives (<i>tłokowy, łopatkowy</i>). The everyday meaning is a dinner plate: a separator’s disc stack looks like a pile of upturned plates (cones with spacers between them).</dd><dt>Wymowa</dt><dd>[ˈta.lɛʂ] — final <b>rz</b> devoiced to [ʂ]; <i>talerze</i> [taˈlɛ.ʐɛ] — <b>rz = [ʐ]</b> between vowels. Stress on LE.</dd><dt>Etymologia</dt><dd>← Middle High German <i>teller / talier</i> ← Old Italian <i>tagliere</i> “cutting board” ← Late Latin <i>taliāre</i> “to cut” (RECALLED) — Spanish <i>tajar</i>, <i>tallar</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> “Disc stack” in English, <i>pila de platos</i> to a Spanish eye: Polish keeps the kitchen word. The thin gaps between the <b>talerze</b> are where the separation really happens — a droplet has only a few tenths of a millimetre to travel.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tarcza · tarcza grawitacyjna</span><span class="e">disc; shield; dial · gravity disc</span><span class="tag">rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>tarcza</b> (f., soft -cz): Dop. <b>tarczy</b> · Cel./Miejsc. tarczy · Biern. <b>tarczę</b> · Narz. tarczą · l.mn. tarcze, Dop. l.mn. <b>tarcz</b> (zero ending). Meanings: a shield, a dial (<i>tarcza zegara</i>), a brake disc (<i>tarcza hamulcowa</i>, D93 <i>hamulec</i>), a flat ring in a machine. <i>tarcza grawitacyjna</i> = the separator’s gravity disc (<i>grawitacyjny</i> ← <i>grawitacja</i>, in passing).</dd><dt>Rozbiór</dt><dd>One morpheme. <i>grawitac-yjn-a</i>: Latin noun in <i>-cja</i> + <i>-yjny</i>, as D96’s <i>informacja</i> → <i>informacyjny</i> and D91’s <i>utylizacja → utylizacyjny</i>.</dd><dt>Wymowa</dt><dd>[ˈtar.t͡ʂa] — rolled <i>r</i>, then <b>cz = [t͡ʂ]</b>; stress on TAR. <i>tarcz</i> [tart͡ʂ].</dd><dt>Etymologia</dt><dd>Origin <b>UNVERIFIED</b> (no etymology claimed). <b>Term caution:</b> Alfa Laval’s English documents say “gravity disc”; the Polish manufacturers’ pages I could read did not show the Polish term, so <i>tarcza grawitacyjna</i> is given as the transparent translation, <b>not verified</b> as the fixed engine-room word.</dd></dl>
+      <div class="hook"><b>Hook:</b> A flat ring with a precise hole: change the <b>tarcza</b> and you move the boundary between water and oil. Think of it as a dam whose height you choose — Spanish <i>disco de gravedad</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zamknięcie wodne</span><span class="e">water seal (liquid seal)</span><span class="tag">rzecz. n. + przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zamknięcie</b> (n., verbal noun): Dop. <b>zamknięcia</b> · Cel. zamknięciu · Miejsc. zamknięciu · l.mn. zamknięcia, Dop. l.mn. zamknięć. <b>wodny</b>: wodna, wodne (← <i>woda</i>). <i>przerwane zamknięcie wodne</i> = a broken water seal (the alarm text); <i>przerwanie zamknięcia wodnego</i> (Dop. chain).</dd><dt>Rozbiór</dt><dd><b>za-mk-nię-cie</b>: <i>zamknąć</i> (D9) → passive participle <i>zamknięty</i> (the <i>-ęty</i> class of D93) → verbal noun <b>-ęcie</b>: the participle’s <i>-t-</i> plus <i>-cie</i>, exactly as <i>zdjąć → zdjęty → zdjęcie</i> (photo), <i>przyjąć → przyjęcie</i>. The noun inherits the verb’s object in Dop.: <i>zamknięcie zaworu</i>. <b>wod-ny</b>: noun + <i>-ny</i>.</dd><dt>Wymowa</dt><dd>[zamˈkɲɛɲ.t͡ɕɛ] — <b>ę before ć is not nasal-vowel but [ɛɲ]</b> (nasal vowels split before stops and affricates: <i>ę</i> + <i>ć</i> → [ɛɲt͡ɕ]); <i>ni</i> = [ɲ]. <i>wodne</i> [ˈvɔd.nɛ].</dd><dt>Etymologia</dt><dd><i>zamknąć</i> ← psł. *mъknǫti “to move, push” with <i>za-</i> (RECALLED, as D9). <i>woda</i> ← psł. *voda ← PIE *wódr̥ (RECALLED) — English <i>water</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> The same word as the water trap under your sink (<i>syfon z zamknięciem wodnym</i>): a little water standing in the way so that something else cannot get through. In a separator it stops the oil escaping through the water outlet; if it breaks, an alarm sounds.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wyrzucać / wyrzucić</span><span class="e">to throw out, discharge, eject</span><span class="tag v">czas. ndk/dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wyrzucić</b> (dk., -ę/-isz): <b>wyrzucę</b> (ć → c before -ę), wyrzucisz, wyrzuci, wyrzucimy, wyrzucicie, wyrzucą; past wyrzucił; participle <b>wyrzucony</b> (ć → c); imperative wyrzuć! <b>wyrzucać</b> (ndk., -am): wyrzucam, wyrzucasz, wyrzuca, wyrzucamy, wyrzucacie, wyrzucają. + Biern.: <i>bęben wyrzuca szlam</i> (D63); with direction: <i>na zewnątrz</i>, <i>z bębna</i> (z + Dop.).</dd><dt>Rozbiór</dt><dd><b>wy-</b> (“out”, <i>wypłynąć, wysiąść</i> D92) + <b>rzuc-</b> (<i>rzucać/rzucić</i> “to throw”, D22) + <b>-ić</b>; imperfective <i>-i- → -a-</i>. Same pattern as yesterday’s <i>odmówić/odmawiać</i>, here without a vowel change.</dd><dt>Wymowa</dt><dd>[vɨˈʐu.t͡ɕit͡ɕ] — <b>rz = [ʐ]</b>; <i>ci</i> = [t͡ɕ]; stress on RZU. <i>wyrzucę</i> [vɨˈʐu.t͡sɛ] — <b>c = [t͡s]</b>, and final <i>ę</i> is usually denasalised to [ɛ] in normal speech.</dd><dt>Etymologia</dt><dd><i>rzucić</i>: origin <b>UNVERIFIED</b>; no cognate claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>arrojar, expulsar</i>; English “discharge” on the drawing. Every so often the bowl opens for a moment and <b>wyrzuca</b> what has collected at its wall — <i>wyrzucić śmieci</i> “to take out the rubbish” is the same verb at home.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">faza · granica faz</span><span class="e">phase · interface (phase boundary)</span><span class="tag">rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>faza</b> (f.): Dop. fazy · Cel./Miejsc. <b>fazie</b> (z → zi before -e) · Biern. fazę · Narz. fazą · l.mn. fazy, Dop. l.mn. <b>faz</b>. <i>faza lekka / ciężka</i> (light / heavy phase), <i>trzy fazy</i> (oil, water, solids; also electrical phases, D71 <i>napięcie</i>). <b>granica faz</b> (<i>granica</i>, D5, + Dop. pl.): the interface between water and oil — <i>granica faz między wodą a olejem</i> (między + Narz.).</dd><dt>Rozbiór</dt><dd>One morpheme, a Greek loan; <i>granica faz</i> is a genitive phrase, like <i>pakiet talerzy</i>: the head declines, the Dop. stays (<i>na granicy faz</i>).</dd><dt>Wymowa</dt><dd>[ˈfa.za] — <b>z = [z]</b>, voiced; <i>fazie</i> [ˈfa.ʑɛ] — <b>zi = [ʑ]</b>, the soft partner. <i>faz</i> [fas] — final devoicing.</dd><dt>Etymologia</dt><dd>← gr. <i>phásis</i> “appearance” (via Latin and French, RECALLED) — Spanish <i>fase</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> D5 taught <i>granica</i> as a frontier between countries; in a separator it is the frontier between oil and water — and the <b>tarcza grawitacyjna</b> decides where that frontier lies.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">mieszanina · mieszać / wymieszać</span><span class="e">mixture · to mix</span><span class="tag v">rzecz. ż. · czas. ndk/dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>mieszanina</b> (f.): Dop. <b>mieszaniny</b>, Miejsc. mieszaninie, l.mn. mieszaniny. <i>mieszanina oleju i wody</i>. <b>mieszać</b> (ndk., -am): mieszam, mieszasz, miesza, mieszamy, mieszacie, mieszają; perfective <b>wymieszać</b> (mix thoroughly) or <i>zmieszać</i> (combine); <i>mieszać co z czym</i> (z + Narz.); <i>mieszać się</i> (to mix, of liquids).</dd><dt>Rozbiór</dt><dd><b>miesz-anina</b>: the root + <b>-anina</b>, a suffix of a mass or result (<i>bieganina</i>, in passing). <b>wy-mieszać</b>: <i>wy-</i> here = thoroughly, to the end (as <i>wypłukać</i> D83).</dd><dt>Wymowa</dt><dd>[mjɛ.ʂaˈɲi.na] — <i>mi</i> before a vowel = [mj]; <b>sz = [ʂ]</b>; <i>ni</i> = [ɲ]; stress on NI (penultimate).</dd><dt>Etymologia</dt><dd>← psł. *měšati ← PIE *meyḱ- “to mix” (RECALLED) — Latin <i>miscēre</i> → Sp. <i>mezclar, mixto</i>, Eng. <i>mix</i>. (Met in passing at D63.)</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>mieszać</i> ~ <i>mezclar</i> ~ <i>mix</i>: three branches of one word. A separator’s job is the reverse of <b>mieszać</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ściana · ścianka</span><span class="e">wall · thin wall (side wall of a bowl)</span><span class="tag">rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ściana</b> (f.): Dop. ściany · Cel./Miejsc. <b>ścianie</b> (n → ni) · Biern. ścianę · Narz. ścianą · l.mn. ściany, Dop. l.mn. <b>ścian</b>. <b>ścianka</b> (diminutive): Dop. ścianki, Miejsc. <b>ściance</b> (k → c), l.mn. ścianki, Dop. l.mn. <b>ścianek</b>. <i>przy ściance bębna</i> (przy + Miejsc.), <i>na ścianie</i>.</dd><dt>Rozbiór</dt><dd><b>ścian-ka</b>: <i>-ka</i>, the diminutive suffix, which in technical Polish means “the thin version” (<i>linka</i> D95 from <i>lina</i>, <i>kropelka</i> D85). Inside a machine one says <i>ścianka</i>, of a house <i>ściana</i>.</dd><dt>Wymowa</dt><dd>[ˈɕt͡ɕa.na] — <b>ść = [ɕt͡ɕ]</b>, two soft sounds together (like Spanish “sh” + “ch”, both with the tongue raised and spread); <i>ściance</i> [ˈɕt͡ɕan.t͡sɛ].</dd><dt>Etymologia</dt><dd>← psł. *stěna (RECALLED); a link with Germanic <i>Stein</i> / English <i>stone</i> is <b>PROBABLE</b>, not verified.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>pared</i>. In the bowl, the heaviest things end up <b>przy ściance</b> — the farthest point from the axis.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ścierać / zetrzeć · ścierny · ścieranie</span><span class="e">to wear away, abrade · abrasive · abrasion</span><span class="tag v">czas. ndk/dk · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zetrzeć</b> (dk.): <b>zetrę, zetrzesz</b>, zetrze, zetrzemy, zetrzecie, <b>zetrą</b>; past <b>starł, starła, starli</b> (the stem changes to <i>-tar-</i>); participle <i>starty</i>. <b>ścierać</b> (ndk., -am): ścieram, ścierasz, ściera, ścieramy, ścieracie, ścierają; <i>ścierać się</i> (to wear down). Adjective <b>ścierny</b> (abrasive): <i>cząstki ścierne</i>, <i>papier ścierny</i> (sandpaper). Noun <b>ścieranie</b> / <i>zużycie ścierne</i> (abrasive wear, D21 <i>zużycie</i>).</dd><dt>Rozbiór</dt><dd><b>s-cier-a-ć</b>: <i>s-/z-</i> (“off, down”) + <b>cier-</b>, the third grade of the root of <b>trzeć</b> “to rub”: <i>trz-</i> (<i>trzeć, wytrzeć</i> D89) ~ <i>tar-</i> (<i>tarcie</i> D2, <i>starł</i>) ~ <i>cier-</i> (<i>wycierać</i> D89, <i>ścierać</i>). <i>s</i> + <i>c</i> before <i>i</i> softens to <b>ść</b>. <i>ze-</i> before the cluster <i>trz</i> in <i>zetrzeć</i>.</dd><dt>Wymowa</dt><dd>[ˈɕt͡ɕɛ.rat͡ɕ] — <b>ść</b> again; <i>zetrzeć</i> [ˈzɛ.t͡ʂɛt͡ɕ] — <i>trz</i> = [t͡ʂ] (t + devoiced rz merge); <i>starł</i> [starw] — <b>ł = [w]</b>.</dd><dt>Etymologia</dt><dd><i>trzeć</i> ← psł. *terti ← PIE *terh₁- “to rub” (RECALLED) — Latin <i>terere, trītus</i> → Sp. <i>triturar</i>, Eng. <i>attrition, trite</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>tarcie</i> (D2, friction) and <i>ścieranie</i> (abrasion) are the same root: friction you want to measure, abrasion you want to stop. The cat fines in heavy fuel are <b>ścierne</b> — sandpaper inside the cylinder.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">krzem · glin</span><span class="e">silicon · aluminium (chemical element)</span><span class="tag">rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>krzem</b> (m. nieżyw.): Dop. <b>krzemu</b>, Miejsc. <b>krzemie</b> (m → mi). <b>glin</b> (m. nieżyw., the element’s chemical name): Dop. <b>glinu</b>, Miejsc. glinie. In everyday and trade Polish the metal is <i>aluminium</i> (D78); <i>glin</i> appears in chemistry and in analyses: <i>zawartość glinu i krzemu</i> (Al + Si). <i>glina</i> (f.) = clay, in passing.</dd><dt>Rozbiór</dt><dd>One morpheme each. Both are <b>Polish-made chemical names</b> taken from common nouns: <i>krzem</i> from <i>krzemień</i> (flint), <i>glin</i> from <i>glina</i> (clay, which contains alumina). Compare D83’s <i>tlen, azot</i>.</dd><dt>Wymowa</dt><dd><i>krzem</i> [kʂɛm] — <b>krz = [kʂ]</b>: after a voiceless <i>k</i>, <i>rz</i> devoices to [ʂ]. <i>glin</i> [ɡlin] — plain; <i>glinu</i> [ˈɡli.nu].</dd><dt>Etymologia</dt><dd><i>krzemień</i> ← psł. *kremy (RECALLED); <i>glina</i> ← psł. *glina (RECALLED). Who coined the chemical names is <b>not verified</b> and not claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>Dolina Krzemowa</i> = Silicon Valley. Fuel analyses list “Al + Si”: read it <i>glin plus krzem</i>, in the Dopełniacz after <i>zawartość</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zewnątrz · na zewnątrz · zewnętrzny</span><span class="e">outside · outward(s), (to the) outside · outer, external</span><span class="tag">przysł. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>na zewnątrz</b> (adverb): both “outside” (where) and “outward” (where to): <i>woda płynie na zewnątrz</i>. As a preposition <b>zewnątrz</b> + Dop. (formal: <i>zewnątrz bębna</i>). <b>zewnętrzny</b>: zewnętrzna, zewnętrzne — <i>ścianka zewnętrzna</i>. Its pair is <b>wewnątrz</b> (inside, + Dop.; named at D9/D29) → <i>wewnętrzny</i> (inner).</dd><dt>Rozbiór</dt><dd><b>z-e-wnątrz</b>: <i>z</i> (“from”) + <i>wnątrz</i>, an old word for “the inside” (<i>wnętrze</i> “interior” is its living relative); <i>we-wnątrz</i> = “in the inside”. <b>zewnętrz-ny</b>: <i>ą ~ ę</i> alternation (<i>zewnątrz / zewnętrzny</i>), as <i>ząb / zęby</i>.</dd><dt>Wymowa</dt><dd>[ˈzɛ.vnɔnt͡ʂ] — <b>ą before t = [ɔn]</b> (nasal vowel splits before a stop); final <i>trz</i> = [t͡ʂ]. <i>zewnętrzny</i> [zɛˈvnɛnt͡ʂ.nɨ].</dd><dt>Etymologia</dt><dd>← psł. *ǫtrь “inside” (RECALLED), cognate with Latin <i>intra, interior</i> (PROBABLE).</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>hacia afuera / exterior</i>. Centrifugal = “fleeing the centre”: in Polish, everything heavy goes <b>na zewnątrz</b>, everything light <b>do środka</b> (D8 <i>środek</i>).</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new case, tense or Tablica (still eleven). §3A reactivates the process voices of D83 and D93, the inheritance rule for verbal nouns (D24, D27), the aspect of cycles (D90) and the prefix–preposition echo (D80). §3B reactivates comparison (D8), <i>im … tym</i> (D73, D91), <i>o</i> + Biern. of difference (D75) and numbers with units (D73).</p>
+
+<h3>§3A. Co od czego? <i>oddzielać</i> + Biern. <i>od</i> + Dop. — rozdzielanie jako proces</h3>
+<p><b>The mechanism.</b> Separation has three participants: the <b>machine</b> (who separates), the <b>thing removed</b> and the <b>thing it is removed from</b>. Polish gives each a fixed slot: the machine is the subject (Mian.), the thing removed is the direct object (<b>Biernik</b> — it is acted on), and the thing left behind follows <b>od</b> in the <b>Dopełniacz</b> — the case of origin and distance, the same <i>od</i> as in <i>od Gdańska</i> (D4) and <i>daleko od osi</i>. The prefix <i>od-</i> of the verb repeats the preposition, the D80 rule (<i>odłączyć od</i> D71, <i>odbić się od</i> D81, <i>oddzielić od</i>).</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Voice</th><th>Example</th><th>Cases</th><th>Use</th></tr>
+<tr><td>active</td><td><i><b>Wirówka</b> oddziela <b>wodę</b> od <b>paliwa</b>.</i></td><td>Mian. · Biern. · od + Dop.</td><td>the machine as actor (manual, explanation)</td></tr>
+<tr><td><i>się</i>-verb (D70, D83)</td><td><i><b>Woda</b> oddziela się od <b>paliwa</b>.</i></td><td>Mian. · od + Dop.</td><td>the process “by itself” (physics)</td></tr>
+<tr><td>impersonal <i>się</i> + Biern. (D83)</td><td><i>Od paliwa oddziela się <b>wodę</b> i szlam.</i></td><td>Biern. stays</td><td>a procedure with no doer (textbook style)</td></tr>
+<tr><td>passive ladder (D93)</td><td><i>Woda <b>jest oddzielana</b> / <b>zostaje oddzielona</b> od paliwa.</i></td><td>Mian. + participle</td><td>process (ndk.) / completed step (dk.)</td></tr>
+<tr><td>verbal noun (D24, D27)</td><td><i>oddzielanie <b>wody</b> od <b>paliwa</b></i></td><td>Biern. → <b>Dop.</b>; <i>od</i> + Dop. inherited</td><td>headings, nominal style (<i>Zasada oddzielania…</i>)</td></tr>
+</table></div>
+<p><b>The two reflexive types look alike</b> — <i>oddziela się</i> — and the case of the noun tells them apart: <i>Woda oddziela się</i> (Mian. <b>woda</b> = the water separates) vs <i>Oddziela się wodę</i> (Biern. <b>wodę</b> = one separates the water). Only feminine nouns in <i>-a</i> show the difference in form; with <i>szlam</i> or <i>paliwo</i> it is the word order and context. Spanish has the same double: <i>el agua se separa</i> / <i>se separa el agua</i>, but without the case signal.</p>
+<h4>1. Aspect: the continuous flow vs the periodic discharge</h4>
+<div class="scroll"><table class="g tight">
+<tr><th>What</th><th>Aspect</th><th>Example</th><th>Why</th></tr>
+<tr><td>the continuous process</td><td>ndk. present</td><td><i>Bęben <b>wiruje</b>, woda <b>płynie</b> na zewnątrz, paliwo <b>wypływa</b> górą.</i></td><td>no end in view (D90 cycle)</td></tr>
+<tr><td>a repeated short event</td><td><b>ndk.</b> present</td><td><i>Co godzinę bęben <b>otwiera się</b> i <b>wyrzuca</b> szlam.</i></td><td>repetition wins over shortness: <i>co</i> + Biern. = every</td></tr>
+<tr><td>one event on a given day</td><td>dk. past</td><td><i>O czternastej bęben <b>wyrzucił</b> szlam.</i></td><td>a counted, completed event</td></tr>
+<tr><td>a step in a plan</td><td>dk. future / <i>należy</i> + dk.</td><td><i>Po wyrzuceniu szlamu bęben <b>zamknie się</b>.</i> <i>Należy <b>wymienić</b> tarczę.</i></td><td>D95</td></tr>
+</table></div>
+<p>The trap for a Spanish speaker: Spanish uses the same present for “the bowl discharges (every hour)”, and so does Polish — but Polish must pick the <b>imperfective</b> verb for it. *<i>Co godzinę bęben wyrzuci szlam</i> is a future (“will discharge”), because a perfective in the present form is never present (D90).</p>
+<h4>2. Where things go in a spinning bowl</h4>
+<p><b>na zewnątrz</b> (outward, to the periphery) · <b>do środka</b> (towards the centre; <i>do</i> + Dop. of <i>środek</i>, D8) · <b>przy ściance</b> (at the wall; <i>przy</i> + Miejsc.) · <b>wokół osi</b> (around the axis; <i>wokół</i> + Dop., D8 <i>oś</i>) · <b>górą / dołem</b> (out at the top / bottom — Narzędnik of the path, D95) · <b>daleko od osi / blisko osi</b> (<i>od</i> + Dop.; <i>blisko</i> + Dop.). Heavier → <i>na zewnątrz</i>, lighter → <i>do środka</i>: the case grammar is a map of the physics.</p>
+<p><b>Word order.</b> <i>Wirówka oddziela od paliwa <b>wodę i szlam</b>.</i> — the separator is the topic, and the news (what it removes) comes last; <i>Wodę i szlam oddziela od paliwa <b>wirówka</b>.</i> — now the answer to “what removes water and sludge?” is the machine, so it goes last. The cases keep the roles fixed while the order moves the focus (D26).</p>
+<div class="rule"><b>One sentence, every slot:</b> <i><b>Wirówka</b> (Mian.) oddziela <b>wodę</b> (Biern.) <b>od paliwa</b> (od + Dop.) <b>siłą odśrodkową</b> (Narz. of means, D91).</i> → as a heading: <i>Oddzielanie <b>wody</b> (Dop.) od paliwa siłą odśrodkową.</i></div>
+
+<h3>§3B. Lżejszy, cięższy, gęstszy: stopień wyższy ze zmianą tematu i siła, która napędza wirówkę</h3>
+<p><b>The mechanism.</b> D8 taught the comparative: <i>-szy</i> after one consonant, <i>-ejszy</i> after a cluster, <i>bardziej</i> for long adjectives. What D8 left for later is the <b>stem change</b>. The comparative suffix once began with <i>-j-</i> (*-jьš-), and <i>j</i> softened the consonant before it — the same palatalisation that gives <i>-ę/-isz</i> verbs their <i>ć → c</i>, <i>dź → dz</i> (D96). The <i>j</i> is gone; the softened consonant stayed.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Positive</th><th>Comparative</th><th>Change</th><th>Adverb</th></tr>
+<tr><td><b>lekki</b></td><td><b>lżejszy</b></td><td>(l)g/k → ż, vowel lost</td><td>lekko → <b>lżej</b></td></tr>
+<tr><td><b>ciężki</b> (D1)</td><td><b>cięższy</b></td><td>-żk- → ż (suffix <i>-ki</i> drops)</td><td>ciężko → <b>ciężej</b></td></tr>
+<tr><td><b>gęsty</b> (D73)</td><td><b>gęstszy</b></td><td>none: <i>-szy</i> after <i>st</i></td><td>gęsto → gęściej</td></tr>
+<tr><td><b>czysty</b></td><td><b>czystszy</b></td><td>none</td><td>czysto → czyściej</td></tr>
+<tr><td><b>brudny</b></td><td><b>brudniejszy</b></td><td><i>-ejszy</i> after <i>dn</i></td><td>brudno → brudniej</td></tr>
+<tr><td><b>bliski</b></td><td><b>bliższy</b></td><td>-sk- → ż</td><td>blisko → <b>bliżej</b></td></tr>
+<tr><td><b>daleki</b></td><td><b>dalszy</b></td><td><i>-ek-</i> drops</td><td>daleko → <b>dalej</b></td></tr>
+<tr><td><b>lepki</b> (D73)</td><td><b>bardziej lepki</b></td><td>analytic (D73 note)</td><td>—</td></tr>
+</table></div>
+<p>The rule of thumb: adjectives in <b>-ki / -oki / -eki</b> drop the suffix and soften the root (<i>wysoki → wyższy, szeroki → szerszy, głęboki → głębszy</i> — all met before); adjectives on a plain consonant just add <i>-szy</i>. <i>gęstszy, czystszy</i> look unpronounceable but are said with a simplified cluster: [ˈɡɛ̃s.ʂɨ], [ˈt͡ʂɨs.ʂɨ].</p>
+<h4>1. The comparison frame (D8): <i>od</i> + Dop. or <i>niż</i> + the same case</h4>
+<p><i>Woda jest <b>cięższa od oleju</b>.</i> = <i>Woda jest <b>cięższa niż olej</b>.</i> — <i>od</i> takes the Dopełniacz (distance from a reference), <i>niż</i> copies the case of what is compared (here Mian.). Only <b>niż</b> works before an adverb or a clause: <i>cięższe <b>niż zwykle</b></i>, <i>lżejsze <b>niż było</b></i>. The <b>difference</b> is <i>o</i> + Biern. (D75): <i>woda jest <b>o kilka procent</b> cięższa</i>; <i>paliwo jest lżejsze od wody <b>o niewiele</b></i>.</p>
+<h4>2. The physics in Polish: <i>im … tym</i> (D91) and the equality that stops the machine</h4>
+<p><i><b>Im większa</b> różnica gęstości między wodą a paliwem, <b>tym łatwiej</b> wirówka je od siebie oddziela.</i> And the reverse: <i><b>Im cięższe</b> paliwo, <b>tym trudniej</b> utrzymać granicę faz we właściwym miejscu.</i> (Alfa Laval: the interface becomes progressively more sensitive as density rises.) At the limit, comparison turns into equality (<i>tak samo … jak</i>, D8; <i>tyle samo co</i>, D75): <i>Paliwo o gęstości tysiąca siedemnastu kilogramów na metr sześcienny (w piętnastu stopniach) byłoby <b>tak samo ciężkie jak</b> woda w dziewięćdziesięciu ośmiu stopniach.</i> — the conditional <i>byłoby</i> (D89) because it is a thought experiment. Note the surprise for the reader: <b>hot water is lighter</b> than cold — <i>im cieplejsza woda, tym jest lżejsza</i> — so heating the fuel helps (lower viscosity) and hurts (smaller density difference) at the same time.</p>
+<p><b>Numbers.</b> <i>dziewięćset dziewięćdziesiąt jeden kilogramów na metr sześcienny</i> (5+ → Dop. pl.; <i>na</i> + Biern. = per); <i>w temperaturze piętnastu stopni</i> (D73); <i>do dziewięćdziesięciu ośmiu stopni</i> (do + Dop., every part).</p>
+<div class="rule"><b>The machine in three comparatives:</b> <i>Woda i szlam są <b>cięższe od</b> paliwa, więc płyną <b>dalej</b> od osi; paliwo jest <b>lżejsze</b>, więc zostaje <b>bliżej</b> środka — i wychodzi <b>czystsze</b>, niż weszło.</i></div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. How the separator works (1–8), the cat-fines numbers (9–10), then Ola and Marek at separator no. 2 (11–14). Click a sentence to see the translation and the grammar note. Facts: see §1. Open risk #5 (unshifted tense after <i>że</i>): sentence 13.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż / ukryj tłumaczenia</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Paliwo ciężkie jest gęste i <span class="sp">brudne</span>: zawiera wodę, szlam i twarde cząstki <span class="sp">krzemu</span> i <span class="sp">glinu</span>.</div>
+      <div class="t">Heavy fuel oil is thick and dirty: it contains water, sludge and hard particles of silicon and aluminium.</div>
+      <div class="n"><b>paliwo ciężkie</b>: the technical term puts the adjective after the noun (a kind, not a description), like <i>czynnik chłodniczy</i> D88. <b>zawiera</b> + Biern. (D63): <i>wodę</i> shows the Biernik. <b>cząstki krzemu i glinu</b>: Dop. of material after a noun (D2). The colon announces the list.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Dlatego, zanim paliwo dopłynie do silnika, <span class="sp">oczyszcza się</span> je w <span class="sp">wirówkach</span>.</div>
+      <div class="t">That is why, before the fuel reaches the engine, it is cleaned in centrifugal separators.</div>
+      <div class="n"><b>zanim</b> + dk. “present” = future meaning (D66, D94). <b>oczyszcza się je</b>: the impersonal <i>się</i> with the object in the Biernik (<i>je</i> = Biern. of <i>ono/paliwo</i>), D83 — no doer named. <b>w wirówkach</b>: w + Miejsc. pl. <i>-ach</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Najpierw podgrzewacz podgrzewa paliwo do około dziewięćdziesięciu ośmiu stopni, bo gorące paliwo jest mniej lepkie.</div>
+      <div class="t">First the heater heats the fuel to about ninety-eight degrees, because hot fuel is less viscous.</div>
+      <div class="n"><b>podgrzewacz podgrzewa</b> (D91) + Biern. <b>do około</b> + Dop.: <i>dziewięćdziesięciu ośmiu stopni</i> — every part of the numeral in Dop. (D73). <b>mniej lepkie</b>: analytic comparative with <i>mniej</i> (D8), since there is no synthetic “less”. Fact: sources give 95–98 °C (§1).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Bęben wirówki bardzo szybko <span class="sp">wiruje</span>, a wewnątrz niego znajduje się <span class="sp">pakiet talerzy</span>.</div>
+      <div class="t">The separator bowl spins very fast, and inside it there is a stack of discs.</div>
+      <div class="n"><b>bęben</b> (D93) <b>wirówki</b>: Dop. of the whole. <b>wiruje</b>: ndk. present for a continuous state of a machine (D90). <b>wewnątrz niego</b>: wewnątrz + Dop.; <i>niego</i> (not <i>jego</i>) after a preposition. <b>znajduje się</b> + subject at the end = the news (inverted order, D26).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Siła odśrodkowa <span class="sp">wyrzuca</span> cięższą wodę i szlam <span class="sp">na zewnątrz</span>, do <span class="sp">ścianki</span> bębna, a <span class="sp">lżejsze</span>, <span class="sp">czyste</span> paliwo płynie do środka i wypływa górą.</div>
+      <div class="t">Centrifugal force throws the heavier water and sludge outward, to the bowl wall, while the lighter, clean fuel flows towards the centre and leaves at the top.</div>
+      <div class="n"><b>wyrzuca</b> + Biern. <i>cięższą wodę</i> (f. Biern. <i>-ą</i> on the comparative, which declines like any adjective, D8). <b>na zewnątrz, do ścianki bębna</b>: the second phrase specifies the first (apposition after a comma). <b>a</b> = contrast (“while”). <b>górą</b>: Narzędnik of the path, no preposition — D95’s <i>rufą, bokiem</i> again.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. <span class="sp">Tarcza grawitacyjna</span> ustala <span class="sp">granicę faz</span> między wodą a paliwem.</div>
+      <div class="t">The gravity disc fixes the interface between the water and the fuel.</div>
+      <div class="n"><b>ustala</b> (D76) + Biern. <b>granicę faz</b>: <i>granicę</i> Biern. f., <i>faz</i> Dop. pl. stays. <b>między wodą a paliwem</b>: między + Narz.; Polish joins the two items with <b>a</b>, not <i>i</i> (D3).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Zamknięcie wodne</span> w bębnie nie pozwala, żeby paliwo wypływało razem z wodą.</div>
+      <div class="t">The water seal in the bowl does not let the fuel flow out together with the water.</div>
+      <div class="n"><b>nie pozwala, żeby</b> + -ł- form (D61, D89): <i>wypływało</i>, neuter to agree with <i>paliwo</i>; ndk. because it is a continuing prevention. <b>razem z</b> + Narz.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Co pewien czas bęben otwiera się na chwilę i <span class="sp">wyrzuca</span> zebrany szlam.</div>
+      <div class="t">Every so often the bowl opens for a moment and discharges the collected sludge.</div>
+      <div class="n"><b>co pewien czas</b>: <i>co</i> + Biern. = every (<i>co godzinę, co dwa dni</i>); <i>pewien</i> “a certain”, in passing. Repetition → <b>ndk.</b> (<i>otwiera się, wyrzuca</i>), even though each opening is short (§3A). <b>na chwilę</b>: na + Biern. of planned duration (D17). <b>zebrany</b>: passive participle of <i>zebrać</i> (D77, D93 ladder) as an adjective.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Według normy ISO 8217 paliwo może zawierać najwyżej sześćdziesiąt miligramów glinu i krzemu na kilogram, ale producenci silników zalecają najwyżej piętnaście przy wejściu do silnika.</div>
+      <div class="t">According to the ISO 8217 standard, fuel may contain at most sixty milligrams of aluminium and silicon per kilogram, but engine makers recommend at most fifteen at the engine inlet.</div>
+      <div class="n"><b>według</b> + Dop. (D80). <b>najwyżej</b> “at most” (superlative adverb of <i>wysoko</i>; <i>co najwyżej</i>, D91 in passing). <b>sześćdziesiąt miligramów</b>: 5+ → Dop. pl. (D19), then <i>glinu i krzemu</i> Dop. of content. <b>na kilogram</b>: na + Biern. = per. <b>zalecają</b> (D96) with the object understood (<i>piętnaście [miligramów]</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Te cząstki są prawie tak twarde jak diament i <span class="sp">ścierają</span> tłoki i cylindry silnika.</div>
+      <div class="t">These particles are almost as hard as diamond and wear away the engine’s pistons and cylinders.</div>
+      <div class="n"><b>tak twarde jak</b>: equality frame <i>tak … jak</i> (D8). <i>diament</i> = diamond (in passing; CIMAC’s comparison, §1). <b>ścierają</b> + Biern. pl. (<i>tłoki, cylindry</i> = Mian. pl. for things). <b>silnika</b>: Dop. of the whole.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. OLA: Panie Marku, na wirówce numer dwa świeci się czerwona lampka!</div>
+      <div class="t">OLA: Mr Marek, there’s a red light on separator number two!</div>
+      <div class="n"><b>Panie Marku</b>: vocative of <i>pan Marek</i> (D7, D76). <b>na wirówce</b>: na + Miejsc. (k → c). <b>numer dwa</b>: label after the noun, undeclined (D96 <i>nr</i>). <b>świeci się czerwona lampka</b>: verb first, subject last = the news (<i>lampka</i>, in passing).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. MAREK: Spokojnie. Co jest napisane na ekranie?</div>
+      <div class="t">MAREK: Calm down. What does it say on the screen?</div>
+      <div class="n"><b>Spokojnie</b>: adverb used as an interjection. <b>jest napisane</b>: <i>być</i> + passive participle, neuter = “it is written” (a state, D93 ladder). <b>na ekranie</b>: na + Miejsc. (<i>ekran</i>, in passing).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. OLA: „Przerwane <span class="sp">zamknięcie wodne”</span>. Rano mechanik mówił mi, że ta wirówka pracuje nierówno.</div>
+      <div class="t">OLA: “Water seal broken.” This morning the mechanic told me that this separator was running unevenly.</div>
+      <div class="n"><b>Przerwane zamknięcie wodne</b>: the alarm text — participle (state) + noun, neuter agreement. <b>mówił mi, że … pracuje</b>: <b>risk #5</b> — the mechanic said “pracuje” (present) in the morning, so Polish keeps the present; English and Spanish shift (<i>was running / funcionaba</i>). <b>nierówno</b> “unevenly”, in passing.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. MAREK: Zawór sam odciął zasilanie, więc nic się nie stało. Dolejemy wody i sprawdzimy tarczę — może to paliwo jest cięższe niż zwykle.</div>
+      <div class="t">MAREK: The valve cut off the feed by itself, so nothing happened. We’ll add water and check the disc — maybe this fuel is heavier than usual.</div>
+      <div class="n"><b>odciął</b> (D85) + Biern. <i>zasilanie</i> (D20). <b>nic się nie stało</b>: double negation (D16) with <i>stać się</i> (D97, “happen”). <b>dolejemy wody</b>: partitive Dop. after <i>do-</i> “add some” (<i>dolać</i>, in passing). <b>cięższe niż zwykle</b>: comparative + <i>niż</i> + adverb — only <i>niż</i> can stand before an adverb (D8, §3B).</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three sentences before revealing). Click a question to see the model answer.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Dlaczego paliwo ciężkie podgrzewa się przed wirówką?</div>
+    <div class="qh">Sentence 3. <i>się</i> + Biern.; <i>mniej</i> + adjective; <i>oddzielać się od</i> + Dop.</div>
+    <div class="a"><span class="pl">Podgrzewa się je do około dziewięćdziesięciu ośmiu stopni, bo gorące paliwo jest mniej lepkie i łatwiej oddziela się od niego wodę i szlam.</span> <b>podgrzewa się je</b>: impersonal <i>się</i>, object pronoun in Biern. <b>mniej lepkie</b>: analytic comparative. <b>łatwiej</b>: comparative adverb of <i>łatwo</i>. <b>oddziela się od niego wodę</b>: impersonal <i>się</i> + Biern. object + <i>od</i> + Dop. (<i>niego</i> after a preposition). Also correct: <i>woda łatwiej się od niego oddziela</i> (reflexive, <i>woda</i> as subject in Mian.).</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz po polsku: (a) <i>The separator separates water from the fuel.</i> (b) <i>Water is heavier than oil, so it goes outward.</i> (c) <i>The mechanic said that the separator is working unevenly.</i></div>
+    <div class="qh">Written. (a) <i>oddzielać</i> + Biern. <i>od</i> + Dop.; (b) <i>cięższy od</i> + Dop. / <i>niż</i> + Mian.; <i>na zewnątrz</i>; (c) risk #5.</div>
+    <div class="a"><span class="pl">(a) Wirówka oddziela wodę od paliwa. (b) Woda jest cięższa od oleju (= cięższa niż olej), więc płynie na zewnątrz. (c) Mechanik powiedział, że wirówka pracuje nierówno.</span> (a) <b>wodę</b> Biern., <b>od paliwa</b> Dop. — typical error *<i>oddziela woda z paliwa</i> (Spanish <i>de</i> → *z). (b) <b>cięższa</b> agrees with <i>woda</i> (f.); <b>od oleju</b> (Dop.) or <b>niż olej</b> (Mian.), never *<i>od olej</i>. (c) <b>pracuje</b>: present kept; *<i>pracowała</i> would mean it had been running before he spoke.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Ile glinu i krzemu może zawierać paliwo według normy ISO 8217, a ile zalecają producenci silników?</div>
+    <div class="qh">Sentence 9. <i>ile</i> + Dop.; numeral 5+ + Dop. pl.; <i>według</i> + Dop.; ellipsis with a dash.</div>
+    <div class="a"><span class="pl">Według normy ISO 8217 paliwo może zawierać najwyżej sześćdziesiąt miligramów glinu i krzemu na kilogram, a producenci silników zalecają najwyżej piętnaście — przy wejściu do silnika.</span> <b>ile glinu</b>: <i>ile</i> takes the Dop. like any quantity word. <b>sześćdziesiąt miligramów</b>: Dop. pl. after 5+. <b>na kilogram</b>: na + Biern. “per”. <b>a</b>: contrast between two figures. <b>przy wejściu do silnika</b>: przy + Miejsc. of the place where it is measured.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Fourteen entries (about twenty-eight words)</b>: <i>wirówka · wirować · wir, oddzielać/oddzielić · oddzielny, lekki · lżejszy · lekko, czysty · brudny · brud, talerz · pakiet talerzy · talerzowy, tarcza · tarcza grawitacyjna, zamknięcie wodne, wyrzucać/wyrzucić, faza · granica faz, mieszanina · mieszać/wymieszać, ściana · ścianka, ścierać/zetrzeć · ścierny · ścieranie, krzem · glin, zewnątrz · na zewnątrz · zewnętrzny</i>. <b>Two debts closed:</b> <i>wirówka, lekki</i>. Root links: <i>wir-</i> (wirnik, pompa wirowa) → wirówka (-ówka as lodówka); <i>dzielić, rozdzielić → oddzielić</i>; <i>lg-/lż-/lek-</i> (ulga) → lekki, lżejszy; <i>czyścić, oczyścić, zanieczyszczać → czysty</i>; <i>zamknąć → zamknięty → zamknięcie</i>; <i>rzucić → wyrzucić</i>; <i>trz-/tar-/cier-</i> (trzeć, tarcie, wycierać) → ścierać, starł; <i>krzemień → krzem, glina → glin</i>; <i>wewnątrz ↔ zewnątrz</i>.</li>
+<li><b>Grammar §3A:</b> <i>oddzielać</i> co (Biern.) <i>od</i> czego (Dop.), prefix echoing the preposition; one event in five voices (active, <i>się</i>-verb with Mian., impersonal <i>się</i> with Biern., <i>jest oddzielana / zostaje oddzielona</i>, verbal noun with inherited Dop.); aspect — continuous process ndk., repeated short event still ndk. (<i>co godzinę wyrzuca</i>), single dated event dk.; directions in a bowl (<i>na zewnątrz, do środka, przy ściance, wokół osi, górą</i>); the news last.</li>
+<li><b>Grammar §3B:</b> comparatives with stem change (<i>lekki → lżejszy, ciężki → cięższy, bliski → bliższy, daleki → dalszy</i>; <i>gęstszy, czystszy, brudniejszy</i>), adverbs <i>lżej, ciężej, bliżej, dalej</i>; <i>cięższy od</i> + Dop. = <i>niż</i> + same case, only <i>niż</i> before an adverb (<i>niż zwykle</i>); <i>o</i> + Biern. of difference; <i>im … tym</i> with density; <i>tak samo … jak</i> and <i>byłoby</i> for the limit; numbers with units in Dop.</li>
+<li><b>Facts (verified 2026-12-16):</b> heavy fuel is cleaned in centrifugal separators after heating to about 95–98 °C; the bowl forces sludge and water to the periphery and clean oil leaves at the centre/top; disc stack; purifier (oil + water + solids, gravity disc sets the interface, water seal with alarm and three-way valve) vs clarifier (water outlet blocked, mainly solids); sludge discharged intermittently or removed by hand; conventional purifier limit 991 kg/m³ at 15 °C; oil at 1017 kg/m³ (15 °C) = fresh water at 98 °C; cat fines = Al and Si oxides from catalytic cracking, almost as hard as diamond; ISO 8217 max 60 mg/kg Al + Si (80 in 2005); engine makers ≈15 mg/kg at engine inlet; separator efficiency often ≤75 %. Polish engine-room names for purifier/clarifier and <i>tarcza grawitacyjna</i> as a fixed term NOT verified.</li>
+<li><b>Difficulty (predicted):</b> (1) <b>*oddziela wodę z paliwa</b> (Spanish <i>de</i> → *z instead of <i>od</i>); (2) <b>*woda oddziela się / oddziela się woda</b> confusion — <i>oddziela się wodę</i> needs Biern.; (3) <b>*co godzinę wyrzuci</b> (dk. for a repeated event); (4) <b>*lekszy, *cięższy</b> (no stem change) and <b>*bardziej ciężki</b>; (5) <b>*cięższa od olej</b> / <b>*cięższe od zwykle</b> (od before an adverb); (6) risk #5 — <i>mówił, że pracuje</i> (sentence 13); (7) forms: wirówce, wirówek (k → c, fleeting e), wyrzucę (ć → c), zetrę/starł, ścianek, talerzy (-y), faz, tarcz; (8) sounds: wirówka [-ufka], oddzielić [d.d͡ʑ], lżejszy [lʐ], krzem [kʂ], zamknięcie [ɛɲt͡ɕ], zewnątrz [ɔnt͡ʂ], ść in ściana/ścierać.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 99, Geopolitics — sea-focused):</b> <i>Flota cieni na Bałtyku: stare tankowce, sankcje i kable</i> — the “shadow fleet” of ageing tankers carrying Russian oil past Polish and Scandinavian shores, the inspections and sanctions aimed at it, and the damaged undersea cables in the Baltic. The grammar will be reported speech with named sources (D87, D94) and <i>podejrzewać kogo o co</i>; every current claim will be checked by search before it is written. <b>Tomorrow brings a review quiz</b> (session 99) on Days 97–98: Cegielski and the language of change (<i>stać się</i> + Narz., <i>odmówić</i> + Dop., <i>kazać</i> + Cel.) and today’s separator (<i>oddzielać od</i>, <i>lżejszy / cięższy od / niż</i>, aspect of repeated events).</div>
+</section>
+
+<script type="application/json" id="lesson-meta">{"day": 98, "level": "A2", "domain": "engineering", "topic": "Wirówki paliwa i oleju: oczyszczanie paliwa ciężkiego", "new_words": ["wirówka", "wirować", "wir", "oddzielać", "oddzielić", "oddzielny", "lekki", "lżejszy", "lekko", "czysty", "brudny", "brud", "talerz", "talerzowy", "tarcza", "zamknięcie", "wodny", "wyrzucać", "wyrzucić", "faza", "mieszanina", "mieszać", "wymieszać", "ściana", "ścianka", "ścierać", "zetrzeć", "ścierny", "ścieranie", "krzem", "glin", "zewnątrz", "zewnętrzny"], "recycled_words": ["paliwo", "ciężki", "odśrodkowy", "bęben", "szlam", "osad", "separator", "oczyszczać", "gęstość", "gęsty", "lepkość", "cząstka", "podgrzewacz", "granica", "pakiet", "zawartość", "zalecać", "producent", "odciąć", "zasilanie", "wewnątrz", "środek", "oś", "silnik", "tłok", "Marek", "Ola"], "grammar_topics": ["verb-government", "case-acc", "case-gen", "case-ins", "reflexive", "passive", "verbal-noun", "aspect", "comparative", "numerals", "reported", "word-order"], "quiz": false}</script>
+
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

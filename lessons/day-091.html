@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 91 — Kocioł pomocniczy i kocioł utylizacyjny: para na statku</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 91 — Kocioł pomocniczy i kocioł utylizacyjny: para na statku <span class="en">/ The auxiliary boiler and the exhaust-gas boiler: steam on board</span></h1>
+  <div class="meta">Cykl: <b>Marine/Ocean Engineering</b> · Sesja <b>91</b> · Gramatyka: <b>jeden rdzeń, wiele przedrostków — <i>grzać</i> i <i>palić</i> na statku: <i>nagrzać, podgrzać, przegrzać, ogrzać, rozgrzać; spalić, opalać, rozpalić, zapalić się</i> + wtórny niedokonany <i>-ewa- / -a-</i> (D57, D80 reaktywowane); <i>im …, tym …</i> na ciśnieniu i temperaturze + <i>coraz</i> + stopień wyższy, liczba + jednostka (D73, D81 reaktywowane)</b> · Quiz: <b>nie</b> (następny na sesji 93, Dni 91–92)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+<p>A motor ship has no steam engine — and yet it cannot live without <b>steam</b>. Heavy fuel oil is so thick and viscous (<i>gęsty, lepki</i>, D73) that it must be heated before the pumps, the separators (D63) and the engine can handle it; on a tanker steam also heats the cargo and drives the cargo pumps. That steam comes from <b>two boilers</b> that work as a team. At sea the hot exhaust of the main engine (<i>spaliny</i>, D50) flows through the <b>exhaust-gas boiler</b> (<i>kocioł utylizacyjny</i>) and makes the steam for free. In port the main engine stops, the exhaust is gone, and an engineer lights the <b>burner</b> of the oil-fired <b>auxiliary boiler</b> (<i>kocioł pomocniczy</i>).</p>
+<p>Today sits on old ground: <i>para</i> and <i>parować</i> (D31, D64), <i>spaliny</i> and <i>odzyskać</i> (D50), <i>wymiennik ciepła</i> and <i>nagrzewać</i> (D57), <i>wrzeć</i> (D58), <i>skroplić</i> (D53), <i>manometr</i> (D64), <i>wąż</i> (D85) and yesterday’s <i>powstawać</i>. The grammar is a craftsman’s grammar: how one root (<i>grzać</i>, <i>palić</i>) becomes five verbs through prefixes, and how Polish says “<b>the higher the pressure, the higher the temperature</b>”.</p>
+<p>Polish: <i>Na statku są dwa kotły. W czasie rejsu parę wytwarza kocioł utylizacyjny, ciepłem spalin silnika głównego. Na postoju w porcie pracuje kocioł pomocniczy opalany paliwem. Para podgrzewa przede wszystkim paliwo ciężkie.</i></p>
+<div class="card"><b>What is verified and what is invented.</b> <b>Verified by search on 2026-12-01</b> (Uniwersytet Morski w Gdyni, laboratory instruction “Regulacja ciśnienia okrętowego kotła utylizacyjnego”; IMO GreenVoyage2050 “Exhaust gas boilers on auxiliary engines”; Alfa Laval product page for an exhaust-gas economizer): the exhaust-gas boiler sits on the exhaust line of the main engine; on a sea passage at full power it alone covers the heating demand, in winter both boilers may work together, and <b>in port or at partial engine load only the oil-fired auxiliary boiler works</b>; exhaust leaves the engine at about <b>250–350 °C</b>; the steam is used mainly <b>to heat heavy fuel oil</b>, and on tankers for <b>cargo heating and steam-driven cargo pumps</b>; heating steam is <b>saturated</b>, typically <b>0.4–1.2 MPa (144–188 °C)</b>, most often <b>about 0.7 MPa</b>, because saturated steam gives better heat transfer than superheated steam; the La Mont exhaust boiler has <b>coils</b> (<i>wężownice</i>), a circulation pump, and uses a separate drum (<i>walczak</i>) or the steam space of the oil-fired boiler; <b>soot igniting on the coils</b> can make the pressure rise, and a pressure switch then stops the circulation pump; condensate from oil heaters passes an <b>observation tank</b>. <b>Recalled, not checked today:</b> the purpose of the observation tank (to see oil in the condensate), the word <i>palnik</i>, the boiling point rising with pressure (standard physics; 0.7 MPa ≈ 165 °C from steam tables). <b>Invented:</b> Marek, the cadet Piotr and their ship. Etymologies are marked per entry as <b>RECALLED</b>, <b>PROBABLE</b> or <b>UNVERIFIED</b>.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Thirteen table entries (about thirty words). <b>One debt closed:</b> <i>kocioł</i> (met in passing on D85, never tabled). Links to old material: <i>maszynownia</i> D63 → <i>kotłownia</i>; <i>moc</i> D2, <i>za pomocą</i> D20 → <i>pomoc, pomocniczy</i>; <i>paliwo</i> D58, <i>spaliny</i> D50, <i>zapłon</i> D36, <i>płomień</i> D85 → <i>palnik, opalany, rozpalić</i>; <i>wał</i> D2, <i>wałek</i> D30 → <i>walczak</i>; <i>wąż</i> D85 → <i>wężownica</i>; <i>nagrzewać</i> D57 → <i>podgrzewać, przegrzewać</i>; <i>osad</i> D63 → <i>sadza</i> (probable); <i>skroplić</i> D53 + <i>spaliny</i> D50 → <i>skropliny</i>; <i>stać</i>, <i>powstać</i> D90 → <i>postój</i>; <i>odzyskać</i> D50 → <i>utylizacyjny</i> (the same idea in Latin clothes). Met in passing, <b>not</b> counted: <i>wytwarzać, mechanik, starszy, presostat, ładunek, ładunkowy, zbiornik obserwacyjny, obiegowy, przede wszystkim, co najwyżej, zimno → zimniej</i>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kocioł · kotłownia</span><span class="e">boiler · boiler room</span><span class="tag">rzecz. m. · ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kocioł</b> (m. nieżyw.): Dop. <b>kotła</b> · Cel. kotłowi · Biern. kocioł · Narz. <b>kotłem</b> · Miejsc. <b>kotle</b> (ł → l before -e, as <i>stół → stole</i>) · l.mn. <b>kotły</b>, Dop. l.mn. <b>kotłów</b>. The vowel <b>-io-</b> of the nominative <b>disappears</b> in every other form (fleeting e, here written <i>io</i>): <i>kocioł → kotł-a</i>. <i>kocioł pomocniczy, kocioł utylizacyjny, kocioł parowy</i> (steam boiler). <b>kotłownia</b> (ż.): Dop./Cel./Miejsc. <b>kotłowni</b> · Biern. kotłownię · l.mn. kotłownie; <i>w kotłowni</i>.</dd><dt>Rozbiór</dt><dd><b>kocioł</b> is a single root. Why <i>ci</i> in the nominative and <i>t</i> elsewhere? The old stem was <i>*kotьl-</i>; where the weak vowel <i>ь</i> survived as <b>e</b>, it softened the <i>t</i> to <i>ć</i> and then turned into <i>o</i> before hard <i>ł</i> (the Lechitic <b>e → o</b> shift, as in <i>jezioro</i> D84, <i>niosę</i>): <i>kotьlъ → kocieł → kocioł</i>. Where <i>ь</i> vanished (before an ending), nothing softened: <i>kotła</i>. <b>kotłownia</b> = <b>kotł-</b> + <b>-ownia</b> “room/place for”, exactly like <i>maszynownia</i> (D63) and <i>chłodnia</i> (D88).</dd><dt>Wymowa</dt><dd>[ˈkɔt͡ɕɔw] — KO-cioł: <b>ci = [t͡ɕ]</b>, final <b>ł = [w]</b>, two syllables. <i>kotła</i> [ˈkɔtwa] — the cluster <b>tł</b> [tw] is easy for a Spanish speaker if you think “<i>cot-wa</i>”. <i>w kotle</i> [ˈfkɔtlɛ] — w devoiced before k. <i>kotłownia</i> [kɔtˈwɔvɲa] — stress on <b>-ŁOW-</b>, the penultimate.</dd><dt>Etymologia</dt><dd>← psł. <i>*kotьlъ</i>, an early loan from Germanic (Gothic <i>katils</i>), which itself comes from Latin <b><i>catillus</i></b> “small bowl” (diminutive of <i>catīnus</i>) — <b>RECALLED</b>. The same word is German <i>Kessel</i> and English <b><i>kettle</i></b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> a <b>kocioł</b> is a giant <b>kettle</b> — same Latin bowl, <i>catillus</i>. In everyday Polish <i>kocioł</i> also means a mess or a crowd (<i>w biurze jest kocioł</i> = the office is chaos) — a boiling pot.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pomocniczy · pomoc · pomagać / pomóc</span><span class="e">auxiliary · help · to help</span><span class="tag">przym. · rzecz. ż. · czas. ndk./dk. + Cel.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>pomocniczy</b> (przym., soft-ish stem in -czy): <i>kocioł pomocniczy, silnik pomocniczy</i> (auxiliary engine), <i>mechanizmy pomocnicze</i> (auxiliaries); Dop. <i>kotła pomocniczego</i>, Miejsc. <i>w kotle pomocniczym</i>. <b>pomoc</b> (ż.): Dop./Cel./Miejsc. <b>pomocy</b> · Biern. pomoc · Narz. <b>pomocą</b> — so <i>za pomocą</i> + Dop. (D20) is simply “by the help of”. <i>Pomocy!</i> = Help! <b>pomagać</b> (ndk., -am): pomagam, pomagasz … pomagają. <b>pomóc</b> (dk., irregular like <i>móc</i>): <b>pomogę, pomożesz, pomoże, pomożemy, pomożecie, pomogą</b>; past <b>pomógł, pomogła, pomogli</b>. Both take the <b>CELOWNIK</b>: <i>pomóc <b>mechanikowi</b>, pomóc <b>mi</b></i> (Tablica 11 family: <i>pomagać, dziękować, zapobiegać</i> D64).</dd><dt>Rozbiór</dt><dd><b>po-</b> + <b>moc</b> (D2 “power”) = “power added alongside” → help. <b>pomoc</b> + <b>-nik</b> → <i>pomocnik</i> (a helper, assistant) + adjectival <b>-y</b>, with <i>k → cz</i> before the adjective suffix → <b>pomocni-czy</b> “of the helper kind”. The aspect pair is by <b>suffix change</b>: <i>pomóc</i> (dk., root <i>mog-/moż-</i>) vs <i>pomagać</i> (ndk., o → a, g kept), as <i>obrócić/obracać</i> (risk #10).</dd><dt>Wymowa</dt><dd>[pɔmɔt͡sˈɲit͡ʂɨ] — po-moc-NI-czy, four syllables, the <b>c-ni</b> junction [t͡sɲ]. <i>pomóc</i> [ˈpɔmut͡s] — ó = [u], final c. <i>pomógł</i> [ˈpɔmuk] in speech (final ł often silent after a consonant, g devoiced).</dd><dt>Etymologia</dt><dd><i>moc</i> ← psł. <i>*moťь</i>, <i>móc</i> ← <i>*moťi</i> ← PIE <i>*megʰ-</i> “be able”, the root of German <i>mögen</i>, English <i>may, might</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>po-MOC</b> = more <b>might</b>. Spanish <i>auxiliar</i> ← Latin <i>auxilium</i> “help” — Polish built the same word from its own bricks: <i>pomoc → pomocniczy</i> = <i>auxilium → auxiliar</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">utylizacyjny · kocioł utylizacyjny · utylizacja</span><span class="e">waste-heat (recovery) · exhaust-gas boiler, economiser · utilisation; (everyday) disposal of waste</span><span class="tag">przym. · rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>utylizacyjny</b> (przym., hard stem): <i>kocioł utylizacyjny</i>, Dop. <i>kotła utylizacyjnego</i>, l.mn. <i>kotły utylizacyjne</i>. <b>utylizacja</b> (ż., -cja): Dop./Cel./Miejsc. <b>utylizacji</b> · Biern. utylizację · Narz. utylizacją. Verb <i>utylizować</i> (ndk./dk., -uję), met only for recognition.</dd><dt>Rozbiór</dt><dd><b>utyliz-</b> (Latin <i>ūtil-</i> + Greek-style <i>-izować</i>) + <b>-acja</b> (noun of action, D-many: <i>instalacja, obserwacja</i>) → <b>-acyj-ny</b> (the adjective from every <i>-cja</i> noun: <i>instalacja → instalacyjny</i>). A <b>kocioł utylizacyjny</b> is the boiler that <b>uses up</b> (utilises) heat that would otherwise go up the funnel — English says <i>exhaust-gas boiler / economiser / waste-heat boiler</i>. <b>False-friend warning:</b> in everyday Polish <i>utylizacja</i> mostly means the <b>disposal</b> of waste (<i>utylizacja odpadów, utylizacja starej lodówki</i>) — “making waste harmless/useful”, not “use”.</dd><dt>Wymowa</dt><dd>[utɨlizaˈt͡sɨjnɨ] — u-ty-li-za-CYJ-ny, six syllables, stress on <b>-CYJ-</b>; <b>y</b> is the central [ɨ], <b>li</b> soft [lʲi]. <i>utylizacja</i> [utɨliˈzat͡sja] — stress on <b>-ZA-</b>.</dd><dt>Etymologia</dt><dd>← Latin <b><i>ūtilis</i></b> “useful” (from <i>ūtī</i> “to use”), through French <i>utiliser / utilisation</i> and/or German <i>Utilisation</i> — the Latin root is <b>RECALLED</b>; the exact route into Polish is <b>UNVERIFIED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <b><i>utilizar</i></b>. The boiler <b>utiliza el calor</b> de los gases de escape — the same idea as <i>odzyskać ciepło</i> (D50, “recover the heat”).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">palnik · opalany</span><span class="e">burner · fired (by), heated with</span><span class="tag">rzecz. m. · imiesłów bierny</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>palnik</b> (m. nieżyw.): Dop. <b>palnika</b> · Cel. palnikowi · Narz. <b>palnikiem</b> (k + iem) · Miejsc. <b>palniku</b> · l.mn. palniki, Dop. l.mn. palników. <i>palnik kotła, palnik gazowy, zapalić / wyłączyć palnik</i>. <b>opalany</b> (passive participle of <i>opalać</i>, ndk.): <i>kocioł opalany paliwem</i> (+ <b>Narzędnik</b> of the means, D85: <i>gasić wodą</i>), <i>opalany gazem, opalany węglem</i>.</dd><dt>Rozbiór</dt><dd><b>pal-</b> (root of <i>palić</i> “to burn”, the transitive partner of <i>płonąć</i> D85) + <b>-nik</b>, the device suffix of <i>czujnik</i> (D39), <i>parownik</i> (D88), <i>wymiennik</i> (D57): “the thing that burns”. <b>o-pal-a-ny</b>: <b>o-</b> “all around, over the surface” (as <i>ochłodzić</i> D57) + <i>palać</i> (iterative stem) + <b>-ny</b> participle (D26 ladder): a boiler “burned around” = heated by fire. The same root runs through <i>paliwo</i> (D58), <i>spaliny</i> (D50), <i>zapłon</i> (D36, ablaut <i>pal- ~ pł-</i>).</dd><dt>Wymowa</dt><dd>[ˈpalɲik] — PAL-nik, <b>l</b> clear, <b>ni</b> soft. <i>palnikiem</i> [palˈɲikjɛm]. <i>opalany</i> [ɔpaˈlanɨ] — stress <b>-LA-</b>.</dd><dt>Etymologia</dt><dd><i>palić</i> ← psł. <i>*paliti</i> “to burn, set on fire”, a causative belonging with <i>*polěti</i> “to blaze” (Polish <i>płonąć, płomień</i>) — <b>RECALLED</b>. A link to Latin or Spanish is <b>not</b> claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>palnik</i> is where <i>paliwo</i> meets <i>płomień</i>: <b>PAL</b>iwo goes into the <b>PAL</b>nik and leaves as s<b>PAL</b>iny. Spanish <i>quemador</i> is built the same way: <i>quemar</i> + device suffix.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rozpalać / rozpalić</span><span class="e">to light (a fire, a boiler), fire up</span><span class="tag">czas. ndk./dk. + Biern.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>rozpalać</b> (ndk., class I -am): rozpalam, rozpalasz, rozpala, rozpalamy, rozpalacie, rozpalają; past rozpalał. <b>rozpalić</b> (dk., class II -ę/-isz): <b>rozpalę, rozpalisz, rozpali, rozpalimy, rozpalicie, rozpalą</b>; past <b>rozpalił, rozpaliła, rozpalili</b>; imper. <i>rozpal!</i>. + Biernik: <i>rozpalić <b>ogień</b>, rozpalić <b>kocioł</b></i> (to light up the boiler). Reflexive <i>rozpalić się</i> = to flare up. Neighbours you must not confuse: <i>zapalić</i> (to light, switch on: <i>zapalić palnik, zapalić światło</i>; <i>zapalić się</i> = to catch fire) and <i>spalić</i> (to burn up completely: <i>spalić paliwo</i> → <i>spaliny</i>).</dd><dt>Rozbiór</dt><dd><b>roz-</b> “apart, spreading out, starting fully” (<i>rozpocząć</i> D84, <i>rozpylić</i> D83, <i>rozboleć</i> D82) + <b>palić</b>. The prefix makes the verb <b>perfective</b>; the imperfective is <b>rebuilt</b> by switching the class: <i>rozpal-i-ć</i> (II) → <i>rozpal-a-ć</i> (I). Why <i>roz-</i>? Lighting a boiler is not one spark — the fire must <b>spread</b> through the furnace until it is fully burning.</dd><dt>Wymowa</dt><dd>[rɔsˈpalit͡ɕ] — roz-PA-lić: <b>z devoices to [s] before p</b>. <i>rozpalę</i> [rɔsˈpalɛ] — final ę nearly [ɛ].</dd><dt>Etymologia</dt><dd><i>roz-</i> ← psł. <i>*orz- / *raz-</i> — <b>RECALLED</b> (Russian <i>раз-</i>); <i>palić</i> as above.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>ROZ</b> = Spanish <i>des-</i>/<i>ex-</i> of spreading: <i>rozpalić</i> ≈ <i>avivar el fuego</i> until it spreads. <i>za-palić</i> = the start (one match), <i>roz-palić</i> = the whole fire, <i>s-palić</i> = all gone.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">walczak</span><span class="e">steam drum (of a boiler)</span><span class="tag">rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>walczak</b> (m. nieżyw.): Dop. <b>walczaka</b> · Cel. walczakowi · Narz. <b>walczakiem</b> · Miejsc. <b>walczaku</b> · l.mn. walczaki, Dop. l.mn. walczaków. <i>w walczaku</i> (inside the drum: water below, steam above), <i>poziom wody w walczaku</i> (D20 <i>poziom</i>), <i>ciśnienie w walczaku</i>.</dd><dt>Rozbiór</dt><dd><b>walc-</b> (from <i>walec</i> “cylinder, roller”) + <b>-ak</b>, a common noun suffix that names a thing or person by one feature (<i>Polak</i>, <i>pierwszak</i> first-year pupil). <i>walec</i> itself = <b>wał</b> (D2 “shaft”, D30 <i>wałek</i>) + <b>-ec</b>, with ł → l before the soft suffix. So: shaft → roller/cylinder → <b>the cylinder of the boiler</b>. In the fusion the fleeting <i>e</i> of <i>walec</i> drops: <i>wal-ec → walc-a → walcz-ak</i> (c → cz before <i>-ak</i>, as <i>chłopiec → chłopczyk</i>).</dd><dt>Wymowa</dt><dd>[ˈvalt͡ʂak] — WAL-czak: <b>w = [v]</b>, <b>cz = [t͡ʂ]</b> (hard, retroflex). <i>walczakiem</i> [valˈt͡ʂakjɛm].</dd><dt>Etymologia</dt><dd><i>wał</i> ← psł. <i>*valъ</i>, probably connected with <i>*valiti</i> “to roll” (<i>walić się</i> “to tumble”) — <b>PROBABLE</b>; the Polish suffix chain <i>wał → walec → walczak</i> is regular — <b>RECALLED</b>. The UMG source writes “zbiornikiem (walczakiem)”, i.e. the drum is a tank of cylindrical shape — <b>VERIFIED as usage</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> a <i>walczak</i> is a fat <b>wał</b>. Spanish <i>calderín</i> or <i>colector de vapor</i> describes its job; Polish describes its <b>shape</b>: a roller lying on top of the boiler.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wężownica</span><span class="e">coil, pipe coil (heating surface)</span><span class="tag">rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wężownica</b> (ż., soft-type -ca): Dop./Cel./Miejsc. <b>wężownicy</b> · Biern. wężownicę · Narz. wężownicą · l.mn. <b>wężownice</b>, Dop. l.mn. <b>wężownic</b> (zero ending). <i>wężownice kotła utylizacyjnego, wężownica grzewcza w zbiorniku</i> (a heating coil in a tank), <i>sadza na wężownicach</i> (na + Miejsc. l.mn.).</dd><dt>Rozbiór</dt><dd><b>węż-</b> (stem of <i>wąż</i>, D85 “hose; snake”) + <b>-ow-</b> (linking adjective element) + <b>-nica</b> (feminine device/place suffix: <i>gaśnica</i> D85, <i>rozdzielnica</i>, <i>prądnica</i> D71). A pipe bent back and forth like a <b>snake</b>. The vowel alternation <b>ą ~ ę</b> is the one you know from <i>wąż → węża</i>: <b>ą</b> in a closed syllable (old long vowel), <b>ę</b> in an open one.</dd><dt>Wymowa</dt><dd>[vɛ̃ʐɔvˈɲit͡sa] — wę-żow-NI-ca: <b>ę</b> before <b>ż</b> stays a nasal vowel [ɛ̃] (no [n] or [m] because a fricative follows), <b>ż = [ʐ]</b>, stress on <b>-NI-</b>.</dd><dt>Etymologia</dt><dd><i>wąż</i> ← psł. <i>*ǫžь</i> with prothetic <i>w-</i> — <b>RECALLED</b>; a PIE link with Latin <i>anguis</i> “snake” is often given — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>serpentín</i> = “little snake” — exactly the same image! <i>wąż → wężownica</i> = <i>serpiente → serpentín</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podgrzewać / podgrzać · podgrzewacz</span><span class="e">to heat up, preheat (to a working temperature) · heater, preheater</span><span class="tag">czas. ndk./dk. + Biern. · rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>podgrzewać</b> (ndk., class I): <b>podgrzewam, podgrzewasz, podgrzewa, podgrzewamy, podgrzewacie, podgrzewają</b>; past podgrzewał. <b>podgrzać</b> (dk., conjugated like <i>grzać</i>, -eję): <b>podgrzeję, podgrzejesz, podgrzeje, podgrzejemy, podgrzejecie, podgrzeją</b>; past <b>podgrzał, podgrzała, podgrzali</b>. + Biernik + Narzędnik of the means: <i>podgrzewać <b>paliwo</b> <b>parą</b></i>. Participle <i>podgrzany</i>; noun <i>podgrzewanie</i> (D2 -anie). <b>podgrzewacz</b> (m.): Dop. <b>podgrzewacza</b> · Narz. podgrzewaczem · l.mn. podgrzewacze, Dop. l.mn. <b>podgrzewaczy</b>; <i>podgrzewacz paliwa, podgrzewacz wody zasilającej</i> (feed-water heater — VERIFIED term).</dd><dt>Rozbiór</dt><dd><b>pod-</b> “up to (a required level), additionally, from below” + <b>grz-</b> (root of <i>grzać</i>) + <b>-ew-a-</b> (secondary imperfective, see §3A) + <b>-ć</b>. <b>podgrzewa-cz</b>: verb stem + <b>-acz</b>, the device/agent suffix of <i>skraplacz</i> (D88), <i>osuszacz</i> (D57), <i>badacz</i> (D87). Compare <i>nagrzać</i> (D57): <i>na-</i> = “until it is warm (to the full)”; <i>pod-</i> = “bring it <b>up</b> to the temperature we need”. In the kitchen: <i>podgrzać zupę</i> (warm up the soup).</dd><dt>Wymowa</dt><dd>[pɔdˈɡʐɛvat͡ɕ] — pod-GRZE-wać: <b>d</b> stays voiced before <b>g</b>; <b>grz</b> = [ɡʐ] (rz after a voiced consonant stays [ʐ]). <i>podgrzać</i> [ˈpɔdɡʐat͡ɕ]. <i>podgrzewacz</i> [pɔdɡʐɛvat͡ʂ] — stress on <b>-WA-</b>, final <b>cz</b> hard.</dd><dt>Etymologia</dt><dd><i>grzać</i> ← psł. <i>*grěti</i> ← PIE <i>*gʷʰer-</i> “warm”, the root of Greek <i>thermós</i> and Latin <i>formus</i> — <b>RECALLED</b> (already given on D57 under <i>nagrzewać</i>).</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>thermós</i> and <i>grzać</i> are the same PIE word. <b>POD</b>-grzać ≈ Spanish <i>pre-calentar</i> for engines and <i>re-calentar</i> for soup — Polish uses one prefix for “bring up to the needed temperature”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przegrzewać / przegrzać (się) · przegrzany · para przegrzana</span><span class="e">to overheat; (tech.) to superheat · overheated; superheated · superheated steam</span><span class="tag">czas. ndk./dk. · imiesłów</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przegrzewać</b> (ndk.): przegrzewam, przegrzewasz … przegrzewają. <b>przegrzać</b> (dk.): <b>przegrzeję, przegrzejesz … przegrzeją</b>; past przegrzał, przegrzała. Transitive: <i>przegrzać silnik</i> (someone overheats the engine). Reflexive: <i>silnik się <b>przegrzał</b></i> (it overheated by itself) — the same split as <i>stygnąć / studzić</i> (D73) and <i>nagrzewać / nagrzewać się</i> (D57). Participle <b>przegrzany, -a, -e</b>: <i>przegrzane łożysko</i> (D2), <b>para przegrzana</b> = superheated steam, opposite of <b>para nasycona</b> = saturated steam (<i>nasycony</i>, D51 participle of <i>nasycić</i>, reused).</dd><dt>Rozbiór</dt><dd><b>prze-</b> (the prefix of <i>przez</i>, D81: “through and beyond”) + <i>grzać</i>. In everyday speech <i>prze-</i> = <b>too much</b>: <i>przegrzać, przeciążyć</i> (overload), <i>przepłacić</i> (overpay). In thermodynamics the “beyond” is precise: steam heated <b>beyond</b> its saturation temperature at that pressure — <i>para przegrzana</i>. Saturated steam is “filled up” (<i>na-syc-ony</i>, “sated”) with water at exactly the boiling point.</dd><dt>Wymowa</dt><dd>[ˈpʂɛɡʐat͡ɕ] — PRZE-grzać: two <b>rz</b> in one word — the first after <b>p</b> devoices to [ʂ], the second after <b>g</b> stays voiced [ʐ]. <i>przegrzany</i> [pʂɛˈɡʐanɨ].</dd><dt>Etymologia</dt><dd><i>prze-</i> ← psł. <i>*per-</i> ← PIE <i>*per-</i> “through, beyond”, cognate with Latin <i>per</i> — <b>RECALLED</b>; <i>grzać</i> as above.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>PRZE</b>-grzać = Latin <b>PER</b>-, Spanish <i>sobre-calentar</i>, English <i>super-heat</i>. Why heating steam on a motor ship is <b>nasycona</b>, not <b>przegrzana</b>: saturated steam gives up its heat better when it condenses (source: UMG) — superheat is for turbines.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sadza</span><span class="e">soot</span><span class="tag">rzecz. ż. (bez l.mn.)</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>sadza</b> (ż., soft-type, mass noun): Dop. <b>sadzy</b> · Cel./Miejsc. <b>sadzy</b> · Biern. <b>sadzę</b> · Narz. <b>sadzą</b>; no plural in normal use. <i>warstwa sadzy</i> (a layer of soot, Dop.), <i>osad z sadzy</i>, <i>zapalenie się sadzy</i> (soot fire — VERIFIED as the danger in exhaust boilers), <i>czyścić wężownice z sadzy</i> (z + Dop. “clean of”). Under negation: <i>nie ma sadzy</i>.</dd><dt>Rozbiór</dt><dd>One root <b>sad-</b> + feminine <b>-za</b> (historically <i>*sad-ja</i>, where <i>dj</i> gave Polish <b>dz</b>, as in <i>miedza</i>, <i>nędza</i>). If the root is the “set, sit” root, then soot is literally <b>what has settled</b> — the same root as <i>osad</i> (D63 deposit), <i>zasada</i> (D83), <i>sąsiad</i> (D89).</dd><dt>Wymowa</dt><dd>[ˈsad͡za] — SA-dza: <b>dz</b> is one affricate [d͡z], not d + z. <i>sadzy</i> [ˈsad͡zɨ].</dd><dt>Etymologia</dt><dd>← psł. <i>*sadja</i> — <b>RECALLED</b>; its derivation from the root of <i>sadzić / siedzieć</i> (“what settles”) — <b>PROBABLE</b>. English <i>soot</i> also comes from a root meaning “to sit” (Old English <i>sōt</i>, PIE <i>*sed-</i>) — <b>PROBABLE</b>, given only as a hook.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>sadza</b> sits, <b>osad</b> sits, a <b>sąsiad</b> sits next to you — and English <b>soot</b> may be “what sits” too. Spanish <i>hollín</i> has another origin; don’t look for a cognate there.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">skropliny</span><span class="e">condensate</span><span class="tag">rzecz. l.mn. (plurale tantum)</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>skropliny</b> (only plural, non-virile): Dop. <b>skroplin</b> (zero ending) · Cel. skroplinom · Biern. skropliny · Narz. <b>skroplinami</b> · Miejsc. <b>skroplinach</b>. The verb agrees in the plural: <i>skropliny <b>wracają</b></i>, <i>skropliny <b>były</b> czyste</i>. <i>zbiornik skroplin</i> (condensate tank), <i>olej w skroplinach</i> (oil in the condensate).</dd><dt>Rozbiór</dt><dd><b>s-krop-l-</b> (stem of <i>skroplić</i> D53 “to condense”, from <i>kropla</i> D85 “drop”) + <b>-iny</b>, the plural suffix for <b>what is left after a process</b>: exactly as <i>spalić → <b>spaliny</b></i> (D50, exhaust = what is left after burning). <i>skroplić → <b>skropliny</b></i> = what is left after condensing.</dd><dt>Wymowa</dt><dd>[skrɔˈplinɨ] — skro-PLI-ny: initial cluster <b>skr</b>, soft <b>li</b>. Dop. <i>skroplin</i> [ˈskrɔplin].</dd><dt>Etymologia</dt><dd><i>kropla</i> ← psł. <i>*kropľa</i> — <b>RECALLED</b> (given on D88); the <i>-iny</i> pattern is regular Polish derivation — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>spal</b>-iny and <b>skropl</b>-iny are twins: the boiler’s fire leaves <i>spaliny</i>, the boiler’s steam leaves <i>skropliny</i>. Spanish <i>condensado</i> = “the condensed (stuff)” — same logic, participle instead of suffix.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">postój · na postoju</span><span class="e">stop, stay, lay-up (of a ship in port) · while in port, when stopped</span><span class="tag">rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>postój</b> (m. nieżyw., soft stem in -j): Dop. <b>postoju</b> · Cel. postojowi · Biern. postój · Narz. postojem · Miejsc. <b>postoju</b> · l.mn. <b>postoje</b>, Dop. l.mn. <b>postojów</b>. <i>na postoju</i> (na + Miejsc.), <i>w czasie postoju w porcie</i> (w czasie + Dop.), <i>postój taksówek</i> (taxi rank), <i>krótki postój</i>. Adj. <i>postojowy</i>.</dd><dt>Rozbiór</dt><dd><b>po-</b> + <b>stój</b>, the noun of <i>stać</i> (“to stand”) — yesterday’s family <i>stać → powstać → powstanie</i> (D90), plus <i>stanowisko</i> D86. Why <b>ó</b> in <i>postój</i> but <b>o</b> in <i>postoju</i>? Polish <b>ó</b> is an old <b>long o</b> that arose in a closed final syllable before a voiced consonant (<i>j</i>); when an ending opens the syllable, plain <b>o</b> returns: <i>postój → postoju</i>, as <i>stół → stołu</i>, <i>wóz → wozu</i>.</dd><dt>Wymowa</dt><dd>[ˈpɔstuj] — PO-stój, <b>ó = [u]</b>. <i>na postoju</i> [na pɔˈstɔju] — stress moves to <b>-STO-</b>.</dd><dt>Etymologia</dt><dd><i>stać</i> ← psł. <i>*stojati</i> ← PIE <i>*steh₂-</i>, = Latin <i>stāre</i> → Spanish <i>estar</i> — <b>RECALLED</b> (given D90).</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish maritime law calls a port stay <b><i>estadía</i></b> ← <i>stāre</i> — the same root, the same idea: the ship <b>stands</b>. <i>Statek stoi w porcie</i> (D80: <i>statek stoi, wrak leży</i>).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">doba · na dobę · dobowy</span><span class="e">day and night, 24 hours · per day · daily (per 24 h)</span><span class="tag">rzecz. ż. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>doba</b> (ż.): Dop. <b>doby</b> · Cel./Miejsc. <b>dobie</b> (b → bi) · Biern. <b>dobę</b> · Narz. dobą · l.mn. doby, Dop. l.mn. <b>dób</b> (o → ó in the closed syllable, as above). <i>na dobę</i> (na + Biern. = rate, D73: <i>ton paliwa na dobę</i>), <i>przez całą dobę</i> (przez + Biern., D81), <i>całą dobę</i>, <i>24 godziny na dobę</i>, <i>w dobie internetu</i> (= in the age of, Miejsc.). <b>dobowy</b> (przym.): <i>zużycie dobowe</i> (daily consumption, <i>zużycie</i> D21), <i>dobowy raport</i>.</dd><dt>Rozbiór</dt><dd>One root <b>dob-</b> + <b>-a</b>. <i>dob-owy</i> = root + <b>-owy</b>. Polish has <b>two</b> words where Spanish has one: <i>dzień</i> = daylight day / calendar day; <i>doba</i> = the full <b>24-hour</b> cycle. A watch-keeping engineer counts in <i>doby</i>.</dd><dt>Wymowa</dt><dd>[ˈdɔba] — DO-ba. <i>na dobę</i> [na ˈdɔbɛ]. <i>dób</i> [dup] — ó = [u], final b devoiced to [p].</dd><dt>Etymologia</dt><dd>← psł. <i>*doba</i> “fitting time, season”, from the same root as <b><i>dobry</i></b> “good, fitting” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> a <b>doba</b> is the “right-sized” piece of time — <b>dob</b>ry. Spanish needs “24 horas” or “día completo”; Polish has one short word.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new tense, case or Tablica (still eleven). §3A takes D57’s “prefix + aspect” and D80’s prefix families to two roots that a boiler lives on — <i>grzać</i> (heat) and <i>palić</i> (burn) — and shows how a prefix adds meaning, makes the verb perfective, and how Polish rebuilds the imperfective. §3B reactivates D73’s <i>im …, tym …</i> and D57/D73/D81’s numbers with units on the physics of steam, with one new step: <i>coraz</i> + comparative, <i>im</i> + adverb, and the reversed order.</p>
+
+<h3>§3A. Jeden rdzeń, pięć przedrostków: <i>grzać</i> i <i>palić</i> na statku</h3>
+<p><b>The mechanism (three steps).</b> (1) A bare root verb is <b>imperfective</b> and has no direction: <i>grzać</i> “to give heat” (<i>piec grzeje</i>), <i>palić</i> “to burn” (<i>palnik pali paliwo</i>). (2) A <b>prefix</b> adds a direction or a limit and, as a side effect, makes the verb <b>perfective</b> — the action now has an end point: <i>podgrzać paliwo</i> = bring it <b>up to</b> the temperature, then stop. (3) Because engineers also need the <b>process</b> (“the heater is heating the fuel right now / every day”), Polish rebuilds an imperfective from the prefixed verb with a <b>suffix</b>: <i>-ewa-</i> for <i>grzać</i> (<i>pod-grz-<b>ewa</b>-ć</i>), a class switch <i>-i- → -a-</i> for <i>palić</i> (<i>roz-pal-<b>a</b>-ć</i>). The pair is then complete, and its two halves share the same meaning and differ only in aspect (D74 tests).</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Prefix</th><th>Spatial core</th><th>grzać →</th><th>palić →</th><th>On board</th></tr>
+<tr><td>na-</td><td>onto, up to the full</td><td><b>nagrzać / nagrzewać (się)</b> D57</td><td>—</td><td><i>Woda nagrzewa się o osiem stopni.</i></td></tr>
+<tr><td>pod-</td><td>under → up to a needed level</td><td><b>podgrzać / podgrzewać</b> (new)</td><td>—</td><td><i>Para podgrzewa paliwo ciężkie.</i></td></tr>
+<tr><td>prze-</td><td>through → beyond</td><td><b>przegrzać / przegrzewać (się)</b> (new)</td><td><i>przepalić się</i> (burn through, e.g. a bulb) — recognition only</td><td><i>Łożysko się przegrzało.</i></td></tr>
+<tr><td>o-</td><td>around, over the surface</td><td><i>ogrzać / ogrzewać</i> (← <i>ogrzewanie</i> D72)</td><td><b>opalać</b> → <i>opalany</i> (new)</td><td><i>kocioł opalany paliwem</i></td></tr>
+<tr><td>roz-</td><td>apart, spreading, fully started</td><td><i>rozgrzać / rozgrzewać</i> (warm up) — recognition</td><td><b>rozpalić / rozpalać</b> (new)</td><td><i>Mechanik rozpala palnik.</i></td></tr>
+<tr><td>za-</td><td>beginning, behind</td><td>—</td><td><i>zapalić (się)</i> (light; catch fire) ← <i>zapłon</i> D36</td><td><i>Sadza może się zapalić.</i></td></tr>
+<tr><td>s-/z-</td><td>completely, down to nothing</td><td>—</td><td><i>spalić / spalać</i> → <i>spaliny</i> D50</td><td><i>Silnik spala paliwo.</i></td></tr>
+</table></div>
+<p><b>Why <i>-ewa-</i>?</b> The root <i>grz-</i> ends in a vowel historically (<i>*grě-ti</i>), so an imperfective suffix cannot attach directly; and Polish verbs of this shape build the prefixed imperfective with <b>-ewa-</b>: <i>lać → wylewać</i>, <i>siać → zasiewać</i>, <i>grzać → nagrzewać / podgrzewać</i> (compare plain <i>-wa-</i> in <i>dać → dawać</i>). The result is a regular class-I verb (<i>-am, -asz</i>) with stress on <b>-WA-</b> in the infinitive: <i>podgrzeWAć</i> vs <i>podGRZAć</i>. The perfective keeps the conjugation of <i>grzać</i>: <i>podgrzeję, przegrzeję</i> (<i>grzeję, grzejesz</i>). <b>Spanish parallel:</b> Spanish also stacks prefixes — <i>calentar, recalentar, precalentar, sobrecalentar</i> — but they add only meaning; in Polish the same prefix also <b>closes the action</b>.</p>
+<p><b>Transitive vs reflexive.</b> With a person or a device as the cause, the verb takes a <b>Biernik</b>: <i>Mechanik <b>przegrzał</b> silnik</i> (he overheated it). When the thing does it to itself, Polish adds <b>się</b> and the thing becomes the subject: <i>Silnik <b>się przegrzał</b></i>. Spanish does exactly the same: <i>se recalentó el motor</i>. <b>Word order:</b> <i>Silnik się przegrzał</i> answers “what happened to the engine?”; <i>Przegrzał się silnik</i> answers “what overheated?” — new information goes last (D78).</p>
+<p><b>Means in the Narzędnik, still without a preposition (D85).</b> <i>podgrzewać paliwo <b>parą</b></i>, <i>kocioł opalany <b>paliwem</b></i>, <i>gasić <b>wodą</b></i>. A Spanish <i>con</i> tempts you: <i>*podgrzewać z parą</i> means “heat together with the steam” — wrong.</p>
+<p><b>Aspect on a boiler (D74, D90).</b> A machine cycle is imperfective present: <i>Podgrzewacz <b>podgrzewa</b> paliwo bez przerwy.</i> One finished event is perfective: <i>Wczoraj o szóstej mechanik <b>rozpalił</b> kocioł.</i> A perfective present is a <b>future</b>: <i>Za godzinę <b>rozpalę</b> kocioł</i> = I will light it in an hour. So <i>*Codziennie rozpali kocioł</i> is wrong; <i>Codziennie rozpala kocioł</i> is right.</p>
+
+<h3>§3B. Im wyższe ciśnienie, tym wyższa temperatura: <i>im …, tym …</i>, <i>coraz</i> i liczby z jednostkami</h3>
+<p><b>The frame (D73, reactivated).</b> Two comparatives linked by <b>im</b> (first clause) and <b>tym</b> (second clause): <i><b>Im</b> wyższe ciśnienie, <b>tym</b> wyższa temperatura wrzenia.</i> Each comparative <b>agrees with its own noun</b>: <i>wyższe ciśnienie</i> (n.), <i>wyższa temperatura</i> (f.), <i>większy kocioł</i> (m.). The verb <i>jest / są</i> is normally <b>left out</b> — a scientific shorthand that Spanish also allows (<i>cuanto mayor la presión, mayor la temperatura</i>). If you keep it, it goes after the adjective or at the end: <i>Im wyższe jest ciśnienie, tym wyższa jest temperatura.</i></p>
+<p><b>Where do <i>im</i> and <i>tym</i> come from?</b> <i>tym</i> is the <b>Narzędnik</b> of <i>to</i> (“by that”), and <i>im</i> is an old Narzędnik of the relative pronoun (“by which”) — a <b>Narzędnik of measure</b>: “by how much the pressure is higher, by that much the temperature is higher” — <i>tym</i> RECALLED, <i>im</i> PROBABLE. Latin has the same build with the ablative: <i>quō … eō …</i>; Spanish uses <i>cuanto … tanto …</i>.</p>
+<p><b>New step 1 — adverbs and verbs, not only adjectives.</b> When the comparison is about <b>how</b> or <b>how much</b> something happens, use the comparative adverb and a full verb: <i>Im <b>dłużej</b> statek stoi w porcie, tym <b>więcej</b> paliwa spala kocioł pomocniczy.</i> <i>Im <b>zimniej</b>, tym więcej pary potrzebujemy.</i> Note the cases: <i>więcej</i> + <b>Dop.</b> (<i>więcej paliwa, więcej pary</i>), because <i>więcej</i> is a quantity word like <i>dużo</i> (D19); <i>potrzebować</i> + Dop. too.</p>
+<p><b>New step 2 — reversed order for focus.</b> The normal order puts the cause first. To make the <b>result</b> the topic, Polish moves <i>tym</i> inside the main clause and the <i>im</i>-clause to the end: <i>Temperatura wrzenia jest <b>tym</b> wyższa, <b>im</b> wyższe jest ciśnienie.</i> Now the sentence answers “what about the boiling point?”, and the cause is the new information at the end (D78: cause last = focus). The comma always stands before <i>im</i> or <i>tym</i> that opens the second part.</p>
+<p><b>New step 3 — <i>coraz</i> + comparative = a steady trend.</b> <i>coraz wyższe ciśnienie</i> (ever higher), <i>ciśnienie rośnie coraz szybciej</i> (faster and faster), <i>coraz mniej sadzy</i> (less and less soot + Dop.). Spanish <i>cada vez más</i>. Do not double it: <i>*coraz bardziej wyższe</i> is wrong; with adjectives that have only a <i>bardziej</i> comparative, use that: <i>coraz bardziej lepki</i> (D73: <i>lepki → bardziej lepki</i>, never <i>*lepszy</i>).</p>
+<p><b>The numbers of a boiler (D57, D73, D81 rules, new figures).</b></p>
+<div class="scroll"><table class="g tight">
+<tr><th>Written</th><th>Read aloud</th><th>Rule</th></tr>
+<tr><td>ciśnienie wynosi 7 bar</td><td>ciśnienie wynosi <b>siedem barów</b></td><td><i>wynosić</i> + Biern.; 5+ → Dop. l.mn. <i>barów</i> (the symbol “bar” is not declined in writing, the word is)</td></tr>
+<tr><td>pod ciśnieniem 7 bar</td><td>pod ciśnieniem <b>siedmiu barów</b></td><td><i>pod</i> + Narz. <i>ciśnieniem</i>; the number in a dependent case agrees: <i>siedmiu</i> (D64)</td></tr>
+<tr><td>0,7 MPa</td><td><b>zero przecinek siedem</b> megapaskala</td><td>decimal fraction + <b>Dop. l.poj.</b> (D80/D81): <i>megapaskala</i>, <i>bara</i></td></tr>
+<tr><td>od 144 do 188 °C</td><td>od <b>stu czterdziestu czterech</b> do <b>stu osiemdziesięciu ośmiu</b> stopni (Celsjusza)</td><td><i>od … do</i> + Dop.; every part of a compound numeral declines (D57)</td></tr>
+<tr><td>spaliny o temperaturze 250–350 °C</td><td>o temperaturze od <b>dwustu pięćdziesięciu</b> do <b>trzystu pięćdziesięciu</b> stopni</td><td><i>o</i> + Miejsc. = “having the property” (D57); <i>dwieście → dwustu, trzysta → trzystu</i></td></tr>
+<tr><td>temperatura wzrosła o 20 °C</td><td>wzrosła <b>o dwadzieścia stopni</b></td><td><i>o</i> + Biern. = the difference (D53, D73)</td></tr>
+<tr><td>… t paliwa na dobę</td><td>… ton paliwa <b>na dobę</b></td><td><i>na</i> + Biern. = rate (D73), today’s <i>doba</i></td></tr>
+</table></div>
+<p><b>Physics check (standard steam tables, recalled):</b> water boils at 100 °C at about 1 bar, at about 165 °C at 7 bar (0.7 MPa, absolute) and at about 188 °C at 12 bar — exactly the UMG range 144–188 °C for 4–12 bar. So the sentence <i>Im wyższe ciśnienie, tym wyższa temperatura wrzenia</i> is literally true, and it is the reason a boiler needs a <b>zawór bezpieczeństwa</b>: pressure and temperature climb together.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Marek, the chief engineer from D90, explains the steam plant to the cadet Piotr (1–10); then they talk (11–14). Click a sentence to see the translation and the grammar note. Facts per the box in section 1; people and ship invented. Open risk #5 (unshifted present after <i>że</i>): sentence 8.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż / ukryj tłumaczenia</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Na naszym statku są dwa <span class="sp">kotły</span>: <span class="sp">kocioł pomocniczy</span> <span class="sp">opalany</span> paliwem i <span class="sp">kocioł utylizacyjny</span> na drodze spalin silnika głównego.</div>
+      <div class="t">On our ship there are two boilers: an auxiliary boiler fired with fuel oil and an exhaust-gas boiler in the path of the main engine’s exhaust.</div>
+      <div class="n"><b>dwa kotły</b>: 2–4 + Mian. l.mn. (D19); fleeting <i>io</i>: <i>kocioł → kotły</i>. <b>opalany paliwem</b>: participle + Narzędnik of means (§3A). <b>na drodze spalin silnika głównego</b>: a chain of two genitives (D79): the path <i>of the exhaust</i> <i>of the main engine</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. W czasie rejsu spaliny mają od dwustu pięćdziesięciu do trzystu pięćdziesięciu stopni, więc kocioł utylizacyjny sam wytwarza całą parę, której potrzebujemy.</div>
+      <div class="t">During the voyage the exhaust gases are at 250 to 350 degrees, so the exhaust-gas boiler alone produces all the steam we need.</div>
+      <div class="n"><b>w czasie</b> + Dop. <i>rejsu</i>. <b>od … do</b> + Dop. with fully declined numerals (§3B table). <b>mają … stopni</b>: <i>mieć</i> + temperature, as <i>ma dwadzieścia pięć stopni</i> (D57). <b>której potrzebujemy</b>: <i>który</i> takes its case from its own clause — <i>potrzebować</i> + Dop. → <i>której</i> (f., agrees with <i>para</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Na <span class="sp">postoju</span> w porcie silnik główny nie pracuje, dlatego mechanik <span class="sp">rozpala</span> <span class="sp">palnik</span> kotła pomocniczego.</div>
+      <div class="t">During the stay in port the main engine does not run, so the engineer lights the burner of the auxiliary boiler.</div>
+      <div class="n"><b>na postoju</b>: na + Miejsc. (<i>postój → postoju</i>, ó → o). <b>rozpala</b>: imperfective present — this is what <b>always</b> happens in port (a routine, §3A aspect); about one concrete morning you would say <i>rozpalił</i>. <b>dlatego</b> + whole clause (D78 system 1).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Para jest <span class="sp">nasycona</span>: w <span class="sp">walczaku</span> ma ciśnienie około siedmiu barów i temperaturę około stu sześćdziesięciu pięciu stopni.</div>
+      <div class="t">The steam is saturated: in the drum it has a pressure of about seven bar and a temperature of about 165 degrees.</div>
+      <div class="n"><b>około</b> + Dop. (D80): <i>siedmiu barów</i>, <i>stu sześćdziesięciu pięciu stopni</i> — every part of the numeral declines. <b>nasycona</b>: participle as a predicate adjective, agrees with <i>para</i> (f.). The colon announces the explanation — Polish uses it exactly like English.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Im wyższe ciśnienie w walczaku, tym wyższa temperatura wrzenia wody.</div>
+      <div class="t">The higher the pressure in the drum, the higher the boiling temperature of the water.</div>
+      <div class="n"><b>im …, tym …</b> with the verb left out (§3B). <i>wyższe</i> agrees with <i>ciśnienie</i> (n.), <i>wyższa</i> with <i>temperatura</i> (f.). <b>temperatura wrzenia wody</b>: verbal noun <i>wrzenie</i> (D58) in the Dop., then <i>wody</i> in the Dop. — two genitives again.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Najwięcej pary zużywamy na <span class="sp">podgrzewanie</span> paliwa ciężkiego, bo zimne paliwo jest za gęste i za lepkie dla pomp i separatorów.</div>
+      <div class="t">We use most of the steam for heating the heavy fuel oil, because cold fuel is too thick and too viscous for the pumps and separators.</div>
+      <div class="n"><b>najwięcej</b> + Dop. <i>pary</i> (superlative of <i>dużo</i>). <b>zużywać na</b> + Biern. = to spend on (<i>zużycie</i> D21). <b>podgrzewanie</b>: verbal noun of the imperfective — a continuous process (D76: ndk. noun for a process). <b>za</b> + adjective = too (Sp. <i>demasiado</i>); <i>gęsty, lepki</i> D73. <b>dla</b> + Dop. l.mn. <i>pomp</i> (zero ending), <i>separatorów</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Skropliny</span> wracają z <span class="sp">wężownic</span> podgrzewaczy przez zbiornik obserwacyjny, w którym od razu widać, czy nie ma w nich oleju.</div>
+      <div class="t">The condensate returns from the heater coils through the observation tank, where you can see at once whether there is any oil in it.</div>
+      <div class="n"><b>skropliny wracają</b>: plurale tantum → verb in the plural. <b>z wężownic podgrzewaczy</b>: z + Dop. l.mn. (zero ending <i>wężownic</i>) + Dop. l.mn. <i>podgrzewaczy</i> (soft stem → -y). <b>widać</b> (impersonal, D37) + <i>czy</i> (yes/no, D87). <b>nie ma … oleju</b>: Dop. under negation; <i>w nich</i> = in them (the condensate, plural!).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Starszy mechanik powiedział mi, że <span class="sp">sadza</span> na wężownicach kotła utylizacyjnego może się zapalić, i kazał mi regularnie sprawdzać ciśnienie.</div>
+      <div class="t">The senior engineer told me that soot on the coils of the exhaust-gas boiler can catch fire, and told me to check the pressure regularly.</div>
+      <div class="n"><b>Risk #5:</b> <i>powiedział</i> is past, but <b>może</b> stays present — the danger is a general truth (D18, D87). <b>kazał mi</b> + infinitive: <i>kazać</i> + Cel. (D89). <b>sprawdzać</b> ndk. — a repeated duty, not one check. <b>zapalić się</b>: <i>za-</i> = start + <i>się</i> = by itself (§3A).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Gdy ciśnienie w kotle rośnie coraz szybciej, presostat wyłącza pompę obiegową, a ostatnią ochroną jest zawór bezpieczeństwa.</div>
+      <div class="t">When the pressure in the boiler rises faster and faster, the pressure switch stops the circulation pump, and the last protection is the safety valve.</div>
+      <div class="n"><b>coraz szybciej</b>: a steady trend (§3B step 3). <b>gdy</b> + ndk. present = a general rule of the plant (cycle aspect, D90). <b>ostatnią ochroną jest zawór</b>: <i>być</i> + Narzędnik of the predicate noun (D3); the Narzędnik is <b>fronted</b>, so the new information — <i>zawór bezpieczeństwa</i> — comes last. <i>w kotle</i>: ł → l.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Na zbiornikowcach para jest jeszcze ważniejsza, bo <span class="sp">podgrzewa</span> ładunek i napędza pompy ładunkowe.</div>
+      <div class="t">On tankers steam is even more important, because it heats the cargo and drives the cargo pumps.</div>
+      <div class="n"><b>na zbiornikowcach</b>: na + Miejsc. l.mn. (D53 <i>zbiornikowiec</i>). <b>jeszcze ważniejsza</b>: <i>jeszcze</i> intensifies a comparative = “even” (Sp. <i>aún más</i>). <b>podgrzewa ładunek</b>: Biern.; <i>napędza</i> from <i>napęd</i> (D23).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. <b>Piotr:</b> Czy para z naszego kotła jest <span class="sp">przegrzana</span>, jak para dla turbiny?</div>
+      <div class="t">Is the steam from our boiler superheated, like steam for a turbine?</div>
+      <div class="n"><b>czy</b> opens a yes/no question. <b>z naszego kotła</b>: z + Dop. <b>dla turbiny</b>: dla + Dop. (D50 <i>turbina</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. <b>Marek:</b> Nie, do grzania używamy pary nasyconej, bo lepiej oddaje ciepło, kiedy się skrapla.</div>
+      <div class="t">No, for heating we use saturated steam, because it gives off heat better when it condenses.</div>
+      <div class="n"><b>używać</b> + <b>Dop.</b> (not Biern.!): <i>używamy pary</i>. <b>do grzania</b>: do + verbal noun in the Dop. = purpose (D85 <i>do gaszenia</i>). <b>oddaje ciepło</b> (D88). <b>się skrapla</b>: ndk. present, a physical process.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. <b>Piotr:</b> A ile paliwa spala kocioł pomocniczy na <span class="sp">dobę</span>, kiedy stoimy w porcie?</div>
+      <div class="t">And how much fuel does the auxiliary boiler burn per day when we are lying in port?</div>
+      <div class="n"><b>ile</b> + Dop. (<i>ile paliwa</i>). <b>na dobę</b>: rate, na + Biern. <b>stoimy w porcie</b>: a ship “stands” in port (D80) — the root of <i>postój</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. <b>Marek:</b> To zależy: im zimniej, tym więcej pary potrzebujemy i tym dłużej pracuje palnik. Zimą czasem nawet na morzu pomaga kocioł pomocniczy.</div>
+      <div class="t">It depends: the colder it is, the more steam we need and the longer the burner runs. In winter, sometimes even at sea, the auxiliary boiler helps.</div>
+      <div class="n"><b>im zimniej</b>: comparative of the impersonal <i>zimno</i> (D82 <i>jest mi zimno</i>) — no subject at all (§3B step 1). One <i>im</i> may serve <b>two</b> <i>tym</i>-clauses. <b>więcej pary</b>: Dop. <b>zimą</b>: Narzędnik of time (like <i>latem</i>). <b>pomaga</b>: <i>pomagać</i> — the root of <i>pomocniczy</i>.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three sentences before revealing). Click a question to see the model answer.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Kiedy parę wytwarza kocioł utylizacyjny, a kiedy kocioł pomocniczy? Dlaczego?</div>
+    <div class="qh">Sentences 2–3. w czasie + Dop., na postoju + Miejsc., opalany + Narz.; cause with bo / więc.</div>
+    <div class="a"><span class="pl">W czasie rejsu parę wytwarza kocioł utylizacyjny, bo gorące spaliny silnika głównego dają dość ciepła. Na postoju w porcie silnik główny nie pracuje, więc parę wytwarza kocioł pomocniczy opalany paliwem.</span> The question fronts <b>parę</b> (Biern.) as the topic and puts the subject last as the new information — keep that order in the answer (D78). <b>dość</b> + Dop. <i>ciepła</i> (quantity word). <b>bo</b> gives the cause, <b>więc</b> the consequence (D78).</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz po polsku: (a) <i>The higher the pressure in the drum, the higher the temperature of the steam.</i> (b) <i>The longer we stay in port, the more fuel the burner burns.</i> (c) <i>The engineer said that there is soot on the coils and asked me to clean them.</i></div>
+    <div class="qh">Written. §3B im … tym with adjectives and with adverbs; risk #5 (że + present); żebym + -ł- (D89).</div>
+    <div class="a"><span class="pl">(a) Im wyższe ciśnienie w walczaku, tym wyższa temperatura pary. (b) Im dłużej stoimy w porcie, tym więcej paliwa spala palnik. (c) Mechanik powiedział, że na wężownicach jest sadza, i poprosił, żebym je oczyścił.</span> (a) adjectives agree: <i>wyższe ciśnienie / wyższa temperatura</i>; no verb needed. (b) adverbs <i>dłużej / więcej</i> + full verbs; <i>więcej</i> + Dop. <i>paliwa</i>; subject <i>palnik</i> last = new information. (c) <b>jest</b> stays present (risk #5); <b>żebym</b> + <i>oczyścił</i> (a woman: <i>oczyściła</i>); <i>je</i> = Biern. l.mn. non-virile (the coils); <i>na wężownicach</i> = na + Miejsc. l.mn.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Na co zużywamy najwięcej pary i co się dzieje ze skroplinami?</div>
+    <div class="qh">Sentences 6–7. zużywać na + Biern.; najwięcej + Dop.; plurale tantum agreement; ze + Narz.</div>
+    <div class="a"><span class="pl">Najwięcej pary zużywamy na podgrzewanie paliwa ciężkiego, bo zimne paliwo jest za gęste i za lepkie. Skropliny wracają z wężownic przez zbiornik obserwacyjny, w którym widać, czy nie ma w nich oleju.</span> <b>na co?</b> asks for <i>na</i> + Biern. → <i>na podgrzewanie</i>. <b>co się dzieje ze skroplinami</b>: <i>z</i> + Narz. l.mn. (<i>ze</i> before the cluster <i>skr-</i>) = “what happens <b>to</b>”, Sp. <i>qué pasa con</i>. The answer’s verb is plural: <i>skropliny wracają</i>.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Thirteen entries (about thirty words)</b>: <i>kocioł · kotłownia, pomocniczy · pomoc · pomagać/pomóc, utylizacyjny · kocioł utylizacyjny · utylizacja, palnik · opalany, rozpalać/rozpalić, walczak, wężownica, podgrzewać/podgrzać · podgrzewacz, przegrzewać/przegrzać (się) · przegrzany · para przegrzana, sadza, skropliny, postój · na postoju, doba · na dobę · dobowy</i>. <b>One debt closed</b>: <i>kocioł</i> (D85). Root links: <i>wąż → wężownica</i> (= Sp. <i>serpentín</i>), <i>wał → walec → walczak</i>, <i>spaliny ↔ skropliny</i>, <i>moc → pomoc</i>, <i>stać → postój</i>, <i>dobry ↔ doba</i>, <i>kettle ↔ kocioł</i>.</li>
+<li><b>Grammar §3A:</b> prefix = meaning + perfectivity; secondary imperfective by <i>-ewa-</i> (<i>podgrzać → podgrzewać</i>) or class switch (<i>rozpalić → rozpalać</i>); the <i>grzać</i> and <i>palić</i> families on one grid (<i>na-, pod-, prze-, o-, roz-, za-, s-</i>); transitive + Biern. vs <i>się</i> (<i>przegrzał silnik / silnik się przegrzał</i>); means in the Narzędnik without <i>z</i>; routine = ndk., one event = dk., dk. present = future.</li>
+<li><b>Grammar §3B:</b> <i>im …, tym …</i> with agreeing comparatives and the verb left out; <b>new:</b> with adverbs and full verbs (<i>im dłużej…, tym więcej</i> + Dop.; <i>im zimniej</i>), reversed order for focus (<i>jest tym wyższa, im…</i>), <b>coraz</b> + comparative (<i>coraz szybciej</i>; <i>coraz bardziej lepki</i>); boiler numbers: <i>siedem barów / pod ciśnieniem siedmiu barów / zero przecinek siedem megapaskala / od stu czterdziestu czterech do stu osiemdziesięciu ośmiu stopni / na dobę</i>.</li>
+<li><b>Facts (verified 2026-12-01):</b> exhaust-gas boiler on the main engine’s exhaust line covers the demand at sea; in port or at part load only the oil-fired auxiliary boiler; exhaust ~250–350 °C; steam mainly for heating heavy fuel oil, on tankers for cargo heating and cargo pumps; heating steam saturated, 0.4–1.2 MPa (144–188 °C), most often ~0.7 MPa; La Mont coils with a circulation pump and a drum; soot can ignite on the coils, a pressure switch stops the circulation pump.</li>
+<li><b>Difficulty (predicted):</b> (1) <b>*kocioła / *w kociole</b> instead of <i>kotła / w kotle</i>; (2) <b>*podgrzewać z parą</b> (Spanish <i>con</i>) instead of <i>parą</i>; (3) the wrong partner: <i>*codziennie rozpali</i>; (4) <b>*im wyższy ciśnienie</b> (agreement); (5) <b>*więcej paliwo</b> (Biern. instead of Dop.); (6) <b>*używamy parę</b> instead of <i>pary</i>; (7) <b>risk #5</b> (sentence 8, Q2c); (8) sounds: <b>przegrzać</b> [pʂɛɡʐ], <b>wężownica</b> [vɛ̃ʐ], <b>kotła</b> [tw], <b>podgrzewacz</b> [dɡʐ], <b>sadza</b> [d͡z], stress <i>utylizaCYJny</i>.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 92, Real-life Polish):</b> <i>Podróż pociągiem: bilet, peron, przesiadka i opóźnienie</i> — off the ship and onto a Polish train: buying a ticket at the counter or the machine, asking which platform and track, changing trains, and understanding the announcement that your train is twenty minutes late. The grammar puts the motion verbs with prefixes (D60, D88: <i>wsiąść, wysiąść, przesiąść się, odjechać, przyjechać, dojechać</i>) to work together with time expressions (<i>o której?, za ile minut?, z opóźnieniem</i>) — and today’s prefix logic will make those verbs much easier. No quiz tomorrow; the next review quiz comes at session 93 and covers Days 91–92: today’s <i>grzać/palić</i> prefixes, <i>im … tym</i> and <i>coraz</i>, and the train words.</div>
+</section>
+
+<script type="application/json" id="lesson-meta">{"day": 91, "level": "A2", "domain": "naval", "topic": "Kocioł pomocniczy i kocioł utylizacyjny: para na statku", "new_words": ["kocioł", "kotłownia", "pomocniczy", "pomoc", "pomagać", "pomóc", "utylizacyjny", "kocioł utylizacyjny", "utylizacja", "palnik", "opalany", "rozpalać", "rozpalić", "walczak", "wężownica", "podgrzewać", "podgrzać", "podgrzewacz", "przegrzewać", "przegrzać", "przegrzany", "para przegrzana", "sadza", "skropliny", "postój", "na postoju", "doba", "na dobę", "dobowy"], "recycled_words": ["para", "nasycony", "spaliny", "paliwo", "silnik główny", "rejs", "port", "ciśnienie", "temperatura", "stopień", "wrzenie", "zbiornik", "zbiornikowiec", "pompa", "separator", "gęsty", "lepki", "zużywać", "wąż", "wał", "skroplić", "skraplać się", "oddawać", "ciepło", "nagrzewać", "olej", "obserwacja", "zawór", "bezpieczeństwo", "ochrona", "napęd", "turbina", "kadet", "zapłon", "płomień", "manometr", "poziom", "widać", "kazać", "żeby", "że", "czy", "około", "w czasie", "dlatego", "bo", "więc", "Marek"], "grammar_topics": ["aspect", "comparison", "numerals", "case-ins", "case-gen", "reflexive", "word-order", "reported"], "quiz": false}</script>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

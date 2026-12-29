@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 69 — Blok siódmy, na jednej stronie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 69 — Blok siódmy, na jednej stronie <span class="en">/ The seventh block on a single page</span></h1>
+  <div class="meta">Cykl: <b>Review/Mixed</b> · Sesja <b>69</b> · Gramatyka: <b>konsolidacja Dni 66–68: siatka rekcji (bronić + Dop., sprzeciwiać się + Cel., dowodzić + Narz., pokonać + Biern.) · większość + Dop. l.mn. i zgoda orzeczenia</b> · Quiz: <b>tak</b> (Dni 67–68)</div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz — powtórka Dni 67–68</h2>
+  <div class="quizbox">
+  <p class="gloss">Due this session (69 is a multiple of three). Seven items, <b>three marked NAPISZ</b> (items 1, 4, 6) &mdash; write the answer down before revealing it. Item 6 is the standing retest of <b>open risk #5</b> (no backshifting in reported speech) on a fresh sentence. Standing rule: more than three clear failures &rarr; re-read D67 §3A&ndash;B and D68 §3A&ndash;B tonight before D70.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q0','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">1. <b>NAPISZ.</b> Napisz po polsku w bezosobniku: „<i>The canal was opened on 17 September 2022.</i>” (D67)</div>
+    <div class="qh">Written. D67 §3A: bezosobnik -no/-to.</div>
+    <div class="a"><span class="pl">Przekop otwarto 17 września 2022 roku.</span> <b>otwarto</b> = <i>otworzyć</i> (dk) + końcówka bezosobnika <b>-no</b> (D67), podmiot znika, a dopełnienie zostaje; <b>przekop</b> to dopełnienie w Biernik (= Mianownik dla rodzaju męskiego nieżywotnego); <b>17 września</b> (data w Dop.). Błąd: *<i>przekopu otwarto</i> (Dop. tylko po negacji).</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">2. <b>D67 — wstaw formę:</b> „Między 18 a 25 września prześluzowano 194 ______ , a w niedzielę 95 ______ .” (<i>jednostka</i>)</div>
+    <div class="qh">Recall: 2–4 vs 5+ po ostatniej cyfrze.</div>
+    <div class="a"><span class="pl">194 jednostki · 95 jednostek</span> <b>194</b> kończy się na <b>4</b> &rarr; l.mn. Mian./Biern. (<i>jednostki</i>); <b>95</b> kończy się na <b>5</b> &rarr; Dop. l.mn. (<i>jednostek</i>, końcówka zerowa + ruchome <i>e</i>). Wyjątek 12&ndash;14 działa także w liczbach złożonych (<i>112</i> i <i>114</i> dają <i>jednostek</i>).</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">3. <b>D67 — uzupełnij:</b> „Rosja sprzeciwiała się ______ (<i>przekop</i>).”</div>
+    <div class="qh">Recall: sprzeciwiać się + Celownik.</div>
+    <div class="a"><span class="pl">Rosja sprzeciwiała się przekopowi.</span> <b>sprzeciwiać się</b> rządzi <b>Celownikiem</b> (strona, której interes jest przeciwny); <i>przekop</i> (m.) &rarr; Cel. <b>przekopowi</b> (końcówka <i>-owi</i>). Błąd: *<i>sprzeciwiała się przekop</i> (Biernik) i *<i>sprzeciwiała przekopowi</i> (brak <i>się</i>).</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">4. <b>NAPISZ.</b> Napisz po polsku: „<i>The garrison defended the depot for seven days and repelled thirteen attacks.</i>” (D68)</div>
+    <div class="qh">Written. D68 §3B: bronić + Dop., odeprzeć, liczebniki.</div>
+    <div class="a"><span class="pl">Załoga broniła składnicy przez siedem dni i odparła trzynaście ataków.</span> <b>broniła składnicy</b> (<i>bronić</i> + <b>Dop.</b>; <i>składnica</i> &rarr; Dop. <i>składnicy</i>); <b>przez siedem dni</b> (przez + Biern.; 5+ &rarr; Dop. l.mn. <i>dni</i>); <b>odparła</b> (dk, <i>odeprzeć</i> &rarr; odparł, odparła); <b>trzynaście ataków</b> (12&ndash;14 &rarr; Dop. l.mn.). Błąd: *<i>broniła składnicę</i> (Biernik pasuje do <i>obronić</i>).</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">5. <b>D68 — wstaw:</b> „Major Sucharski dowodził ______ (<i>załoga</i>).”</div>
+    <div class="qh">Recall: dowodzić + Narzędnik.</div>
+    <div class="a"><span class="pl">Major dowodził załogą.</span> <b>dowodzić</b> + <b>Narz.</b> (kierować czymś): <i>załoga</i> (ż.) &rarr; <b>załogą</b>. Zaimek względny też stoi w Narz.: <i>załoga, którą dowodził</i> (ta sama forma co Biernik &mdash; rząd jest narzędnikowy). Błąd: *<i>dowodził załogę</i>.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">6. <b>NAPISZ.</b> Napisz po polsku, <b>bez cofania czasu</b>: „<i>Anna said that the canal is open.</i>” (D67&ndash;68, <b>ryzyko #5</b>)</div>
+    <div class="qh">Written. Open risk #5: mowa zależna.</div>
+    <div class="a"><span class="pl">Anna powiedziała, że przekop jest otwarty.</span> Czas w zdaniu z <b>że</b> zostaje <b>teraźniejszy</b> (<i>jest</i>), choć czasownik główny jest w przeszłości; zmienia się tylko <b>osoba</b> (gdy trzeba). Błąd: *<i>że przekop był otwarty</i> (to znaczy „był, a teraz już nie”) &mdash; kalka z hiszp. <i>decía que estaba</i>.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">7. <b>D68 — wybierz aspekt:</b> „Przez cały tydzień obrońcy (<i>odpierali / odparli</i>) ataki, a siódmego września (<i>poddawali się / poddali się</i>).”</div>
+    <div class="qh">Recall: ndk dla trwania, dk dla zdarzenia.</div>
+    <div class="a"><span class="pl">odpierali · poddali się</span> <b>odpierali</b> (ndk): czynność trwa i się powtarza (<i>przez cały tydzień</i>). <b>poddali się</b> (dk): jedno zdarzenie z końcem (<i>siódmego września</i>). Klityk <b>się</b> stoi po czasowniku i nie otwiera zdania.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Three lessons built the seventh block, and each told its own story with the same cast of verbs: <b>D66</b> was the <b>Battle of Trafalgar</b> (line ships, columns, signals, prisoners); <b>D67</b> was the <b>canal through the Vistula Spit</b> (a lock, a lagoon, a Russian border, an official bulletin); <b>D68</b> was <b>Westerplatte</b> and the Free City of Gdańsk in 1939 (a depot, a siege, a post office, a monument). Put side by side they are not three topics but <b>one question asked three times</b>: <i>kto komu coś otwiera, zamyka lub broni &mdash; i kto o tym mówi, jak?</i> A fleet against a fleet, a state against a neighbour, a garrison against an army. (That framing is <b>my summary</b>, not a claim from a source.) The grammar of the three days is also one system: the <b>order of events</b> (D66), the <b>impersonal -no/-to</b> and the <b>dative of opposition</b> (D67), and <b>reported speech</b> plus <b>bronić</b> with its cases (D68). Today you see their <b>verbs and cases on one grid</b>.</p>
+  <p>No new case, tense or Tablica (still eleven) and, per the standing plan for review days, <b>no new vocabulary table</b> except one entry from the debt list: <b><i>większość</i></b>, &ldquo;majority, most of&rdquo; &mdash; met in passing in D68 (<i>większość z nich rozstrzelano</i>) and never tabled. It brings one real grammar question: <b>does the verb agree with <i>większość</i> or with the plural noun after it?</b></p>
+
+  <h3>Jedna strona / The one-page sheet</h3>
+  <div class="scroll"><table class="g tight">
+    <tr><th></th><th>D66 — Trafalgar</th><th>D67 — przekop</th><th>D68 — Westerplatte</th></tr>
+    <tr><td>Kto?</td><td>Nelson i Collingwood · Villeneuve i Gravina</td><td>Polska · Rosja · statki i jachty</td><td>major Sucharski i załoga · pancernik · Niemcy</td></tr>
+    <tr><td>Kiedy?</td><td>21 października 1805 roku</td><td>otwarcie 17 września 2022 roku</td><td>1 września 1939 roku · siedem dni</td></tr>
+    <tr><td>Co?</td><td>27 okrętów liniowych brytyjskich przeciw 33 francusko-hiszpańskim; sygnał o 11:45; Nelson ranny ≈13:15, zginął 16:30</td><td>kanał 1,536 km i jedna śluza; droga Zatoka Gdańska–Elbląg 22,88 km; 194 jednostki w dniach 18–25 września 2022</td><td>ostrzał ≈4:45; trzynaście ataków odparto; biała flaga 7 września; Poczta Polska: 5 października 1939 egzekucje</td></tr>
+    <tr><td>Gramatyka</td><td><b>zanim</b> + dk · <b>po tym, jak</b> · przed + Narz. · po + Miejsc.</td><td><b>otwarto</b> (-no/-to) + liczebniki · <b>sprzeciwiać się + Cel.</b></td><td><b>bronić + Dop.</b> · cytat vs <b>że + teraźniejszy</b></td></tr>
+  </table></div>
+  <p class="gloss"><b>Facts.</b> Every figure on this page repeats <b>only</b> what D66, D67 and D68 already verified by search (English Wikipedia: <i>Battle of Trafalgar</i>, <i>Vistula Spit canal</i>, <i>Battle of Westerplatte</i>; Royal Museums Greenwich; 3Seas Europe; Interia; Bankier 10 Jun 2026) &mdash; nothing new was asserted today, so no new search was needed. Where those days found that sources disagree (garrison size, minute of the first shot, casualties), the reading says <b>około</b>. <b>Recalled, not re-fetched</b> (as flagged on those days): the Polish naval and military terms, that the border crosses the lagoon, and every etymology. <b>Simplified by me:</b> Russia&rsquo;s objection to the canal (a security argument, here reduced to the NATO-warship point) and the survival of &ldquo;most&rdquo; of the Westerplatte garrison (from the D68 counts: about 15 Polish dead against 155&ndash;185 captured). <b>Open:</b> whether the Elbląg fairway has been deepened since the 10 June 2026 statement was <b>not</b> checked; the reading therefore speaks of a <b>plan</b>. The dialogue is invented.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">One entry &mdash; a debt. <b>One debt closed</b>: <i>większość</i> (D68, met in passing in <i>większość z nich rozstrzelano</i>, never tabled). Click to open.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">większość</span><span class="e">majority; most of</span><span class="tag f">rodzaj żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>większość</b> (ż., jak <i>głębokość</i> D67 i <i>trwałość</i> D65): Dop. <b>większości</b> · Cel. <b>większości</b> · Biern. <b>większość</b> · Narz. <b>większością</b> · Miejsc. <b>(o) większości</b> · l.mn. <b>większości</b> (rzadko). Użycie: <b>większość + Dop. l.mn.</b> (<i>większość obrońców</i>) albo <b>większość z + Dop.</b> (<i>większość z nich</i>); z rzeczownikiem policzalnym zawsze liczba mnoga w dopełniaczu. Pokrewne: <b>mniejszość</b> (minority) &mdash; ten sam wzór, nie tabelowane dziś.</dd>
+      <dt>Rozbiór</dt><dd><b>większ-</b> (temat nieregularnego stopnia wyższego: <i>wielki &rarr; większy</i>, w którym <i>wielk-</i> zastępuje <i>większ-</i>) + <b>-ość</b> (przyrostek tworzący rzeczowniki żeńskie oznaczające <b>cechę lub ilość</b> od przymiotnika: <i>głęboki &rarr; głębokość</i>, <i>trwały &rarr; trwałość</i>, <i>wolny &rarr; wolność</i>). Dosłownie „to, co jest większe”, czyli ta część, która przeważa. Logika zrostu: przymiotnik w stopniu wyższym + przyrostek cechy &rarr; rzeczownik oznaczający <b>większą część</b> zbioru.</dd>
+      <dt>Wymowa</dt><dd><b>większość</b> [ˈvjɛŋkʂɔɕtɕ]: <b>wię</b> = [vjɛ], a <b>ę</b> przed <b>k</b> traci swój nosowy charakter i staje się [ɛŋ] (jak w <i>ręka</i>); potem <b>ksz</b> = [kʂ], <b>szość</b> = [ʂɔɕtɕ] &mdash; trzy różne syczące w jednym wyrazie (sz, ś, ć). Dwie sylaby, akcent na <b>przedostatniej</b>: <b>WIĘK</b>-szość. Ćwiczenie: <i>większość ośmiu obrońców</i> powoli, potem szybko.</dd>
+      <dt>Etymologia</dt><dd><b>większy</b> &larr; <i>wielki</i> &larr; psł. *<i>velikъ</i> RECALLED; sama droga zmiany <i>wielk- &rarr; większ-</i> (stopień wyższy ze starym tematem) &mdash; <b>RECALLED, nie sprawdzone w słowniku</b>. <b>-ość</b> &larr; psł. *<i>-ostь</i> RECALLED (tak samo hiszp. <i>-dad</i> i łac. <i>-tās</i>: <i>mayoría</i> ma inny przyrostek, ale tę samą ideę). Nie wymyślam: jeśli wolisz pewność, sprawdź <i>większy</i> w SJP.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>mayoría</i> (<i>mayor</i> = większy, tak jak <i>major</i> D68 ← łac. <i>maior</i>): <b>większość = mayoría</b> &mdash; to samo pojęcie, wielki &rarr; większy &rarr; „większa część”. A <b>w polskim zdaniu czasownik zgadza się z <i>większością</i> (ż., l.poj.), nie z obrońcami</b>: <i>większość obrońców nie zginęła</i>.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>3A. Siatka rekcji: jaki przypadek niesie jaka rola / The government grid</h3>
+  <p>Hiszpański wyraża większość tych relacji <b>przyimkiem</b> (<i>oponerse <u>a</u></i>, <i>defender</i> bez przyimka, <i>mandar <u>a</u></i>), a polski <b>końcówką przypadka po czasowniku</b>. Dlatego uczysz się czasownika razem z przypadkiem, jak jednej jednostki. Siatka niżej zbiera pięć czasowników z trzech dni (plus dwa starsze) i pyta o <b>rolę</b>, którą rzeczownik gra wobec czynności.</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Czasownik</th><th>Przypadek</th><th>Rola rzeczownika</th><th>Przykład z bloku</th></tr>
+    <tr><td><b>bronić</b> (ndk) D68</td><td>Dopełniacz</td><td>cel, którego nie przekształcasz; ochrona (<i>czego?</i>)</td><td>Załoga broniła <b>składnicy</b>.</td></tr>
+    <tr><td><b>obronić</b> (dk) D68</td><td>Biernik</td><td>cel, który ma osiągnięty skutek</td><td>Chcieli <b>obronić port</b>.</td></tr>
+    <tr><td><b>dowodzić</b> D68/D11</td><td>Narzędnik</td><td>to, czym się kieruje (instrument władzy)</td><td>Major dowodził <b>załogą</b>.</td></tr>
+    <tr><td><b>sprzeciwiać się</b> D67</td><td>Celownik</td><td>strona, której interes jest przeciwny</td><td>Rosja sprzeciwiała się <b>przekopowi</b>.</td></tr>
+    <tr><td><b>zapobiegać</b> D64</td><td>Celownik</td><td>to, czemu stajesz na drodze</td><td>Zapas ciśnienia zapobiega <b>kawitacji</b>.</td></tr>
+    <tr><td><b>pokonać</b> D66</td><td>Biernik</td><td>cel całkowicie dotknięty czynnością</td><td>Brytyjczycy pokonali <b>Francuzów i Hiszpanów</b>.</td></tr>
+    <tr><td><b>rozstrzelać</b> D68</td><td>Biernik</td><td>cel całkowicie dotknięty czynnością</td><td>Rozstrzelano <b>obrońców</b> Poczty Polskiej.</td></tr>
+    <tr><td><b>zezwolić</b> D60</td><td>Cel. + <i>na</i> + Biern.</td><td>komu (adresat) + na co (to, ku czemu skierowana zgoda)</td><td>Liga Narodów zezwoliła <b>Polsce na składnicę</b>.</td></tr>
+  </table></div>
+  <p><b>Mechanizm.</b> Cztery przypadki, cztery pytania do siebie: <b>kogo/co dotykam całkowicie?</b> &rarr; Biernik; <b>czego tylko dotykam, strzegę, szukam, potrzebuję?</b> &rarr; Dopełniacz; <b>komu przeciwstawiam się, komu służę, komu pomagam?</b> &rarr; Celownik; <b>czym kieruję lub posługuję się?</b> &rarr; Narzędnik. Historycznie Dopełniacz w słowiańskim pochłonął dawną funkcję „skąd, od czego” (ablatiw), dlatego Dopełniacz łączy się z ochroną i usuwaniem (<i>bronić</i>, <i>zakazać</i>, <i>bać się</i>); a Celownik oznacza „adresata”, stąd <i>sprzeciwiać się komu/czemu</i> i <i>zapobiegać czemu</i> &mdash; <b>RECALLED, nie sprawdzone dziś</b>. Dla Biernika: dla rodzaju męskiego osobowego liczby mnogiej Biernik = Dopełniacz (<i>pokonali Francuzów</i>, <i>rozstrzelano obrońców</i>); dla nieżywotnych Biernik = Mianownik (<i>otwarto przekop</i>).</p>
+  <p><b>Szyk.</b> Neutralnie: <i>Rosja sprzeciwiała się przekopowi.</i> (podmiot&ndash;czasownik&ndash;Cel.). Gdy rzeczownik niesie <b>kontrast</b>, wychodzi na początek: <i>Przekopowi sprzeciwiała się Rosja, a załogą dowodził major.</i> Klityk <b>się</b> zostaje przy czasowniku i nie otwiera zdania (D68). Zmiana kolejności nie zmienia przypadka &mdash; przypadek niesie rolę, nie pozycja.</p>
+  <p><b>Test w trzech krokach.</b> (1) Zapytaj o rolę: <i>czyj interes jest przeciwny?</i> &rarr; Celownik. (2) Sprawdź negację: po <i>nie</i> Biernik zmienia się na Dopełniacz (<i>nie obronili portu</i>). (3) Sprawdź rodzaj i liczbę: <i>przekop</i> (m.) &rarr; <i>przekopowi</i>; <i>załoga</i> (ż.) &rarr; <i>załogą</i>; <i>składnica</i> (ż.) &rarr; <i>składnicy</i>.</p>
+
+  <h3>3B. Większość, część, wielu, pięciu: z czym zgadza się czasownik? / Agreement with quantifiers</h3>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Podmiot</th><th>Czasownik</th><th>Przykład (gramatyczny, nie faktograficzny)</th></tr>
+    <tr><td><b>większość</b> / <b>część</b> + Dop. l.mn.</td><td>ż., l.poj. (zgodność z <i>większością</i>)</td><td>Większość obrońców nie <b>zginęła</b>. · Część załogi <b>poddała się</b>.</td></tr>
+    <tr><td><b>wielu / kilku / pięciu</b> + Dop. l.mn. (osoby)</td><td>nijaki, l.poj.</td><td>Wielu obrońców nie <b>zginęło</b>. · Pięciu obrońców <b>zginęło</b>.</td></tr>
+    <tr><td><b>wszyscy</b> + Mian. l.mn.</td><td>l.mn., męskoosobowy</td><td>Wszyscy obrońcy <b>poddali się</b>.</td></tr>
+    <tr><td><b>około</b> + liczebnik (5+)</td><td>nijaki, l.poj.</td><td><b>Zginęło</b> około piętnastu obrońców.</td></tr>
+  </table></div>
+  <p><b>Mechanizm.</b> Czasownik zgadza się z <b>głową</b> grupy podmiotowej, czyli z wyrazem w Mianowniku. W <i>większość obrońców</i> głową jest <i>większość</i> (ż., l.poj.), a <i>obrońców</i> to jej dopełniacz &mdash; dlatego <i>zginęła</i>. W <i>pięciu obrońców</i> liczebnik od 5 w górę <b>nie jest przymiotnikiem uzgadnianym</b>, lecz dawnym rzeczownikiem ilości, który żąda Dopełniacza i nie przekazuje rodzaju, więc czasownik wybiera domyślną formę <b>nijaką l.poj.</b> (<i>zginęło</i>) &mdash; <b>RECALLED, tak podają opisy gramatyczne; nie sprawdzone dziś</b>. W mowie potocznej spotkasz też <i>większość obrońców zginęli</i> (zgodność z sensem, liczbą mnogą); do pisania i do egzaminu trzymaj się <b>formy l.poj. żeńskiej</b>, która jest bezpieczna.</p>
+  <p><b>Szyk.</b> <i>Większość obrońców nie zginęła</i> (temat: obrońcy, nowe: większość przeżyła) vs <i>Nie zginęła większość obrońców</i> (nacisk na to, kto nie zginął). Odwrócenie w *<i>Obrońców nie zginęła większość</i> brzmi sztucznie: Dopełniacz zależny nie zostaje oddzielony od swojej głowy.</p>
+  <p><b>Powtórka dwóch starych reguł w nowym kontekście.</b> (a) <b>Bezosobnik</b> (D67): gdy sprawca nieistotny lub nieznany, kronika pisze <i>rozstrzelano obrońców</i>; gdy ma być nazwany, pisze <i>Niemcy rozstrzelali obrońców</i>. (b) <b>Mowa zależna</b> (D68, ryzyko #5): <i>Anna mówi, że przekop jest otwarty</i> &rarr; <i>Anna powiedziała, że przekop jest otwarty</i> &mdash; czas po <b>że</b> się nie cofa.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Click a sentence for translation and note. <b>Facts repeat only the lists verified on 2026-10-15, 2026-10-16 and 2026-10-18</b> (see §1); numbers that differ between sources are given with <i>około</i>. Sentence 5 states a <b>plan</b>, not an outcome. The dialogue is invented. Facts about the execution are stated plainly.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Pod Trafalgarem 21 października 1805 roku Brytyjczycy pokonali Francuzów i Hiszpanów, ale admirał Nelson zginął.</div>
+      <div class="t">At Trafalgar on 21 October 1805 the British defeated the French and the Spanish, but Admiral Nelson was killed.</div>
+      <div class="n"><b>pod Trafalgarem</b> (pod + Narz. przy nazwie bitwy); <b>21 października</b> (data w Dop.); <b>pokonali</b> (dk, męskoosobowy -<i>li</i>, D66); <b>Francuzów i Hiszpanów</b> (Biernik = Dopełniacz l.mn. osobowy); <b>zginął</b> (dk, -<i>nąć</i> po samogłosce zostaje, D65). Fakt D66: bitwa 21 X 1805; w sprawie strat źródła się różnią (tu pominięte).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Nelson został ranny około trzynastej piętnaście i zginął o szesnastej trzydzieści, a bitwa trwała do siedemnastej trzydzieści.</div>
+      <div class="t">Nelson was wounded at about 13:15 and was killed at 16:30, and the battle lasted until 17:30.</div>
+      <div class="n"><b>został ranny</b> (zostać + przymiotnik w Mian.); <b>około trzynastej piętnaście</b> (około + Dop. f.: <i>trzynastej</i>); <b>o szesnastej trzydzieści</b> (o + Miejsc.); <b>trwała do</b> + Dop. (trwać ndk D25). Fakt D66: postrzelony ≈13:15, zmarł 16:30, strzelanie ustało 17:30 (Wikipedia, RMG).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Przekop Mierzei Wiślanej otwarto 17 września 2022 roku, a między 18 a 25 września prześluzowano 194 jednostki.</div>
+      <div class="t">The Vistula Spit canal was opened on 17 September 2022, and between 18 and 25 September 194 vessels were locked through.</div>
+      <div class="n"><b>otwarto</b>, <b>prześluzowano</b> (bezosobnik -<i>no</i>, D67); <b>przekop</b> (Biern. = Mian.); <b>194 jednostki</b> (kończy się na 4 &rarr; Mian./Biern. l.mn.); <b>między 18 a 25 września</b> (między&hellip; a&hellip;, data w Dop.). Fakty D67: otwarcie 17 IX 2022; 194 jednostki w tym okresie (Wikipedia, Superbiz/PAP).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Rosja sprzeciwiała się przekopowi i mówiła, że okręty NATO mogą wejść na zalew.</div>
+      <div class="t">Russia opposed the canal and said that NATO warships can enter the lagoon.</div>
+      <div class="n"><b>sprzeciwiała się</b> + <b>Cel.</b> (<i>przekopowi</i>, D67); <b>mówiła, że okręty NATO mogą wejść</b>: po <i>że</i> czas <b>się nie cofa</b> (<i>mogą</i>, nie *<i>mogły</i>) &mdash; <b>ryzyko #5</b>; <b>wejść</b> (dk, D67). Fakt D67: Rosja sprzeciwiała się z powodów środowiskowych i bezpieczeństwa, m.in. że okręty NATO mogłyby wejść na zalew z pominięciem Bałtijska (Wikipedia, 3Seas); tu <b>uproszczone</b>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Według planu tor wodny do Elbląga ma mieć pięć metrów głębokości.</div>
+      <div class="t">According to the plan, the fairway to Elbląg is to be five metres deep.</div>
+      <div class="n"><b>według planu</b> (według + Dop.); <b>ma mieć</b> (mieć + bezokolicznik = plan lub zobowiązanie); <b>pięć metrów głębokości</b> (5+ &rarr; Dop. l.mn. <i>metrów</i>; <i>głębokości</i> Dop. l.poj., D67). Fakt D67: plan ogłoszony 10 VI 2026 (Bankier); <b>czy tor już pogłębiono, nie sprawdzono</b>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Pierwszego września 1939 roku około czwartej czterdzieści pięć pancernik otworzył ostrzał składnicy na Westerplatte.</div>
+      <div class="t">On 1 September 1939 at about 4:45 a battleship opened fire on the depot at Westerplatte.</div>
+      <div class="n"><b>pierwszego września</b> (data: liczebnik porządkowy w Dop.); <b>około czwartej czterdzieści pięć</b> (godzina: <i>czwartej</i> w Dop. po <i>około</i>); <b>otworzył ostrzał</b> (Biern.) <b>składnicy</b> (Dop. zależny od <i>ostrzał</i>); <b>na Westerplatte</b> (nazwa nieodmienna). Fakt D68: ≈4:45; źródła podają 4:43&ndash;4:48.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Przez siedem dni obrońcy bronili się przed atakami z lądu, z morza i z powietrza.</div>
+      <div class="t">For seven days the defenders defended themselves against attacks from land, sea and air.</div>
+      <div class="n"><b>przez siedem dni</b> (przez + Biern.; 5+ &rarr; <i>dni</i>); <b>bronili się przed</b> + <b>Narz.</b> (<i>atakami</i>, D68); <b>z lądu, z morza, z powietrza</b> (z + Dop. = skąd); <b>bronili się</b> (klityk po czasowniku). Fakt D68: siedem dni, ostrzał z okrętu, Ju 87, szturmy lądowe (Wikipedia).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Zginęło około piętnastu obrońców, więc większość załogi nie zginęła, chociaż po kapitulacji wszyscy byli jeńcami.</div>
+      <div class="t">About fifteen defenders were killed, so most of the garrison did not die, although after the surrender they were all prisoners.</div>
+      <div class="n"><b>zginęło około piętnastu obrońców</b> (liczebnik 5+ &rarr; czasownik nijaki); <b>większość załogi nie zginęła</b> (większość &rarr; ż., l.poj.; negacja); <b>po kapitulacji</b> (po + Miejsc.); <b>wszyscy byli jeńcami</b> (wszyscy &rarr; l.mn.; być + Narz.). Fakt D68: Polacy ≈15 poległych, 155&ndash;185 jeńców (źródła się różnią, stąd <i>około</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Obrońców Poczty Polskiej w Gdańsku rozstrzelano 5 października 1939 roku.</div>
+      <div class="t">The defenders of the Polish Post Office in Gdańsk were executed on 5 October 1939.</div>
+      <div class="n"><b>rozstrzelano</b> (bezosobnik -<i>no</i>); <b>obrońców</b> (Biern. = Dop. l.mn. osobowy); <b>Poczty Polskiej</b> (Dop. po <i>obrońców</i>); <b>5 października</b> (data w Dop.). Fakt D68: egzekucje 5 X 1939 (Wikipedia). Temat poważny &mdash; fakt bez ozdobników.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Anna mówi, że 21 października jest rocznicą bitwy pod Trafalgarem.</div>
+      <div class="t">Anna says that 21 October is the anniversary of the Battle of Trafalgar.</div>
+      <div class="n"><b>mówi, że&hellip; jest</b> (teraźniejszy po <i>że</i>); <b>jest rocznicą</b> (być + Narz. dla orzecznika, <i>rocznica</i> D67); <b>bitwy pod Trafalgarem</b> (Dop. zależny; pod + Narz.). Ryzyko #5: gdybyś powiedział *<i>mówiła, że był rocznicą</i>, zrobiłbyś kalkę z hiszpańskiego.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. Marek: Anna, zanim pójdziemy dalej, powiedz: kto sprzeciwiał się przekopowi i kto dowodził załogą Westerplatte?</div>
+      <div class="t">Marek: Anna, before we go on, tell me: who opposed the canal and who commanded the garrison of Westerplatte?</div>
+      <div class="n"><b>zanim pójdziemy</b> (zanim + dk w czasie przyszłym, bez trybu warunkowego, D66); <b>powiedz</b> (tryb rozkazujący, dk); <b>kto sprzeciwiał się</b> (kto &rarr; 3. os. m.) + Cel. <i>przekopowi</i>; <b>dowodził załogą</b> (Narz.).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. Anna: Przekopowi sprzeciwiała się Rosja, a załogą dowodził major Sucharski.</div>
+      <div class="t">Anna: It was Russia that opposed the canal, and Major Sucharski commanded the garrison.</div>
+      <div class="n"><b>przekopowi</b> i <b>załogą</b> na początku zdania: kontrast &mdash; tematy pytania wychodzą pierwsze, nowa informacja (<i>Rosja</i>, <i>major Sucharski</i>) stoi na końcu; <b>się</b> przy czasowniku. Fakt D68: dowódcą był major Henryk Sucharski (jego rola jest przedmiotem sporu historyków).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. Marek: A co powtarzało Polskie Radio we wrześniu 1939 roku?</div>
+      <div class="t">Marek: And what did Polish Radio keep repeating in September 1939?</div>
+      <div class="n"><b>co powtarzało</b> (ndk, powtarzanie, D15 <i>powtarzać</i>); <b>Polskie Radio</b> (n., czasownik w rodzaju nijakim); <b>we wrześniu</b> (w + Miejsc., <i>w &rarr; we</i> przed dwoma spółgłoskami).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. Anna: Powtarzało, że Westerplatte broni się jeszcze.</div>
+      <div class="t">Anna: It kept repeating that Westerplatte is still defending itself.</div>
+      <div class="n"><b>że Westerplatte broni się jeszcze</b>: czas się nie cofa (<i>broni</i>, nie *<i>broniło się</i>), <b>się</b> w drugiej pozycji, <b>jeszcze</b> = „nadal”. Ryzyko #5. Brzmienie zdania z radia: z angielskiej Wikipedii (jedno źródło).</div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the answer before revealing it). Click to reveal.</p>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Kogo pokonali Brytyjczycy pod Trafalgarem i co stało się z Nelsonem?</div>
+    <div class="qh">Sentences 1–2; §3A Biernik.</div>
+    <div class="a"><span class="pl">Brytyjczycy pokonali Francuzów i Hiszpanów 21 października 1805 roku. Nelson został ranny około trzynastej piętnaście i zginął o szesnastej trzydzieści.</span> <b>pokonali Francuzów i Hiszpanów</b> (pokonać + Biern.; męskoosobowe: Biern. = Dop.); <b>co stało się z Nelsonem</b> (stać się z + Narz.); <b>został ranny</b> (zostać + Mian.); <b>o szesnastej trzydzieści</b> (o + Miejsc.).</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz dwa zdania: jedno o obrońcach Westerplatte ze słowem <b>większość</b>, drugie o przekopie ze słowem <b>sprzeciwiać się</b>.</div>
+    <div class="qh">Written. §3A–B: większość + zgoda, sprzeciwiać się + Cel.</div>
+    <div class="a"><span class="pl">Większość obrońców Westerplatte nie zginęła. Rosja sprzeciwiała się przekopowi.</span> <b>większość&hellip; nie zginęła</b> (ż., l.poj.; negacja); <b>obrońców</b> (Dop. l.mn. po <i>większość</i>); <b>sprzeciwiała się przekopowi</b> (Cel., końcówka -<i>owi</i>). Błąd do sprawdzenia: *<i>większość obrońców nie zginęli</i> (potoczne, ale niebezpieczne w piśmie) i *<i>sprzeciwiała się przekop</i>.</div></div>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Co Rosja mówiła o okrętach NATO i przekopie?</div>
+    <div class="qh">Sentence 4; reported speech (ryzyko #5).</div>
+    <div class="a"><span class="pl">Rosja mówiła, że okręty NATO mogą wejść na zalew.</span> Po <b>że</b> czas zostaje <b>teraźniejszy</b> (<i>mogą</i>), mimo że <i>mówiła</i> jest w przeszłości; <b>wejść na zalew</b> (dk, na + Biern. = dokąd?). Uwaga: to <b>uproszczenie</b> Rosji, której zarzuty były szersze.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>One entry, one debt closed</b>: <i>większość</i> (D68), with <i>-ość</i> tied back to <i>głębokość</i> (D67) and <i>trwałość</i> (D65). Reused, not re-introduced: nearly everything on the sheet of §1 &mdash; <i>zginąć, pokonać, trwać, otwarto, prześluzować, jednostka, sprzeciwiać się, wejść, składnica, ostrzał, bronić, odeprzeć, kapitulacja, jeniec, rozstrzelać, rocznica</i>.</li>
+    <li><b>Grammar §3A</b>: the government grid &mdash; <i>bronić</i> + Dop., <i>obronić/pokonać/rozstrzelać</i> + Biern., <i>dowodzić</i> + Narz., <i>sprzeciwiać się/zapobiegać</i> + Cel., <i>zezwolić komu na co</i>; the case carries the role, so reordering for emphasis does not change it. <b>§3B</b>: the verb agrees with the head of the subject group: <i>większość/część</i> (ż. l.poj.), <i>wielu/pięciu/około piętnastu</i> (nijaki), <i>wszyscy</i> (l.mn.); plus the -no impersonal and the unshifted present of reported speech. No new Tablica (still eleven).</li>
+    <li><b>Facts</b> (all repeated from D66&ndash;D68, none new): Trafalgar 21 Oct 1805, Nelson shot ≈13:15, died 16:30, firing ceased 17:30; canal opened 17 Sep 2022, 194 vessels 18&ndash;25 Sep, plan of 10 Jun 2026 for a 5 m fairway; Westerplatte shelling ≈4:45 on 1 Sep 1939, seven days, thirteen assaults repelled, white flag 7 Sep, about 15 Polish dead and 155&ndash;185 captured (sources differ), Post Office defenders executed 5 Oct 1939.</li>
+    <li><b>Not verified, not claimed</b>: the etymology of <i>większy/większość</i> (from memory, flagged); the historical account of the genitive absorbing the ablative and of numerals 5+ as old quantity nouns (standard descriptions, recalled); whether the Elbląg fairway has since been deepened; the Polish naval terms.</li>
+    <li><b>Reported speech (open risk #5)</b> was exercised in quiz item 6, sentences 4, 10 and 14, and Question 3. <b>Review quiz included</b> (69 is a multiple of three).</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro &mdash; Dzień 70.</b> Marine Engineering &mdash; slot 1: <b>Stabilizatory i kołysanie statku</b> &mdash; roll stabilisers (fins, tanks), why a ship rolls, and how that builds on <i>stateczność</i> (D8, D42) and <i>kołysać się</i> (D15); facts verified by search before the lesson is written. D70 must also <b>draft <code>PLAN-D71-…md</code></b> using the weighted <code>rotation_next</code> from <code>state.json</code> (naval/marine engineering, real-life and workplace Polish, mechanical/general, maritime history, Polish history, geopolitics or general B1 Polish, review). <b>No quiz</b> tomorrow (70 is not a multiple of three; next at 72).</div>
+</section>
+
+</div>
+<script type="application/json" id="lesson-meta">{"day": 69, "level": "A2", "domain": "review", "topic": "Blok siódmy, na jednej stronie", "new_words": ["większość"], "recycled_words": ["pokonać", "zginąć", "trwać", "jednostka", "sprzeciwiać się", "wejść", "składnica", "ostrzał", "bronić", "odeprzeć", "kapitulacja", "jeniec", "rozstrzelać", "rocznica", "głębokość", "załoga", "dowodzić", "obrońca", "admirał", "flota", "powtarzać", "zapobiegać", "zezwolić", "major"], "grammar_topics": ["case-gen", "case-dat", "case-ins", "case-acc", "reported", "numerals", "word-order", "aspect"], "quiz": true}</script>
+
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

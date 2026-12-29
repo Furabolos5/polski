@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pisanie — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Praktyka · Pisanie</div>
+    <h1>Pisz po polsku</h1>
+    <p class="lead">Od zdań o sobie do e-maili i raportów technicznych. Automatyczna kontrola sprawdza długość, wymagane elementy, polskie znaki i złożoność zdań; resztę oceniasz z wzorem. Powtarzające się błędy trafiają do „Moich błędów”.</p>
+  </header>
+  <div id="view"></div>
+  <section class="section" id="hist-sec"><div class="section-title"><h2>Twoje teksty</h2></div><div id="hist"></div></section>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E, W, diaMap = {};
+  var COMMON = ["się", "będę", "będzie", "są", "już", "może", "też", "więc", "który", "która", "które", "żeby", "jeśli", "chciałbym", "chciałabym", "dziękuję", "proszę", "pozdrawiam",
+    "spóźnię", "przepraszam", "piątek", "środa", "środę", "czwartek", "niedziela", "sobotę", "późno", "wcześniej", "później", "mówić", "można", "ponieważ", "chociaż", "też", "ciśnienie", "błąd", "część", "części", "łączyć"];
+  function buildDia() {
+    var add = function (w) { w = w.toLowerCase(); if (/[ąćęłńóśźż]/.test(w)) { var p = PDI.plain(w); if (!diaMap[p]) diaMap[p] = w; } };
+    COMMON.forEach(add);
+    E.data.vocab.forEach(function (v) { (v.f || [v.l]).forEach(add); });
+  }
+  function list() {
+    var lv = E.level("writing"), done = {};
+    E.col("writing").forEach(function (w) { done[w.prompt] = (done[w.prompt] || 0) + 1; });
+    $("#view").innerHTML = ["A1", "A2", "A2+", "B1"].map(function (L) {
+      var ps = W.prompts.filter(function (p) { return p.level === L; });
+      if (!ps.length) return "";
+      return '<div class="section-title" style="margin-top:22px"><h2 style="font-size:19px">' + L + (L === lv ? ' <span class="badge red">Twój poziom</span>' : "") + '</h2></div><div class="list">' + ps.map(function (p) {
+        return '<button class="li" type="button" data-p="' + p.id + '"><span class="main-col"><span class="t">' + esc(p.title) + '</span><span class="s">' + esc(p.type) + " · min. " + p.minWords + " słów · " + esc(p.en) + "</span></span>" +
+          (done[p.id] ? '<span class="badge green">×' + done[p.id] + "</span>" : "") + PDI.icon("arrow") + "</button>";
+      }).join("") + "</div>";
+    }).join("");
+    history();
+  }
+  function analyse(p, text) {
+    var toks = PDI.eval.tokens(text), kw = PDI.eval.keywords(text, p.elements), issues = [];
+    var raw = text.split(/[\s.,;:!?„”"()]+/).filter(Boolean);
+    var dia = [];
+    raw.forEach(function (w) { var low = w.toLowerCase(); if (!/[ąćęłńóśźż]/.test(low) && diaMap[low] && dia.indexOf(low) < 0) dia.push(low); });
+    if (dia.length) issues.push(["spelling", "Brak polskich znaków: " + dia.map(function (w) { return w + " → " + diaMap[w]; }).join(", ")]);
+    var sentences = text.split(/[.!?]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    sentences.forEach(function (s) { if (s[0] && s[0] !== s[0].toUpperCase()) issues.push(["writing", "Zdanie zaczyna się małą literą: „" + s.slice(0, 30) + "…”"]); });
+    if (text.trim() && !/[.!?]$/.test(text.trim())) issues.push(["writing", "Brak kropki na końcu tekstu."]);
+    var conn = ["że", "żeby", "który", "która", "które", "bo", "ponieważ", "więc", "chociaż", "dlatego", "jeśli", "kiedy", "ale"].filter(function (c) {
+      return toks.some(function (t) { return PDI.plain(t) === PDI.plain(c); }); });
+    if (/,(\S)/.test(text)) issues.push(["writing", "Po przecinku dodaj spację."]);
+    return { words: toks.length, kw: kw, issues: issues, conn: conn, sentences: sentences.length, dia: dia };
+  }
+  function run(p) {
+    var draftKey = "pdi:v2:draft:" + p.id, draft = "";
+    try { draft = localStorage.getItem(draftKey) || ""; } catch (e) {}
+    $("#hist-sec").classList.add("hidden");
+    $("#view").innerHTML = '<a href="#" class="small" id="back">← zadania</a><div class="ex" style="margin-top:10px"><div class="tags"><span class="badge ochre">Pisanie</span><span class="badge outline">' + p.level + '</span><span class="badge outline">' + esc(p.type) + "</span></div>" +
+      '<div class="prompt">' + esc(p.title) + '</div><p style="margin:8px 0">' + esc(p.task) + '</p><p class="small muted">' + esc(p.en) + "</p>" +
+      '<details class="more small" style="margin:10px 0"><summary>Przydatne zwroty</summary><ul>' + p.phrases.map(function (x) { return '<li class="serif">' + esc(x) + "</li>"; }).join("") + "</ul></details>" +
+      '<textarea class="input" id="txt" rows="8" aria-label="Twój tekst" placeholder="Pisz tutaj…">' + esc(draft) + "</textarea>" + PDI.plKeyboard() +
+      '<div class="row between" style="margin-top:8px"><span class="small muted" id="wc"></span><span class="small muted">Szkic zapisuje się automatycznie.</span></div>' +
+      '<div class="ex-actions"><button class="btn primary" type="button" id="chk">Sprawdź tekst</button></div><div id="fb"></div></div>';
+    var ta = $("#txt"); PDI.wireKeyboard($("#view"), ta);
+    function wc() { var n = PDI.eval.tokens(ta.value).length; $("#wc").textContent = n + " / min. " + p.minWords + " słów"; try { localStorage.setItem(draftKey, ta.value); } catch (e) {} }
+    ta.addEventListener("input", wc); wc();
+    $("#back").onclick = function (e) { e.preventDefault(); $("#hist-sec").classList.remove("hidden"); list(); };
+    $("#chk").onclick = function () {
+      var text = ta.value.trim(); if (!text) { PDI.toast("Napisz najpierw tekst."); return; }
+      var a = analyse(p, text), lenOk = a.words >= p.minWords;
+      $("#fb").innerHTML = '<div class="feedback ' + (lenOk && a.kw.ratio >= 0.99 ? "ok" : "near") + '"><div class="verdict">Analiza tekstu</div><dl>' +
+        "<dt>Długość</dt><dd>" + a.words + " słów, " + a.sentences + " zdań " + (lenOk ? "✓" : "— za krótko (min. " + p.minWords + ")") + "</dd>" +
+        "<dt>Wymagane</dt><dd>" + p.elements.map(function (g) { var hit = a.kw.hit.indexOf(g[0]) >= 0; return '<span class="badge ' + (hit ? "green" : "red") + '" style="margin:0 4px 4px 0">' + (hit ? "✓ " : "✗ ") + esc(g[0]) + "</span>"; }).join("") + "</dd>" +
+        "<dt>Łączniki</dt><dd>" + (a.conn.length ? a.conn.join(", ") : "brak") + (p.level === "B1" && a.conn.length < 3 ? " — na poziomie B1 użyj więcej zdań złożonych (że, bo, który, chociaż…)" : "") + "</dd>" +
+        "<dt>Uwagi</dt><dd>" + (a.issues.length ? a.issues.map(function (i) { return "• " + esc(i[1]); }).join("<br>") : "Brak uwag automatycznych.") + "</dd>" +
+        '<dt>Wzór</dt><dd class="model">' + esc(p.model) + "</dd></dl>" +
+        '<p class="small" style="margin-top:12px"><b>Porównaj ze wzorem i oceń się</b> (to liczy się do opanowania pisania):</p>' +
+        '<div class="grid g3" id="rub">' + [["task", "Zadanie wykonane"], ["gram", "Gramatyka i formy"], ["vocab", "Słownictwo"]].map(function (r) {
+          return '<label class="field"><span>' + r[1] + '</span><select class="input" data-r="' + r[0] + '"><option value="0">0 — słabo</option><option value="1" selected>1 — częściowo</option><option value="2">2 — dobrze</option></select></label>';
+        }).join("") + '</div><div class="ex-actions"><button class="btn primary" type="button" id="save">Zapisz wynik</button></div></div>';
+      $("#save").onclick = function () {
+        var s = 0; PDI.$$("[data-r]").forEach(function (x) { s += +x.value; });
+        var auto = (lenOk ? 1 : 0) + a.kw.ratio, score = Math.round(100 * (s / 6 * 0.7 + auto / 2 * 0.3));
+        var ok = score >= 60, q = score >= 85 ? 3 : ok ? 2 : score >= 40 ? 1 : 0;
+        E.record({ skill: "writing", mode: "sentence", level: p.level, ref: "wr:" + p.id, prompt: p.title, promptText: p.task }, { ok: ok, quality: q, verdict: ok ? "exact" : "partial", user: text.slice(0, 200), expected: p.model });
+        a.dia.forEach(function (w) { E.addMistake({ ref: "dia:" + w, cat: "spelling", type: "diacritics", minor: true, prompt: "Pisownia w tekście: " + p.title, answer: w, expected: diaMap[w], explain: "Pamiętaj o polskich znakach.", skill: "writing", words: [], item: null }); });
+        E.save("mistakes");
+        var Wr = E.col("writing"); Wr.push({ prompt: p.id, title: p.title, date: E.today(), words: a.words, score: score, text: text }); if (Wr.length > 100) Wr.shift(); E.save("writing");
+        try { localStorage.removeItem(draftKey); } catch (e) {}
+        PDI.toast("Zapisano: " + score + "%"); $("#hist-sec").classList.remove("hidden"); list();
+      };
+      $("#fb").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  }
+  function history() {
+    var Wr = E.col("writing").slice().reverse();
+    $("#hist").innerHTML = Wr.length ? '<div class="list">' + Wr.slice(0, 20).map(function (w, i) {
+      return '<details class="li" style="display:block"><summary style="cursor:pointer;list-style:none"><span class="t">' + esc(w.title) + '</span> <span class="small muted">· ' + PDI.fmtDate(w.date) + " · " + w.words + " słów · " + w.score + "%</span></summary>" +
+        '<p class="serif" style="white-space:pre-wrap;margin:8px 0 0">' + esc(w.text) + "</p></details>";
+    }).join("") + "</div>" : PDI.emptyState("Jeszcze nic nie napisałeś", "Twoje teksty zapiszą się tutaj — możesz do nich wracać i porównywać postępy.", "writing");
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    Promise.all([PDI.boot(), PDI.load("writing")]).then(function (r) {
+      E = r[0]; W = r[1].writing; buildDia(); list();
+      $("#view").onclick = function (e) { var b = e.target.closest("[data-p]"); if (b) run(W.prompts.filter(function (p) { return p.id === b.getAttribute("data-p"); })[0]); };
+    }).catch(function (e) { $("#view").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

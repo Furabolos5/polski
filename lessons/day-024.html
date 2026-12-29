@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 24 — Kontrola jakości i spawanie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 24 — Kontrola jakości i spawanie <span class="en">/ Quality control and welding</span></h1>
+  <div class="meta">Cykl: <b>Inżynieria ogólna</b> · Sesja <b>24</b> · Gramatyka: <b>Tablica 11 — rządy czasowników</b> · <b>QUIZ POWTÓRKOWY</b> (Dni 22–23)</div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Powtórka / Review quiz — Dni 22–23</h2>
+  <p class="gloss">Eight items over the anchor and mooring lesson (Day 22) and the gearbox and light-verb
+  lesson (Day 23). <b>Items 1 and 2 must be WRITTEN, not spoken.</b> The course holds three problems with
+  no acoustic correlate whatever — <i>nie</i> joined or separate (Day 16), the <i>rz</i> that is not a
+  digraph (Day 19), and <i>na skutek</i> against <i>wskutek</i> (Day 20) — and they have now gone two
+  full sessions untested, which makes them the most overdue thing here. Everything else: say it aloud in
+  a complete sentence before you reveal the answer.
+  Scoring: eight items, one point each. Below five, do §3A today and skip §3B, and re-read Day 23 §3A
+  before tomorrow. Item 4 and item 6 are the two that matter most; if you drop both, the rest of the
+  score is not worth much.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q1','show')">Pokaż / ukryj wszystkie odpowiedzi</button></div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">1. <b>NAPISZ.</b> In which of these is <i>rz</i> a real digraph (one sound, <span class="mono">[ʐ]</span>) and in which is it <i>r</i> + <i>z</i>, two separate consonants?
+    (a) to throw the anchor · (b) to freeze over · (c) the gear ratio · (d) permafrost · (e) to reject · (f) to be repulsive to someone</div>
+    <div class="qh">Write all six out longhand and mark each one D (digraph) or R+Z. There is nothing at all to hear in items (c) and (e); there is something to hear in (b) and (d) if you know to listen.</div>
+    <div class="a">(a) <span class="pl">rzucić kotwicę</span> — <b>D</b> · (b) <span class="pl">zamarznąć</span> — <b>R+Z</b> ·
+    (c) <span class="pl">przełożenie</span> — <b>D</b> · (d) <span class="pl">zmarzlina</span> — <b>R+Z</b> ·
+    (e) <span class="pl">odrzucić</span> — <b>D</b> · (f) <span class="pl">mierzić</span> — <b>R+Z</b><br>
+    In <i>rzucić</i>, <i>przełożenie</i> and <i>odrzucić</i> the <i>rz</i> is a single sound
+    <span class="mono">[ʐ]</span>, historically a palatalised <i>r</i> — which is why it alternates with
+    plain <i>r</i> everywhere in the language (<i>morze/morski</i>, <i>burta/w burcie</i>).<br>
+    In <i>marznąć, zamarznąć, zmarzlina, mierzić</i> there is <b>no digraph at all</b>: the root is
+    <i>*merz-</i> and the <i>z</i> belongs to it, so you say <span class="mono">[zamarznɔɲtɕ]</span> with
+    an audible <i>r</i> followed by an audible <i>z</i>. The list is closed and six words long:
+    <b>marznąć, zamarznąć, zmarzlina, mierzić, obmierzły, tarzać się</b>.<br>
+    <span class="gloss">Note that <b>odrzucić</b> (today's word, Day 22's <i>rzucić</i> with the prefix
+    <i>od-</i>) is a real digraph, and that the <i>d</i> in front of it stays <span class="mono">[d]</span>
+    rather than devoicing, because <span class="mono">[ʐ]</span> is voiced:
+    <span class="mono">[ɔdˈʐut͡ɕitɕ]</span>. If it were <i>r+z</i> you would hear the difference.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">2. <b>NAPISZ.</b> Razem czy osobno? (a) Don't throw the anchor! · (b) as a result of the breakdown ·
+    (c) an inefficient gearbox · (d) we did not carry out the measurement · (e) in view of the wear · (f) a non-return valve</div>
+    <div class="qh">Six phrases, two orthographic systems, zero acoustic difference. Two of them also carry a case trap that has nothing to do with spelling — find it.</div>
+    <div class="a">(a) <span class="pl">Nie rzucaj kotwicy!</span> — <b>OSOBNO</b>: <i>nie</i> + a verb is
+    always separate. And two more things happen at once (Day 22): the imperative goes
+    <b>imperfective</b> in a prohibition (<i>rzucaj</i>, not <i>rzuć</i>), and the object goes
+    <b>dopełniacz</b> (<i>kotwicy</i>, not <i>kotwicę</i>) because negation converts the accusative.<br>
+    (b) <span class="pl">wskutek awarii</span> — <b>RAZEM</b>, one word. Its exact synonym
+    <span class="pl">na skutek awarii</span> is <b>OSOBNO</b>, two words. Both + dopełniacz, both
+    pronounced identically, both correct; <i>*naskutek</i> and <i>*w skutek</i> are both wrong.<br>
+    (c) <span class="pl">niesprawna przekładnia</span> — <b>RAZEM</b>: <i>nie</i> + adjective.<br>
+    (d) <span class="pl">nie dokonaliśmy pomiaru</span> — <b>OSOBNO</b>, and <b>here is the trap</b>:
+    the object is <i>pomiaru</i>, a genitive — but <b>not because of the negation</b>. <i>dokonać</i>
+    governs the dopełniacz anyway (Day 23), so there was no accusative for the negation to convert and
+    <b>nothing changes at all</b>. That is the second of Day 23's three outcomes.<br>
+    (e) <span class="pl">ze względu na zużycie</span> — <b>OSOBNO</b>, three words, and the last word is
+    a simple preposition <i>na</i>, so the case is <b>biernik</b>.<br>
+    (f) <span class="pl">zawór zwrotny</span> — a trick: there is no <i>nie</i> in the Polish at all.
+    Polish names the thing by what it does (<i>zwrotny</i>, "returning") rather than by what it refuses
+    to do. <span class="gloss">If you wrote <i>*niepowrotny zawór</i> you built an English compound in
+    Polish morphemes. It is grammatical and nobody says it.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">3. Powiedz po polsku: <b>"They put one bollard on each side."</b> Then say what the sentence means if you delete one word.</div>
+    <div class="qh">This is the construction whose failure mode is <b>omission</b> — nothing looks wrong when you get it wrong, which is why it is being asked cold rather than recognised in a text.</div>
+    <div class="a"><span class="pl">Na każdej burcie postawili po jednym polerze.</span><br>
+    <b>po + MIEJSCOWNIK</b> — the <b>distributive <i>po</i></b> (Day 19), the construction with no Spanish
+    or English equivalent in the grammar: both languages have to say it with a separate word
+    (<i>uno por cada banda</i>, "one per side"), Polish says it with a case.
+    <i>jeden → jednym</i>, <i>poler → polerze</i> (r→rz before the locative <i>-e</i>, Day 5).<br>
+    <b>Delete <i>po</i></b> and you get <i>Na każdej burcie postawili jeden poler</i> — which is
+    grammatical, natural, and means <b>they put one bollard total, on each side</b>, i.e. it stops
+    distributing and starts counting. <b>The error is a missing word, so nothing will look wrong.</b>
+    That is exactly why it is worth a whole quiz item.<br>
+    <span class="gloss">With <i>jeden</i> the case after distributive <i>po</i> is the locative
+    (<i>po jednym</i>, <i>po jednej</i>). With larger numerals it is the accusative-shaped form:
+    <i>po dwa polery, po pięć spoin</i>. And <i>burta</i> keeps Day 22's t→ci in the locative:
+    <i>burta → na burcie</i>.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">4. Here are three <b>perfective</b> verbs you have not met. Build the imperfective of each, and say <b>which of Tablica 9's four devices</b> you used and how you knew.
+    (a) <span class="mono">odkręcić</span> "to unscrew" · (b) <span class="mono">przyciąć</span> "to trim" · (c) <span class="mono">zbadać</span> "to examine"</div>
+    <div class="qh">This is the item the whole of Day 21 was building towards, and the one your Spanish will fight hardest. Do not look at the answer until you have written three forms down.</div>
+    <div class="a">(a) <span class="pl">odkręcać</span> · (b) <span class="pl">przycinać</span> · (c) <span class="pl">badać</span><br>
+    <b>(a) and (b) use DEVICE 2 — suffixation — and the imperfective is the LONGER word.</b> The test:
+    strip the prefix and see what is left. <i>odkręcić</i> → <i>kręcić</i> exists but means something
+    else ("to turn, to twist"), so the prefix is not a pure aspect marker and cannot simply be removed;
+    the pair must be made by <b>lengthening the perfective</b>. <i>odkręcić → odkręcać</i> (i-stem to
+    <i>-ać</i>), <i>przyciąć → przycinać</i> (the nasal <i>ą</i> opens out into <i>-ina-</i>, exactly as
+    <i>zacząć → zaczynać</i>).<br>
+    <b>(c) uses DEVICE 1 — prefixation — and here the imperfective is the SHORTER word.</b> Strip the
+    prefix from <i>zbadać</i> and you get <i>badać</i>, which exists and means <b>the same thing</b>,
+    only unfinished. That is the signature of device 1: the prefix carries nothing but completion.<br>
+    <b>The discriminator, in one line:</b> take the prefix off. <b>Same meaning</b> → device 1, and you
+    have already found the imperfective. <b>Different meaning or no word at all</b> → device 2, and you
+    must now make the perfective longer.<br>
+    <span class="gloss">This is open risk #10 and it is being tested because it runs against everything
+    Spanish has taught you. In Spanish the perfective idea is carried by an <i>ending</i> on the same
+    verb (<i>medía / midió</i>); in Polish two thirds of the time the imperfective is a <b>derived,
+    longer</b> word built <i>from</i> the perfective. Yesterday you saw three of them in one lesson:
+    <i>zazębić→zazębiać</i>, <i>ulec→ulegać</i>, <i>dokonać→dokonywać</i>. If you instinctively
+    treated the short verb as the base in all three cases, this is the habit to break.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">5. Powiedz po polsku: <b>"The second officer was steering the ship, and the bosun was directing the mooring."</b></div>
+    <div class="qh">Two verbs, one case, and it is not the case Spanish would give you. Say the sentence, then say it again with both objects moved to the front.</div>
+    <div class="a"><span class="pl">Drugi oficer sterował statkiem, a bosman kierował cumowaniem.</span><br>
+    <b>sterować + NARZĘDNIK</b> (Day 8) and <b>kierować + NARZĘDNIK</b> (Day 11), both with
+    <b>no preposition at all</b>. Spanish <i>gobernaba el barco</i> and <i>dirigía la maniobra</i> both
+    give you a direct object, and <i>*sterował statek</i> is the error the rule exists to prevent.
+    <i>cumowanie</i> is Day 22's <i>cumować</i> as a verbal noun, and it too goes into the instrumental:
+    <i>cumowaniem</i>.<br>
+    Fronted: <span class="pl">Statkiem sterował drugi oficer, a cumowaniem kierował bosman.</span>
+    Same words, same cases, different information structure — now the answer to "who was doing what"
+    lands at the end, where Polish puts new information. <b>The endings make this safe</b>: <i>statkiem</i>
+    can only be an instrumental and <i>drugi oficer</i> can only be a nominative, so no reader can
+    misassign them.<br>
+    <span class="gloss">Rule of thumb from Day 11, worth repeating because it generalises: if a Polish
+    verb means <b>"to be in charge of" or "to operate"</b> — <i>sterować, kierować, dowodzić, władać,
+    zarządzać</i> — expect the <b>narzędnik</b>. The instrument-of-means sense from Day 3 is still
+    visible underneath: you steer <b>by means of</b> the ship.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">6. Four Spanish light-verb phrases. Give the Polish — <b>not</b> word for word.
+    (a) <i>llevar a cabo una medición</i> · (b) <i>sufrir una avería</i> · (c) <i>someter la pieza a una prueba</i> · (d) <i>hacer una inspección</i></div>
+    <div class="qh">Spanish → Polish, deliberately in this direction, because this is where the error actually happens. Write the case of every noun.</div>
+    <div class="a">(a) <span class="pl">dokonać pomiaru</span> — <b>dopełniacz</b> ·
+    (b) <span class="pl">ulec awarii</span> — <b>celownik</b> ·
+    (c) <span class="pl">poddać część próbie</span> — <b>biernik</b> (<i>część</i>) + <b>celownik</b> (<i>próbie</i>) ·
+    (d) <span class="pl">dokonać przeglądu</span> (or <i>przeprowadzić inspekcję</i>) — <b>dopełniacz</b><br>
+    Three verbs, three different cases, and the cases are <b>not</b> arbitrary: <i>dokonać</i> is
+    historically partitive, so it takes the genitive; <i>ulec</i> means literally "to lie down <b>to</b>",
+    so it takes the dative; <i>poddać</i> is <i>dać</i> with Day 6's case frame intact, so it takes an
+    accusative thing and a dative recipient.<br>
+    <b>What you must not build:</b> <i>*robić pomiar</i> from <i>hacer</i>, <i>*brać pomiar</i> from
+    <i>tomar</i>, <i>*cierpieć awarię</i> from <i>sufrir</i>, <i>*poddać do próby</i> from <i>someter a</i>.
+    All four are well-formed Polish sentences. All four are wrong, and <b>nothing in the grammar will
+    flag them</b> — this is a lexical selection problem with no rule behind it.<br>
+    <span class="gloss">And note (b) once more: <i>ulec</i> is <b>not reflexive</b>. Spanish
+    <i>se averió</i> and Polish <i>zepsuła się</i> both carry a reflexive; <i>uległa awarii</i> does not,
+    and <i>*uległa się awarii</i> is impossible. That disappearing <i>się</i> is the tell that you have
+    genuinely converted the construction rather than swapped one word.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">7. Day 22, the engineering. <b>Why does an anchor hold?</b> Answer in Polish in one sentence, then give the locative of <i>dno</i>, the genitive plural of <i>ogniwo</i>, and the length of one shackle.</div>
+    <div class="qh">Content and forms in one item. The Polish sentence only needs to be true and grammatical.</div>
+    <div class="a"><span class="pl">Kotwica trzyma nie dlatego, że jest ciężka, ale dlatego, że łańcuch leży na dnie i ciągnie ją poziomo.</span><br>
+    <b>na dnie</b> — locative of <i>dno</i>, and the <i>n</i> softens before the <i>-e</i>. ·
+    <b>ogniw</b> — genitive plural with a <b>zero ending</b> (Day 5), because the nominative already ends
+    in <i>-o</i>. · <b>27,5 m</b> — one <i>przęsło</i> (shackle) of chain, which is why the order is given
+    as "four shackles in the water" and never in metres.<br>
+    The physics: the anchor does <b>not</b> hold by weight. Five to seven times the depth is paid out,
+    most of the chain lies on the bottom, and the weight of that chain pulls the shank <b>horizontally</b>.
+    A horizontal pull makes the flukes bite; the moment the pull lifts, the anchor breaks out and the
+    ship drags. <b>The chain is the anchoring system; the anchor is only the part that stops it sliding.</b><br>
+    <span class="gloss">Note <i>trzymać</i> used intransitively here — "to hold" in the sense of holding
+    fast — which is one of the words Day 22 met in passing. And <i>ciężka</i> is Day 1's <i>ciężki</i>,
+    which Day 23 revealed to be the same PIE root as <i>ciąg</i>: a heavy thing is a thing that
+    <b>pulls</b>.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">8. <b>NAPISZ dopełniacz liczby pojedynczej</b> of these five zero-suffix deverbal nouns, and say which rule decides the vowel:
+    <span class="mono">obrót · przekrój · wypór · opór · skrót</span></div>
+    <div class="qh">Day 23 §3B replaced a guess with a diagnostic. Use it.</div>
+    <div class="a"><span class="pl">obrotu · przekroju · wyporu · oporu · skrótu</span><br>
+    Four of the five <b>lose the <i>ó</i></b>; <i>skrót</i> keeps it. All five are masculine inanimate,
+    all five take the genitive in <b>-u</b> (the abstract half of Day 2's <i>-a</i>/<i>-u</i> split), and
+    all five are made by stripping a verb of every suffix and stopping.<br>
+    <b>The diagnostic:</b> the <i>ó</i> in these words is a <b>lengthened o</b>, produced when the zero
+    ending closed the final syllable. Add any ending and the syllable opens, the length has nowhere to
+    live, and the vowel comes back as plain <i>o</i>: <i>obrót → obrotu</i> (cf. <i>obracać</i>),
+    <i>opór → oporu</i> (cf. <i>oprzeć</i>). <b>But <i>skrót</i> had its <i>ó</i> already</b>, from
+    <i>krótki</i>, where it sits in an open syllable and never alternates — so it stays.<br>
+    <b>The test:</b> look for the <i>o</i> elsewhere in the family. If you find one, the <i>ó</i> is
+    derived and will drop. If the whole family has <i>ó</i>, leave it alone.<br>
+    <span class="gloss">Today adds a sixth to the list, and it behaves like the first four:
+    <b>odbiór → odbioru</b>, from <i>odebrać/odbierać</i>, alongside <i>wybór → wyboru</i> from Day 22's
+    <i>wybierać</i>.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>For a week you have been learning the names of parts. Today's question is the one that comes after
+  all of them and that no drawing answers: <b>how do you know the part is any good?</b> The answer turns
+  out to be a technology, a discipline and an institution — welding, non-destructive testing, and the
+  classification society — and all three of them exist because of a single physical fact about welded
+  steel that took sixty years and a war to discover.</p>
+
+  <p><b>Start with the technology, and it has a Polish name in it.</b> On <b>10 October 1885</b> two
+  engineers took out a French patent on a process they called <i>Elektrogefest</i> — electricity plus
+  Hephaestus, the Greek god of fire and the forge. One was the Russian engineer of Greek descent
+  <b>Nikolai Benardos</b>; the other was <b>Stanisław Olszewski</b>, a Pole, born in Warsaw in 1852.
+  Their patent — followed by Belgian, British, German and Swedish ones — is generally taken as the birth
+  date of modern welding, and between them the two men designed essentially every component still on a
+  welding set today: the transformer, the electrode holder, the earth clamp, the cables. Their electrode
+  was a carbon rod that did not melt into the joint. Three years later, in <b>1888</b>,
+  <b>Nikolai Slavyanov</b> replaced it with a <b>consumable metal electrode</b> of the same composition
+  as the parts being joined, which is what made welding a way of adding metal rather than merely melting
+  it. And from about <b>1907</b> the Swede <b>Oscar Kjellberg</b>, in the firm that became ESAB, began
+  dipping bare iron wire into carbonates and silicates to make the <b>coated electrode</b> — the coating
+  burns off into a gas shield and a slag blanket, keeps the air away from the molten pool, and turned a
+  laboratory curiosity into something you could use on a building site. Everything in §2 of today's
+  lesson is a name for one part of that arrangement.</p>
+
+  <p><b>Then the Polish chapter, which is not a footnote but a world first.</b> In <b>1927</b> the
+  Warsaw professor <b>Stefan Bryła</b> designed a road bridge over the little river Słudwia at
+  <b>Maurzyce</b> near Łowicz. The original design had welded stringers and cross-members and a riveted
+  frame; Bryła redesigned it as a <b>fully welded</b> structure and the bridge lost <b>fourteen tonnes</b>
+  of steel in the process. It was erected in <b>1929</b> and it is <b>the first welded road bridge in the
+  world</b> — the second welded bridge of any kind. A year before it went up, in <b>1928</b>, Bryła wrote
+  for the Polish authorities <b>the world's first code of practice for welded steel structures</b>: not
+  merely the first bridge but the first set of rules for building them, which is the more remarkable of
+  the two facts. He also built the Prudential tower in Warsaw, the tallest building in interwar Europe
+  after the Boerentoren. On <b>16 November 1943</b> the Germans arrested him with his whole family for
+  running clandestine university classes, and on <b>3 December 1943</b> he was shot in a street execution
+  on ulica Puławska in Warsaw, one of about a hundred hostages killed that day.</p>
+
+  <p><b>Now the physical fact, and it is why the rest of the lesson exists.</b> A riveted ship is not one
+  object; it is a few hundred thousand plates bolted together, and a crack that starts in one plate stops
+  when it reaches the edge of that plate. A welded ship <b>is</b> one object. The plates are fused, the
+  crystal structure runs continuously across the joint, and a crack that starts anywhere can in principle
+  run everywhere. In <b>January 1943</b>, at the fitting-out berth in Portland, Oregon, the brand-new
+  American tanker <b>SS Schenectady</b> broke <b>in half</b> with a bang, in calm water, alongside the
+  quay, having never been to sea. The cracks ran down both sides almost to the keel, the keel itself
+  fractured, and the hull jackknifed upward out of the water. It was not alone: by the end of the war
+  something like <b>1500 welded American ships</b> had reported cracking, and around a dozen and a half
+  had broken completely in two. <b>Constance Tipper</b>, at Cambridge, worked on the fracture surfaces
+  between <b>1943 and 1945</b> and showed what was happening: below a certain <b>transition temperature</b>
+  the steel stopped tearing and started <b>shattering</b> — brittle fracture — and the wartime steel, high
+  in sulphur and low in manganese, had a transition temperature somewhere around the temperature of the
+  North Atlantic. Every sharp corner, every square hatch opening, every bad weld was a notch waiting to
+  start it. The lesson the industry took was not "stop welding". It was: <b>if the structure is
+  continuous, then the inspection must be too.</b></p>
+
+  <p><b>Hence the discipline.</b> You cannot see inside a weld, and cutting it open to look destroys the
+  thing you were checking. So the twentieth century built a set of ways of looking inside without
+  breaking: <b>badania nieniszczące</b>, non-destructive testing. Visual first, always. Then dye
+  penetrant and magnetic particles for what breaks the surface — <b>de Forest and Doane</b> made magnetic
+  particle inspection an industrial method after 1929 and founded Magnaflux in <b>1934</b>. Then, for
+  what is buried, two ways of seeing through solid steel: <b>radiography</b>, which is a photograph taken
+  with X-rays or gamma rays, and <b>ultrasonics</b>, which is echo-sounding at a few megahertz.
+  <b>Sokolov</b> studied ultrasound for finding flaws in metal in <b>1929</b> and <b>1935</b>;
+  <b>Floyd Firestone</b> patented the <b>Ultrasonic Reflectoscope</b> in <b>1942</b>, working by
+  pulse-echo — send a pulse, time the return, and a reflection arriving early means something inside the
+  steel that should not be there. It is the same physics as the ship's echo sounder, pointed sideways
+  into a plate.</p>
+
+  <p><b>And finally the institution, which is where Poland comes back in.</b> None of this works unless
+  somebody independent is willing to sign for it, because the shipowner, the shipyard and the insurer all
+  want different things. That signature is the business of a <b>towarzystwo klasyfikacyjne</b>, a
+  classification society, and its inspector is a <b>rzeczoznawca</b>. Poland's own began as a piece of
+  1930s geopolitics: from <b>1932</b> there were moves to found a Polish classification body precisely
+  because the German societies were making difficulties for Polish barges carrying cargo between the Free
+  City of Danzig and Gdynia, and barges nobody would class were barges nobody would insure. The
+  <b>Polski Rejestr Statków</b> was founded in <b>1936</b>, in Warsaw, under the name
+  <i>Polski Rejestr Żeglugi Śródlądowej</i> — the Polish Register of <b>Inland</b> Navigation, since
+  until the war it supervised only river barges and coasting craft. It was renamed
+  <b>Polski Rejestr Statków</b> in <b>1947</b>, by then in Gdańsk; became a state enterprise in
+  <b>1950</b>, the year the first seagoing ships came under its supervision; and became a joint-stock
+  company in <b>2001</b>. Which is to say: <b>a classification society exists so that an insurer can
+  believe in a weld he will never see.</b></p>
+
+  <div class="rule"><b>Grammar today: consolidation, and the sheet is overdue.</b> §3A is
+  <b>TABLICA 11 — RZĄDY CZASOWNIKÓW</b>, continuing the numbering of Day 7 (Tablice 1–3), Day 14 (4–6),
+  Day 17 (7), Day 20 (8) and Day 21 (9 and 10). Since Day 7 you have been given verb government one verb
+  at a time, as a lexical accident attached to whatever the day's topic happened to be:
+  <i>uczyć się</i> + dopełniacz on Day 7, <i>sterować</i> + narzędnik on Day 8, <i>dowodzić</i> and
+  <i>kierować</i> on Day 11, <i>zależeć od</i> on Day 12, fourteen verbs of speaking on Day 18, three
+  light verbs on Day 23. Today they all go on <b>one sheet, sorted by case</b>, with the semantic
+  patterns behind each group made explicit — because they are not random, and once you see the pattern
+  you can guess a new verb correctly more often than not. §3B extends the same idea to the two other word
+  classes that govern a case: <b>adjectives and nouns</b> — <i>odporny na</i>, <i>zgodny z</i>,
+  <i>wolny od</i>, <i>kontrola</i> + dopełniacz — which happens to be the entire vocabulary of an
+  acceptance certificate.</div>
+
+  <div class="rule"><b>What is recycled today, and it is most of the list.</b> Of the fourteen entries in
+  §2, <b>nine are assembled from morphemes you already own</b>, and here they are before you read them,
+  so that you can take each one apart yourself first:
+  <b>pęknięcie</b> = Day 16's <i>pękać/pęknąć</i> + Day 2's <i>-cie</i>;
+  <b>nieniszczący</b> = Day 16's <i>nie</i> (joined) + <i>niszczyć</i> + Day 9's participle <i>-ący</i>;
+  <b>odrzucać/odrzucić</b> = Day 3's prefix <i>od-</i> + Day 22's <i>rzucać/rzucić</i>;
+  <b>odbiór</b> = <i>od-</i> + the <i>brać/biorę</i> of Day 21's suppletion table, as a zero-suffix
+  deverbal noun of exactly Day 23's type;
+  <b>spoiwo</b> = <i>spoić</i> + Day 17's material suffix <i>-iwo</i>, the one in <i>żeliwo</i> and
+  <i>paliwo</i>;
+  <b>jakość</b> = <i>jaki</i> + Day 2's <i>-ość</i>;
+  <b>prześwietlać</b> = Day 3's <i>prze-</i> + <i>światło</i>;
+  <b>ultradźwiękowy</b> = <i>ultra-</i> + <i>dźwięk</i> + <i>-owy</i>;
+  <b>rzeczoznawca</b> = Day 1's <i>rzecz</i> + the linking <i>-o-</i> of Day 5's <i>wododział</i> +
+  <i>znawca</i>. Which leaves five genuinely new roots: <b>spawać, spoina, elektroda, łuk, wada</b> —
+  and two of those five turn out to be the same root as things you already have.
+  <span class="gloss">This is the third consecutive lesson whose vocabulary section is really an exercise
+  in Day 21's Tablica 10. Run the five-step decomposition on each of the nine before you open the row.</span></div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Fourteen entries, seventeen words. One root-family runs through the first three and is
+  worth naming before you start: Proto-Slavic <span class="mono">*sъpojiti</span> "to make one thing
+  adhere to another" gives you <b>spawać</b>, <b>spoina</b> and <b>spoiwo</b> — and it also gave you, on
+  Day 11, the word <b>spójnik</b>, "a conjunction". A weld and an <i>and</i> are the same word: both of
+  them are what you put between two things to make them one. Nine of the fourteen entries were flagged in
+  §1 as assemblies of morphemes you already own; take those apart yourself before you open the row.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">spawać / zespawać</span><span class="e">to weld</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>spawać</b> (ndk.) is the <b>-am/-asz</b> class of Day 2 — the easiest conjugation in the language, with no stem change anywhere: <b>spawam · spawasz · spawa · spawamy · spawacie · spawają</b>. Past on the infinitive stem (Day 4): <i>spawałem, spawała, spawali, spawały</i>. Imperative from the 3rd plural minus <i>-ją</i> (Day 8): <b>spawaj! spawajcie!</b> Impersonal <b>spawano</b> (D10). Participles: czynny <b>spawający</b>, bierny <b>spawany</b> — and <i>most spawany</i>, "a welded bridge", is Bryła's bridge. Adverbial <b>spawając</b> (D15). Verbal noun <b>spawanie</b>.<br><b>zespawać</b> (dk.): <i>zespawam, zespawasz, zespawa…</i> — identical endings, and being perfective those present-shaped forms are <b>futures</b> (D2).</dd>
+        <dt>Aspekt</dt><dd>The pair is made by <b>DEVICE 1</b> of Tablica 9: a bare prefix <b>ze-/z-</b> that adds completion and nothing else, so the imperfective is the <b>shorter</b> word — apply the quiz item 4 test and you will find that stripping <i>ze-</i> leaves <i>spawać</i> with the same meaning. Prefixes that <i>do</i> add meaning make new verbs with their own pairs: <b>przyspawać</b> (to weld on), <b>wspawać</b> (to weld in), <b>dospawać</b> (to weld an extra piece on), <b>obspawać</b> (to weld all round), <b>odspawać</b> (to cut a welded piece off). Neighbours to keep apart: <b>zgrzewać</b> = to resistance-weld (spot welding, no filler), <b>lutować</b> = to solder or braze (the parent metal does <b>not</b> melt), <b>ciąć</b> = to cut.</dd>
+        <dt>Etymologia</dt><dd>The WSJP puts it plainly: <i>spawać</i> is <b>genetically bound to <i>spoić</i></b> ← Proto-Slavic <span class="mono">*sъpojiti</span> "to cause something to adhere firmly, to cling" → "to join, to bond", from <span class="mono">*piti</span> "to adhere closely, to touch tightly". So the family is <b>spoić · spajać · spoina · spoiwo · spójny</b> ("coherent") · <b>spójność</b> ("cohesion") · and — the one that should stick — <b>spójnik</b>, the grammatical <b>conjunction</b> you met on Day 11. Polish calls the word that joins two clauses by the same name it uses for the stuff that joins two plates.<br><span class="gloss">Spanish has no cognate. <i>Soldar</i> is Latin <b>solidāre</b> "to make solid" ← <i>solidus</i> — the same <i>solidus</i> that gave <i>sueldo</i> and <i>soldado</i>, a soldier being someone paid in solidi. So Spanish welds by <b>making solid</b> and Polish welds by <b>making stick</b>: two different pictures of the same operation.</span></dd>
+        <dt>Wymowa</dt><dd>[ˈspavatɕ] — <b>w</b> = [v] (never [w]; that is <i>ł</i>), final <b>-ć</b> = [tɕ], stress on <b>SPA-</b>. In <b>zespawać</b> [zɛˈspavatɕ] the stress moves to <b>-SPA-</b>, still the second syllable from the end. The initial cluster <i>sp-</i> is legal in Spanish only with a supporting <i>e-</i>, so guard against <i>*es-pawać</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a weld is a <b>spójnik</b> between two plates. If you can remember that Polish uses one root for "conjunction", "cohesion" and "weld", you have four words for the price of one — and <i>spójny</i>, "coherent", is a word you will want for arguments as well as for steel.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">spoina</span><span class="e">the weld, the weld seam</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>spoina</b> · Dop. sg. <b>spoiny</b> · <b>Cel./Miejsc. sg. spoinie</b> · Biern. sg. <b>spoinę</b> · Narz. sg. <b>spoiną</b> · Woł. <b>spoino</b> · Nom./Biern. pl. <b>spoiny</b> · <b>Dop. pl. spoin</b> (ZERO, D5) · Cel. pl. <b>spoinom</b> · Narz. pl. <b>spoinami</b> · Miejsc. pl. <b>spoinach</b><br>The plain hard feminine class of <i>brama</i> and <i>godzina</i>, perfectly regular. The only thing to notice is the <b>locative <i>spoinie</i></b>, where the hard <i>n</i> softens to <i>ni</i> = [ɲ] before the <i>-e</i> — the same palatalisation series as <i>cena/cenie</i>, and one more member of Day 1's list.<br>In use: <b>spoina czołowa</b> (butt weld) · <b>spoina pachwinowa</b> (fillet weld) · <b>lico spoiny</b> (the weld face) · <b>grań spoiny</b> (the root) · <b>wada spoiny</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>spo-</b> (the <i>spoić</i> root) + <b>-ina</b>, Day 5's suffix, here forming a <b>noun of result</b>: the thing that exists because the joining happened. Compare Day 5's <i>cieśnina</i> and <i>równina</i>, where <i>-ina</i> made a noun of extent from an adjective; the suffix is the same, the base is a verb instead.<br><b>Neighbour worth having: <i>spaw</i></b> (m., dop. <i>spawu</i>) — a <b>zero-suffix deverbal</b> of exactly Day 23's type, straight off <i>spawać</i>. It is the everyday word; <i>spoina</i> is the word in the standard and on the drawing. <i>130 m spawów</i> is how a car body is described in a newspaper; <i>spoina czołowa klasy B</i> is how it is described in a specification.</dd>
+        <dt>Wymowa</dt><dd>[spɔˈina], <b>three</b> syllables — <i>spo-I-na</i>, not <i>*spoy-na</i>. Polish <i>oi</i> is two vowels in hiatus, never a diphthong, and Spanish will want to glide the <i>i</i> into the <i>o</i> and must not. Because there are three syllables, the penultimate one — the one that takes the stress — is the bare vowel <b>-i-</b>. In the locative <b>spoinie</b> [spɔˈiɲɛ] the stress stays on that same vowel.</dd>
+        <dt>Uwaga</dt><dd>A boundary of the kind this course keeps drawing: <b>spoina</b> is the weld itself, the metal that was molten. <b>Złącze</b> is the <i>joint</i> — the whole configuration of the two parts, of which the spoina is one component. <b>Szew</b> (m., dop. <i>szwu</i>, with a fleeting <i>-e-</i> like <i>bitew</i>) is a seam in the tailoring sense and is used loosely of long welds. An engineer who writes <i>złącze</i> where the standard says <i>spoina</i> has said something slightly different and a rzeczoznawca will notice.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>soldadura</i> covers both the process and the result; Polish splits them — <b>spawanie</b> is the process, <b>spoina</b> is the result. Same split as <i>napędzanie</i> against <i>napęd</i> yesterday.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">spoiwo</span><span class="e">filler metal; binder</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>spoiwo</b> · Dop. sg. <b>spoiwa</b> · Cel. sg. <b>spoiwu</b> · <b>Miejsc. sg. spoiwie</b> (w→wi, D6) · Narz. sg. <b>spoiwem</b> · Nom./Biern. pl. <b>spoiwa</b> · <b>Dop. pl. spoiw</b> (ZERO) · Miejsc. pl. <b>spoiwach</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>spoi-</b> + <b>-iwo</b>, and the suffix is Day 17's. <i>-iwo</i> makes <b>neuter mass nouns naming a material defined by what is done with it</b>: <b>paliwo</b> = what you burn (<i>palić</i>), <b>żeliwo</b> = what is cast (D17), <b>pieczywo</b> = what is baked, <b>tworzywo</b> = what things are made from, <b>kruszywo</b> = what is crushed (aggregate), and now <b>spoiwo</b> = <b>what you join with</b>. That makes six members and the suffix is now fully productive for you: given any verb, <i>-iwo</i> gives you the stuff.</dd>
+        <dt>Znaczenie</dt><dd>In welding, <b>spoiwo</b> is the <b>added metal</b> — the melting core of the electrode or the wire fed into the pool — as against the <b>materiał rodzimy</b>, the parent metal that was there already. In building it is a <b>binder</b>: cement, lime and clay are all <i>spoiwa</i>. In painting it is the medium. One word, and in every case it means the thing whose only job is to hold two other things together.<br><span class="gloss">Note that welding with <b>no</b> spoiwo is possible and has its own name: <i>spawanie bez spoiwa</i>, and Benardos's 1885 carbon electrode did exactly that — it made the arc but added no metal, which is why Slavyanov's consumable electrode of 1888 mattered so much.</span></dd>
+        <dt>Wymowa</dt><dd>[spɔˈivɔ] — again three syllables and no diphthong: <i>spo-I-wo</i>. The <b>w</b> = [v]. The genitive plural <b>spoiw</b> ends in [f] by final devoicing (D4): [ˈspɔif].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>paliwo : spoiwo :: what you burn : what you join with.</b> If you own <i>paliwo</i> from Day 17 you own the whole suffix, and Spanish <i>material de aporte</i> is a three-word phrase where Polish has one morpheme.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">elektroda</span><span class="e">electrode</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>elektroda</b> · Dop. sg. <b>elektrody</b> · <b>Cel./Miejsc. sg. elektrodzie</b> (<b>d→dzi</b>, the Day 1 palatalisation, exactly as <i>woda/wodzie</i> and <i>amplituda/amplitudzie</i>) · Biern. sg. <b>elektrodę</b> · Narz. sg. <b>elektrodą</b> · Nom./Biern. pl. <b>elektrody</b> · <b>Dop. pl. elektrod</b> (ZERO) · Narz. pl. <b>elektrodami</b> · Miejsc. pl. <b>elektrodach</b>.<br>In use: <b>elektroda otulona</b> (coated electrode — <i>otulić</i> "to wrap up warm", so literally a <i>swaddled</i> electrode) · <b>elektroda topliwa</b> (consumable) · <b>elektroda węglowa</b> (carbon, D13's <i>węgiel</i>) · <b>uchwyt elektrody</b> (the holder).</dd>
+        <dt>Etymologia</dt><dd>Coined in English in <b>1834</b> by William Whewell for Michael Faraday, from Greek <b>ḗlektron</b> "amber" + <b>hodós</b> "way, road". Two things follow. First, <b>hodós</b> is the road in <b>metoda</b> (<i>meta-hodós</i>, "the way after"), <b>okres</b>'s Latin twin <i>periodus</i> (<i>peri-hodós</i>, "the way round"), <b>exodus</b>, <b>synod</b>, and of course <b>anoda</b> and <b>katoda</b> — the way up and the way down. Second, and this is a Baltic fact worth keeping: electricity is named after <b>amber</b> because a rubbed piece of amber picks up dust, and the Baltic coast is where the amber came from. Polish for amber is <b>bursztyn</b>, ← German <i>Bernstein</i> "burn-stone", because it burns.</dd>
+        <dt>Wymowa</dt><dd>[ɛlɛkˈtrɔda] — stress penultimate on <b>-TRO-</b>, and note that the stress <b>stays put</b> through the declension because every ending is one syllable: <i>elek-TRO-dy, elek-TRO-dzie</i>. The <b>e</b> is always [ɛ], never a schwa; Polish has no reduced vowels, so all four vowels of <i>elektroda</i> are pronounced at full value, unlike English <i>e-LEC-trode</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <b>electrodo</b>, and the only work you have to do is change the gender: Spanish made it masculine, Polish made it feminine, because a Polish noun ending in <i>-a</i> has essentially no choice. Which means it takes <b>elektrodzie</b> in the locative, and that <i>dzi</i> is the one form to rehearse.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">łuk</span><span class="e">arc; bow; arch</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>łuk</b> (inanimate, so biernik = mianownik) · <b>Dop./Miejsc. sg. łuku</b> (the <b>-u</b> after a velar, D1 and D2) · Cel. sg. <b>łukowi</b> · <b>Narz. sg. łukiem</b> (the <b>-iem</b> after <i>k</i>, D3 — the same <i>ke/ge</i> ban that produced <i>ciągiem</i> and <i>statkiem</i>) · Nom./Biern. pl. <b>łuki</b> (<b>-i</b> after a velar, never <i>-y</i>) · Dop. pl. <b>łuków</b> · Miejsc. pl. <b>łukach</b>.<br>Adjective <b>łukowy</b>: <b>spawanie łukowe</b> = arc welding, and it is a classifying adjective so it <b>follows</b> (D2). Also <b>spawanie łukowe elektrodą otuloną</b> — note the bare <b>narzędnik</b> of means, no preposition (D3).</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic root <span class="mono">*lęk-/*lǫk-</span> "to bend, to curve". The family is large and the members look unrelated until you know: <b>łuk</b> (a bow, an arch, an electric arc — the <i>u</i> grade), <b>łęk</b> (an arch, a saddle-bow — the <i>ę</i> grade), <b>łąka</b> "a meadow" (the <i>ą</i> grade: originally the land in the <b>bend</b> of a river), and the region name <b>Pałuki</b>, "the country along the river bend". Nasal vowels alternating with plain <i>u</i> across one family is Day 2's <i>ząb/zęby</i> problem in its historical form.<br><span class="gloss">Spanish <i>arco</i> ← Lat. <i>arcus</i> is a different root entirely and gives no help — but the <b>picture</b> is identical, since an electric arc is called an arc in every European language for the same reason: it bends.</span></dd>
+        <dt>Wymowa</dt><dd>[wuk] — and this is the trap. <b>ł</b> = [w], so the word is pronounced exactly like English <i>wook</i>; it is <b>not</b> [luk]. Instrumental <b>łukiem</b> [ˈwukʲɛm], plural <b>łuki</b> [ˈwukʲi] with a palatalised k. Since Spanish has no [w] as a consonant at the start of a word, expect your mouth to reach for [l]; the whole word is one sound long, so getting it wrong is total.</dd>
+        <dt>Uwaga</dt><dd><b>łuk</b> also means a bow (the weapon), an arch in architecture, and a curve in geometry (<i>łuk okręgu</i>, an arc of a circle) — and <b>łuk elektryczny</b>, the electric arc, is the thing that does the welding: a sustained discharge across a gap, several thousand degrees, that melts the parent metal and the electrode into one pool. Benardos and Olszewski's patent of 1885 is a patent on <b>using that arc as a tool</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>łuk</i> = [wuk] = "wook". A bow bends, an arch bends, and the arc between electrode and plate bends. And a <b>łąka</b>, a meadow, is the bend of a river — which is the sort of connection that makes a Polish word list stop being a list.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wada</span><span class="e">defect, flaw</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>wada</b> · Dop. sg. <b>wady</b> · <b>Cel./Miejsc. sg. wadzie</b> (d→dzi) · Biern. sg. <b>wadę</b> · Narz. sg. <b>wadą</b> · Woł. <b>wado</b> · Nom./Biern. pl. <b>wady</b> · <b>Dop. pl. wad</b> (ZERO) · Cel. pl. <b>wadom</b> · Narz. pl. <b>wadami</b> · Miejsc. pl. <b>wadach</b>.<br>Adjective <b>wadliwy</b> "faulty, defective". In use: <b>wada wewnętrzna / powierzchniowa</b> (internal / surface defect) · <b>wada dopuszczalna / niedopuszczalna</b> (acceptable / unacceptable) · <b>wada materiałowa</b> · <b>wolny od wad</b> (free of defects — §3B) · <b>usunąć wadę</b>.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*vada</span>, tied to Old Church Slavonic <b>vaditi</b> "to accuse, to slander". The whole family is alive in Polish and it is all about <b>friction between people</b>: <b>wadzić</b> ("to hinder" — <i>to mi wadzi</i>, "that gets in my way"), <b>zawada</b> (an obstruction), <b>zawadzać</b>, <b>zwada</b> (a quarrel), <b>powadzić się</b> (to fall out), and <b>swada</b> — which in modern Polish has drifted all the way to meaning <i>eloquence</i>. Etymologists compare Sanskrit <i>vadati</i> "he speaks" and Greek <i>audḗ</i> "voice". <b>The "defect" sense is a West Slavic speciality</b>: Czech, Polish and Sorbian took a word for an accusation and turned it into a word for a flaw in a thing. Everyone else kept the accusation.<br><span class="gloss">False friend to nail now: Spanish <b>vado</b> is a <b>ford</b>, from Latin <i>vadum</i>, and has nothing whatever to do with this word. There is no Romance cognate; the Spanish for <i>wada</i> is <b>defecto</b> or <b>falla</b>.</span></dd>
+        <dt>Rozróżnienie</dt><dd>The course keeps drawing these boundaries because an engineer who blurs them writes nonsense. <b>wada</b> = an inherent flaw, in the material or the workmanship, <b>present from the beginning</b>. <b>usterka</b> = a minor fault that shows up in service. <b>awaria</b> (D23) = a breakdown, an <b>event</b>. <b>uszkodzenie</b> = damage inflicted from outside. <b>błąd</b> (D3) = a <b>human</b> mistake — a wrong calculation, a wrong reading. A weld can have a <i>wada</i>; a calculation can only have a <i>błąd</i>; and it is the <i>wada</i> that later causes the <i>awaria</i>.</dd>
+        <dt>Wymowa</dt><dd>[ˈvada] — <b>w</b> = [v], so it sounds like Italian <i>vada</i> and nothing like English <i>wada</i>. Locative <b>wadzie</b> [ˈvadʑɛ]: <i>dzi</i> is a single soft affricate [dʑ], the voiced partner of the <i>ć</i> you already have.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a <i>wada</i> was originally <b>an accusation</b>, and that is still the right feeling: to find a wada in a weld is to accuse the weld. And <i>to mi wadzi</i> — "that bothers me" — is the same verb, which is a useful everyday sentence bought free.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pęknięcie</span><span class="e">a crack</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>pęknięcie</b> · Dop. sg. <b>pęknięcia</b> · <b>Cel./Miejsc. sg. pęknięciu</b> · Narz. sg. <b>pęknięciem</b> · Nom./Biern. pl. <b>pęknięcia</b> · <b>Dop. pl. pęknięć</b> (zero ending, so the soft <i>-ci-</i> surfaces as <b>ć</b>) · Miejsc. pl. <b>pęknięciach</b>.<br>In use: <b>pęknięcie zmęczeniowe</b> (fatigue crack — D16's <i>zmęczenie</i>) · <b>pęknięcie kruche</b> (brittle fracture — the index already holds <i>kruchy</i>) · <b>pęknięcie gorące / zimne</b> (hot / cold cracking, the two classic welding defects) · <b>wykryć pęknięcie</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>pęk-</b> + <b>-nię-</b> + <b>-cie</b>: the verbal noun of <b>pęknąć</b>, the <b>perfective</b> of Day 16's <i>pękać</i>. And Day 23's three-way contrast applies with one member missing:<br>· <b>pękanie</b> — from the imperfective — is <b>cracking as a process</b>, uncountable: <i>odporność na pękanie</i> = resistance to cracking.<br>· <b>pęknięcie</b> — from the perfective — is <b>one completed crack</b>, countable, a thing you can point at and photograph: <i>trzy pęknięcia w spoinie</i>.<br>· there is <b>no zero-suffix noun</b> here, so unlike <i>napęd</i> yesterday the perfective <i>-cie</i> form has the field to itself.<br><span class="gloss">This is why the aspect of the verb you start from decides the meaning of the noun you end with. Choosing <i>pękanie</i> where the standard wants <i>pęknięcie</i> turns a defect into a phenomenon.</span></dd>
+        <dt>Wymowa</dt><dd>[pɛŋˈkɲɛɲtɕɛ] and there are two nasal vowels doing different things. The first <b>ę before k</b> = [ɛŋ], with a velar nasal exactly like Spanish <i>banco</i> — that is Day 16's rule, established with <i>pękać</i> itself. The second <b>ę before ć</b>, a palatal, = [ɛɲ], the <i>ñ</i> nasal. So: <i>peng-KNIEN-tsie</i>. Stress on the penultimate <b>-nię-</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>grieta</i> and <i>fisura</i> give nothing, but the aspect rule does all the work: <b>-anie for the process, -ęcie for the crack</b>. And <i>pęknięcie kruche</i>, brittle fracture, is the exact thing that broke the <i>Schenectady</i> in half at the quay in January 1943.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">niszczyć / zniszczyć</span><span class="e">to destroy → nieniszczący, non-destructive</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd>Day 2's <b>-ę/-ysz</b> class (the second conjugation): <b>niszczę · niszczysz · niszczy · niszczymy · niszczycie · niszczą</b>. Note the ending is spelt <b>-ysz</b> and not <i>-isz</i>, because Day 3's orthographic rule forbids <i>i</i> after <i>cz</i>. Past <i>niszczył, niszczyła, niszczyli</i>. Imperative from the 3rd plural minus <i>-ą</i>: <b>niszcz!</b> — a bare four-consonant imperative, which is a good test of your mouth. Perfective <b>zniszczyć</b>, device 1 again.<br>Participles, and here is the payload: czynny <b>niszczący</b>, bierny <b>niszczony</b>, and with the negative particle joined, <b>nieniszczący</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>badanie nieniszczące</b> = <b>nie</b> + <b>niszcz-</b> + <b>-ąc-</b> + <b>-e</b>. Three rules you already own, stacked:<br>(1) <b>-ący</b> is Day 9's active adjectival participle, built from the 3rd person plural present (<i>niszczą</i> → <i>niszcz-</i> + <i>-ąc-</i>) and then declined like any adjective, so it agrees with <i>badanie</i> and comes out neuter: <b>nieniszczące</b>.<br>(2) <b>nie</b> + a participle is written <b>RAZEM</b>, joined (D16) — this is one word, and writing <i>*nie niszczące</i> is an error your ear cannot detect.<br>(3) It is a <b>classifying</b> adjective, so it <b>follows</b> the noun (D2): <i>badanie nieniszczące</i>, never <i>*nieniszczące badanie</i>.<br>The abbreviation used in every Polish shipyard is <b>badania NDT</b>, borrowed whole from English.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*ništiti</span> ← <span class="mono">*ničь</span> "nothing" — the Polish word <b>nic</b>, which you declined in full on Day 16. <b>To destroy is literally to reduce to nothing.</b> And Spanish built the identical word out of Latin: <b>aniquilar</b> ← <i>ad-nihilāre</i> ← <b>nihil</b> "nothing". Two families, no contact, one metaphor.<br>Family: <b>zniszczenie</b> (destruction), <b>niszczejący</b> (decaying), <b>nieniszczący</b>, and — Day 11's distinction paying off — <b>niszczyciel</b>, a <b>destroyer</b>, which is an <i>okręt</i> and never a <i>statek</i>. The suffix <b>-ciel</b> is a new member of Tablica 7's agent group, beside <i>-nik</i> and <i>-ca</i>: <i>nauczyciel, właściciel, przyjaciel</i>.</dd>
+        <dt>Wymowa</dt><dd>[ˈɲiʂt͡ʂɨtɕ]. <b>ni</b> = [ɲ], the Spanish <i>ñ</i>. <b>szcz</b> = [ʂt͡ʂ], two consonants that Spanish never allows together and that English only manages across a word boundary (<i>fresh cheese</i>). <b>y</b> = [ɨ], the central vowel, not [i]. And <b>nieniszczące</b> [ɲɛɲiʂˈt͡ʂɔnt͡sɛ] has <i>ą</i> before <i>c</i> = [ɔn].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>niszczyć = aniquilar</b>, morpheme for morpheme, because <i>nic</i> = <i>nihil</i>. And once that is fixed, <b>badanie nieniszczące</b> is not vocabulary at all — it is Day 16 plus Day 9 plus Day 2, and you can build it yourself.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dźwięk</span><span class="e">sound → ultradźwiękowy, ultrasonic</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>dźwięk</b> · <b>Dop./Miejsc. sg. dźwięku</b> (velar <b>-u</b>) · Cel. sg. <b>dźwiękowi</b> · <b>Narz. sg. dźwiękiem</b> (<b>-iem</b> after <i>k</i>) · Nom./Biern. pl. <b>dźwięki</b> · Dop. pl. <b>dźwięków</b> · Miejsc. pl. <b>dźwiękach</b>.<br>Adjective <b>dźwiękowy</b>; <b>ultradźwięki</b> (pl.) = ultrasound; <b>badanie ultradźwiękowe</b> = ultrasonic testing, the workhorse of shipyard NDT; <b>głowica ultradźwiękowa</b> = the probe; <b>dźwiękoszczelny</b> = soundproof.</dd>
+        <dt>Etymologia</dt><dd>The same stem as <b>dzwon</b> "a bell" and <b>dzwonić</b> "to ring" — Proto-Slavic <span class="mono">*zvonъ / *zvękъ</span> "to resound", with Lithuanian <i>žvangėti</i> "to resound" as an outside witness. Compare Russian <b>звук</b> and Czech <b>zvuk</b>: they start with a plain <i>z</i>. <b>Polish put a <i>d</i> in front</b> — a prothetic consonant, added for no reason but ease of articulation — and older Polish still spelt the word <b>źwięk</b>, without it. So Polish alone in the family says <i>dź-</i> and <i>dz-</i> where its neighbours say <i>z-</i>. This is a small, tidy example of the kind of local change that makes cognates hard to recognise across Slavic.<br><span class="gloss">The prefix <b>ultra-</b> is Latin <i>ultra</i> "beyond", identical to Spanish <i>ultra-</i>, so <b>ultradźwięk</b> is <i>ultrasonido</i> morpheme for morpheme — the only unfamiliar part is the Slavic half.</span></dd>
+        <dt>Technika</dt><dd>The method: a probe sends a short pulse of a few megahertz into the plate and times the echo. A pulse that comes back <b>early</b> bounced off something inside the steel that should not be there; a pulse that comes back at the expected time bounced off the far surface. <b>Sokolov</b> published on ultrasound for flaw detection in <b>1929</b> and <b>1935</b>; <b>Floyd Firestone</b> patented the pulse-echo <b>Ultrasonic Reflectoscope</b> in <b>1942</b>. It is the ship's echo sounder turned sideways and pointed into a weld.</dd>
+        <dt>Wymowa</dt><dd>[d͡ʑvjɛŋk]. <b>dź</b> = [d͡ʑ], a soft affricate — the voiced partner of <i>ć</i>; <b>w</b> = [v], softened before <i>ię</i> to [vj]; <b>ę before k</b> = [ɛŋ] (D16). One syllable, so no stress question. The genitive <b>dźwięku</b> [ˈd͡ʑvjɛŋku] shifts the whole word into two syllables and the stress lands on the first.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>dzwon</b> (a bell) → <b>dźwięk</b> (a sound). A Pole hears a bell inside the word for sound, and so should you. And <i>ultradźwiękowy</i> = <i>ultrasónico</i>, which means you only have to learn half of it.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">prześwietlać / prześwietlić</span><span class="e">to X-ray, to radiograph</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>prześwietlać</b> (ndk.), the <b>-am/-asz</b> class: <i>prześwietlam, prześwietlasz, prześwietla, prześwietlają</i>. <b>prześwietlić</b> (dk.), Day 2's <b>-ę/-isz</b> class: <b>prześwietlę · prześwietlisz · prześwietli · prześwietlimy · prześwietlicie · prześwietlą</b> — and being perfective these are <b>futures</b>. Imperative <b>prześwietl!</b> Impersonal <b>prześwietlono</b>. Bierny <b>prześwietlony</b>.<br>Verbal noun <b>prześwietlenie</b> = both the act and the resulting picture: <i>prześwietlenie spoiny</i>, <i>zrobić prześwietlenie</i>.</dd>
+        <dt>Aspekt</dt><dd>The pair is <b>DEVICE 2</b>, suffixation, and it goes the way that runs against your Spanish: the base is the <b>perfective</b> <i>prześwietlić</i>, and the imperfective <i>prześwietlać</i> is made by <b>lengthening</b> it (<i>-ić</i> → <i>-ać</i>). Strip the prefix and you get <i>świecić</i> "to shine", a different verb — which is the discriminator from quiz item 4.</dd>
+        <dt>Rozbiór</dt><dd><b>prze-</b> (D3: "through, across") + <b>świet-</b> ← <b>światło</b> "light" + <b>-l-</b> + ending. Literally <b>"to shine through"</b> — which is Latin <i>trans-lūcēre</i>, i.e. Spanish <b>translúcido</b>, and English "X-ray" gives you no morphemes at all. The root family: <b>światło</b> (light), <b>świecić</b> (to shine), <b>świeca</b> (a candle), <b>oświetlenie</b> (lighting), <b>świt</b> (dawn) and — the one worth noticing — <b>świat</b>, "the world": in Slavic, the world is <i>the lit place</i>.<br>The <i>a/e</i> alternation <b>świat / świet-</b> is Day 4's <b>przegłos lechicki</b>: the vowel stayed <i>e</i> before a soft consonant and became <i>a</i> before a hard one, exactly as in <i>miasto/mieście</i> and <i>las/lesie</i>.</dd>
+        <dt>Uwaga</dt><dd>Polish keeps <b>rentgen</b> as an ordinary common noun (← Röntgen), so a shipyard says either <b>zdjęcie rentgenowskie</b> or <b>prześwietlenie</b>, and either <b>badanie radiograficzne</b> (the standard's term) or <b>RT</b>. Note also that <i>prześwietlić</i> is what a photographer does wrong — to <b>overexpose</b> a picture — the same verb, since too much light went through.</dd>
+        <dt>Wymowa</dt><dd>[pʂɛˈɕfjɛtlatɕ]. Two things: <b>prz</b> = [pʂ], and <b>św</b> = <b>[ɕf]</b>, not [ɕv] — the <i>w</i> devoices to [f] because <i>ś</i> in front of it is voiceless, which is Day 2's cluster rule (the whole cluster agrees, and the <b>last</b> consonant decides — except that here, before a voiceless obstruent, the assimilation runs backwards, so listen for <i>shf</i>). Stress on <b>-ŚWIE-</b> in the infinitive.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>prze-świet-lić = trans-luc-ir.</b> Prefix for prefix, root for root. And the moment you accept that <i>świat</i>, the world, is built on <i>światło</i>, the light, an entire family of words stops being separate items.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odrzucać / odrzucić</span><span class="e">to reject</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>odrzucać</b> (ndk.), <i>-am/-asz</i>: <i>odrzucam, odrzucasz, odrzuca, odrzucają</i>. <b>odrzucić</b> (dk.), <i>-ę/-isz</i>: <b>odrzucę · odrzucisz · odrzuci · odrzucimy · odrzucicie · odrzucą</b>. Past <i>odrzucił, odrzucili</i>. Impersonal <b>odrzucono</b> — <i>odrzucono trzy spoiny</i>, "three welds were rejected", which is how a report actually reads (D10). Bierny <b>odrzucony</b>.<br><b>Rząd: + BIERNIK.</b> <i>odrzucić spoinę, odrzucić wniosek, odrzucić ofertę</i>.</dd>
+        <dt>Rozbiór</dt><dd><b>od-</b> (D3: "away from") + <b>rzucać/rzucić</b> (D22: "to throw") = <b>to throw away from oneself</b>. Which is exactly Spanish <b>rechazar</b> (← <i>re-</i> + Vulgar Latin <i>*captiāre</i>, "to throw back") and <b>desechar</b> (← <i>de-ex-sectāre</i>). Three languages, one gesture.<br>The family is worth the detour: <b>odrzut</b> is a <b>zero-suffix deverbal</b> (D23) meaning a <i>reject</i>, a <i>recoil</i>, and — in <b>samolot odrzutowy</b> — a <b>jet aircraft</b>, literally a "throwing-away plane", because that is what a jet engine does. <b>odrzucenie</b> is rejection in the abstract, including of a transplanted organ. Antonyms: <b>przyjąć/przyjmować</b> (to accept), <b>dopuścić</b> (to admit, to allow).</dd>
+        <dt>Wymowa</dt><dd>[ɔdˈʐut͡ɕitɕ]. The <b>rz</b> here is a <b>true digraph</b>, one sound [ʐ] — quiz item 1 — and because [ʐ] is voiced, the <i>d</i> in front of it stays [d]. Compare <i>odkręcić</i> [ɔtkrɛnˈtɕitɕ], where the <i>k</i> is voiceless and the <i>d</i> devoices to [t]. That is Day 2's assimilation rule doing visible work.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Day 22 you threw the anchor — <b>rzucić kotwicę</b>. Today you throw the weld away — <b>odrzucić spoinę</b>. One prefix apart, and the prefix is the same <i>od-</i> as in <i>odejść</i> from Day 17.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odbiór</span><span class="e">acceptance (of work); reception</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>odbiór</b> · <b>Dop. sg. odbioru</b> — note the vowel — · Cel. sg. <b>odbiorowi</b> · Narz. sg. <b>odbiorem</b> · <b>Miejsc. sg. odbiorze</b> (r→rz before <i>-e</i>, D5) · Nom./Biern. pl. <b>odbiory</b> · Dop. pl. <b>odbiorów</b> · Miejsc. pl. <b>odbiorach</b>.<br>In use: <b>odbiór robót</b> (acceptance of the work) · <b>protokół odbioru</b> (the acceptance certificate) · <b>dokonać odbioru</b> (D23's light verb + dopełniacz) · <b>odbiór końcowy</b> · <b>odbiornik</b> = a receiver (Day 6's <i>-nik</i>).</dd>
+        <dt>Rozbiór</dt><dd><b>od-</b> + <b>-biór</b> ← <b>odebrać / odbierać</b> "to take from, to collect, to receive", which is Day 21's suppletive <i>brać / biorę</i> under a prefix — and, exactly as Day 22 established with <i>wybierać/wybrać</i>, the suppletion <b>vanishes</b>: both members of <i>odbierać/odebrać</i> come from <i>brać</i>.<br>It is a <b>ZERO-SUFFIX DEVERBAL NOUN</b>, Day 23's §3B type, and it ticks every box the rule predicts: masculine inanimate, zero ending in the nominative, genitive in <b>-u</b>. The whole family from this one verb: <b>wybór</b> (choice ← <i>wybierać</i>, D22), <b>zbiór</b> (a set, a harvest), <b>dobór</b> (selection — <i>dobór naturalny</i> is natural selection), <b>pobór</b> (conscription; also power draw), <b>przebór</b>, <b>ubiór</b> (clothing). Six nouns, one verb, one suffix that is not there.</dd>
+        <dt>Wymiana ó/o</dt><dd>This is Day 23's diagnostic working in the open. <b>odbiór → odbioru</b>: the <i>ó</i> disappears the moment an ending is added, because it was never an independent vowel — it is a <b>lengthened o</b> produced when the zero ending closed the final syllable. Open the syllable and the length has nowhere to live. Test it against the family: <i>odbiorę, odbierze, odbiorca</i> all have plain <i>o</i>, so the <i>ó</i> is derived and will drop. Compare <i>skrót/skrótu</i>, where the <i>ó</i> comes from <i>krótki</i> and stays put.</dd>
+        <dt>Wymowa</dt><dd>[ˈɔdbjur] — <b>ó = [u]</b> (D2), so the word rhymes with <i>tour</i>, not with <i>tore</i>. And final <b>-r</b> does not devoice, because [r] is a sonorant. Genitive <b>odbioru</b> [ɔdˈbjɔru], where the vowel audibly changes: <i>OD-byoor</i> → <i>od-BYO-ru</i>. Locative <b>odbiorze</b> [ɔdˈbjɔʐɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>wybór : wyboru :: odbiór : odbioru.</b> If you own Day 22's <i>wybierać</i> you already own the shape. And the sentence to keep whole is <b>dokonać odbioru</b> — the light verb from yesterday and the zero-suffix noun from yesterday, in one phrase, both in the genitive.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rzeczoznawca</span><span class="e">surveyor, expert</span><span class="tag">m. osobowy</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>A masculine noun that declines like a <b>feminine</b> one in the singular — the <i>kolega</i> class you met on Day 6: Nom. sg. <b>rzeczoznawca</b> · <b>Dop./Biern. sg. rzeczoznawcy</b> · <b>Cel./Miejsc. sg. rzeczoznawcy</b> · Narz. sg. <b>rzeczoznawcą</b> · Woł. <b>rzeczoznawco</b> · <b>Nom. pl. rzeczoznawcy</b> (virile) · Dop./Biern. pl. <b>rzeczoznawców</b> (<b>-ów</b>, the masculine ending reasserting itself in the plural) · Cel. pl. <b>rzeczoznawcom</b> · Narz. pl. <b>rzeczoznawcami</b>.<br><span class="gloss">The gender is decided by <b>agreement</b>, not by the ending: <i>dobry rzeczoznawca przyszedł</i> — masculine adjective, masculine past tense, feminine-looking noun. Day 1's rule "read the gender off the ending" has exactly this class of exceptions, and they are all male humans.</span></dd>
+        <dt>Rozbiór</dt><dd>A <b>true compound</b> — <i>złożenie</i> — and the first one this course has taken apart in detail. <b>rzecz</b> (f., "a thing, a matter", Day 1's consonant-final feminine class) + the linking vowel <b>-o-</b> + <b>znawca</b> ("a knower": <i>znać</i> "to know" + the agent suffix <b>-ca</b>). Literally <b>"a thing-knower"</b>.<br>The <b>-o-</b> is how Polish welds two roots into one word, and you have seen it before without being told: Day 5's <b>wododział</b> (water-divide), plus <i>wodospad</i> (waterfall), <i>listonosz</i> (letter-carrier = postman), <i>językoznawca</i> (language-knower = linguist), <i>wodociąg</i> (water-pull = mains), <i>parowóz</i> (steam-carrier = locomotive). Once you notice the <i>-o-</i>, Polish compounds read like sentences.<br>The suffix <b>-ca</b> joins <i>-nik</i> (D6) and <i>-ciel</i> (above) in Tablica 7's agent group: <b>znawca, dowódca</b> (D11), <b>doradca</b>, <b>obrońca</b>, <b>sprzedawca</b>.</dd>
+        <dt>Znaczenie</dt><dd>A <b>rzeczoznawca</b> is a certified expert whose opinion has legal weight — a surveyor, an assessor, an expert witness. In our context: <b>rzeczoznawca towarzystwa klasyfikacyjnego</b>, or simply <b>inspektor PRS</b>. He is the person for whom every one of today's other thirteen words exists.<br><span class="gloss">Three languages, three metaphors for the same job: Polish <b>rzeczoznawca</b> = "one who knows the matter"; Spanish <b>perito</b> ← Latin <i>perītus</i> = "one who has been through it, experienced"; English <b>surveyor</b> ← <i>super-vidēre</i> = "one who looks over it". Knowledge, experience, and vision.</span></dd>
+        <dt>Wymowa</dt><dd>[ʐɛt͡ʂɔˈznaft͡sa]. Three things: <b>rz</b> = [ʐ] (a true digraph); <b>cz</b> = [t͡ʂ], hard, not the soft [tɕ]; and <b>the <i>w</i> devoices to [f]</b> before the voiceless <i>c</i> — <i>znaw-ca</i> is said <i>znaf-tsa</i>. That is Day 4's final-devoicing rule generalised to the inside of a word. Four syllables — <i>rze-czo-znaw-ca</i> — with the stress on the penultimate, <b>-ZNAW-</b>: <i>zhe-cho-ZNAF-tsa</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> break it in half and it is free: <b>rzecz</b> + <b>znawca</b>. And <i>językoznawca</i>, a linguist, is built the same way — which is a word you may want for yourself before this course is over.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">jakość</span><span class="e">quality</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>The consonant-final feminine class of Day 1, and the <b>-ość</b> subtype of Day 2: Nom. sg. <b>jakość</b> · <b>Dop./Cel./Miejsc. sg. jakości</b> — three cases, one form · <b>Biern. sg. jakość</b> (= mianownik, D4's rule for consonant-final feminines) · Narz. sg. <b>jakością</b> · Nom./Biern. pl. <b>jakości</b> · Dop. pl. <b>jakości</b> · Narz. pl. <b>jakościami</b>.<br>In use: <b>kontrola jakości</b> (quality control — and note the <b>dopełniacz</b>, §3B) · <b>system zarządzania jakością</b> (quality management system, with <i>zarządzać</i> + narzędnik — Tablica 11) · <b>wysokiej jakości</b> (of high quality, genitive) · <b>jakościowy</b> (adj.) · <b>poprawić jakość</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>jak-</b> + <b>-ość</b>. The base is <b>jaki</b>, "which, what kind of", and Day 2's abstract suffix <i>-ość</i> turns it into <b>"which-ness"</b>. That is not a coincidence but a <b>calque</b>: Latin <b>quālitās</b> is <i>quālis</i> ("of what kind") + <i>-itās</i>, morpheme for morpheme the same construction, and Spanish <b>calidad / cualidad</b> comes straight from it. Polish built its word by translating the Latin one piece by piece — the medieval scholastic vocabulary entering Polish through the schools.<br><b>And the twin is already yours.</b> <b>ilość</b> ← <i>ile</i> ("how much") = Latin <b>quantitās</b> ← <i>quantus</i> = Spanish <b>cantidad</b>. That was Day 19's whole topic. So:<br><span class="mono">jakość : ilość :: calidad : cantidad :: quālis : quantus</span> — a four-way proportion, and the Polish half is transparent where the Romance half is opaque.</dd>
+        <dt>Wymowa</dt><dd>[ˈjakɔɕtɕ]. The <b>j</b> is a consonant [j] as in Spanish <i>hielo</i>, never English <i>j</i>. The ending <b>-ość</b> = [ɔɕtɕ], two soft consonants in a row, and it is the same ending as in <i>wytrzymałość, prędkość, dokładność, sprawność</i> — by now a very familiar shape. Genitive <b>jakości</b> [jaˈkɔɕtɕi].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>jakość / ilość — calidad / cantidad.</b> Polish tells you what the words mean and Spanish does not: <i>jak?</i> "how, in what way" and <i>ile?</i> "how much". Two question words with a suffix on the end.</div>
+      </div>
+    </div>
+  </div>
+  <p class="gloss" style="margin-top:14px"><b>Poznane mimochodem, NIE liczone jako nowe słowa:</b>
+  <i>kontrola</i> (← Fr. <i>contrôle</i> ← Med. Lat. <i>contrarotulus</i>, "the counter-roll", a second
+  register kept to check the first — the same word as Sp. <i>control</i>), <i>badanie</i> and
+  <i>badać/zbadać</i>, <i>próbka</i>, <i>złącze</i>, <i>szew</i>, <i>spaw</i>, <i>spawacz</i>,
+  <i>spawalniczy</i>, <i>otulina</i>, <i>żużel</i>, <i>pęcherz</i>, <i>wtrącenie</i>, <i>przetop</i>,
+  <i>lico</i>, <i>grań</i>, <i>usterka</i>, <i>uszkodzenie</i>, <i>wadliwy</i>, <i>dopuszczalny</i>,
+  <i>wykryć/wykrywać</i>, <i>usunąć</i>, <i>stosować</i>, <i>świadectwo</i>, <i>protokół</i>,
+  <i>uprawnienia</i>, <i>uchwyt</i>, <i>brygada</i>, <i>nit</i> and <i>nitować/nitowanie</i>,
+  <i>przełom</i>, <i>zgrzewać</i>, <i>lutować</i>, <i>ciąć</i>, <i>ubezpieczyć</i>,
+  <i>towarzystwo klasyfikacyjne</i>, <i>zbiornikowiec</i>, <i>rentgen</i>, <i>bursztyn</i>,
+  <i>niszczyciel</i>, <i>językoznawca</i>, <i>odbiornik</i>, <i>odrzut</i>, <i>wybór</i>, <i>dobór</i>.
+  Several of these are one prefix or one suffix away from something you own; run Tablica 10 on any that
+  look opaque.</p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — TABLICA 11: RZĄDY CZASOWNIKÓW</h3>
+  <p>Eleventh in the series: Day 7 gave Tablice 1–3, Day 14 gave 4–6, Day 17 gave 7, Day 20 gave 8, Day 21
+  gave 9 and 10. This one collects something you have been buying in single units since Day 7 — the fact
+  that a Polish verb does not simply "take an object" but <b>demands a particular case</b>, and that the
+  case is a property of the verb, listed in the dictionary, not deducible from the meaning.</p>
+
+  <div class="rule"><b>Why this is worth a whole sheet.</b> In Spanish a transitive verb takes a direct
+  object and that is the end of it; the only variation is which preposition follows (<i>depender de,
+  confiar en, ayudar a</i>). In Polish the variation is in the <b>ending of the noun itself</b>, there is
+  often <b>no preposition at all to warn you</b>, and getting it wrong does not produce a foreign accent —
+  it produces a sentence that cannot be parsed. <i>*Sterował statek</i> makes the ship the thing being
+  steered <b>and</b> the possible subject, and a Pole hears a broken sentence, not a charming error.<br>
+  <b>But the groups are not random</b>, and that is the point of the table: each case governs a
+  recognisable <b>semantic field</b>. Learn the field and you can guess a new verb right most of the time.</div>
+
+  <h4>DOPEŁNIACZ — the genitive group: partial, sought, avoided, forbidden</h4>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Czasownik</th><th>Znaczenie</th><th>Przykład</th><th>Skąd</th></tr>
+    <tr><td>uczyć się</td><td>to learn</td><td>uczę się <b>polskiego</b></td><td>D7</td></tr>
+    <tr><td>szukać</td><td>to look for</td><td>szukamy <b>pęknięcia</b></td><td>—</td></tr>
+    <tr><td>słuchać</td><td>to listen to</td><td>słuchać <b>rzeczoznawcy</b></td><td>—</td></tr>
+    <tr><td>używać</td><td>to use</td><td>używamy <b>spoiwa</b></td><td>—</td></tr>
+    <tr><td>potrzebować</td><td>to need</td><td>potrzebuję <b>elektrody</b></td><td>—</td></tr>
+    <tr><td>wymagać</td><td>to require</td><td>norma wymaga <b>badania</b></td><td>D9</td></tr>
+    <tr><td>unikać</td><td>to avoid</td><td>unikać <b>przegrzania</b></td><td>D17</td></tr>
+    <tr><td>zabraniać / zakazywać</td><td>to forbid</td><td>zabrania się <b>spawania</b></td><td>D22</td></tr>
+    <tr><td>dotyczyć</td><td>to concern</td><td>uwaga dotyczy <b>spoiny</b></td><td>—</td></tr>
+    <tr><td>żądać / domagać się</td><td>to demand</td><td>żądać <b>odbioru</b></td><td>D12</td></tr>
+    <tr><td>dokonać / dokonywać</td><td>to perform</td><td>dokonać <b>pomiaru</b></td><td>D23</td></tr>
+    <tr><td>udzielać</td><td>to grant</td><td>udzielić <b>zgody</b></td><td>D12</td></tr>
+    <tr><td>bać się</td><td>to fear</td><td>boi się <b>korozji</b></td><td>D21</td></tr>
+    <tr><td>próbować</td><td>to try, to taste</td><td>próbować <b>nowej metody</b></td><td>D3</td></tr>
+  </table></div>
+  <p><b>The field:</b> the genitive is the case of the <b>partial, the sought and the negated</b>. You do
+  not consume the whole of what you learn, look for, need or use — you take some of it — and Proto-Slavic
+  marked that with the genitive. This is the same instinct that produces the <b>genitive of negation</b>
+  (D2, D16) and the <b>genitive after quantity</b> (D2): in all three, the object is not fully affected.
+  <i>dokonać</i> belongs here because it originally meant "to bring to an end", i.e. to complete a
+  <b>portion</b> of activity, and <i>zabraniać</i> belongs here because a forbidden thing is by definition
+  a thing not affected at all.</p>
+
+  <h4>CELOWNIK — the dative group: the beneficiary, the victim, the authority</h4>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Czasownik</th><th>Znaczenie</th><th>Przykład</th><th>Skąd</th></tr>
+    <tr><td>dziękować</td><td>to thank</td><td>dziękuję <b>panu</b></td><td>D7</td></tr>
+    <tr><td>pomagać</td><td>to help</td><td>pomagam <b>spawaczowi</b></td><td>D6</td></tr>
+    <tr><td>ufać</td><td>to trust</td><td>nie ufam <b>tej spoinie</b></td><td>—</td></tr>
+    <tr><td>przeszkadzać</td><td>to disturb, hinder</td><td>wilgoć przeszkadza <b>spawaniu</b></td><td>—</td></tr>
+    <tr><td>zapobiegać</td><td>to prevent</td><td>zapobiegać <b>korozji</b></td><td>—</td></tr>
+    <tr><td>podlegać</td><td>to be subject to</td><td>statek podlega <b>przepisom</b></td><td>—</td></tr>
+    <tr><td>ulegać / ulec</td><td>to undergo, to suffer</td><td>przekładnia uległa <b>awarii</b></td><td>D23</td></tr>
+    <tr><td>sprzyjać</td><td>to favour</td><td>pogoda sprzyja <b>próbie</b></td><td>—</td></tr>
+    <tr><td>towarzyszyć</td><td>to accompany</td><td>inspektor towarzyszy <b>kapitanowi</b></td><td>—</td></tr>
+    <tr><td>kazać</td><td>to order (someone to)</td><td>kazał <b>nam</b> prześwietlić spoinę</td><td>D22</td></tr>
+    <tr><td>przyglądać się</td><td>to watch closely</td><td>przygląda się <b>łukowi</b></td><td>—</td></tr>
+    <tr><td>równać się</td><td>to equal</td><td>grubość równa się <b>dziesięciu milimetrom</b></td><td>D19</td></tr>
+  </table></div>
+  <p><b>The field:</b> the dative marks the party <b>affected without being acted on</b> — the one for whom,
+  to whom, against whom something happens. Help, thanks, trust, hindrance and prevention are all things
+  that <b>arrive at</b> somebody. This is why <i>ulec</i> is dative and not accusative: the subject is not
+  doing something to the breakdown, the breakdown is arriving at the subject. And <b>kazać</b> is the model
+  of the whole group — you give an order <b>to</b> someone, so Polish uses the dative where Spanish uses a
+  direct object (<i>le ordenó</i> is in fact a dative too, which makes this one free).</p>
+
+  <h4>NARZĘDNIK — the instrumental group: to be in charge of, to be occupied with, to be</h4>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Czasownik</th><th>Znaczenie</th><th>Przykład</th><th>Skąd</th></tr>
+    <tr><td>sterować</td><td>to steer, to control</td><td>sterować <b>statkiem</b></td><td>D8</td></tr>
+    <tr><td>kierować</td><td>to direct, to manage</td><td>kierować <b>brygadą</b></td><td>D11</td></tr>
+    <tr><td>dowodzić</td><td>to command</td><td>dowodzić <b>okrętem</b></td><td>D11</td></tr>
+    <tr><td>zarządzać</td><td>to administer</td><td>zarządzać <b>jakością</b></td><td>—</td></tr>
+    <tr><td>władać</td><td>to wield, to rule</td><td>władać <b>językiem</b></td><td>D11</td></tr>
+    <tr><td>zajmować się</td><td>to deal with</td><td>zajmuje się <b>odbiorami</b></td><td>—</td></tr>
+    <tr><td>interesować się</td><td>to be interested in</td><td>interesuje się <b>spawalnictwem</b></td><td>—</td></tr>
+    <tr><td>posługiwać się</td><td>to use (a tool)</td><td>posługiwać się <b>suwmiarką</b></td><td>D3</td></tr>
+    <tr><td>opiekować się</td><td>to look after</td><td>opiekuje się <b>dokumentacją</b></td><td>—</td></tr>
+    <tr><td>być / zostać / stać się</td><td>to be / become</td><td>jest <b>rzeczoznawcą</b></td><td>D1, D19, D22</td></tr>
+    <tr><td>nazywać kogoś czymś</td><td>to call X a Y</td><td>nazywamy to <b>wadą</b></td><td>D18</td></tr>
+  </table></div>
+  <p><b>The field:</b> Day 3 gave you the bare instrumental of <b>means</b> — <i>mierzę suwmiarką</i>, I
+  measure <b>by means of</b> a caliper. Every verb in this table is that same instrumental, slightly
+  abstracted: to steer a ship is to act <b>by means of</b> the ship, to be occupied with something is to
+  act by means of it. The <b>rule of thumb from Day 11 stands and is worth memorising as a sentence</b>:
+  <b>if a Polish verb means "to operate", "to be in charge of" or "to be occupied with", expect the
+  narzędnik.</b> The <i>być</i> group is a different history but ends in the same place — the predicate
+  noun is what you are <i>by means of being</i>.</p>
+
+  <h4>Two objects at once, and the case of the second one</h4>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Wzór</th><th>Czasowniki</th><th>Przykład</th></tr>
+    <tr><td>BIERNIK + CELOWNIK</td><td>dać, dawać, <b>poddać</b>, przekazać, powierzyć, pokazać, wysłać</td><td>Poddaliśmy <b>spoinę</b> (b.) <b>badaniu</b> (c.)</td></tr>
+    <tr><td>BIERNIK + NARZĘDNIK</td><td>nazywać, mianować, uczynić, ogłosić</td><td>Nazywamy <b>to</b> (b.) <b>wadą</b> (n.)</td></tr>
+    <tr><td>BIERNIK + <i>za</i> + BIERNIK</td><td>uznać, uważać, brać</td><td>Uznano <b>spoinę</b> za <b>wadliwą</b></td></tr>
+    <tr><td>DOPEŁNIACZ + CELOWNIK</td><td>udzielić, użyczyć, odmówić</td><td>Udzielono <b>zgody</b> (d.) <b>armatorowi</b> (c.)</td></tr>
+  </table></div>
+
+  <div class="rule"><b>Four consequences, and each one closes a loop.</b><br>
+  <b>1. Negation touches the accusative and nothing else</b> (D16). <i>Sprawdziliśmy spoinę</i> →
+  <i>Nie sprawdziliśmy <b>spoiny</b></i>: biernik becomes dopełniacz. But <i>Dokonaliśmy pomiaru</i> →
+  <i>Nie dokonaliśmy <b>pomiaru</b></i>: it was already genitive, so <b>nothing happens</b>. And
+  <i>Nie uległa <b>awarii</b></i>, <i>Nie sterował <b>statkiem</b></i> — dative and instrumental are
+  untouched. Three outcomes, one rule.<br>
+  <b>2. Aspect partners keep the same government.</b> <i>dokonać</i> and <i>dokonywać</i> both take the
+  genitive; <i>ulec</i> and <i>ulegać</i> both take the dative. A prefix that only marks completion
+  changes nothing. A prefix that changes the <b>meaning</b> may change the case — which is why
+  <i>rzucić kotwicę</i> (biernik) and <i>odrzucić spoinę</i> (biernik) agree, but <i>zrzec się</i> takes
+  the genitive.<br>
+  <b>3. The MIEJSCOWNIK governs nothing.</b> It is the one case in the language that <b>never</b> appears
+  without a preposition — no verb takes a bare locative, ever. That is why it was called the locative and
+  why Day 1 could teach it entirely through <i>w</i> and <i>na</i>. The WOŁACZ is outside the system
+  altogether: it does not depend on a verb at all, because it is a speech act (D7).<br>
+  <b>4. Derived words inherit.</b> The verbal noun keeps the verb's government where a preposition is
+  involved — <i>zależeć <b>od</b> ciśnienia</i> → <i>zależność <b>od</b> ciśnienia</i> — which is the
+  bridge to §3B.</div>
+
+  <h3>§3B — RZĄDY PRZYMIOTNIKÓW I RZECZOWNIKÓW</h3>
+  <p>Verbs are not the only words that demand a case. Adjectives do it, nouns do it, and the two of them
+  together make up almost the entire text of a Polish acceptance certificate — which is why this section
+  and today's topic are the same thing.</p>
+
+  <div class="scroll"><table class="g">
+    <tr><th>Wzór</th><th>Przypadek</th><th>Przykład</th><th>Po hiszpańsku</th></tr>
+    <tr><td>odporny <b>na</b></td><td>BIERNIK</td><td>stal odporna <b>na korozję</b></td><td>resistente a</td></tr>
+    <tr><td>podatny <b>na</b></td><td>BIERNIK</td><td>podatny <b>na pękanie</b></td><td>propenso a</td></tr>
+    <tr><td>zgodny <b>z</b></td><td>NARZĘDNIK</td><td>zgodny <b>z normą</b></td><td>conforme a</td></tr>
+    <tr><td>wolny <b>od</b></td><td>DOPEŁNIACZ</td><td>spoina wolna <b>od wad</b></td><td>libre de</td></tr>
+    <tr><td>gotowy <b>do</b></td><td>DOPEŁNIACZ</td><td>gotowy <b>do odbioru</b></td><td>listo para</td></tr>
+    <tr><td>zdolny <b>do</b></td><td>DOPEŁNIACZ</td><td>zdolny <b>do pracy</b></td><td>capaz de</td></tr>
+    <tr><td>pełen / pełny</td><td>DOPEŁNIACZ, bez przyimka</td><td>spoina pełna <b>pęcherzy</b></td><td>lleno de</td></tr>
+    <tr><td>świadomy</td><td>DOPEŁNIACZ, bez przyimka</td><td>świadomy <b>ryzyka</b></td><td>consciente de</td></tr>
+    <tr><td>potrzebny / niezbędny</td><td>CELOWNIK</td><td>potrzebny <b>spawaczowi</b></td><td>necesario para</td></tr>
+    <tr><td>równy</td><td>CELOWNIK</td><td>grubość równa <b>dziesięciu milimetrom</b></td><td>igual a</td></tr>
+  </table></div>
+
+  <div class="rule"><b>The generalisation, and it saves you memorising the second half of the table:</b>
+  <b>a derived word keeps the government of the word it was derived from.</b> <i>odporny <b>na</b></i>
+  + biernik → the noun <b>odporność <b>na</b></b> + biernik (<i>odporność na pękanie</i>).
+  <i>zgodny <b>z</b></i> + narzędnik → <b>zgodność <b>z</b></b> + narzędnik. <i>zależeć <b>od</b></i>
+  (D12) → <i>zależny <b>od</b></i> → <i>zależność <b>od</b></i>. You do not learn three facts; you learn
+  one and derive the other two.<br>
+  <span class="gloss">And note that <b>odporny</b> is transparent to you now: <i>od-</i> + the
+  <i>por-/pór-</i> of yesterday's <b>opór</b> ← <i>oprzeć</i> "to press against". Resistance is pressing
+  back, in Polish as in Latin (<i>re-sistere</i>, to stand back).</span></div>
+
+  <div class="rule"><b>THE OBJECTIVE GENITIVE, and this is the punchline of §3B.</b> When a verb becomes a
+  noun, its <b>bare accusative object becomes a GENITIVE</b>, while any prepositional phrase survives
+  untouched:<br>
+  <span class="mono">kontrolować <b>spoinę</b></span> (biernik) <span class="arrow">→</span>
+  <span class="mono">kontrola <b>spoiny</b></span> (dopełniacz)<br>
+  <span class="mono">badać <b>stal</b></span> <span class="arrow">→</span>
+  <span class="mono">badanie <b>stali</b></span> · <span class="mono">odbierać <b>roboty</b></span>
+  <span class="arrow">→</span> <span class="mono">odbiór <b>robót</b></span> ·
+  <span class="mono">prześwietlić <b>spoinę</b></span> <span class="arrow">→</span>
+  <span class="mono">prześwietlenie <b>spoiny</b></span> · <span class="mono">zakazać <b>palenia</b></span>
+  <span class="arrow">→</span> <span class="mono">zakaz <b>palenia</b></span> (D22 — already genitive,
+  so nothing changes).<br>
+  <b>Why this matters right now:</b> Day 20 taught you that <i>w celu</i>, <i>gotowy do</i> and
+  <i>zakaz</i> force the verb to become a noun; Day 23 taught you which noun to reach for. This rule tells
+  you what happens to <b>everything else in the phrase</b> once you have done it. Convert
+  <i>sprawdzić przełożenie</i> and you must produce <b>w celu sprawdzenia przełożenia</b> — two genitives
+  stacked, the first demanded by <i>w celu</i> and the second by the noun in front of it. That stack is
+  completely ordinary in Polish technical prose and looks impossible until you know where each ending
+  came from.<br>
+  <span class="gloss">Spanish does the same thing with <i>de</i> and never notices: <i>controlar la
+  soldadura</i> → <i>el control <b>de</b> la soldadura</i>. Polish does it with an ending instead of a
+  preposition, which is why it is invisible until someone points at it.</span></div>
+
+  <p class="gloss"><b>No word-order instalment today.</b> That thread closed at instalment twenty-one on
+  Day 21 and Days 22 and 23 correctly gave none. Where word order needs saying today it is said in the
+  reading notes — see sentences 5 and 8.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss"><b>Ten sentences plus a four-line exchange on the slipway</b> — the length settled on
+  Day 22 and it stays here. Watch for: <b>Tablica 11 doing real work</b> in almost every sentence
+  (<i>kazać</i> + celownik in 5, <i>ufać</i> + celownik in 10, <i>kierować</i> and <i>sterować</i> +
+  narzędnik in 8, <i>dokonać</i> + dopełniacz in 2); <b>an unshifted present inside a <i>że</i>-clause</b>
+  in sentence 6 and two more in the dialogue; <b>the distributive <i>po</i></b> in sentence 5; and §3B's
+  adjective government in 6 and 7. Read each one aloud before you reveal it.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. <span class="sp">Spawanie</span> zastąpiło nitowanie, ale stworzyło nowy problem: w kadłubie spawanym <span class="sp">pęknięcie</span> nie zatrzymuje się na krawędzi blachy.</div>
+      <div class="t">Welding replaced riveting, but it created a new problem: in a welded hull a crack does not stop at the edge of the plate.</div>
+      <div class="n"><b>zastąpiło</b> — neuter past, agreeing with the verbal noun <i>spawanie</i>, which is a neuter <i>-nie</i> noun (D2) and behaves like any other noun: it can be a subject, and it makes the verb neuter.<br><b>w kadłubie spawanym</b> — miejscownik after <i>w</i> (D1), with <b>b→bi</b>; the participle <i>spawany</i> (D9) is a <b>classifying</b> adjective and therefore <b>follows</b> (D2). <i>*w spawanym kadłubie</i> would be qualifying — "in the hull that happens to have been welded" — and is not what a specification means.<br><b>nie zatrzymuje się</b> — <i>nie</i> written <b>osobno</b> before a verb (D16), and the reflexive <i>się</i> stays attached to its own verb.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Dlatego każdą <span class="sp">spoinę</span> trzeba poddać badaniu, zanim towarzystwo klasyfikacyjne dokona <span class="sp">odbioru</span>.</div>
+      <div class="t">That is why every weld has to be subjected to examination, before the classification society carries out the acceptance.</div>
+      <div class="n"><b>trzeba poddać</b> — Day 15's impersonal predicative + bezokolicznik. There is <b>no subject at all</b> in this clause, and no way to add one; Spanish <i>hay que</i> works identically.<br><b>poddać spoinę badaniu</b> — biernik + celownik (D23, Tablica 11): the thing goes in the accusative, the treatment in the dative. <i>każdą spoinę</i> shows the case on both the adjective and the noun.<br><b>dokona odbioru</b> — <i>dokonać</i> + <b>dopełniacz</b>, and being perfective, this present-shaped form is a <b>future</b> (D2). <i>odbioru</i> is the genitive with the <b>ó → o</b> alternation.<br><b>zanim</b> takes the ordinary present or future — no subjunctive, unlike Spanish <i>antes de que compruebe</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. <span class="sp">Spawacz</span> prowadzi <span class="sp">elektrodę</span> wzdłuż złącza, a <span class="sp">łuk elektryczny</span> topi jednocześnie brzegi blach i <span class="sp">spoiwo</span>.</div>
+      <div class="t">The welder guides the electrode along the joint, and the electric arc melts the edges of the plates and the filler metal at the same time.</div>
+      <div class="n"><b>wzdłuż złącza</b> — <i>wzdłuż</i> is written <b>RAZEM</b> (D20, quiz item 2) and governs the <b>dopełniacz</b>.<br><b>elektrodę</b> — biernik of a feminine <i>-a</i> noun: <i>-a → -ę</i> (D4).<br><b>brzegi blach</b> — nominative plural <i>brzegi</i> (velar <i>-i</i>) with a <b>zero-ending genitive plural</b> <i>blach</i> (D5, D21). The genitive modifier <b>follows</b> its head (D2): <i>brzegi blach</i>, never <i>*blach brzegi</i>.<br><b>a</b> is the <b>contrastive</b> conjunction (D2) — two different agents doing two different things — not <i>i</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. W celu wykrycia <span class="sp">wad</span> wewnętrznych stosuje się <span class="sp">badania nieniszczące</span> — najczęściej <span class="sp">ultradźwiękowe</span> i radiograficzne.</div>
+      <div class="t">In order to detect internal defects, non-destructive tests are used — most often ultrasonic and radiographic ones.</div>
+      <div class="n"><b>W celu wykrycia wad</b> — Day 20's compound preposition. Look at the last word: <i>celu</i> is a noun, therefore <b>dopełniacz</b>, therefore the verb must become a noun — <i>wykryć → wykrycie → wykrycia</i>. Then <b>§3B's objective genitive</b>: what was <i>wykryć <b>wady</b></i> (biernik) becomes <i>wykrycie <b>wad</b></i> (dopełniacz plural, zero ending). <b>Two genitives stacked</b>, each demanded by the word in front of it.<br><span class="gloss">Yesterday's refinement applies here in the negative: Day 23 established that where a <b>zero-suffix</b> noun exists, <i>w celu</i> prefers it (<i>w celu pomiaru</i>). For <i>wykryć</i> there is no such noun, so the <i>-cie</i> form is correct and is what you write.</span><br><b>stosuje się</b> — the impersonal <i>się</i>: "one uses", with no subject. <b>badania nieniszczące</b> is therefore the <b>biernik</b>, which for a neuter plural is identical to the nominative.<br><b>najczęściej</b> — superlative of the adverb <i>często</i> (D8's <i>-ej</i> adverb comparison).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Inspektor kazał nam prześwietlić po jednej <span class="sp">spoinie</span> z każdego dnia pracy, ale my <span class="sp">prześwietliliśmy</span> wszystkie.</div>
+      <div class="t">The inspector told us to radiograph one weld from each day's work, but we radiographed all of them.</div>
+      <div class="n"><b>kazał nam prześwietlić</b> — <b>kazać + CELOWNIK</b> + bezokolicznik, straight out of Tablica 11. The person ordered goes in the <b>dative</b>, not the accusative: <i>nam</i>, not <i>*nas</i>. Spanish <i>nos mandó</i> is also a dative, so this one costs nothing once you notice it.<br><b>po jednej spoinie</b> — the <b>DISTRIBUTIVE <i>po</i></b> + miejscownik (D19). Delete it and the sentence still works and says something else: <i>prześwietlić jedną spoinę</i> = one weld in total. <b>The failure mode is omission.</b><br><b>ale my prześwietliliśmy</b> — the pronoun <i>my</i> is normally dropped, since the ending <i>-śmy</i> already carries it. It is here <b>precisely because it is contrastive</b>: he said one, <i>we</i> did all. That is the only reason a Polish subject pronoun ever appears, and it is the one word-order point worth making today.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Kierownik <span class="sp">kontroli jakości</span> powiedział, że stal jest odporna na korozję, ale nie jest odporna na pękanie w niskiej temperaturze.</div>
+      <div class="t">The head of quality control said that the steel is resistant to corrosion, but is not resistant to cracking at low temperature.</div>
+      <div class="n"><b>że stal JEST odporna</b> — <b>no backshift</b> (D18). He said "it is resistant", so the report says <i>jest</i>. Writing <i>*że stal była odporna</i> would mean it <b>used to be</b> resistant and now is not — a different claim, and one every Romance and Germanic instinct you own will push you towards. The comma before <i>że</i> is obligatory (D11).<br><b>kontroli jakości</b> — two stacked genitives again (§3B): <i>kierownik <b>kontroli</b></i> and <i>kontrola <b>jakości</b></i>, each following its head.<br><b>odporna na korozję / na pękanie</b> — §3B: <i>odporny</i> + <b>na</b> + <b>BIERNIK</b>, twice. And note the aspect choice in the noun: <b>pękanie</b>, the imperfective verbal noun, because resistance is to the <b>process</b>, not to one crack. <i>*odporna na pęknięcie</i> would mean resistant to a single specific crack.<br><b>nie jest odporna</b> — <i>być</i> + adjective takes the <b>mianownik</b>, and negation does not change that; only the accusative converts.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Wada</span>, która nie mieści się w normie, nie jest wadą dopuszczalną: <span class="sp">spoinę</span> trzeba wyciąć i zespawać ponownie.</div>
+      <div class="t">A defect that does not fall within the standard is not an acceptable defect: the weld has to be cut out and welded again.</div>
+      <div class="n"><b>która</b> — Day 11's relative pronoun: <b>gender and number from the antecedent</b> (<i>wada</i>, feminine singular), <b>case from its job in its own clause</b> (subject → mianownik). Commas both sides.<br><b>nie jest wadą dopuszczalną</b> — <i>być</i> + a <b>noun</b> takes the <b>NARZĘDNIK</b>, and here is the useful part: <b>negation leaves it alone</b>. Compare sentence 6, where <i>być</i> + adjective stayed in the nominative. Two rules for <i>być</i>, one sentence apart.<br><b>wyciąć i zespawać</b> — two perfective infinitives sharing one <i>trzeba</i>. <i>zespawać</i> is device 1: strip <i>ze-</i> and <i>spawać</i> means the same thing unfinished.<br><b>spoinę trzeba wyciąć</b> — the object is <b>fronted</b>, which is safe because <i>spoinę</i> can only be an accusative. The topic is the weld; the news is what must happen to it.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Brygadą kierował bosman, a maszyną do prześwietleń sterował technik z Gdańska.</div>
+      <div class="t">The bosun was directing the gang, and a technician from Gdańsk was operating the radiography machine.</div>
+      <div class="n"><b>kierować + NARZĘDNIK</b> and <b>sterować + NARZĘDNIK</b> in one sentence, both with no preposition — open risk #2, and this is its production test in context.<br><b>Both instrumentals are FRONTED</b> and both subjects sit at the end, which is a reversal of the neutral order and is completely safe: <i>brygadą</i> and <i>maszyną</i> can only be instrumentals, <i>bosman</i> and <i>technik</i> can only be nominatives. <b>Nobody can misread it, because the endings do the work that English and Spanish make position do.</b> The effect is that the new information — who was doing it — lands last, where Polish puts news.<br><b>maszyną do prześwietleń</b> — <i>do</i> + dopełniacz plural of the verbal noun, the ordinary way Polish names a machine by its purpose (<i>maszyna do pisania</i>, a typewriter). Genitive plural <b>-eń</b>: zero ending, so the soft <i>-ni-</i> surfaces as <b>ń</b>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. <span class="sp">Odbiór</span> odbywa się w obecności <span class="sp">rzeczoznawcy</span>, ponieważ armator nie ubezpieczy statku bez świadectwa.</div>
+      <div class="t">The acceptance takes place in the presence of the surveyor, because the shipowner will not insure the ship without a certificate.</div>
+      <div class="n"><b>Odbiór odbywa się</b> — the noun and the verb are the same root (<i>odbierać</i> / <i>odbywać się</i> are not related, in fact: <i>odbywać</i> is <i>od-</i> + <i>być</i>, "to take place"). Worth separating, because they look like a family and are not.<br><b>w obecności rzeczoznawcy</b> — miejscownik after <i>w</i>, then the genitive of a masculine noun that declines like a feminine: <b>rzeczoznawcy</b>.<br><b>nie ubezpieczy statku</b> — perfective present-form = <b>future</b>, and the <b>genitive of negation</b> converting a would-be accusative <i>statek</i> into <i>statku</i>. First of Day 23's three outcomes.<br><b>bez świadectwa</b> — <i>bez</i> + dopełniacz (D2), one of the first prepositions you learned, still doing the same job.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Wskutek jednego <span class="sp">pęknięcia</span> w styczniu 1943 roku amerykański zbiornikowiec „Schenectady" przełamał się przy nabrzeżu — i od tamtej pory nikt już nie ufa spoinie, której nie sprawdzono.</div>
+      <div class="t">As a result of a single crack, in January 1943 the American tanker "Schenectady" broke in half at the quay — and ever since, nobody trusts a weld that has not been checked.</div>
+      <div class="n"><b>Wskutek</b> — <b>RAZEM</b>, one word, + dopełniacz (D20). Its synonym <i>na skutek</i> is two words and sounds identical. Quiz item 2.<br><b>w styczniu 1943 roku</b> — month in the miejscownik after <i>w</i>; the year in the <b>dopełniacz</b> with only the last element made ordinal (D13): <i>tysiąc dziewięćset czterdziestego trzeciego roku</i>.<br><b>nikt już nie ufa</b> — obligatory <b>multiple negation</b> (D16): <i>nikt</i> and <i>nie</i> together, exactly as Spanish <i>nadie ya confía</i>. And <b>ufać + CELOWNIK</b>: <i>spoinie</i>, dative, straight from Tablica 11.<br><b>której nie sprawdzono</b> — <i>która</i> in the <b>dopełniacz</b> because the impersonal <i>-no</i> form is negated and the object converts; and <b>sprawdzono</b> is Day 10's <i>-no/-to</i> impersonal, the natural register for a fact with no named agent. Note that the <i>-no</i> form has no subject and no gender at all.</div></div>
+
+  </div>
+
+  <h4>Dialog — na pochylni, przed odbiorem</h4>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Rzeczoznawca:</b> Proszę pokazać mi protokół z badań ultradźwiękowych. Czy wszystkie <span class="sp">spoiny</span> są gotowe do <span class="sp">odbioru</span>?</div>
+      <div class="t">Surveyor: Please show me the report from the ultrasonic tests. Are all the welds ready for acceptance?</div>
+      <div class="n"><b>Proszę pokazać</b> — <i>proszę</i> + bezokolicznik, the polite directive of Day 22, and the default you should reach for when addressing a person. The bare <i>Pokazać protokół!</i> is grammatical and sounds like an order shouted at a machine.<br><b>mi</b> — the dative <b>clitic</b> (D6, D14), unstressed and never first in the sentence; the stressed form <i>mnie</i> would be contrastive ("show <i>me</i>, not him").<br><b>gotowe do odbioru</b> — §3B: <i>gotowy do</i> + <b>dopełniacz</b>, and the noun is the zero-suffix deverbal that Day 23 said to prefer.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Spawacz:</b> Wszystkie oprócz jednej. Kierownik mówił wczoraj, że w tej <span class="sp">spoinie</span> jest wtrącenie żużla i że jutro ją wycinamy.</div>
+      <div class="t">Welder: All except one. The foreman said yesterday that there is a slag inclusion in that weld and that we are cutting it out tomorrow.</div>
+      <div class="n"><b>Two unshifted presents in one line</b> (D18, open risk #5): <i>mówił wczoraj, że … <b>jest</b></i> and <i>że jutro <b>wycinamy</b></i>. Spanish would give you <i>dijo que había</i> and <i>que íbamos a cortarla</i>; Polish shifts <b>nothing</b>. Note especially the second one: a present tense with <i>jutro</i> in it, reported from yesterday, and still present. Change <i>jest</i> to <i>była</i> and you have said the inclusion is no longer there.<br><b>oprócz jednej</b> — <i>oprócz</i> + dopełniacz, with <i>jednej</i> agreeing with the omitted <i>spoiny</i>.<br><b>wycinamy</b> — imperfective, device 2 from <i>wyciąć</i> (<i>ą → ina</i>, the same shape as quiz item 4b <i>przyciąć/przycinać</i>).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Rzeczoznawca:</b> Proszę jej nie wycinać, dopóki nie zobaczę zdjęcia. Nie każda <span class="sp">wada</span> jest wadą niedopuszczalną.</div>
+      <div class="t">Surveyor: Please don't cut it out until I have seen the radiograph. Not every defect is an unacceptable defect.</div>
+      <div class="n"><b>Proszę jej nie wycinać</b> — a prohibition, and <b>three rules fire at once</b>: <i>nie</i> written separately before the verb (D16); the verb goes <b>imperfective</b> (<i>wycinać</i>, not <i>wyciąć</i>) because negated commands take the imperfective (D22); and the pronoun object converts to the <b>dopełniacz</b> — <i>ją → jej</i>.<br><b>dopóki nie zobaczę</b> — Polish requires a <i>nie</i> after <i>dopóki</i> that carries no negative meaning whatever. "Until I see" is literally "as long as I do not see". Spanish <i>hasta que (no) vea</i> has the same optional pleonastic <i>no</i>, so this is one of the few places Spanish helps.<br><b>Nie każda wada jest wadą niedopuszczalną</b> — <i>nie</i> negating a <b>quantifier</b> rather than the verb, and <i>być</i> + noun still in the <b>narzędnik</b> despite the negation. <b>niedopuszczalną</b> is <i>nie</i> + adjective, written <b>RAZEM</b>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Spawacz:</b> Dobrze. Poddamy ją jeszcze raz badaniu i wtedy pan zdecyduje.</div>
+      <div class="t">Welder: All right. We will subject it to examination once more, and then you will decide.</div>
+      <div class="n"><b>Poddamy ją badaniu</b> — biernik (<i>ją</i>) + celownik (<i>badaniu</i>), the light verb of Day 23 with both its objects, and a perfective present-form used as a <b>future</b>.<br><b>pan zdecyduje</b> — <i>pan</i> as the formal "you", taking a <b>third-person</b> verb (D7). Saying <i>ty zdecydujesz</i> to a classification surveyor would be a serious social error, and Spanish <i>usted decidirá</i> works exactly the same way.<br><b>jeszcze raz</b> — "once more"; <i>jeszcze</i> is the same word as in <i>jeszcze nie</i>, "not yet" (D16).</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <p class="gloss">Three questions. Q1 is content and can be answered in one sentence. Q2 is Tablica 11 as
+  production — the whole point of the day. Q3 is written and combines four separate things that have been
+  named as open risks; score yourself one point for each.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Dlaczego <b>pęknięcie</b> w kadłubie spawanym jest groźniejsze niż w kadłubie nitowanym?</div>
+    <div class="qh">Answer in Polish in one or two sentences. The comparative is already in the question, so you can borrow it.</div>
+    <div class="a"><span class="pl">Ponieważ kadłub spawany jest jednym elementem, a w kadłubie nitowanym pęknięcie zatrzymuje się na krawędzi blachy.</span><br>
+    Or, more fully: <span class="pl">Kadłub nitowany składa się z wielu blach, więc pęknięcie nie może przejść dalej. Kadłub spawany jest ciągły, więc pęknięcie może biec przez cały statek.</span><br>
+    <b>Grammar in the answer:</b> <i>ponieważ</i> takes an obligatory comma (D11) and ordinary word order — nothing inverts. <b>jest jednym elementem</b> is <i>być</i> + noun → <b>narzędnik</b>; <b>jest ciągły</b> is <i>być</i> + adjective → <b>mianownik</b>: the two halves of open risk #1 in one answer, and you should be able to produce both without thinking now. <i>składa się z</i> + dopełniacz. <i>groźniejszy</i> is the regular comparative in <i>-szy</i> (D8), with <i>niż</i> + the same case as the compared item.<br>
+    <span class="gloss">The content, in case it slipped: a riveted ship is a few hundred thousand separate plates and a crack dies at the edge of one of them. A welded ship is a single continuous crystal structure. That is why the <i>Schenectady</i> could break in two in calm water at a fitting-out berth, and why non-destructive testing had to be invented.</span></div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Uzupełnij właściwym przypadkiem:
+    <span class="gloss">(a) Inspektor nie ufa ___ <i>(ta spoina)</i>. · (b) Bosman kieruje ___ <i>(cała brygada)</i>. · (c) Wczoraj dokonaliśmy ___ <i>(odbiór)</i>. · (d) Konstrukcja uległa ___ <i>(awaria)</i>. · (e) Poddaliśmy ___ <i>(próbka)</i> ___ <i>(badanie)</i>. · (f) Norma wymaga ___ <i>(prześwietlenie)</i> każdej spoiny.</span></div>
+    <div class="qh">This is Tablica 11 as production. Say the case name aloud before you say the form — if you can name the case, the ending will follow.</div>
+    <div class="a"><b>(a)</b> <span class="pl">tej spoinie</span> — <b>ufać + CELOWNIK</b>. And the negation changes nothing: only the accusative converts.<br>
+    <b>(b)</b> <span class="pl">całą brygadą</span> — <b>kierować + NARZĘDNIK</b>, no preposition. Spanish <i>dirige la cuadrilla</i> gives you a direct object and is the error this item exists to catch.<br>
+    <b>(c)</b> <span class="pl">odbioru</span> — <b>dokonać + DOPEŁNIACZ</b>, and the <b>ó drops to o</b> the moment the ending is added.<br>
+    <b>(d)</b> <span class="pl">awarii</span> — <b>ulec + CELOWNIK</b>. <i>awaria</i> is the soft <i>-ia</i> class, so dopełniacz, celownik and miejscownik are all <b>awarii</b>, spelt with <i>-ii</i>. Three cases, one form: you cannot get the ending wrong, only the case name.<br>
+    <b>(e)</b> <span class="pl">próbkę badaniu</span> — <b>poddać + BIERNIK + CELOWNIK</b>. The thing goes accusative, the treatment dative. If you wrote <i>*poddaliśmy próbkę do badania</i> you translated Spanish <i>someter a</i> preposition and all.<br>
+    <b>(f)</b> <span class="pl">prześwietlenia</span> — <b>wymagać + DOPEŁNIACZ</b>, and then <i>każdej spoiny</i> is a <b>second</b> genitive, this one the objective genitive of §3B (<i>prześwietlić spoinę</i> → <i>prześwietlenie spoiny</i>). Two stacked genitives, each demanded by a different rule.<br>
+    <div class="hook"><b>If you missed one, notice which:</b> (b) is open risk #2 and has now been due for three sessions; (d) is the case whose form is passive while the verb is active; (e) is the two-object frame. Those three are the ones worth rewriting tonight.</div></div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>ZAPISZ</b> po polsku: "The surveyor said that the steel is free of defects. In order to check the plate we took one radiograph per metre of weld. If the steel is not resistant to cracking, the shipyard will have to weld the joint again."</div>
+    <div class="qh">Written. Five things are being tested: <b>no backshift</b>, <b>wolny od + dopełniacz</b>, <b>w celu + rzeczownik odsłowny</b>, <b>the distributive po</b>, and <b>odporny na + biernik</b>. One point each, and write down which one you dropped.</div>
+    <div class="a"><span class="pl">Rzeczoznawca powiedział, że stal jest wolna od wad. W celu sprawdzenia blachy zrobiliśmy po jednym prześwietleniu na metr spoiny. Jeżeli stal nie jest odporna na pękanie, stocznia będzie musiała zespawać złącze ponownie.</span><br>
+    <b>1. że stal JEST wolna</b> — <b>present</b>, not <i>była</i>. He said "it is free of defects"; the report keeps the tense he used. Half a point off if you left out the comma before <i>że</i> (D11).<br>
+    <b>2. wolna od wad</b> — §3B: <i>wolny od</i> + <b>DOPEŁNIACZ</b>, and <i>wady</i> → <i>wad</i>, a zero-ending genitive plural (D5). Spanish <i>libre de defectos</i> is the same shape, so this one should be cheap.<br>
+    <b>3. W celu sprawdzenia blachy</b> — <i>w celu</i> ends in a noun, therefore dopełniacz, therefore the verb must become a noun: <i>sprawdzić → sprawdzenie → sprawdzenia</i>. Then <i>blachy</i> is the <b>objective genitive</b> depending on it (§3B). <span class="gloss">If you wrote <i>*w celu sprawdzić</i>, that is the Spanish infinitive coming through, and it remains your single most predictable error.</span><br>
+    <b>4. po jednym prześwietleniu na metr</b> — the <b>distributive po</b> + <b>miejscownik</b>. Leave <i>po</i> out and you get <i>zrobiliśmy jedno prześwietlenie na metr</i>, which is grammatical, natural and says something else. <b>Nothing will look wrong.</b><br>
+    <b>5. nie jest odporna na pękanie</b> — <i>odporny na</i> + <b>BIERNIK</b>, with the <b>imperfective</b> verbal noun because resistance is to a process. <i>być</i> + adjective stays in the <b>mianownik</b> under negation.<br>
+    <b>będzie musiała zespawać</b> — the imperfective future of <i>musieć</i> (<i>będzie</i> + past-participle form, D6) with a perfective infinitive after it. <i>stocznia</i> is feminine, hence <i>musiała</i>.<br>
+    <span class="gloss">Equally correct alternatives: <i>Według rzeczoznawcy stal jest wolna od wad</i> (D18's reporting without a verb of saying, <i>według</i> + dopełniacz); <i>Aby sprawdzić blachę…</i> (the plain, spoken register — <i>aby/żeby</i> + bezokolicznik, D12 — which takes a normal accusative and avoids the whole noun conversion). Knowing that the second one exists is what lets you choose the first deliberately.</span></div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Welding was born on 10 October 1885, and half of it was Polish.</b> <b>Nikolai Benardos</b> and
+    the Warsaw engineer <b>Stanisław Olszewski</b> patented <i>Elektrogefest</i> in Paris — electricity
+    plus Hephaestus — and between them designed the transformer, the electrode holder, the earth clamp
+    and the cables that are still on a welding set today. Their electrode was carbon and added no metal;
+    <b>Slavyanov</b> made it consumable in <b>1888</b>, and from about <b>1907</b> <b>Oscar Kjellberg</b>
+    coated it, which is what took welding out of the laboratory.</li>
+
+    <li><b>Stefan Bryła built the first welded road bridge in the world and wrote the first rules for
+    building one.</b> The bridge over the Słudwia at <b>Maurzyce</b> was designed in <b>1927</b> and
+    erected in <b>1929</b>; redesigning it from riveted to fully welded took <b>fourteen tonnes</b> out of
+    it. The <b>1928</b> Polish welding code came first, which is the more remarkable fact. Bryła was
+    arrested on 16 November 1943 for running clandestine university classes and shot on
+    <b>3 December 1943</b> on ulica Puławska in Warsaw.</li>
+
+    <li><b>And then the bill arrived.</b> A riveted ship is thousands of separate plates and a crack stops
+    at the edge of one. A welded ship is <b>one object</b>. In <b>January 1943</b> the new tanker
+    <b>SS Schenectady</b> broke in half in calm water at the fitting-out berth in Portland, having never
+    been to sea; roughly <b>1500</b> welded American ships reported cracking during the war.
+    <b>Constance Tipper</b> at Cambridge showed between <b>1943 and 1945</b> that below a
+    <b>transition temperature</b> the steel stopped tearing and started shattering, and the wartime
+    steel — high sulphur, low manganese — had its transition temperature near that of the North Atlantic.
+    The conclusion was not "stop welding" but <b>"if the structure is continuous, the inspection must be
+    too."</b></li>
+
+    <li><b>Hence badania nieniszczące</b> — and the word itself is three rules you already had:
+    <i>nie</i> + <i>niszczyć</i> + Day 9's participle <i>-ący</i>, joined because <i>nie</i> + participle
+    is written <b>razem</b>, and following its noun because it is a classifying adjective. Magnetic
+    particles became industrial after 1929 (<b>Magnaflux, 1934</b>); <b>Sokolov</b> worked on ultrasonic
+    flaw detection in <b>1929</b> and <b>1935</b>, and <b>Firestone</b> patented the pulse-echo
+    <b>Ultrasonic Reflectoscope</b> in <b>1942</b>. Ultrasonics is the ship's echo sounder pointed
+    sideways into a plate.</li>
+
+    <li><b>The institution, and it is a piece of 1930s geopolitics.</b> From <b>1932</b> Poland moved to
+    found its own classification body precisely because German societies were obstructing Polish barges
+    between the Free City and Gdynia, and an unclassed barge is an uninsurable barge. The
+    <b>Polski Rejestr Statków</b> was founded in <b>1936</b> in Warsaw as the Polish Register of
+    <b>Inland</b> Navigation; renamed and moved to Gdańsk in <b>1947</b>; a state enterprise from
+    <b>1950</b>, the year the first seagoing ships came under it. <b>A classification society exists so
+    that an insurer can believe in a weld he will never see</b> — and the man who signs is the
+    <b>rzeczoznawca</b>, "the one who knows the matter".</li>
+
+    <li><b>One Slavic root did the first three vocabulary entries.</b> <span class="mono">*sъpojiti</span>
+    "to make one thing adhere to another" gives <b>spawać</b>, <b>spoina</b>, <b>spoiwo</b> — and Day 11's
+    <b>spójnik</b>, a grammatical conjunction. Polish uses one word for the thing that joins two clauses
+    and the thing that joins two plates. Spanish went the other way: <i>soldar</i> ← <i>solidāre</i>,
+    "to make solid". Two pictures of the same operation.</li>
+
+    <li><b>Nine of the fourteen entries were assemblies of things you owned</b>, and this is the third
+    consecutive lesson where that has been true. <b>pęknięcie</b> = <i>pęknąć</i> + <i>-cie</i>, the
+    perfective noun for a countable crack against <i>pękanie</i> for the process. <b>odbiór</b> =
+    <i>od-</i> + <i>brać</i> as a zero-suffix deverbal, with the ó/o alternation behaving exactly as Day
+    23's diagnostic predicts (<i>odbiór/odbioru</i>, like <i>wybór/wyboru</i>). <b>niszczyć</b> ←
+    <i>nic</i>, which is Spanish <i>aniquilar</i> ← <i>nihil</i>, the same metaphor built twice.
+    <b>jakość</b> = <i>jaki</i> + <i>-ość</i> = Latin <i>quālitās</i> ← <i>quālis</i>, morpheme for
+    morpheme, with <b>ilość</b> ← <i>ile</i> = <i>quantitās</i> as its twin.</li>
+
+    <li><b>Tablica 11: the case is a property of the verb, but the groups are not random.</b>
+    <b>DOPEŁNIACZ</b> = the partial, the sought, the avoided, the forbidden (<i>uczyć się, szukać,
+    używać, wymagać, unikać, zabraniać, dokonać</i>) — the same instinct as the genitive of negation and
+    the genitive of quantity. <b>CELOWNIK</b> = the party affected without being acted on (<i>pomagać,
+    ufać, zapobiegać, podlegać, ulec, kazać</i>) — which is why <i>ulec</i> is dative: the breakdown
+    arrives at you. <b>NARZĘDNIK</b> = to operate, to be in charge of, to be occupied with, to be
+    (<i>sterować, kierować, dowodzić, zarządzać, zajmować się, być</i>) — Day 3's instrument of means,
+    abstracted.</li>
+
+    <li><b>Three structural facts fell out of the table.</b> Negation converts the <b>accusative and
+    nothing else</b>, so <i>nie dokonaliśmy pomiaru</i> changes nothing at all. Aspect partners keep the
+    same government. And the <b>miejscownik governs nothing</b>: it is the one case that never appears
+    without a preposition, which is why it could be taught on Day 1 through <i>w</i> and <i>na</i>
+    alone.</li>
+
+    <li><b>§3B: adjectives and nouns govern cases too, and derived words inherit.</b> <i>odporny na</i> +
+    biernik → <i>odporność na</i> + biernik. <i>zgodny z</i> + narzędnik → <i>zgodność z</i> + narzędnik.
+    <i>wolny od</i>, <i>gotowy do</i>, <i>pełen</i> and <i>świadomy</i> + dopełniacz; <i>równy</i> and
+    <i>potrzebny</i> + celownik. Learn one and you have three.</li>
+
+    <li><b>And the objective genitive, which is the rule that makes technical Polish readable.</b> When a
+    verb becomes a noun, its bare accusative object becomes a <b>genitive</b>:
+    <i>kontrolować spoinę</i> → <i>kontrola <b>spoiny</b></i>, <i>odbierać roboty</i> → <i>odbiór
+    <b>robót</b></i>. Which is why <i>w celu sprawdzenia przełożenia</i> has two genitives stacked — one
+    demanded by <i>w celu</i>, one by the noun in front of it. Spanish does the same with <i>de</i> and
+    never notices.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 25: Katastrofy i bezpieczeństwo / Disasters and safety.</b>
+  Slot 4 of the rotation, maritime history, and the last day of this block. The thread runs straight out
+  of today: welding gave us a hull that can fail all at once, and today's answer was inspection — but the
+  larger answer, the one that governs everything a ship does, is <b>regulation</b>, and maritime
+  regulation is written almost entirely in casualties. <i>Titanic</i> in 1912 and the first SOLAS
+  convention in 1914; lifeboats for everyone aboard rather than for the tonnage; the radio watch; the ice
+  patrol. Then the later chapters that made SOLAS what it is now, and the end of the era of the
+  <i>Batory</i> that Day 18 left standing. Vocabulary will be the language of casualty and rule —
+  <i>katastrofa, ratunek, przepis, konwencja, zatonąć, ewakuacja</i> — much of it built on roots you have
+  had since Day 2's <i>ratować</i>.
+  The grammar is a style section rather than a system: <b>zdanie złożone wielokrotnie</b>, the multiply
+  complex sentence — how to build and, more importantly, how to <b>read</b> the four- and five-clause
+  sentences that Polish legal and technical prose is made of, with the comma rules of Day 11 consolidated
+  into a single procedure. It is the natural closing subject for a block whose whole second half has been
+  about register. <b>No review quiz</b> — session 25 is not a multiple of three; the next falls on session
+  27 and will cover Days 25 and 26.
+  <span class="gloss">Tonight, fifteen minutes, and do it in writing. Take Tablica 11 and cover the
+  middle column: for each of the thirty-odd verbs, say the case out loud before you look. Then take the
+  ten adjectives of §3B and build the corresponding noun for each one that has one —
+  <i>odporny → odporność</i>, <i>zgodny → zgodność</i>, <i>zdolny → zdolność</i> — keeping the
+  preposition and the case unchanged. That second exercise is the one that will pay, because it turns ten
+  facts into three.</span></div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

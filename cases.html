@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Przypadki — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap" data-search="page">
+  <header class="page-head">
+    <div class="eyebrow">Materiały · Przypadki</div>
+    <h1>Siedem przypadków <span class="en">/ the seven cases</span></h1>
+    <p class="lead">Spanish shows a noun's role with prepositions and word order; Polish shows it with the ending of
+  the noun itself. A noun changes its ending depending on its job in the sentence.</p>
+  </header>
+
+<section class="card section" aria-labelledby="vis-h" style="margin-top:0">
+  <div class="eyebrow">Wizualizator</div>
+  <h2 id="vis-h" style="margin:8px 0 6px">Zobacz wszystkie przypadki naraz</h2>
+  <p class="muted small" style="margin:0 0 14px">Wybierz rzeczownik, dodaj przymiotnik lub „ten”, przełącz liczbę. Czerwona część to końcówka. Kliknij formę, aby ją usłyszeć. Możesz porównać dwa rzeczowniki.</p>
+  <div class="toolbar">
+    <label class="field" style="flex:0 0 auto"><span>Rzeczownik</span><select class="input" id="v-noun"></select></label>
+    <label class="field" style="flex:0 0 auto"><span>Porównaj z</span><select class="input" id="v-noun2"><option value="">—</option></select></label>
+    <label class="field" style="flex:0 0 auto"><span>Przymiotnik</span><select class="input" id="v-adj"><option value="">bez</option></select></label>
+    <label class="field" style="flex:0 0 auto"><span>Zaimek</span><select class="input" id="v-dem"><option value="">bez</option><option value="ten">ten / ta / to</option></select></label>
+    <div class="field" style="flex:0 0 auto"><span>Liczba</span><div class="chips"><button class="chip" type="button" data-num="sg" aria-pressed="true">pojedyncza</button><button class="chip" type="button" data-num="pl" aria-pressed="false">mnoga</button></div></div>
+  </div>
+  <div class="vis" id="vis" aria-live="polite"></div>
+  <p class="small" id="v-note" style="margin-top:12px"></p>
+  <p class="small" id="v-num"></p>
+  <div class="row" style="margin-top:10px"><a class="btn small" href="grammar.html#case-gen">Ćwicz przypadki w Gramatyce →</a><a class="btn small" href="exercises.html">Ćwiczenia → Przypadki</a></div>
+</section>
+<section class="card section" aria-labelledby="pr-h">
+  <h2 id="pr-h" style="margin:0 0 10px;font-size:20px">Zaimki osobowe we wszystkich przypadkach</h2>
+  <div class="tablewrap"><table class="t" id="pron"></table></div>
+  <p class="small muted" style="margin-top:8px">Formy z n- (niego, nią, nich) po przyimkach: do niego, z nią, o nich.</p>
+</section>
+
+<div class="prose">
+
+
+<div class="rule"><b>How to choose a case — three triggers.</b> (1) The <b>role</b> in the sentence (subject →
+nominative, direct object → accusative). (2) The <b>verb</b>: some verbs require a fixed case (<i>pomagać</i> +
+dative, <i>szukać</i> + genitive) — learn the case with the verb. (3) The <b>preposition</b>: each preposition
+requires one case, or two depending on location vs. movement.</div>
+
+<section>
+  <h2><span class="num">1</span>Overview</h2>
+  <div class="scroll"><table class="g">
+    <tr><th>Case</th><th>Questions</th><th>Main jobs</th><th>Example</th></tr>
+    <tr><td>Mianownik<br><span class="muted">nominative</span></td><td>kto? co?</td><td>subject; dictionary form; after <i>to</i> (<i>to jest…</i>)</td><td><b>Statek</b> płynie.</td></tr>
+    <tr><td>Dopełniacz<br><span class="muted">genitive</span></td><td>kogo? czego?</td><td>"of"; possession; after quantities and numbers 5+; the object of a negated verb; many prepositions</td><td>kadłub <b>statku</b> · nie ma <b>wody</b></td></tr>
+    <tr><td>Celownik<br><span class="muted">dative</span></td><td>komu? czemu?</td><td>indirect object (to/for someone); some verbs</td><td>Dam <b>inżynierowi</b> rysunek.</td></tr>
+    <tr><td>Biernik<br><span class="muted">accusative</span></td><td>kogo? co?</td><td>direct object; direction after w/na/za/pod/nad; time spans</td><td>Widzę <b>stocznię</b>.</td></tr>
+    <tr><td>Narzędnik<br><span class="muted">instrumental</span></td><td>kim? czym?</td><td>tool or means; with <i>być</i> + noun; "with" (z); static nad/pod/przed/za/między</td><td>Jestem <b>inżynierem</b>. · Płynę <b>statkiem</b>.</td></tr>
+    <tr><td>Miejscownik<br><span class="muted">locative</span></td><td>o kim? o czym?</td><td>only after prepositions: w, na, o, przy, po</td><td>w <b>porcie</b> · o <b>statku</b></td></tr>
+    <tr><td>Wołacz<br><span class="muted">vocative</span></td><td>—</td><td>direct address</td><td><b>Kapitanie!</b> <b>Pani Anno!</b></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Singular endings at a glance</h2>
+  <p class="muted">The commonest endings. "palat." = the stem consonant softens before -e (t→ci, d→dzi, r→rz, ł→l,
+  k→c, g→dz, s→si, n→ni, w→wi…).</p>
+  <div class="scroll"><table class="g">
+    <tr><th>Case</th><th>Masculine</th><th>Feminine (-a)</th><th>Neuter (-o / -e)</th></tr>
+    <tr><td>Nom.</td><td>statek, silnik</td><td>woda, stocznia</td><td>koło, ciśnienie</td></tr>
+    <tr><td>Gen.</td><td><b>-a</b> (animate, many tools) / <b>-u</b> (many inanimate): inżyniera, klucza · statku, portu</td><td><b>-y / -i</b>: wody, stoczni</td><td><b>-a</b>: koła, ciśnienia</td></tr>
+    <tr><td>Dat.</td><td><b>-owi</b>: statkowi (a few <b>-u</b>: panu, bratu)</td><td><b>-e</b> + palat. / <b>-y, -i</b>: wodzie, stoczni</td><td><b>-u</b>: kołu, ciśnieniu</td></tr>
+    <tr><td>Acc.</td><td>inanimate = Nom. (statek) · animate = Gen. (inżyniera)</td><td><b>-ę</b>: wodę, stocznię</td><td>= Nom.: koło, ciśnienie</td></tr>
+    <tr><td>Instr.</td><td><b>-em</b>: statkiem, silnikiem</td><td><b>-ą</b>: wodą, stocznią</td><td><b>-em</b>: kołem, ciśnieniem</td></tr>
+    <tr><td>Loc.</td><td><b>-e</b> + palat. (porcie) / <b>-u</b> after k, g, ch and soft stems (statku, silniku)</td><td><b>-e</b> + palat. / <b>-y, -i</b>: wodzie, stoczni</td><td><b>-e</b> + palat. (kole) / <b>-u</b> (ciśnieniu)</td></tr>
+    <tr><td>Voc.</td><td><b>-e</b> + palat. / <b>-u</b>: kapitanie, synu</td><td><b>-o</b>: Anno · soft <b>-u</b>: Kasiu</td><td>= Nom.</td></tr>
+  </table></div>
+  <div class="tip">Feminine nouns in a consonant (<i>stal, sól, rzecz, wielkość</i>) have their own pattern:
+  Gen./Dat./Loc. all <b>-i/-y</b> (<i>stali, wielkości</i>), Acc. = Nom. (<i>stal</i>), Instr. <b>-ą</b>
+  (<i>stalą</i>).</div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Plural endings — much simpler</h2>
+  <div class="scroll"><table class="g">
+    <tr><th>Case</th><th>All genders</th><th>Example</th></tr>
+    <tr><td>Nom.</td><td>-y / -i / -e (m.); -a (n.); masc.-personal -i / -owie / -y</td><td>statki, stocznie, koła · inżynierowie</td></tr>
+    <tr><td>Gen.</td><td>m. <b>-ów</b> (hard) / <b>-i, -y</b> (soft); f. & n. usually <b>zero</b></td><td>statków · wód, stoczni · kół</td></tr>
+    <tr><td>Dat.</td><td><b>-om</b></td><td>statkom, stoczniom</td></tr>
+    <tr><td>Acc.</td><td>masc.-personal = Gen.; everything else = Nom.</td><td>widzę inżynierów · widzę statki</td></tr>
+    <tr><td>Instr.</td><td><b>-ami</b> (a few <b>-mi</b>: ludźmi, dziećmi)</td><td>statkami</td></tr>
+    <tr><td>Loc.</td><td><b>-ach</b></td><td>w portach, na statkach</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Prepositions and their cases</h2>
+  <div class="scroll"><table class="g">
+    <tr><th>Case</th><th>Prepositions</th></tr>
+    <tr><td>Genitive</td><td>bez (without), dla (for), do (to, into), od (from, since), z (out of, from), u (at someone's), obok / koło (next to), około (about), podczas (during), według (according to), wokół (around), zamiast (instead of), oprócz (except), wzdłuż (along)</td></tr>
+    <tr><td>Dative</td><td>dzięki (thanks to), wbrew (contrary to), przeciw / przeciwko (against), ku (towards)</td></tr>
+    <tr><td>Accusative</td><td>przez (through; via; for a duration), o (about — asking/fighting; difference: o dwa metry), za (in return for; in time: za godzinę), po (to fetch: po wodę), <i>and motion</i> after w, na, nad, pod, przed, za, między</td></tr>
+    <tr><td>Instrumental</td><td>z (together with), <i>and static location</i> after nad, pod, przed, za, między</td></tr>
+    <tr><td>Locative</td><td>w (in), na (on, at), o (about — talking/thinking), przy (by, at), po (after; around: po porcie)</td></tr>
+  </table></div>
+  <div class="rule"><b>Location vs. movement</b> — the same preposition, two cases:<br>
+  w porcie (Loc., where?) → do portu (Gen., where to?) → z portu (Gen., where from?)<br>
+  na statku (Loc.) → na statek (Acc.) → ze statku (Gen.)<br>
+  nad morzem (Instr.) → nad morze (Acc.) → znad morza (Gen.)</div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Common verbs with a fixed case</h2>
+  <div class="scroll"><table class="g">
+    <tr><th>Case</th><th>Verbs</th></tr>
+    <tr><td>Genitive</td><td>szukać (look for), potrzebować (need), używać (use), unikać (avoid), bać się (fear), uczyć się (learn), słuchać (listen to), życzyć (wish: komuś czegoś)</td></tr>
+    <tr><td>Dative</td><td>pomagać (help), dziękować (thank), ufać (trust), przyglądać się (look closely at), zagrażać (threaten), podlegać (be subject to), dawać (give: komuś coś)</td></tr>
+    <tr><td>Instrumental</td><td>być / zostać (be / become + noun), kierować (manage, steer), interesować się (be interested in), zajmować się (deal with), handlować (trade in)</td></tr>
+  </table></div>
+  <div class="tip"><b>Spanish trap:</b> <i>ayudar al ingeniero</i> and <i>usar la herramienta</i> are both direct
+  objects in Spanish, but Polish says <i>pomagać <b>inżynierowi</b></i> (dative) and <i>używać
+  <b>narzędzia</b></i> (genitive).</div>
+</section>
+
+
+</div>
+</div>
+</main>
+
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, D, num = "sg";
+  function ending(base, form) {
+    var i = 0; while (i < base.length && i < form.length && base[i] === form[i]) i++;
+    if (i < 2) return esc(form);
+    return esc(form.slice(0, i)) + '<span class="end">' + esc(form.slice(i)) + "</span>";
+  }
+  function phrase(n, ci) {
+    var adj = $("#v-adj").value, dem = $("#v-dem").value, col = num === "sg" ? n.cls : (n.cls === "m-pers" ? "m-pers" : "other");
+    var parts = [];
+    if (dem) parts.push(D.demonstrative[num][col][ci]);
+    if (adj) { var A = D.adjectives.filter(function (a) { return a.w === adj; })[0]; parts.push(A[num][col][ci]); }
+    var f = n[num][ci];
+    return { text: parts.concat([f]).join(" ").replace(/—\s*/g, ""), html: parts.map(esc).join(" ") + (parts.length ? " " : "") + ending(n.sg[0], f) };
+  }
+  function render() {
+    var n1 = D.nouns[+$("#v-noun").value], n2v = $("#v-noun2").value, n2 = n2v === "" ? null : D.nouns[+n2v];
+    $("#vis").innerHTML = D.cases.map(function (c, ci) {
+      var p1 = phrase(n1, ci), p2 = n2 ? phrase(n2, ci) : null;
+      var tpl = c[num];
+      var ex = function (p) { return esc(tpl.replace("{X}", p.text)).replace(/^./, function (m) { return m.toUpperCase(); }); };
+      return '<div class="vis-row"' + (n2 ? "" : ' style="grid-template-columns:150px 1fr 1fr"') + '><div class="case"><b>' + c.name + "</b><small>" + esc(c.q) + "</small></div>" +
+        '<div><span class="form" role="button" tabindex="0" data-say="' + esc(p1.text) + '">' + p1.html + '</span><div class="ex">' + ex(p1) + "</div></div>" +
+        (n2 ? '<div><span class="form" role="button" tabindex="0" data-say="' + esc(p2.text) + '">' + p2.html + '</span><div class="ex">' + ex(p2) + "</div></div>" : '<div class="small muted">' + esc(c.use) + "</div>") + "</div>";
+    }).join("");
+    $("#v-note").innerHTML = "<b>" + esc(n1.w) + ":</b> " + esc(n1.note) + (n2 ? "<br><b>" + esc(n2.w) + ":</b> " + esc(n2.note) : "");
+    $("#v-num").innerHTML = "Z liczebnikami: " + n1.num.map(function (x) { return '<span class="serif">' + esc(x) + "</span>"; }).join(" · ") + ' <a href="essentials.html#num">(zasada 2–4 / 5+)</a>';
+  }
+  function pron() {
+    $("#pron").innerHTML = "<tr><th></th>" + D.pronouns.map(function (p) { return "<th>" + p.p + "</th>"; }).join("") + "</tr>" +
+      D.cases.map(function (c, ci) { return "<tr><td><b>" + c.name + "</b></td>" + D.pronouns.map(function (p) { return '<td class="serif">' + esc(p.f[ci]) + "</td>"; }).join("") + "</tr>"; }).join("");
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    PDI.load("declension").then(function (r) {
+      D = r.declension;
+      $("#v-noun").innerHTML = D.nouns.map(function (n, i) { return '<option value="' + i + '">' + esc(n.w) + " — " + esc(n.en) + "</option>"; }).join("");
+      $("#v-noun2").innerHTML += D.nouns.map(function (n, i) { return '<option value="' + i + '">' + esc(n.w) + "</option>"; }).join("");
+      $("#v-adj").innerHTML += D.adjectives.map(function (a) { return '<option value="' + a.w + '">' + a.w + "</option>"; }).join("");
+      ["#v-noun", "#v-noun2", "#v-adj", "#v-dem"].forEach(function (s) { $(s).onchange = render; });
+      PDI.$$("[data-num]").forEach(function (b) { b.onclick = function () { num = b.getAttribute("data-num"); PDI.$$("[data-num]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); render(); }; });
+      document.addEventListener("keydown", function (e) { var f = e.target.closest && e.target.closest(".form[data-say]"); if (f && e.key === "Enter") PDI.speech.speak(f.getAttribute("data-say")); });
+      render(); pron();
+    }).catch(function (e) { $("#vis").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

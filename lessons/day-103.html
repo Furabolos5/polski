@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 103 — Zawory i armatura</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 103 — Zawory i armatura: zasuwa, zawór zwrotny i zawór bezpieczeństwa <span class="en">/ Valves and fittings: the gate valve, the check valve and the safety valve</span></h1>
+  <div class="meta">Cykl: <b>Mechanical / General Engineering</b> · Sesja <b>103</b> · Gramatyka: <b>łańcuch warunków — <i>jeśli, nawet jeśli, chyba że, w przeciwnym razie</i> (D71, D25, D89); <i>otwierać</i> i <i>otwierać się samoczynnie</i> (D70, D83)</b> · Quiz: <b>nie</b> (następny w sesji 105)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+<p>Pumps push, pipes carry, but <b>valves decide</b>. On D9 you learned the word <i>zawór</i> and on D64 what happens inside a pump. Today we look at three valves with three different characters, plus a fourth that is found in every kitchen.</p>
+<p><b>Zasuwa</b>, the gate valve, slides a wedge across the pipe. Fully open, it leaves a straight path with very little resistance. It should be <b>fully open or fully closed</b>: in a half-open one, fast flow erodes the disc and the seats, and accurate control is impossible. To regulate a flow, choose a <i>zawór grzybkowy</i> (globe valve) instead.</p>
+<p><b>Zawór zwrotny</b>, the check valve, lets the liquid pass in one direction only. In a globe valve whose disc is <b>not attached to the spindle</b> (a <i>screw-down non-return valve</i>), the handwheel can hold the disc shut, but it cannot pull it open; only the flow lifts it. Such valves are used in bilge systems to prevent <b>back-flooding</b>: seawater must not run back through the pipes into the ship.</p>
+<p><b>Zawór bezpieczeństwa</b>, the safety valve, needs no operator and no external energy. A spring holds the disc on its seat; when the pressure becomes too high, the disc lifts, and when the pressure falls, it closes again. On ships’ boilers these valves are usually fitted in pairs and set to open at about <b>3 % above the working pressure</b>.</p>
+<p>The grammar follows the machine. <b>§3A</b>: a chain of conditions, <b>if, even if, unless, otherwise</b>. <b>§3B</b>: the difference between opening a valve and a valve that <b>opens</b>, which Polish shows with <i>się</i> and one case ending.</p>
+<p>Polish: <i>Zawór bezpieczeństwa otwiera się samoczynnie, jeśli ciśnienie jest za wysokie.</i></p>
+<div class="card"><b>What is verified and what is not.</b> <b>Checked by search on 2026-12-25:</b> gate valves fully open or closed, erosion when throttled (Marine Insight, Wärtsilä Encyclopedia); disc not attached to the spindle, bilge systems, back-flooding (Marine Insight; a ship-valve handout on Scribd); boiler safety valves in pairs and at 3 % above working pressure (Marine Insight); the definition of <i>armatura</i>, the spring valve without external energy, re-closing, testing with a lever, and the part names <i>grzybek, wrzeciono, trzpień, pokrętło, gniazdo zaworu</i> (guide of the Polish technical inspectorate, UDT). <b>Limits:</b> the 3 % is a figure for ships’ boilers; other equipment and other rules use other margins, so read the plate and the rules of your class society. <b>From memory:</b> the quarter turn and the lever position of a ball valve. <b>Invented:</b> the ship, its 10-bar boiler, both conversations.</div>
+<p>A note for the date: today is <b>Boże Narodzenie</b>, Christmas Day, “God’s Birth”. <i>Wesołych Świąt!</i></p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen table entries (34 words). <b>Debts closed</b> — words met in passing but never tabled: <i>zawór bezpieczeństwa</i> D9, <i>dźwignia</i> D6, <i>samoczynny / samoczynnie</i> D36, D71, <i>ręczny / ręcznie</i> D71, <i>przepuszczać</i> D32, <i>wypuszczać</i> D50, <i>ustawić</i> D66. Already known and reused, <b>not</b> new: <i>zawór, sprężyna, ciśnienie, przepływ, otwierać, zamykać</i> D9, <i>uszczelka</i> D21, <i>gwint</i> D35, <i>zęza</i> D63, <i>klin</i> D73, <i>klapa</i> D85, <i>kocioł pomocniczy</i> D91, <i>roboczy</i> D93, <i>na zewnątrz</i> D98, <i>powoli</i> D101.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">armatura</span><span class="e">valves and fittings</span><span class="tag">rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>armatura</b> (f.): Dop. <b>armatury</b> · Cel./Miejsc. <b>armaturze</b> (r → rz) · Biern. armaturę · Narz. armaturą. A collective noun, used in the singular: <i>cała armatura <b>jest</b> sprawdzona</i>. <i>armatura okrętowa</i> = marine valves and fittings.</dd><dt>Rozbiór</dt><dd><b>armat-ura</b>: the Latin ending <i>-ura</i> names the result or the whole set. The Polish technical inspectorate (UDT), following the standard PN-EN 736-1, defines <i>armatura</i> as a <b>piece of a pipeline that acts on the flow</b>. So a valve is <i>armatura</i>; a plain pipe is not.</dd><dt>Wymowa</dt><dd>[ar.maˈtu.ra], stress on TU. In <i>armaturze</i> [ar.maˈtu.ʐɛ] the <b>rz = [ʐ]</b>.</dd><dt>Etymologia</dt><dd>← Lat. <i>armātūra</i> “equipment”; the technical meaning was taken from German <i>Armatur</i> (Wiktionary, checked).</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <b>armadura</b>: the knight’s metal fittings. The pipe wears <i>armatura</i> too. At home the same word means the taps in your bathroom.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zasuwa · zasuwać / zasunąć</span><span class="e">gate valve · to slide shut</span><span class="tag v">rzecz. ż. · czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zasuwa</b> (f.): Dop. <b>zasuwy</b> · Cel./Miejsc. zasuwie · Biern. <b>zasuwę</b> · Narz. zasuwą · l.mn. zasuwy · Dop. l.mn. <b>zasuw</b>. <b>zasuwać</b> (ndk., -am): zasuwam, zasuwasz, zasuwa, zasuwamy, zasuwacie, zasuwają. <b>zasunąć</b> (dk., -nę/-niesz): <b>zasunę, zasuniesz, zasunie, zasuniemy, zasuniecie, zasuną</b>; past <i>zasunął, zasunęła</i>; imperative <i>zasuń</i>. <b>RZĄD:</b> + Biern.</dd><dt>Rozbiór</dt><dd><b>za-suw-a</b>: <i>za-</i> “behind, shut” (as in <i>zamknąć</i>, D9) + <b>suw-</b> “slide”, the root of <i>suw</i> (D36), <i>przesuwać</i> (D54), <i>wysuwać</i> (D70) and <i>zsunąć się</i> (D95). The imperfective has <b>-suw-</b>, the perfective <b>-su-ną-</b>: the <i>w</i> is lost before <i>-ną-</i>. A wedge (<i>klin</i>, D73) slides across the pipe and shuts it.</dd><dt>Wymowa</dt><dd><i>zasuwa</i> [zaˈsu.va]: <b>w = [v]</b>. <i>zasunął</i> [zaˈsu.nɔw], <i>zasunęła</i> [za.suˈnɛ.wa]: before <b>ł</b> the nasals lose their nasality.</dd><dt>Etymologia</dt><dd>← psł. *sovati / *sunǫti “to push” RECALLED. The noun is an ordinary Polish formation from the verb.</dd></dl>
+      <div class="hook"><b>Hook:</b> A <i>zasuwa</i> is also the <b>bolt</b> on an old door. Same movement, same word: Spanish <i>cerrojo</i> on a door, <i>válvula de compuerta</i> on a pipe.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zawór zwrotny · zwrotny</span><span class="e">check valve, non-return valve · returning</span><span class="tag">przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zwrotny, zwrotna, zwrotne</b>; l.mn. zwrotne. Both words decline: Dop. <b>zaworu zwrotnego</b> · Cel. zaworowi zwrotnemu · Narz. zaworem zwrotnym · Miejsc. <b>w zaworze zwrotnym</b> · l.mn. zawory zwrotne, Dop. <b>zaworów zwrotnych</b>. With a hinged flap instead of a disc: <i>klapa zwrotna</i> (klapa D85).</dd><dt>Rozbiór</dt><dd><b>z-wrot-ny</b>: <i>z-</i> + <b>wrot-</b> “turn” + <i>-ny</i>. You know the root from <i>wracać / wrócić</i> (D8). The adjective follows the noun because it names a <b>type</b> (D56).</dd><dt>Wymowa</dt><dd>[ˈza.vur ˈzvrɔt.nɨ]: the start <b>zwr-</b> is [zvr], three consonants with no vowel between them. In <i>zaworze</i> the ó returns to <b>o</b> and r → <b>rz</b>.</dd><dt>Etymologia</dt><dd><i>wrócić</i> ← psł. *vortiti “to turn” RECALLED, from the PIE root *wert- “to turn”, also in Lat. <i>vertere</i> → Spanish <i>in<b>vert</b>ir, <b>vers</b>ión</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Careful: the name says <b>return</b>, but the valve <b>forbids</b> it, like English <i>non-return</i> without the <i>non</i>. You know the word from grammar: <i>czasownik zwrotny</i> is a <b>reflexive verb</b>, the action that comes back.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zawór bezpieczeństwa</span><span class="e">safety valve</span><span class="tag">rzecz. m. + Dop.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>Only the first word declines: Dop. <b>zaworu bezpieczeństwa</b> · Narz. zaworem bezpieczeństwa · Miejsc. w zaworze bezpieczeństwa · l.mn. <b>zawory bezpieczeństwa</b>, Dop. zaworów bezpieczeństwa. <b>bezpieczeństwa</b> is a Dopełniacz that never moves.</dd><dt>Rozbiór</dt><dd>“A valve <b>of safety</b>”: noun + Dop., where <i>zawór zwrotny</i> uses noun + adjective. The same split as <i>pas bezpieczeństwa</i> “safety belt”. Inside: <b>bez-piecz-eń-stwo</b>, <i>bez</i> “without” + <i>piecza</i> “care, worry”.</dd><dt>Wymowa</dt><dd><i>bezpieczeństwa</i> [bɛs.pjɛˈt͡ʂɛj̃.stfa]: <b>z → [s]</b> before p, <b>ń</b> before s becomes a nasal glide, and <b>w → [f]</b> after t.</dd><dt>Etymologia</dt><dd>The build of <i>bezpieczny</i> matches Lat. <i>sē-cūrus</i>, “without care” → Spanish <i>seguro</i> RECALLED. <i>zawór bezpieczeństwa</i> was named on D9 without its own entry: <b>debt closed</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>bez-piecz-</b> = <b>se-cura</b>: two languages, one idea. The spring is worried so that you need not be.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">grzybek · gniazdo</span><span class="e">valve disc; small mushroom · valve seat; nest</span><span class="tag">rzecz. m. · n.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>grzybek</b> (m., mobile <i>e</i>): Dop. <b>grzybka</b> · Biern. grzybek · Narz. grzybkiem · Miejsc. grzybku · l.mn. grzybki, grzybków. <b>zawór grzybkowy</b> = globe valve. <b>gniazdo</b> (n.): Dop. <b>gniazda</b> · Narz. gniazdem · Miejsc. <b>w gnieździe</b> · l.mn. gniazda · Dop. l.mn. <b>gniazd</b>.</dd><dt>Rozbiór</dt><dd><b>grzyb-ek</b>: <i>grzyb</i> “mushroom” + the diminutive <i>-ek</i> (as in <i>wałek</i>): a flat head on a thin stem. In <b>w gnieździe</b> two changes happen together: <b>a → e</b> and <b>zd → ździ</b>.</dd><dt>Wymowa</dt><dd><i>grzybek</i> [ˈɡʐɨ.bɛk]. <i>gniazdo</i> [ˈɡɲaz.dɔ]: <b>gni = [ɡɲ]</b>. <i>w gnieździe</i> [vˈɡɲɛʑ.d͡ʑɛ]. <i>gniazd</i> ends in [st].</dd><dt>Etymologia</dt><dd><i>gniazdo</i> ← psł. *gnězdo ← PIE *nisdós (Wiktionary, checked), usually read as *ni- “down” + *sd- “sit” RECALLED; so are Lat. <i>nīdus</i> → Spanish <b>nido</b>, and English <i>nest</i>. <i>grzyb</i>: origin NOT checked.</dd></dl>
+      <div class="hook"><b>Hook:</b> The “mushroom” sits in its “<b>nest</b>”. English says valve <b>seat</b>, and <i>sit</i> is hidden inside <i>gniazdo</i> as well. An electrical socket is also a <i>gniazdo</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wrzeciono · pokrętło</span><span class="e">valve stem, spindle · handwheel, knob</span><span class="tag">rzecz. n.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wrzeciono</b> (n.): Dop. <b>wrzeciona</b> · Narz. wrzecionem · Miejsc. <b>wrzecionie</b> · l.mn. wrzeciona · Dop. l.mn. wrzecion. <b>pokrętło</b> (n.): Dop. <b>pokrętła</b> · Narz. pokrętłem · Miejsc. <b>pokrętle</b> (ł → l) · l.mn. pokrętła · Dop. l.mn. <b>pokręteł</b> (an <i>e</i> appears).</dd><dt>Rozbiór</dt><dd><b>po-kręt-ło</b>: <b>kręt-</b> “turn”, from <i>zakręcać / odkręcać</i> (D89) + <i>-ło</i>, the old ending for a <b>tool</b>. You turn the <i>pokrętło</i>; the <i>wrzeciono</i> carries the turn inside; the wedge or disc moves. The UDT guide also uses <i>trzpień</i> (a word from D28’s entry <i>trzon</i>) for the stem of a safety valve.</dd><dt>Wymowa</dt><dd><i>wrzeciono</i> [vʐɛˈt͡ɕɔ.nɔ]: <b>wrz = [vʐ]</b>, <b>ci = [t͡ɕ]</b>. <i>pokrętło</i> [pɔˈkrɛnt.wɔ]: <b>ę</b> before t = [ɛn], <b>ł = [w]</b>.</dd><dt>Etymologia</dt><dd><i>wrzeciono</i> ← psł. *vertenò ← PIE *wert- “to turn” (Wiktionary, checked), the root of <i>zwrotny</i> above. <i>kręcić</i> ← psł. *krǫtiti RECALLED.</dd></dl>
+      <div class="hook"><b>Hook:</b> English <b>spindle</b> also began at the spinning wheel. <i>Wrzeciono</i> is the spindle that sends Sleeping Beauty to sleep. Spanish <i>husillo</i> ← <i>huso</i>: a third language, the same picture.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zawór kulowy · kula · dźwignia</span><span class="e">ball valve · ball, sphere · lever</span><span class="tag">przym. · rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kulowy, -a, -e</b>: Dop. zaworu kulowego, Narz. zaworem kulowym. <b>kula</b> (f., soft): Dop. <b>kuli</b> · Biern. kulę · Narz. kulą · l.mn. kule · Dop. l.mn. <b>kul</b>. <b>dźwignia</b> (f., soft): Dop./Cel./Miejsc. <b>dźwigni</b> · Biern. dźwignię · Narz. <b>dźwignią</b> · l.mn. dźwignie · Dop. l.mn. dźwigni.</dd><dt>Rozbiór</dt><dd><b>kul-ow-y</b>: <i>kula</i> + <i>-owy</i>, like <i>śrubowy</i> (D43). <b>dźwig-nia</b>: <b>dźwig-</b> “lift”, the root of <i>udźwig</i> (D93) + <i>-nia</i>. A ball with a hole sits in the pipe; a <b>quarter turn</b> of the lever opens or shuts it.</dd><dt>Wymowa</dt><dd><i>dźwignia</i> [ˈd͡ʑviɡ.ɲa]: <b>dź = [d͡ʑ]</b> directly before [v], then <b>gni = [ɡɲ]</b>. <i>kula</i> [ˈku.la], a clear Spanish-like <b>l</b>.</dd><dt>Etymologia</dt><dd><i>kula</i> is related to German <i>Kugel</i> through an older German form RECALLED. <i>dźwigać</i> ← psł. *dvigati “to move, to lift” RECALLED. <i>dźwignia</i> was met in passing on D6 and D93: <b>debt closed</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Lever <b>along</b> the pipe = open, <b>across</b> = shut: you see the state from three metres away. <i>Kula</i> is also a bullet, a crutch and, with <i>ziemska</i>, the globe.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">samoczynny · samoczynnie</span><span class="e">self-acting, automatic · by itself, automatically</span><span class="tag">przym. · przysł.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>samoczynny, samoczynna, samoczynne</b>: Dop. samoczynnego, Miejsc. samoczynnym. Adverb: <b>samoczynnie</b> (n → ni + e), invariable. No comparative: a valve either acts by itself or it does not.</dd><dt>Rozbiór</dt><dd><b>sam-o-czyn-ny</b>: <i>sam</i> “self” + the linking <b>-o-</b> (D19) + <b>czyn</b> “deed” + <i>-ny</i>. The same root is in <i>czynnik</i> (D88), the agent that does something. Compare <i>samozapłon</i> (D36), “self-ignition”.</dd><dt>Wymowa</dt><dd>[sa.mɔˈt͡ʂɨn.nɨ]: a <b>double n</b>, held long. <i>samoczynnie</i> [sa.mɔˈt͡ʂɨɲ.ɲɛ], the same length but soft.</dd><dt>Etymologia</dt><dd><i>sam</i> ← psł. *samъ and <i>czynić</i> ← psł. *činiti RECALLED. Used in passing on D36 (<i>zapłon samoczynny</i>) and D71: <b>debt closed</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Greek <b>auto-matos</b>, piece by piece: <i>auto</i> = <i>samo</i>. Everyday Polish has <i>automatycznie</i> too; manuals like <i>samoczynnie</i> when there is no electronics, only pressure and a spring.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ręczny · ręcznie ↔ zdalny · zdalnie</span><span class="e">manual · by hand ↔ remote · remotely</span><span class="tag">przym. · przysł.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ręczny, ręczna, ręczne</b>; adverb <b>ręcznie</b>. <b>zdalny, zdalna, zdalne</b>; adverb <b>zdalnie</b>. Frames: <i>napęd ręczny</i>, <i>hamulec ręczny</i> “handbrake”, <i>zdalne sterowanie</i> “remote control”, <i>praca zdalna</i> “remote work”.</dd><dt>Rozbiór</dt><dd><b>ręcz-ny</b> ← <i>ręka</i> (D14) with <b>k → cz</b>. <b>z-dal-ny</b>: <i>z</i> “from” + <b>dal</b> “distance” (as in <i>daleki, dalszy</i>, D98) + <i>-ny</i>: “from a distance”.</dd><dt>Wymowa</dt><dd><i>ręczny</i> [ˈrɛnt͡ʂ.nɨ]: <b>ę</b> before cz = [ɛn]. <i>zdalny</i> [ˈzdal.nɨ].</dd><dt>Etymologia</dt><dd><i>ręka</i> ← psł. *rǫka RECALLED. <i>ręcznie, ręczny</i> were met in passing on D71: <b>debt closed</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>manual</b> ← <i>manus</i>, <b>ręczny</b> ← <i>ręka</i>: the same recipe. And the towel, <i>ręcznik</i>, is simply the “hand thing”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">cofać się / cofnąć się · przeciwny</span><span class="e">to go back, to flow back · opposite</span><span class="tag v">czas. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>cofać się</b> (ndk., -am): cofam się, cofasz się, cofa się, cofamy się, cofacie się, cofają się. <b>cofnąć się</b> (dk., -nę/-niesz): <b>cofnę się, cofniesz się, cofnie się, cofniemy się, cofniecie się, cofną się</b>; past <i>cofnął się, cofnęła się, cofnęło się</i>. Without <i>się</i> + Biern.: “to move something back”. <b>przeciwny, -a, -e</b>: <i>w przeciwnym kierunku</i> (Miejsc.).</dd><dt>Rozbiór</dt><dd><b>cof-ać / cof-nąć</b>: <i>-nąć</i> marks one single movement (D9, D16). You own its relative <i>wycofać</i> (D77). <b>przeciw-ny</b> ← <i>przeciw</i> “against”, as in <i>przeciwpożarowy</i> (D85).</dd><dt>Wymowa</dt><dd><i>cofnąć</i> [ˈt͡sɔf.nɔɲt͡ɕ]: <b>c = [t͡s]</b>, never [k]; <b>ą</b> before ć = [ɔɲ]. <i>przeciwny</i> [pʂɛˈt͡ɕiv.nɨ].</dd><dt>Etymologia</dt><dd>Origin of <i>cofać</i> UNVERIFIED (as on D77). <i>przeciw</i> ← psł. *protivъ RECALLED.</dd></dl>
+      <div class="hook"><b>Hook:</b> Water that <i>się cofa</i> does what Spanish <i>retroceder</i> says. A driver uses it too: <i>cofam</i> = “I am reversing”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przepuszczać / przepuścić · wypuszczać / wypuścić</span><span class="e">to let through · to let out</span><span class="tag v">czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przepuszczać, wypuszczać</b> (ndk., -am): przepuszczam, przepuszczasz, przepuszcza, przepuszczamy, przepuszczacie, przepuszczają. <b>przepuścić, wypuścić</b> (dk., -ę/-isz): <b>przepuszczę, przepuścisz, przepuści, przepuścimy, przepuścicie, przepuszczą</b>; past <i>przepuścił, wypuściła</i>; participle <i>przepuszczony</i>. <b>RZĄD:</b> + Biern.; under negation + Dop.</dd><dt>Rozbiór</dt><dd><b>prze-</b> “through” / <b>wy-</b> “out” + <b>puścić</b> “let go”, the root of <i>dopuścić</i> (D63) and <i>opuścić</i> (D85). In the perfective <b>ść ~ szcz</b>: <i>przepu<b>szcz</b>ę</i>, but <i>przepu<b>ści</b>sz</i>, as in <i>czyszczę, czyścisz</i> (D57).</dd><dt>Wymowa</dt><dd><i>przepuszczać</i> [pʂɛˈpuʂ.t͡ʂat͡ɕ]: <b>prz = [pʂ]</b>, <b>szcz = [ʂt͡ʂ]</b>. <i>przepuścić</i> [pʂɛˈpuɕ.t͡ɕit͡ɕ]: everything soft.</dd><dt>Etymologia</dt><dd>← psł. *pustiti “to let go” RECALLED. Behind <i>przepustowość</i> (D32); met in passing on D50 and D63: <b>debt closed</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Two readings of <i>przepuszczać</i>: a check valve <i>przepuszcza wodę</i> as its <b>job</b>; an old gasket <i>przepuszcza wodę</i> as its <b>fault</b>. Context decides, as with Spanish <i>dejar pasar</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ustawiać / ustawić · nastawa</span><span class="e">to set, to adjust · set value, setting</span><span class="tag v">czas. · rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ustawiać</b> (ndk., -am): ustawiam, ustawiasz, ustawia, ustawiamy, ustawiacie, ustawiają. <b>ustawić</b> (dk., -ę/-isz): <b>ustawię, ustawisz, ustawi, ustawimy, ustawicie, ustawią</b>; imperative <b>ustaw</b>; participle <i>ustawiony</i>. <b>RZĄD:</b> <i>ustawić zawór <b>na</b> dziesięć barów</i> (na + Biern.). <b>nastawa</b> (f.): Dop. <b>nastawy</b> · Miejsc. nastawie · Biern. nastawę · l.mn. nastawy, <b>nastaw</b>. <i>ciśnienie nastawy</i> = set pressure.</dd><dt>Rozbiór</dt><dd><b>u-staw-ić</b> / <b>na-staw-a</b>: <b>staw-</b> “make stand” ← <i>stać</i>, the family of <i>stanowisko</i> (D86) and <i>postawić zarzut</i> (D99). You make the valve “stand” at a value.</dd><dt>Wymowa</dt><dd><i>ustawić</i> [uˈsta.vit͡ɕ]; <i>ustawię</i> [uˈsta.vjɛ]; imperative <i>ustaw</i> [ˈu.staf]: final <b>w → [f]</b>.</dd><dt>Etymologia</dt><dd><i>stawić</i> ← psł. *staviti, from the root of Lat. <i>stāre</i> RECALLED. <i>ustawić</i> was met in passing on D66: <b>debt closed</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> You also <i>ustawiasz budzik <b>na</b> szóstą</i>: alarm clock and safety valve take the same <b>na</b> + Biern. Both make a noise at the set value.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zacinać się / zaciąć się</span><span class="e">to jam, to get stuck</span><span class="tag v">czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zacinać się</b> (ndk., -am): zacinam się, zacinasz się, zacina się, zacinamy się, zacinacie się, zacinają się. <b>zaciąć się</b> (dk., -tnę/-tniesz): <b>zatnę się, zatniesz się, zatnie się, zatniemy się, zatniecie się, zatną się</b>; past <b>zaciął się, zacięła się, zacięło się</b>; adjective <i>zacięty</i>.</dd><dt>Rozbiór</dt><dd><b>za-ciąć</b>: <i>za-</i> + <b>ciąć</b> “cut”, the root of <i>odciąć</i> (D85) and <i>przeciąć</i> (D95). Three shapes of one root: <b>cin-</b> (ndk.), <b>cią-/cię-</b> (infinitive, past), <b>tn-</b> (future). Learn <i>zatnie się</i> as a pair with <i>odetnie</i>.</dd><dt>Wymowa</dt><dd><i>zaciąć</i> [ˈza.t͡ɕɔɲt͡ɕ]. <i>zaciął się</i> [ˈza.t͡ɕɔw ɕɛ], <i>zacięła się</i> [zaˈt͡ɕɛ.wa ɕɛ]. <i>zatnie</i> [ˈzat.ɲɛ].</dd><dt>Etymologia</dt><dd><i>ciąć</i> ← psł. *tęti “to cut” RECALLED.</dd></dl>
+      <div class="hook"><b>Hook:</b> A part that has <b>cut into</b> another and will not move. People <i>się zacinają</i> as well, when they stumble over their words. In your first conversations you will <i>zacinać się</i>; that is allowed.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">w przeciwnym razie · nawet jeśli</span><span class="e">otherwise · even if</span><span class="tag">wyrażenia</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>Both are frozen phrases. <b>w przeciwnym razie</b>: <i>w</i> + Miejsc. of <i>przeciwny raz</i>, “in the opposite case”; it opens a clause. <b>nawet jeśli</b>: a two-word conjunction + indicative.</dd><dt>Rozbiór</dt><dd><b>raz</b> “time, occasion” → <i>razie</i> (z → zi), the noun of <i>w razie pożaru</i> (<i>w razie</i> + Dop., D20). <b>nawet</b> “even” is placed directly before what it stresses.</dd><dt>Wymowa</dt><dd><i>w przeciwnym</i> [f‿pʂɛˈt͡ɕiv.nɨm]: <b>w → [f]</b> before a voiceless consonant, in one breath with the next word. <i>nawet</i> [ˈna.vɛt], stress on NA.</dd><dt>Etymologia</dt><dd><i>raz</i> ← psł. *razъ “blow, stroke” RECALLED. The origin of <i>nawet</i> NOT checked.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <b>en caso contrario</b>, word for word. For <i>nawet jeśli</i> think <b>incluso si</b>, not <i>aunque</i>: no subjunctive comes after it.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new case, tense or Tablica (still eleven). §3A extends <i>jeśli … to</i> (D71) and <i>chyba że</i> (D25) with two new connectors, and keeps them apart from <i>gdyby</i> (D89). §3B returns to <i>się</i> (D70, D83, D98).</p>
+
+<h3>§3A. Łańcuch warunków: jeśli, nawet jeśli, chyba że, w przeciwnym razie</h3>
+<p><b>The mechanism.</b> A protection system is a chain of conditions, and each connector answers one question about the link between A (the condition) and B (the result).</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Connector</th><th>Logic</th><th>Example</th><th>Spanish</th></tr>
+<tr><td><b>jeśli</b> A, (to) B</td><td>A brings B</td><td><i>Jeśli ciśnienie wzrośnie, zawór się otworzy.</i></td><td><i>si</i></td></tr>
+<tr><td><b>nawet jeśli</b> A, B</td><td>B happens in spite of A</td><td><i>Nawet jeśli pompa się zatrzyma, woda się nie cofnie.</i></td><td><i>incluso si</i></td></tr>
+<tr><td>B, <b>chyba że</b> A</td><td>B happens, only A can stop it</td><td><i>Zasuwa jest otwarta, chyba że naprawiamy pompę.</i></td><td><i>a menos que</i> + subj.</td></tr>
+<tr><td>A. <b>W przeciwnym razie</b> B</td><td>without A, B follows</td><td><i>Zamknij zasuwę. W przeciwnym razie woda zaleje zęzę.</i></td><td><i>en caso contrario</i></td></tr>
+<tr><td><b>gdyby</b> A, B + <b>by</b></td><td>A is imagined (D89)</td><td><i>Gdyby zawór się zaciął, kocioł byłby niebezpieczny.</i></td><td><i>si</i> + imperf. subj.</td></tr>
+</table></div>
+<p>The first four take the plain <b>indicative</b>. Polish has no subjunctive to hesitate over; only <i>gdyby</i> brings in the <i>-ł-</i> form, because <b>by</b> is already inside it.</p>
+<h4>1. After <i>jeśli</i> the future is allowed, and required</h4>
+<p>Spanish and English forbid a future after <i>si / if</i>: <i>si la presión <b>sube</b></i>, not *<i>subirá</i>. Polish puts the verb in the time when the event really takes place. If it lies ahead, the verb is future on <b>both</b> sides:</p>
+<ul>
+<li><b>single event ahead</b> → dk. + dk.: <i>Jeśli pompa się <b>zatrzyma</b>, grzybek <b>wróci</b> do gniazda.</i></li>
+<li><b>state ahead</b> → <i>będzie</i>: <i>Jeśli ciśnienie <b>będzie</b> za wysokie, zawór się <b>otworzy</b>.</i></li>
+<li><b>permanent law</b> → ndk. present + ndk. present: <i>Jeśli ciśnienie <b>rośnie</b>, sprężyna się <b>ściska</b>.</i></li>
+</ul>
+<p>So *<i>jeśli pompa się zatrzymuje, grzybek wróci</i>, with the present copied from Spanish, sounds broken: it mixes a law with a single event. This is the friction point of D71, now tested on valves.</p>
+<h4>2. <i>Chyba że</i>: do not add a second “not”</h4>
+<p><i>Chyba że</i> already contains the negation: <i>chyba że naprawiamy pompę</i> = <i>jeśli <b>nie</b> naprawiamy pompy</i>. If you add <i>nie</i> after it, you reverse the meaning. Note what happens to the noun: with <i>chyba że</i> it stays in the Biernik (<b>pompę</b>); with <i>jeśli nie</i> negation moves it to the Dopełniacz (<b>pompy</b>). One comma, before <i>chyba</i>, never between <i>chyba</i> and <i>że</i>.</p>
+<h4>3. <i>W przeciwnym razie</i> needs something to reverse</h4>
+<p>It points back to an order, a duty or a plan and says what happens without it. That is why it comes after an imperative, <i>trzeba, należy</i> or <i>musi</i>: <i>Należy zamknąć zasuwę, <b>w przeciwnym razie</b> nie można wymienić uszczelki.</i> It cannot open a conversation. In speech <i>bo</i> does the same work: <i>Nasmaruj gwint, <b>bo</b> wrzeciono pęknie.</i></p>
+<h4>4. Word order: what do you know already?</h4>
+<p><i>Jeśli ciśnienie wzrośnie, <b>zawór się otworzy</b>.</i> answers “What happens at high pressure?”. <i>Zawór się otworzy, <b>jeśli ciśnienie wzrośnie</b>.</i> answers “When does the valve open?”. Known part first, news last. <i>To</i> may stand only when the condition comes first: <i>jeśli…, <b>to</b>…</i> It picks up the thread after a long condition. <i>Chyba że</i> is different: it corrects a statement already made, so its clause normally comes <b>second</b>.</p>
+<div class="rule"><b>Check yourself:</b> <i>Jeśli zawór się <b>zatnie</b>, trzeba go wymienić.</i> (one event) · <i>Zawór się nie otwiera, <b>chyba że</b> ciśnienie jest za wysokie.</i> (no second <i>nie</i>) · <i>Sprawdź nastawę. <b>W przeciwnym razie</b> próba nie ma sensu.</i></div>
+
+<h3>§3B. Kto otwiera zawór? Otwierać, otwierać się, samoczynnie</h3>
+<p><b>The mechanism.</b> <i>Otwierać</i> needs two things: someone who opens and something opened. The particle <b>się</b> removes the first. What was the object may then move up and become the subject, and the case ending shows whether it did.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Frame</th><th>The valve is</th><th>Example</th><th>Who acts?</th></tr>
+<tr><td>active</td><td>Biern.</td><td><i>Ola otwiera <b>zasuwę</b>.</i></td><td>Ola</td></tr>
+<tr><td><b>się</b>, by itself</td><td><b>Mian.</b></td><td><i><b>Zasuwa</b> się otwiera.</i></td><td>nobody is mentioned; the valve moves</td></tr>
+<tr><td><b>się</b>, “one opens”</td><td><b>Biern.</b></td><td><i><b>Zasuwę</b> otwiera się powoli.</i></td><td>some person, unnamed (D83)</td></tr>
+<tr><td>state</td><td>Mian.</td><td><i><b>Zasuwa</b> jest otwarta.</i></td><td>irrelevant: only the result counts (D10)</td></tr>
+<tr><td>event, passive</td><td>Mian.</td><td><i><b>Zasuwa</b> została otwarta przez Olę.</i></td><td>Ola, <i>przez</i> + Biern.</td></tr>
+</table></div>
+<h4>1. The feminine tells the truth</h4>
+<p><i>Zawór otwiera się…</i> could be the second frame or the third, because a masculine inanimate noun has the same Mianownik and Biernik. Replace it with a feminine noun and you see the answer: <i>Zasuw<b>a</b> otwiera się</i> (it moves) against <i>Zasuw<b>ę</b> otwiera się</i> (a person does it). The past separates them even more clearly: <i>zasuwa się otworzył<b>a</b></i> agrees with the subject; <i>zasuwę otwierał<b>o</b> się</i> is neuter, because there is no subject. Spanish draws the line with the article and agreement: <i>la válvula se abrió</i> / <i>se abría la válvula a mano</i>, much less visibly.</p>
+<h4>2. Three ways to say “by itself”</h4>
+<ul>
+<li><b>samoczynnie</b>: the technical adverb; the design makes it happen. <i>Zawór bezpieczeństwa otwiera się <b>samoczynnie</b>.</i></li>
+<li><b>sam, sama, samo</b>: agrees with the subject and often suggests surprise. <i>Zasuwa <b>sama</b> się otworzyła!</i> Nobody touched it, and nobody wanted it.</li>
+<li><b>się</b> alone: neutral. It only says that no doer is named.</li>
+</ul>
+<p>The opposites are adverbs too: <i>otwierać <b>ręcznie</b></i> (by hand), <i>otwierać <b>zdalnie</b></i> (from the control room).</p>
+<h4>3. What makes it move, and at what value?</h4>
+<ul>
+<li><b>pod wpływem</b> + Dop. “under the influence of”: <i>otwiera się pod wpływem <b>ciśnienia</b></i>. The cause is a force, not a person, so avoid <i>przez</i> here.</li>
+<li><b>dzięki</b> + Cel. (D67): <i>zamyka się dzięki <b>sprężynie</b></i>. A cause we are grateful for.</li>
+<li><b>przy</b> + Miejsc. for the working point: <i>otwiera się przy <b>ciśnieniu</b> dziesięciu barów</i>. <i>Przy</i> governs only <i>ciśnieniu</i>; the number is a Dop. of measure (D73): <i>dziesięć → <b>dziesięciu</b></i>.</li>
+<li><b>na</b> + Biern. for the setting: <i>ustawiony na <b>dziesięć barów</b></i>.</li>
+</ul>
+<p>On a ship’s boiler the set pressure is <i>o trzy procent wyższe niż ciśnienie robocze</i>, “higher by three per cent” (o + Biern., D75).</p>
+<h4>4. Aspect: one hiss or a habit</h4>
+<p><i>Zawór się <b>otworzył</b></i> (dk.): it lifted once. <i>Zawór się <b>otwierał</b></i> (ndk.): it kept lifting, or was in the middle of it. With <i>nie</i> the ndk. gains a sense that Spanish also has: <i>Zasuwa się <b>nie otwiera</b></i> = <i>la válvula <b>no abre</b></i>, it refuses. If you say <i>nie otworzyła się</i>, you report one failed occasion.</p>
+<div class="rule"><b>Check yourself:</b> <i>Zasuw<b>ę</b> zamyka się ręcznie.</i> (a person, Biern.) · <i>Zasuw<b>a</b> zamknęł<b>a</b> się sama.</i> (no person, Mian. + agreement) · <i>Zasuw<b>a</b> jest zamknięt<b>a</b>.</i> (state)</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences about Marek and Ola on a round of the engine room, plus a four-line dialogue at a valve that will not move. Highlighted words are today’s. Click a sentence to reveal its translation and grammar note.</p>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Marek i Ola sprawdzają dziś <span class="sp">armaturę</span> w maszynowni.</div>
+      <div class="t">Today Marek and Ola are checking the valves and fittings in the engine room.</div>
+      <div class="n"><b>armaturę</b>: Biern., one collective noun for many parts. <b>dziś</b> sits in the middle because it is neither the topic nor the news.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. <span class="sp">Zasuwa</span> na rurociągu jest całkowicie otwarta, bo szybki przepływ niszczy częściowo otwartą <span class="sp">zasuwę</span>.</div>
+      <div class="t">The gate valve on the pipeline is completely open, because a fast flow damages a partly open gate valve.</div>
+      <div class="n"><b>jest otwarta</b>: a state (D10). <b>otwartą zasuwę</b>: Biern., object of <i>niszczy</i>. Two new adverbs from known words: <i>cały → całkowicie</i>, <i>część → częściowo</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Ola powoli obraca <span class="sp">pokrętło</span> i <span class="sp">zasuwa</span> się zamyka.</div>
+      <div class="t">Ola slowly turns the handwheel and the gate valve closes.</div>
+      <div class="n">Two halves of one event: Ola is a subject with an object (<i>obraca pokrętło</i>); the valve is the subject of a <i>się</i> verb (§3B). ndk. present: we watch it happen.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. <span class="sp">Zawór zwrotny</span> za pompą <span class="sp">przepuszcza</span> wodę tylko w jednym kierunku.</div>
+      <div class="t">The check valve behind the pump lets water through in one direction only.</div>
+      <div class="n"><b>za pompą</b>: place → Narz. <b>przepuszcza</b> ndk.: its permanent job. <b>tylko w jednym kierunku</b> comes last: that is the news.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Jeśli pompa się zatrzyma, <span class="sp">grzybek</span> wróci do <span class="sp">gniazda</span> i woda się nie <span class="sp">cofnie</span>.</div>
+      <div class="t">If the pump stops, the disc will return to its seat and the water will not flow back.</div>
+      <div class="n">Three dk. verbs with future meaning, the first one <b>after jeśli</b> (§3A). Neither Spanish <i>si</i> nor English <i>if</i> allows a future there. <b>do gniazda</b>: do + Dop.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Ten <span class="sp">zawór</span> zamyka się <span class="sp">samoczynnie</span>, <span class="sp">nawet jeśli</span> nikogo nie ma w maszynowni.</div>
+      <div class="t">This valve closes by itself even if there is nobody in the engine room.</div>
+      <div class="n"><b>nawet jeśli</b> + indicative. <b>nikogo nie ma</b>: Dop. of absence with the obligatory second negative (D16).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Na kotle pomocniczym są dwa <span class="sp">zawory bezpieczeństwa</span>, <span class="sp">ustawione</span> na dziesięć i trzy dziesiąte bara.</div>
+      <div class="t">On the auxiliary boiler there are two safety valves, set to 10.3 bar.</div>
+      <div class="n"><b>ustawione na</b> + Biern. A decimal ends in the Dop. singular: <i>trzy dziesiąte bar<b>a</b></i> (D75). The working pressure on this ship is 10 bar: 10 × 1.03 = 10.3.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Jeśli ciśnienie w kotle będzie za wysokie, <span class="sp">zawory</span> <span class="sp">wypuszczą</span> parę na zewnątrz.</div>
+      <div class="t">If the pressure in the boiler is too high, the valves will let the steam out.</div>
+      <div class="n"><b>jeśli … będzie</b>: a real future after <i>jeśli</i>. <b>wypuszczą</b> dk.: ść → szcz. <b>parę</b>: Biern. <b>na zewnątrz</b> D98.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Potem Ola zauważyła, że <span class="sp">zawór zwrotny</span> przy zęzie <span class="sp">się zacina</span>.</div>
+      <div class="t">Then Ola noticed that the check valve near the bilge was jamming.</div>
+      <div class="n"><b>zauważyła, że … się zacina</b>: the present is kept after a past verb (risk #5). <b>przy zęzie</b>: przy + Miejsc.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Trzeba go szybko naprawić, bo <span class="sp">w przeciwnym razie</span> woda <span class="sp">cofnie się</span> do maszynowni.</div>
+      <div class="t">It must be repaired quickly, because otherwise the water will flow back into the engine room.</div>
+      <div class="n"><b>go</b>: Biern. of <i>on</i>; <i>zawór</i> is masculine. <b>w przeciwnym razie</b> stands first in its clause and repeats, in reverse, the condition “if we repair it”.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. OLA: Marek, <span class="sp">zasuwa</span> się nie otwiera. Chyba <span class="sp">się zacięła</span>.</div>
+      <div class="t">OLA: Marek, the gate valve won’t open. I think it has jammed.</div>
+      <div class="n"><b>się nie otwiera</b>: the negated present = “refuses to” (§3B). <b>chyba</b> alone = “probably, I think”; with <i>że</i> it becomes “unless”. <b>zacięła</b> agrees with <i>zasuwa</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. MAREK: Nie obracaj <span class="sp">pokrętła</span> tak mocno, bo <span class="sp">wrzeciono</span> pęknie. Najpierw nasmaruj gwint.</div>
+      <div class="t">MAREK: Don’t turn the handwheel so hard, or the spindle will break. Grease the thread first.</div>
+      <div class="n">Prohibition: ndk. imperative + Dop. (<b>pokrętła</b>). Positive order: dk. imperative + Biern. (<b>nasmaruj gwint</b>). <b>bo</b> after a prohibition = “or else”.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. OLA: A czy <span class="sp">zawór bezpieczeństwa</span> też otwiera się <span class="sp">ręcznie</span>?</div>
+      <div class="t">OLA: And is the safety valve opened by hand too?</div>
+      <div class="n">A generic question. <i>zawór</i> has the same form in Mian. and Biern., so the sentence does not show which <i>się</i> this is; §3B uses <i>zasuwa / zasuwę</i> to find out.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. MAREK: Nie, otwiera się <span class="sp">samoczynnie</span>. Podczas próby podnosimy <span class="sp">grzybek</span> <span class="sp">dźwignią</span>, ale <span class="sp">nastawy</span> nie zmieniamy.</div>
+      <div class="t">MAREK: No, it opens by itself. During a test we lift the disc with a lever, but we do not change the setting.</div>
+      <div class="n"><b>dźwignią</b>: bare Narz. of the tool. <b>nastawy</b>: Dop. under negation, moved to the front as a contrast. <b>podczas próby</b>: podczas + Dop. (D101).</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three sentences before revealing). Click a question to see the model answer.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Dlaczego zasuwa na rurociągu jest całkowicie otwarta?</div>
+    <div class="qh">Sentence 2. <i>bo / ponieważ</i> + reason. Which noun is the object?</div>
+    <div class="a"><span class="pl">Zasuwa jest całkowicie otwarta, ponieważ szybki przepływ niszczy częściowo otwartą zasuwę.</span> The same noun twice, in two cases: <b>zasuwa</b> is the subject of a state (Mian.), <b>zasuwę</b> the object of <i>niszczy</i> (Biern.), and the participle follows it: <i>otwart<b>a</b> → otwart<b>ą</b></i>.</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz po polsku: (a) <i>If the pressure is too high, the safety valve will open by itself.</i> (b) <i>Close the gate valve. Otherwise the water will flow back.</i> (c) <i>Marek said that the check valve was jamming.</i> (he said: “It is jamming.”)</div>
+    <div class="qh">Written. (a) a real future after <i>jeśli</i>; (b) one completed order, then the reversed condition; (c) risk #5: does the tense move?</div>
+    <div class="a"><span class="pl">(a) Jeśli ciśnienie będzie za wysokie, zawór bezpieczeństwa otworzy się samoczynnie. (b) Zamknij zasuwę. W przeciwnym razie woda się cofnie. (c) Marek powiedział, że zawór zwrotny się zacina.</span> (a) <b>będzie … otworzy się</b>: future on both sides; <i>jeśli ciśnienie jest za wysokie, zawór otwiera się</i> is the general law. (b) <b>zamknij</b> dk. + <b>zasuwę</b> Biern.; <b>cofnie się</b> dk. (c) <b>się zacina</b>: his present is kept; *<i>się zacinał</i> would mean that it used to jam.</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co się stanie, jeśli pompa się zatrzyma?</div>
+    <div class="qh">Sentence 5. The question gives you the tense: <i>stanie się</i> is a dk. future.</div>
+    <div class="a"><span class="pl">Grzybek wróci do gniazda, zawór zwrotny się zamknie i woda się nie cofnie.</span> Three dk. futures: <b>wróci, zamknie się, nie cofnie się</b>. In <i>woda się nie cofnie</i> the clitic <b>się</b> takes the second position and <b>nie</b> stays glued to the verb. The subject <i>woda</i> remains in the Mian.: negation moves only a Biernik object.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Fourteen entries</b>: <i>armatura, zasuwa · zasuwać/zasunąć, zawór zwrotny, zawór bezpieczeństwa, grzybek · gniazdo, wrzeciono · pokrętło, zawór kulowy · dźwignia, samoczynny, ręczny ↔ zdalny, cofać się/cofnąć się · przeciwny, przepuszczać/przepuścić · wypuszczać/wypuścić, ustawiać/ustawić · nastawa, zacinać się/zaciąć się, w przeciwnym razie · nawet jeśli</i>.</li>
+<li><b>Grammar §3A:</b> <i>jeśli</i> takes a <b>real future</b> when the event lies ahead (<i>jeśli pompa się zatrzyma…</i>); <i>nawet jeśli</i> = in spite of; <i>chyba że</i> already contains “not”; <i>w przeciwnym razie</i> reverses an order or a duty.</li>
+<li><b>Grammar §3B:</b> <i>zasuw<b>a</b> się otwiera</i> (it moves, Mian.) vs <i>zasuw<b>ę</b> otwiera się</i> (one opens it, Biern.); <i>samoczynnie / sam / ręcznie / zdalnie</i>; <i>pod wpływem</i> + Dop., <i>przy ciśnieniu</i> + Dop. of measure, <i>ustawiony na</i> + Biern.</li>
+<li><b>Facts:</b> a gate valve is fully open or fully closed; a check valve in the bilge line prevents back-flooding; a spring safety valve needs no external energy; ships’ boiler safety valves are set about 3 % above the working pressure.</li>
+<li><b>Difficulty (predicted):</b> (1) <b>*jeśli pompa się zatrzymuje, … wróci</b> for <i>zatrzyma</i>; (2) <b>*chyba że nie</b>; (3) <b>zasuwa / zasuwę otwiera się</b>; (4) <i>zwrotny</i> means non-return; (5) forms: <i>zatnie się, przepuszczę, w gnieździe, pokręteł, zaworze</i>; (6) risk #5 — <i>zauważyła, że się zacina</i>; (7) sounds: <i>dźwignia, wrzeciono, pokrętło, przepuszczać</i>.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 104, Maritime History):</b> <i>Wikingowie na Bałtyku: łodzie, szlaki i Wolin</i> — from steel valves to oak planks. We follow the Viking ships along the Baltic trade routes to Wolin, the town at the mouth of the Oder that many connect with the legendary Jomsborg, and see how a historian writes when the <b>sources disagree</b>. The grammar goes back to the past: background in the imperfective, events in the perfective (D74), and the language of doubt (D87). No quiz tomorrow; the next one comes in session 105 and will cover Days 103–104, so keep <i>chyba że</i> and <i>zasuwa / zasuwę</i> fresh.</div>
+</section>
+
+<script type="application/json" id="lesson-meta">{"day": 103, "level": "A2", "domain": "engineering", "topic": "Zawory i armatura: zasuwa, zawór zwrotny i zawór bezpieczeństwa", "new_words": ["armatura", "zasuwa", "zasuwać", "zasunąć", "zwrotny", "zawór zwrotny", "zawór bezpieczeństwa", "grzybek", "gniazdo", "wrzeciono", "pokrętło", "kulowy", "kula", "dźwignia", "samoczynny", "samoczynnie", "ręczny", "ręcznie", "zdalny", "zdalnie", "cofać się", "cofnąć się", "przeciwny", "przepuszczać", "przepuścić", "wypuszczać", "wypuścić", "ustawiać", "ustawić", "nastawa", "zacinać się", "zaciąć się", "w przeciwnym razie", "nawet jeśli"], "recycled_words": ["zawór", "ciśnienie", "sprężyna", "pompa", "rurociąg", "przepływ", "maszynownia", "kocioł", "para", "zęza", "uszczelka", "gwint", "klin", "kierunek", "otwierać", "zamykać", "obracać", "niszczyć", "naprawić", "nasmarować", "pęknąć", "zauważyć", "powoli", "na zewnątrz", "trzeba", "zatrzymać", "wrócić", "Ola", "Marek"], "grammar_topics": ["conditional", "clauses", "reflexive", "aspect", "future", "case-acc", "reported", "word-order"], "quiz": false}</script>
+
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

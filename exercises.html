@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ćwiczenia — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap-wide">
+  <header class="page-head">
+    <div class="eyebrow">Praktyka · Ćwiczenia</div>
+    <h1>Biblioteka ćwiczeń</h1>
+    <p class="lead">Wybierz rodzaj ćwiczenia. Każda odpowiedź aktualizuje pamięć słów, opanowanie gramatyki i Twoje błędy — tak samo jak w planie dnia. Na co dzień najlepiej zacząć od <a href="today.html">planu dnia</a>, który dobiera ćwiczenia sam.</p>
+  </header>
+  <div id="lib">
+    <div class="card tint toolbar" style="padding:14px 16px">
+      <label class="field" style="flex:0 0 auto"><span>Zakres</span><select class="input" id="f-range"><option value="">cały kurs</option><option value="7">ostatnie 7 lekcji</option><option value="14">ostatnie 14 lekcji</option></select></label>
+      <label class="field" style="flex:0 0 auto"><span>Dziedzina</span><select class="input" id="f-dom"><option value="">wszystkie</option><option value="naval">technika morska</option><option value="mech">mechanika</option><option value="history">historia</option><option value="reallife">życie codzienne</option><option value="work">praca</option></select></label>
+      <label class="field" style="flex:0 0 auto"><span>Liczba zadań</span><select class="input" id="f-n"><option>8</option><option selected>12</option><option>20</option></select></label>
+      <span class="small muted" id="f-day" style="align-self:flex-end"></span>
+    </div>
+    <div id="groups"></div>
+  </div>
+  <section id="play"></section>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E, dayF = null;
+  var GROUPS = [
+    ["Słownictwo — od rozpoznania do użycia", [
+      ["flash", "Fiszki", "Polski → znaczenie, samoocena", "vocab"],
+      ["vocab-recognize", "Rozpoznanie", "Wybierz znaczenie", "vocab"],
+      ["vocab-recall", "Przypomnij sobie", "Znaczenie → wpisz po polsku", "writing"],
+      ["vocab-cloze", "Forma w zdaniu", "Wpisz słowo we właściwej formie", "grammar"],
+      ["vocab-gender", "Rodzaj", "męski / żeński / nijaki", "grammar"],
+      ["match", "Dopasuj pary", "6 słów na rundę", "vocab"],
+      ["vocab-produce", "Własne zdania", "Napisz zdanie ze słowem", "writing"],
+      ["weak", "Słabe słowa", "To, co sprawia Ci kłopot", "vocab"]]],
+    ["Gramatyka", [
+      ["drill:cases", "Przypadki", "Wszystkie przypadki w zdaniach", "grammar"], ["drill:prepositions", "Przyimki", "w / na / do / z / przez…", "grammar"],
+      ["drill:adjectives", "Przymiotniki", "Zgoda i stopniowanie", "grammar"], ["drill:pronouns", "Zaimki", "ten, mój, swój, go, nią…", "grammar"],
+      ["drill:numerals", "Liczebniki", "2–4 / 5+ / ułamki", "grammar"], ["drill:plurals", "Liczba mnoga", "Wpisz formę", "grammar"],
+      ["drill:conjugation", "Odmiana czasownika", "Teraźniejszy, rozkazujący, przypuszczający", "grammar"], ["drill:past", "Czas przeszły", "-łem / -łam / -li / -ły", "grammar"],
+      ["drill:future", "Czas przyszły", "będę + … / dokonany", "grammar"], ["drill:aspect", "Aspekt i ruch", "niedokonany czy dokonany?", "grammar"],
+      ["drill:modals", "Czasowniki modalne", "muszę, mogę, powinien…", "grammar"], ["drill:word-order", "Szyk zdania", "Akcent, „się”, zaimki", "grammar"],
+      ["drill:clauses", "Zdania złożone", "że, żeby, który, mowa zależna", "grammar"]]],
+    ["Zdania — produkcja", [
+      ["build", "Ułóż zdanie", "Ze słów z lekcji", "grammar"], ["production:build", "Ułóż zdanie (praca, statki)", "Zdania zawodowe", "grammar"],
+      ["translate", "Tłumaczenie zdań z lekcji", "Angielski → polski", "writing"], ["production:translate", "Tłumaczenie — praca i życie", "Angielski → polski", "writing"],
+      ["production:complete", "Uzupełnij", "Jedno słowo we właściwej formie", "grammar"], ["production:answer", "Odpowiedz po polsku", "Pełnym zdaniem, możesz mówić", "speaking"],
+      ["questions", "Pytania z lekcji", "Napisz, potem porównaj ze wzorem", "reading"], ["mistakes", "Moje błędy", "Druga szansa", "vocab"]]],
+    ["Słuchanie i mówienie", [
+      ["dictation", "Dyktando", "Posłuchaj i napisz", "listening"], ["listen-mc", "Posłuchaj i wybierz", "Co znaczy to zdanie?", "listening"],
+      ["speak", "Powtórz na głos", "Rozpoznawanie mowy porównuje słowa", "speaking"]]]
+  ];
+  var DRILL_CATS = { cases: ["case-nom", "case-gen", "neg-gen", "case-dat", "case-acc", "case-ins", "case-loc", "case-voc"], adjectives: ["adj-agreement", "comparison"], pronouns: ["pronouns-personal", "pronouns-poss"],
+    conjugation: ["present", "imperative", "conditional", "reflexive"], aspect: ["aspect", "motion"], clauses: ["clauses", "reported"] };
+  function opts() {
+    var o = { n: +$("#f-n").value, dom: $("#f-dom").value || null };
+    if ($("#f-range").value) o.recent = +$("#f-range").value;
+    if (dayF) o.day = dayF;
+    return o;
+  }
+  function counts(kind) {
+    if (kind.indexOf("drill:") === 0) { var c = kind.slice(6), ts = DRILL_CATS[c] || [c]; return E.data.drills.filter(function (d) { return ts.indexOf(d.topic) >= 0; }).length; }
+    if (kind.indexOf("production:") === 0) { var t = kind.slice(11); return E.data.production.filter(function (p) { return p.type === t; }).length; }
+    if (kind === "weak") return E.weakWords().length;
+    if (kind === "mistakes") return E.openMistakes().length;
+    if (kind === "questions") return (E.data.questions || []).length;
+    if (/^(build|translate|dictation|listen-mc|speak)$/.test(kind)) return E.data.sentences.length;
+    return E.data.vocab.length;
+  }
+  function render() {
+    $("#groups").innerHTML = GROUPS.map(function (g) {
+      return '<section class="section"><div class="section-title"><h2>' + g[0] + '</h2></div><div class="grid auto">' + g[1].map(function (m) {
+        return '<button type="button" class="card" data-kind="' + m[0] + '" style="text-align:left;cursor:pointer;font:inherit;color:inherit;padding:16px 18px">' +
+          '<div class="row between"><span class="badge ' + ({ vocab: "navy", grammar: "violet", writing: "ochre", speaking: "red", listening: "green", reading: "ochre" }[m[3]]) + '">' +
+          ({ vocab: "słownictwo", grammar: "gramatyka", writing: "pisanie", speaking: "mówienie", listening: "słuchanie", reading: "czytanie" }[m[3]]) + '</span><span class="mono tiny muted">' + counts(m[0]) + "</span></div>" +
+          '<div class="t" style="font-weight:700;font-size:17px;margin-top:10px">' + m[1] + '</div><div class="small muted">' + m[2] + "</div></button>";
+      }).join("") + "</div></section>";
+    }).join("");
+  }
+  function start(kind) {
+    var o = opts(), items;
+    if (kind === "flash") return flash(o);
+    if (kind === "match") return match(o);
+    if (kind.indexOf("drill:") === 0) {
+      var c = kind.slice(6), ts = DRILL_CATS[c] || [c];
+      items = E.shuffle(E.data.drills.filter(function (d) { return ts.indexOf(d.topic) >= 0; })).slice(0, o.n).map(E.builders.drill);
+    } else if (kind.indexOf("production:") === 0) items = E.buildCustom("production", { n: o.n, ptype: kind.slice(11), dom: o.dom });
+    else items = E.buildCustom(kind, o);
+    items = (items || []).filter(Boolean);
+    if (!items.length) { PDI.toast("Brak zadań dla tych filtrów — zmień zakres lub dziedzinę."); return; }
+    play(items, kind);
+  }
+  function play(items, kind) {
+    $("#lib").classList.add("hidden"); window.scrollTo(0, 0);
+    PDI.player($("#play"), items, { backHref: "exercises.html", backLabel: "Wróć do ćwiczeń", again: function () { start(kind); }, onQuit: function () { location.href = "exercises.html"; } });
+  }
+  function pool(o) {
+    var last = E.currentLessonDay();
+    return E.data.vocab.filter(function (v) { return v.en && (!o.dom || v.dom === o.dom) && (!o.day || v.day === o.day) && (!o.recent || (v.day && v.day > last - o.recent)); });
+  }
+  function flash(o) {
+    var deck = E.shuffle(pool(o)).slice(0, o.n * 2), cur = null, known = 0, el = $("#play");
+    $("#lib").classList.add("hidden");
+    function next() {
+      if (!deck.length) { el.innerHTML = '<div class="ex ex-done"><div class="label">Fiszki</div><div class="big">' + known + '</div><p class="muted">znanych słów</p><div class="row" style="justify-content:center"><a class="btn primary" href="exercises.html">Wróć do ćwiczeń</a></div></div>'; return; }
+      cur = deck.shift();
+      el.innerHTML = '<div class="player"><div class="player-top"><span class="count">zostało ' + (deck.length + 1) + '</span><div style="flex:1"></div><a class="btn small ghost" href="exercises.html">Zakończ</a></div>' +
+        '<div class="ex" style="text-align:center;cursor:pointer;min-height:220px" id="card" role="button" tabindex="0" aria-label="Odwróć kartę"><div class="sub">Dzień ' + (cur.day || "—") + '</div><div class="prompt"><span class="pl-big">' + esc(cur.w) + "</span></div>" +
+        '<div id="back" class="hidden" style="margin-top:14px"><div class="en-line" style="font-size:20px;color:var(--navy-2)">' + esc(cur.en) + "</div>" + ((cur.ex || []).length && E.data.sById[cur.ex[0]] ? '<p class="small muted serif" style="font-size:16px">' + esc(E.data.sById[cur.ex[0]].pl) + "</p>" : "") + "</div>" +
+        '<p class="tiny muted" style="margin-top:14px">kliknij, aby odwrócić · ' + PDI.sayButton(cur.l, "wymowa") + "</p></div>" +
+        '<div class="ex-actions" style="justify-content:center"><button class="btn" type="button" id="no">✗ Nie znam</button><button class="btn primary" type="button" id="yes">✓ Znam</button></div></div>';
+      var card = $("#card"); card.onclick = function (e) { if (!e.target.closest("[data-say]")) $("#back").classList.toggle("hidden"); };
+      card.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#back").classList.toggle("hidden"); } };
+      $("#yes").onclick = function () { E.record({ words: [cur.id], mode: "recognize", skill: "vocab", ref: "w:" + cur.id + ":recognize", prompt: cur.w }, { ok: true, quality: 2, verdict: "self" }); known++; next(); };
+      $("#no").onclick = function () { E.record({ words: [cur.id], mode: "recognize", skill: "vocab", ref: "w:" + cur.id + ":recognize", prompt: cur.w, explain: cur.en }, { ok: false, quality: 0, verdict: "dunno", expected: cur.en }); deck.splice(Math.min(3, deck.length), 0, cur); next(); };
+    }
+    next();
+  }
+  function match(o) {
+    var el = $("#play"), rounds = 0, mistakes = 0;
+    $("#lib").classList.add("hidden");
+    function round() {
+      var set = E.shuffle(pool(o).filter(function (v) { return v.en.length < 50; })).slice(0, 6), left = set.length, sel = null;
+      if (!set.length) { el.innerHTML = PDI.emptyState("Brak słów", "Zmień filtry.", "vocab"); return; }
+      el.innerHTML = '<div class="player"><div class="player-top"><span class="count">rundy: ' + rounds + " · pomyłki: " + mistakes + '</span><div style="flex:1"></div><a class="btn small ghost" href="exercises.html">Zakończ</a></div>' +
+        '<div class="ex"><div class="sub">Połącz słowo ze znaczeniem</div><div class="grid g2" style="margin-top:10px"><div class="stack" id="L"></div><div class="stack" id="R"></div></div></div></div>';
+      $("#L").innerHTML = set.map(function (v, i) { return '<button class="opt" type="button" data-i="' + i + '"><span class="serif">' + esc(v.l) + "</span></button>"; }).join("");
+      $("#R").innerHTML = E.shuffle(set.map(function (v, i) { return i; })).map(function (i) { return '<button class="opt" type="button" data-i="' + i + '">' + esc(set[i].en) + "</button>"; }).join("");
+      $("#L").onclick = function (e) { var b = e.target.closest(".opt"); if (!b || b.disabled) return; PDI.$$("#L .opt").forEach(function (x) { x.style.borderColor = ""; }); b.style.borderColor = "var(--navy-2)"; sel = b; };
+      $("#R").onclick = function (e) {
+        var b = e.target.closest(".opt"); if (!b || b.disabled || !sel) return;
+        var v = set[+sel.getAttribute("data-i")];
+        if (b.getAttribute("data-i") === sel.getAttribute("data-i")) {
+          b.classList.add("ok"); sel.classList.add("ok"); b.disabled = sel.disabled = true; sel = null;
+          E.record({ words: [v.id], mode: "recognize", skill: "vocab", ref: "w:" + v.id + ":recognize", prompt: v.l }, { ok: true, quality: 2, verdict: "exact" });
+          if (--left === 0) { rounds++; setTimeout(round, 600); }
+        } else {
+          mistakes++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 500);
+          E.record({ words: [v.id], mode: "recognize", skill: "vocab", ref: "w:" + v.id + ":recognize", prompt: v.l, explain: v.l + " = " + v.en }, { ok: false, quality: 0, verdict: "wrong-word", expected: v.en, user: b.textContent });
+        }
+      };
+    }
+    round();
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    PDI.boot(["questions"]).then(function (eng) {
+      E = eng;
+      var p = PDI.params();
+      if (p.get("day")) { dayF = +p.get("day"); $("#f-day").innerHTML = "Tylko dzień " + dayF + ' · <a href="exercises.html">wszystkie</a>'; }
+      render();
+      $("#groups").onclick = function (e) { var b = e.target.closest("[data-kind]"); if (b) start(b.getAttribute("data-kind")); };
+      if (p.get("start")) start(p.get("start"));
+    }).catch(function (e) { $("#groups").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

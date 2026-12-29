@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 82 — U lekarza i w aptece</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 82 — U lekarza i w aptece <span class="en">/ At the doctor’s and the pharmacy</span></h1>
+  <div class="meta">Cykl: <b>Real-life Polish</b> · Sesja <b>82</b> · Gramatyka: <b>boli mnie + Mianownik (część ciała = podmiot, osoba w Bierniku); Celownik osoby doznającej (jest mi zimno, było mi słabo); zaimki w Bierniku i Celowniku obok siebie</b> · Quiz: <b>nie</b> (następny: sesja 84, Dni 82–83)</div>
+</header>
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+<p>Today is a <b>real-life Polish</b> day: <b>what to say when you are ill in Poland</b>. You book a visit at the <i>przychodnia</i>, tell the doctor what hurts, get an electronic prescription as a four-digit code, and collect the medicine at the <i>apteka</i>. After two technical days (sonar, numbers with units) the language is everyday speech, and the grammar is the one construction every foreigner gets wrong on the first day: <b>boli mnie głowa</b> — the thing that hurts is the subject (Mianownik), the person who suffers is in the <b>Biernik</b> — and its twin <b>jest mi zimno</b>, where the person is in the <b>Celownik</b> and there is no subject at all (D6 introduced it in one line; today it gets the full machinery).</p>
+<p>Polish: <i>Dzisiaj uczymy się, jak zapisać się do lekarza, jak powiedzieć, co nas boli, i jak odebrać lek w aptece na e-receptę. Gramatyka: „boli mnie” + Mianownik oraz Celownik osoby: „jest mi zimno”.</i></p>
+<div class="card"><b>What was verified by search on 2026-11-19, and what was not.</b> A helper read pages and reported only what they state: RMF24 <i>Jak korzystać z e-recepty</i> (8 Jan 2020), Antyweb <i>E-recepty od dziś są obowiązkowe w Polsce</i> (2021), NFZ <i>Nocna i świąteczna opieka zdrowotna</i>, ZUS <i>Obowiązkowe e-ZLA od 1 grudnia 2018 r.</i> (title and description only; the body did not load).
+<ul>
+<li><b>E-recepta.</b> Since <b>8 January 2020</b> all doctors in Poland must issue electronic prescriptions (RMF24, Antyweb; several other headlines in the search say the same). The patient receives a <b>four-digit code</b> by SMS or e-mail and gives it in the pharmacy <b>together with the PESEL number</b> (RMF24); a printout is given on request (RMF24).</li>
+<li><b>Validity — sources disagree.</b> Antyweb: “by default 30 days”, with exceptions (7, 120, 365 days). RMF24 gives 30 days only for psychotropic drugs and says <b>antibiotics: 7 days</b>. Both pages are from 2020–2021; the rules may have changed, so the reading does not use these figures.</li>
+<li><b>Sick note.</b> From <b>1 December 2018</b> a sick note (<i>zwolnienie lekarskie</i>, e-ZLA) can only be issued electronically (ZUS title and description — the article body was not read).</li>
+<li><b>Out of hours.</b> NFZ: <i>nocna i świąteczna opieka zdrowotna</i> works Monday–Friday <b>18:00–8:00</b> and <b>round the clock on public holidays</b>; for a sudden threat to life or health call <b>112 or 999</b> and call an ambulance team.</li>
+<li><b>Recalled, not verified:</b> <i>Rp.</i> (<i>Recipe</i>) at the head of a prescription; the colloquial name <i>L4</i> for a sick note. <b>Invented:</b> Marek’s illness, the doctor, 38.5 °C, twenty minutes, the code 4-7-1-2 and the dosage in the dialogue — <b>not medical advice</b>.</li>
+</ul></div>
+</section>
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen table entries, about thirty-eight words: <b>lekarz · lekarka · lek · lekarstwo, apteka · farmaceuta · farmaceutka, recepta · e-recepta · kod, przychodnia · rejestracja · zapisać się / zapisywać się · wizyta, boleć · rozboleć · ból, głowa · brzuch · plecy, ucho (l.mn. uszy) · nos, gorączka · gorący · gorąco, kaszel · kaszleć · katar, przeziębić się / przeziębiać się · przeziębienie · grypa, chory · zdrowy · zdrowie · wyzdrowieć, czuć się / poczuć się, zimno · słabo · niedobrze, tabletka · syrop · dawka</b>. Click a row to expand. <b>Debts closed:</b> <i>głowa</i> (met in passing on D79, never tabled) and <i>chory</i> (met in passing on D70 beside <i>choroba morska</i>). <b>Links:</b> <i>czuć się</i> ↔ <i>czujnik</i> (D39); <i>dawka</i> ← <i>dawać</i> (D6); <i>przepisać lek</i> ↔ <i>przepis</i> (D25); <i>gorąco</i> ↔ <i>ciepło</i> (D57); <i>ucho → uszy</i> like <i>oko → oczy</i> (D14); <i>przychodnia</i> ↔ the place suffix of <i>maszynownia</i> (D63); <i>przeziębić</i> ← <i>prze-</i> as in <i>przez</i> (D81); <i>wyzdrowieć</i> ↔ <i>wy-</i> of <i>wynaleźć</i> (D81). Found already tabled and reused: <i>gardło, ząb, oko, ręka, noga, objaw, badać / zbadać / badanie, temperatura, stopień, ciśnienie, choroba, ubezpieczenie, ciepło, dobrze, dać / dawać, godzina, dzień, tydzień, termin, razy, czujnik</i>. Met in passing and <b>not</b> counted: <i>termometr, pokazać, korytarz, czekać, minuta, płuca, posłuchać, antybiotyk, potrzebny, łyżka, dziennie, pomóc, wystawić, wydać, rodzinny, PESEL, SMS, źle, noc, kręcić się, kilka</i>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">lekarz · lekarka · lek · lekarstwo</span><span class="e">doctor (m./f.) · medicine, drug · medicine (everyday)</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>lekarz</b> (m., personal): Dop./Biern. <b>lekarza</b> · Cel. <b>lekarzowi</b> · Narz. <b>lekarzem</b> · Miejsc. <b>lekarzu</b> · Woł. <b>lekarzu</b>; l.mn. <b>lekarze</b>, Dop. <b>lekarzy</b>. <b>lekarka</b> (ż.): <b>lekarki, lekarce</b> (k → c), <b>lekarkę, lekarką</b>; l.mn. Dop. <b>lekarek</b>. <b>lek</b> (m.): <b>leku, lekiem, leku</b>; l.mn. <b>leki, leków</b>. <b>lekarstwo</b> (n.): <b>lekarstwa, lekarstwem, lekarstwie</b>; l.mn. Dop. <b>lekarstw</b>. Adjective <b>lekarski</b>: <i>zwolnienie lekarskie</i> “sick note”, colloquially <i>L4</i> [ɛl ˈt͡ʂtɛrɨ] after the old form’s name.</dd><dt>Rozbiór</dt><dd><b>lek</b> “remedy” is the root. <b>lek-</b> + <b>-arz</b> = the person who works with it, the agent suffix of <i>pisarz</i> (writer) and <i>aptekarz</i> (old word for pharmacist). <b>lek-</b> + <b>-arstwo</b> (abstract/collective <i>-stwo</i>, as <i>państwo</i> D60) = “the doctor’s stuff” → a medicine. In everyday speech <i>lekarstwo</i> and <i>lek</i> are synonyms; on a prescription and a leaflet you read <i>lek</i>. Phrase: <b>iść do lekarza</b> (do + Dop.), <b>być u lekarza</b> (u + Dop.): Polish says “to the doctor / at the doctor’s” with the <i>person</i>, never with a place.</dd><dt>Wymowa</dt><dd><b>lekarz</b> [ˈlɛkaʂ]: final <b>rz</b> is devoiced to [ʂ]; stress <b>LE-karz</b>. <b>lekarstwo</b> [lɛˈkarstfɔ]: the <b>w</b> after <b>t</b> is devoiced to [f] (as in <i>państwo</i>); the cluster <b>rstw</b> is said in one breath: <b>le-KAR-stfo</b>.</dd><dt>Etymologia</dt><dd>← psł. <i>*lěkъ</i> “remedy”, <i>*lěkarь</i> “healer” — <b>RECALLED</b>. Often regarded as an early borrowing connected with Germanic <i>*lēk-</i> (Gothic <i>lēkeis</i> “physician”, Old English <i>lǣce</i> → English <i>leech</i>, the old word for a doctor); the direction of the borrowing is <b>disputed</b> and is not claimed here.</dd></dl>
+      <div class="hook"><b>Hook:</b> English <i>leech</i> was once the word for a physician (the bloodsucker took its name from him). <b>Lekarz</b> = the <i>leech</i>, <b>lek</b> = what the leech gives you.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">apteka · farmaceuta · farmaceutka</span><span class="e">pharmacy, chemist’s · pharmacist (m./f.)</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>apteka</b> (ż.): <b>apteki</b> · Cel./Miejsc. <b>aptece</b> (k → c) · Biern. <b>aptekę</b> · Narz. <b>apteką</b>; l.mn. <b>apteki, aptek</b>. <b>w aptece</b> (Miejsc., place), <b>do apteki</b> (Dop., direction). <b>farmaceuta</b> (m., declined like a feminine noun in -a, as <i>wynalazca</i> D81): <b>farmaceuty, farmaceucie</b> (t → ci), <b>farmaceutę, farmaceutą</b>; l.mn. <b>farmaceuci</b> (personal, t → c), Dop. <b>farmaceutów</b>. <b>farmaceutka</b> (ż.): <b>farmaceutki, farmaceutce</b>. The older native word <b>aptekarz</b> still exists but sounds old-fashioned.</dd><dt>Rozbiór</dt><dd><b>apte-</b> + <b>-ka</b> (the Greek-Latin word was simply adapted to a Polish feminine in -a). <b>farmac-</b> + <b>-euta</b>: Greek agent ending, as in <i>terapeuta</i>; the feminine adds the Polish suffix <b>-ka</b>.</dd><dt>Wymowa</dt><dd><b>apteka</b> [apˈtɛka], <b>ap-TE-ka</b>; <b>aptece</b> [apˈtɛt͡sɛ]. <b>farmaceuta</b> [farmaˈt͡sɛwta]: Polish reads <b>eu</b> as <b>[ɛw]</b> (two letters, one glide), so <b>far-ma-CEU-ta</b>, four syllables, with c = [t͡s].</dd><dt>Etymologia</dt><dd><b>apteka</b> ← łac. <i>apotheca</i> “storehouse” ← gr. <i>apothḗkē</i> (<i>apo-</i> “away” + <i>thḗkē</i> “box, case”) — <b>RECALLED</b>; probably reached Polish through German <i>Apotheke</i> (<b>PROBABLE</b>). <b>farmaceuta</b> ← gr. <i>pharmakeutḗs</i>, from <i>phármakon</i> “drug” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Latin <i>apotheca</i> gave Spanish <b>bodega</b> and <b>botica</b> (old Spanish for pharmacy) — and Polish <b>apteka</b>. A <i>bodega</i> for medicines.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">recepta · e-recepta · kod</span><span class="e">prescription · e-prescription · code</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>recepta</b> (ż.): <b>recepty</b> · Cel./Miejsc. <b>recepcie</b> (<b>t → ci</b>, as <i>furta → furcie</i> D74) · Biern. <b>receptę</b> · Narz. <b>receptą</b>; l.mn. <b>recepty, recept</b>. <b>e-recepta</b> declines the same way: <i>mam e-receptę</i>. <b>na receptę</b> = “prescription-only”, <b>bez recepty</b> = “over the counter” (bez + Dop.). <b>kod</b> (m.): <b>kodu, kodem, kodzie</b> (d → dzi); l.mn. <b>kody, kodów</b>. Verbs: the doctor <b>wystawia</b> / <b>wystawi</b> receptę (“issues”), <b>przepisuje</b> / <b>przepisze</b> lek (“prescribes”, the D25 metaphor: <i>przepis</i>); the pharmacist <b>wydaje</b> lek (“hands out”); the patient <b>realizuje</b> receptę (“fills it”).</dd><dt>Rozbiór</dt><dd><b>recept-</b> + <b>-a</b>. The prefix <b>e-</b> (elektroniczny) is written with a hyphen, as in <i>e-mail</i> (D76). <b>kod</b> is a bare masculine stem.</dd><dt>Wymowa</dt><dd><b>recepta</b> [rɛˈt͡sɛpta], <b>re-CEP-ta</b>; c = [t͡s], never [θ] or [s] as in Spanish. <b>e-recepta</b> [ɛ rɛˈt͡sɛpta]: the <b>e</b> is said as a separate syllable. <b>kod</b> [kɔt]: final devoicing <b>d → [t]</b>; <b>kodu</b> [ˈkɔdu] gets its [d] back.</dd><dt>Etymologia</dt><dd><b>recepta</b> ← łac. <i>recepta</i> / <i>receptum</i> “(a thing) received”, participle of <i>recipere</i> “to take, receive” — <b>RECALLED</b>; old prescriptions opened with <i>Recipe!</i> “Take!”, abbreviated <i>Rp.</i>, still printed on Polish prescriptions (RECALLED). <b>kod</b> ← fr. <i>code</i> ← łac. <i>codex</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <b>receta</b> — Polish keeps the Latin <b>-p-</b> that Spanish lost. And the Spanish trap: <i>receta de cocina</i> is <b>przepis</b> (D25) in Polish, not <i>recepta</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przychodnia · rejestracja · zapisać się / zapisywać się · wizyta</span><span class="e">outpatient clinic · reception desk, registration · to sign up, book · visit, appointment</span><span class="tag">rzecz. · czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przychodnia</b> (ż., soft): <b>przychodni</b> (Dop./Cel./Miejsc.) · Biern. <b>przychodnię</b> · Narz. <b>przychodnią</b>; l.mn. <b>przychodnie</b>, Dop. <b>przychodni</b>. <b>rejestracja</b> (ż.): <b>rejestracji, rejestrację, rejestracją</b>; <b>w rejestracji</b> = “at the front desk”. <b>zapisać się</b> (dk.): <b>zapiszę się, zapiszesz się, zapisze się, zapiszemy się, zapiszecie się, zapiszą się</b> (s → sz throughout, class <b>-ać → -ę/-esz</b> like <i>pisać</i>); past <b>zapisał się</b>. <b>zapisywać się</b> (ndk., the partner by <b>-ywa-</b>): <b>zapisuję się, zapisujesz się</b> … Government: <b>zapisać się na wizytę / do lekarza</b> (na + Biern. = the slot; do + Dop. = the person). <b>wizyta</b> (ż.): <b>wizyty, wizycie</b> (t → ci), <b>wizytę</b>; <b>umówić się na wizytę</b> = the same in a more personal tone.</dd><dt>Rozbiór</dt><dd><b>przy-</b> (“towards, up to”) + <b>chod-</b> (<i>chodzić</i>, to go) + <b>-nia</b> (place suffix, as <i>kuchnia</i>; compare <i>-ownia</i> in <i>maszynownia</i> D63, <i>elektrownia</i> D75) = “the place people come to”. <b>za-</b> + <b>pisać</b> = “to write down”, + <b>się</b> = “to write oneself down” → to register. The ndk. partner is made by <b>-ywa-</b> (one of the D70 ways): <i>zapis-ywa-ć</i>.</dd><dt>Wymowa</dt><dd><b>przychodnia</b> [pʂɨˈxɔdɲa]: <b>prz</b> = [pʂ] (devoiced after p), <b>ch</b> = [x], <b>dni</b> = [dɲ]: <b>pszy-CHOD-nia</b>. <b>rejestracja</b> [rɛjɛˈstrat͡sja], stress on <b>-stra-</b>. <b>zapisać się</b> [zaˈpisat͡ɕ ɕɛ]: the two [ɕ] sounds meet; keep both soft.</dd><dt>Etymologia</dt><dd><b>przychodnia</b>: native formation from <i>przychodzić</i> (psł. <i>*xoditi</i>) — <b>RECALLED</b>. <b>rejestracja</b> ← łac. <i>registrum / regesta</i> through the international <i>-acja</i> nouns — <b>RECALLED</b>. <b>wizyta</b> ← fr. <i>visite</i> / łac. <i>visitare</i> (from <i>vidēre</i>) — <b>RECALLED</b>. <b>pisać</b> ← psł. <i>*pьsati</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <b>visita</b>, <b>registro</b>; <b>przychodnia</b> literally “the come-to place” — the Spanish <i>ambulatorio</i> is the opposite picture (“the walk-away place”).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">boleć · rozboleć · ból</span><span class="e">to hurt, ache · to start hurting · pain</span><span class="tag">czasownik · rzecz.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>boleć</b> (ndk.), in the sense “to hurt” used <b>only in the 3rd person</b>: <b>boli</b> (sg.), <b>bolą</b> (pl.); past <b>bolał / bolała / bolało / bolały</b>; future <b>będzie boleć / będzie bolał</b>. Class: <b>-eć → -i</b> (the <i>widzieć, leżeć</i> D80 type: present stem in <b>-i-</b>). Perfective partner of the <i>start</i>: <b>rozboleć</b> (dk.) — <i>rozbolała mnie głowa</i> “I got a headache”. (A separate literary verb <i>boleć nad czymś</i> “to grieve” conjugates <i>boleję</i>; you do not need it.) <b>ból</b> (m.): Dop. <b>bólu</b> (<b>ó → o</b>) · Narz. <b>bólem</b> · Miejsc. <b>bólu</b>; l.mn. <b>bóle, bólów</b>. Phrases: <b>ból głowy / gardła / brzucha</b> (Dop. of the place), <b>tabletka na ból</b> (na + Biern.).</dd><dt>Rozbiór</dt><dd><b>bol-</b> + <b>-e-ć</b> (stative verb class). <b>roz-</b> “apart, spreading out” + <b>boleć</b> = the pain spreads and begins: <i>roz-</i> often marks the start of a state (<i>rozpadać się</i> “to start raining hard”). <b>ból</b> is the bare root with the <b>o → ó</b> lengthening of a closed final syllable (as <i>stół / stołu</i>).</dd><dt>Wymowa</dt><dd><b>boleć</b> [ˈbɔlɛt͡ɕ], <b>boli</b> [ˈbɔlʲi] (l before i is lightly palatalised). <b>ból</b> [bul]: <b>ó = [u]</b>, exactly the Spanish <i>u</i>; <b>bólu</b> [ˈbulu], but the plural <b>bóle</b> [ˈbulɛ] keeps ó.</dd><dt>Etymologia</dt><dd>← psł. <i>*bolěti</i> “to be ill, to hurt”, <i>*bolь</i> “pain” — <b>RECALLED</b> (ros. <i>болеть</i>, <i>боль</i>). Older connections beyond Slavic are disputed and not claimed.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>me <b>duele</b></i> — Polish <i><b>boli</b> mnie</i>: same order, same 3rd-person verb, the thing that hurts is the subject. Only the case of “me” differs (§3A). Ból ≈ <b>bol</b>sa of <b>ból</b>u: a bag full of pain.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">głowa · brzuch · plecy</span><span class="e">head · stomach, belly · back</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>głowa</b> (ż.): <b>głowy</b> · Cel./Miejsc. <b>głowie</b> (w → wi) · Biern. <b>głowę</b> · Narz. <b>głową</b>; l.mn. <b>głowy</b>, Dop. <b>głów</b> (o → ó in the zero ending). <b>brzuch</b> (m.): <b>brzucha</b> · Cel. <b>brzuchowi</b> · Narz. <b>brzuchem</b> · Miejsc. <b>brzuchu</b>; l.mn. <b>brzuchy</b>. <b>plecy</b> — <b>plural only</b> (pluralia tantum, like <i>drzwi</i>, <i>media</i> D72): Dop. <b>pleców</b> · Cel. <b>plecom</b> · Biern. <b>plecy</b> · Narz. <b>plecami</b> · Miejsc. <b>plecach</b>. So the verb is always plural: <i>boLĄ mnie plecy</i>, <i>bolały mnie plecy</i>. <b>DEBT CLOSED:</b> <i>głowa</i> was met in passing on D79 (the Chinese dragon) and in the D2-era pleophony note, never tabled.</dd><dt>Rozbiór</dt><dd>Simple roots. <b>głow-</b> also hides in <i>główny</i> “main” (= “head-” as in Spanish <i>cabeza → cabecera</i>) and <i>nagłówek</i> “headline”. <b>plecy</b> is the old plural of a word for “shoulder” (see Etymologia), which is why it has no singular.</dd><dt>Wymowa</dt><dd><b>głowa</b> [ˈɡwɔva]: <b>ł = [w]</b>, <b>GŁO-wa</b>; <b>głów</b> [ɡwuf] (final devoicing w → [f]). <b>brzuch</b> [bʐux]: <b>rz</b> after <b>b</b> stays voiced [ʐ], final <b>ch</b> = [x]. <b>plecy</b> [ˈplɛt͡sɨ]: <b>c = [t͡s]</b>, <b>y = [ɨ]</b>.</dd><dt>Etymologia</dt><dd><b>głowa</b> ← psł. <i>*golva</i> (Polish turned <i>*ol</i> between consonants into <i>ło</i>; Russian <i>голова</i>) — <b>RECALLED</b>. <b>brzuch</b> ← psł. <i>*bruxo / *brjuxo</i> “belly” — <b>RECALLED</b>. <b>plecy</b> ← psł. <i>*plešte</i> “shoulder” (ros. <i>плечо</i>) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>głowa</b> is the root of <i>główny</i> — the “head” engine is the <i>silnik główny</i> (D36). <b>plecy</b> has no singular, like Spanish <i>las tijeras</i>: think “the shoulders” → “the back”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ucho (l.mn. uszy) · nos</span><span class="e">ear (pl. ears) · nose</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ucho</b> (n.): <b>ucha, uchu, ucho, uchem, uchu</b>; plural <b>irregular</b>: <b>uszy</b> · Dop. <b>uszu</b> (also <i>uszów</i>) · Cel. <b>uszom</b> · Narz. <b>uszami</b> (also <i>uszyma</i>, old) · Miejsc. <b>uszach</b>. Compare <b>oko</b> (D14) → <b>oczy, oczu, oczami</b>: the same irregularity. (A cup’s or needle’s “ear” has the regular plural <i>ucha</i>.) <b>nos</b> (m.): <b>nosa, nosowi, nosem, nosie</b> (s → si); l.mn. <b>nosy</b>. <b>katar</b> (row 9) is “a running nose”: <i>leci mi z nosa</i>.</dd><dt>Rozbiór</dt><dd>Bare roots. <b>uszy / oczy</b> are fossils of the old Slavic <b>dual</b> (a grammatical number for exactly two): the forms in <i>-y</i> and the instrumental <i>-yma</i> (<i>oczyma, uszyma</i>) are the dual endings, kept because ears and eyes come in pairs — <b>RECALLED</b>. <b>ch → sz</b> and <b>k → cz</b> are the first palatalisation before an old front vowel of that ending.</dd><dt>Wymowa</dt><dd><b>ucho</b> [ˈuxɔ]; <b>uszy</b> [ˈuʂɨ]. <b>nos</b> [nɔs]. Note the pair <b>nos</b> “nose” ↔ <b>nosić</b> (D70 “to carry”): different words that sound alike.</dd><dt>Etymologia</dt><dd><b>ucho</b> ← psł. <i>*uxo</i> ← PIE <i>*h₂ṓws-</i> “ear” (łac. <i>auris</i>, <i>auscultāre</i>) — <b>RECALLED</b>. <b>nos</b> ← psł. <i>*nosъ</i> ← PIE <i>*néh₂s-</i> (łac. <i>nāsus</i>, ang. <i>nose</i>) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> the doctor who listens to your chest <i>ausculta</i> (Spanish) — Latin <i>auscultāre</i> contains <i>auris</i>, the cousin of <b>ucho</b>. <b>Nos</b> = <i>nose</i> = Latin <i>nasus</i> → Spanish <i>nasal</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gorączka · gorący · gorąco</span><span class="e">fever · hot · hot (it is hot)</span><span class="tag">rzecz. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>gorączka</b> (ż.): <b>gorączki, gorączce</b> (k → c), <b>gorączkę, gorączką</b>. <b>mieć gorączkę</b> (Biern.) — “to have a temperature”; <b>wysoka gorączka</b>; <b>bez gorączki</b> (Dop.). Spoken: <i>Mam trzydzieści osiem stopni</i> (temperature is <i>temperatura</i> D57). <b>gorący</b> (adj., hard after c): <i>gorąca herbata</i>, <i>gorące powietrze</i>. <b>gorąco</b> (predicative adverb): <b>jest mi gorąco</b> “I am hot” (§3B).</dd><dt>Rozbiór</dt><dd><b>gor-ąc-</b> (the old present participle of <i>gorzeć</i> “to burn”: “burning”) + <b>-zka</b>/<b>-ka</b> → <b>gorączka</b> = “the burning thing”. <b>gorąc-o</b>: adjective stem + <b>-o</b> = adverb (as <i>dobry → dobrze</i>, <i>zimny → zimno</i>).</dd><dt>Wymowa</dt><dd><b>gorączka</b> [ɡɔˈrɔnt͡ʂka]: <b>ą</b> before <b>cz</b> is pronounced <b>[ɔn]</b> (nasal vowels split into vowel + consonant before stops and affricates); <b>go-RON-czka</b>. <b>gorąco</b> [ɡɔˈrɔnt͡sɔ]: same rule before <b>c</b>.</dd><dt>Etymologia</dt><dd>← psł. <i>*gorěti</i> “to burn” (pol. <i>gorzeć</i>, <i>pożar</i> shares the old root <i>*gor-/*žar-</i>) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>gor-</b> = “burn”: your head is “burning” — like Spanish <i>arder en fiebre</i>. <b>gorąco</b> ↔ <b>ciepło</b> (D57): warm → hot.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kaszel · kaszleć · katar</span><span class="e">cough · to cough · runny nose, head cold</span><span class="tag v">rzecz. · czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kaszel</b> (m.): Dop. <b>kaszlu</b> (fleeting <b>e</b>: <i>kasz-e-l → kasz-l-u</i>, as <i>węzeł → węzła</i>) · Narz. <b>kaszlem</b> · Miejsc. <b>kaszlu</b>. <b>syrop na kaszel</b> (na + Biern. = purpose). <b>kaszleć</b> (ndk.): <b>kaszlę, kaszlesz, kaszle, kaszlemy, kaszlecie, kaszlą</b> — class <b>-eć → -ę/-esz</b> (not the <i>-i-</i> type of <i>boleć</i>); past <b>kaszlał, kaszlała</b>; dk. (single cough) <b>kaszlnąć</b> (<i>-nąć</i> semelfactive, D65). <b>katar</b> (m.): <b>kataru, katarem, katarze</b> (r → rz); <b>mam katar</b>.</dd><dt>Rozbiór</dt><dd><b>kaszl-</b> + <b>-e-ć</b>; the noun is the bare root with an inserted <b>e</b> to break the final cluster <b>-szl</b>. <b>kaszlnąć</b> = <b>kaszl-</b> + <b>-ną-</b> “once”, like <i>pęknąć</i> (D65).</dd><dt>Wymowa</dt><dd><b>kaszel</b> [ˈkaʂɛl], <b>kaszlu</b> [ˈkaʂlu]: <b>sz</b> = [ʂ]. <b>kaszleć</b> [ˈkaʂlɛt͡ɕ]. <b>katar</b> [ˈkatar], <b>KA-tar</b>; <b>katarze</b> [kaˈtaʐɛ].</dd><dt>Etymologia</dt><dd><b>kaszel</b> ← psł. <i>*kašľь</i>, probably imitative of the sound — <b>RECALLED</b>. <b>katar</b> ← łac. <i>catarrhus</i> ← gr. <i>katárrhous</i> “a flowing down” (<i>kata-</i> “down” + <i>rheîn</i> “to flow”) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook — false friend:</b> Spanish <i>catarro</i> = a whole cold; Polish <b>katar</b> = only the <b>running nose</b>. A cold is <b>przeziębienie</b> (next row). Greek <i>kata-rrhous</i> “flowing down” describes the Polish meaning exactly.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przeziębić się / przeziębiać się · przeziębienie · grypa</span><span class="e">to catch a cold · a cold · flu</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przeziębić się</b> (dk.): <b>przeziębię się, przeziębisz się, przeziębi się</b> … (class <b>-ić → -ię/-isz</b>, b → bi) = future; past <b>przeziębiłem się / przeziębiłam się</b> — the normal way to say “I have a cold”. <b>przeziębiać się</b> (ndk., partner by <b>-ia-</b>, a D70 pattern): <b>przeziębiam się, przeziębiasz się</b> — habit: <i>Zimą często się przeziębiam.</i> <b>przeziębienie</b> (n., verbal noun, D23): <b>przeziębienia, przeziębieniem, przeziębieniu</b>. <b>grypa</b> (ż.): <b>grypy, grypie, grypę</b>; <b>mieć grypę</b>.</dd><dt>Rozbiór</dt><dd><b>prze-</b> (“through, right through”) + <b>zięb-</b> (“cold”) + <b>-i-ć</b> + <b>się</b> = “to get cold right through”. The same root as <b>ziąb</b> “chill” and, with another vowel grade, <b>zima / zimno</b> (§3B). <b>ą ~ ę</b> alternate in this root as in <i>ząb ~ zęby</i> (D2).</dd><dt>Wymowa</dt><dd><b>przeziębić się</b> [pʂɛˈʑɛmbʲit͡ɕ ɕɛ]: <b>ę</b> before <b>b</b> = <b>[ɛm]</b> (nasal + labial stop → m); <b>zi</b> = [ʑ]; <b>pshe-ZIEM-bić się</b>. <b>przeziębienie</b> [pʂɛʑɛmˈbʲɛɲɛ] (six syllables, stress on <b>-bie-</b>). <b>grypa</b> [ˈɡrɨpa].</dd><dt>Etymologia</dt><dd>← <i>ziębić</i> “to chill” ← psł. <i>*zęb-</i> / <i>*zębnǫti</i> “to freeze” — <b>RECALLED</b>. <b>grypa</b> ← fr. <i>grippe</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>prze-</b> as in <i>przez</i> (D81, “through”): the cold goes <b>right through</b> you. Spanish <i>me he resfriado</i> = Polish <i>przeziębiłem się</i> — both reflexive, both perfective/perfect.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">chory · zdrowy · zdrowie · wyzdrowieć</span><span class="e">ill, sick · healthy · health · to recover</span><span class="tag">przym. · rzecz.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>chory</b> (adj.): <i>chory pacjent, chora noga</i>; personal plural <b>chorzy</b> (r → rz); as a noun <b>chory</b> “a patient”. <b>Jestem chory / chora.</b> <b>zdrowy</b>: <i>zdrowy człowiek</i>, personal plural <b>zdrowi</b>. <b>zdrowie</b> (n.): <b>zdrowia, zdrowiu, zdrowiem</b>; <b>Na zdrowie!</b> (na + Biern.: after a sneeze or a toast). <b>wyzdrowieć</b> (dk.): <b>wyzdrowieję, wyzdrowiejesz</b> … (class <b>-eć → -eję</b>, state-change verbs like <i>zdrowieć, starzeć się</i>); past <b>wyzdrowiał(a)</b>; ndk. <b>zdrowieć</b> “to be getting better”. <b>DEBT CLOSED:</b> <i>chory</i> was met in passing on D70 (<i>choroba morska</i>), never tabled; <i>choroba</i> D70 = <i>chor-</i> + <i>-oba</i>.</dd><dt>Rozbiór</dt><dd><b>zdrow-</b> + <b>-ie</b> (neuter abstract noun, as <i>życie</i> “life”). <b>wy-</b> (“out, to completion”) + <b>zdrow-</b> + <b>-eć</b> (“become”) = “to become healthy all the way out”. Compare <i>wy-</i> in <i>wynaleźć</i> (D81).</dd><dt>Wymowa</dt><dd><b>chory</b> [ˈxɔrɨ], <b>ch = [x]</b>. <b>zdrowy</b> [ˈzdrɔvɨ]: the cluster <b>zdr</b> is all voiced. <b>zdrowie</b> [ˈzdrɔvʲɛ]. <b>wyzdrowieć</b> [vɨˈzdrɔvʲɛt͡ɕ], stress <b>wy-ZDRO-wieć</b>.</dd><dt>Etymologia</dt><dd><b>chory</b> ← psł. <i>*xvorъ</i> “ill” — <b>RECALLED</b>. <b>zdrowy</b> ← psł. <i>*sъdorvъ</i>, usually explained as <i>*sъ-</i> “good” + <i>*dorv-</i> “tree, wood” (“of good timber”) — <b>RECALLED</b>; a fitting picture for an engineer, but treat it as the standard explanation, not a certainty.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>zdrowy</b> = “of good wood” — a hull of sound timber. <b>Na zdrowie!</b> is Spanish <i>¡Salud!</i> and <i>¡Jesús!</i> in one word.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">czuć się / poczuć się</span><span class="e">to feel (well, ill)</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>czuć się</b> (ndk.): <b>czuję się, czujesz się, czuje się, czujemy się, czujecie się, czują się</b> — class <b>-uć → -uję</b> (the D2 <i>-uję</i> pattern; <b>j</b> inserted between vowels); past <b>czułem się / czułam się</b>. <b>poczuć się</b> (dk., by <b>po-</b>, D70 way 1): <i>Po tabletce poczułem się lepiej.</i> Pattern: <b>czuć się</b> + adverb: <b>dobrze, źle, lepiej, gorzej, słabo</b> (never an adjective: *<i>czuję się dobry</i>). Without <i>się</i>: <b>czuć</b> + Biern. = “to feel/smell something”: <i>czuję ból</i>, <i>czuję zapach</i>. Question: <b>Jak się pan czuje?</b></dd><dt>Rozbiór</dt><dd><b>czu-</b> + <b>-ć</b>; present stem <b>czu-j-</b>. The D39 noun <b>czujnik</b> “sensor” is <i>czu-j-nik</i> = “the thing that feels”: the same verb.</dd><dt>Wymowa</dt><dd><b>czuć się</b> [t͡ʂut͡ɕ ɕɛ]: hard <b>cz</b> [t͡ʂ] at the start, soft <b>ć</b> [t͡ɕ] at the end — the classic Polish pair; <b>czuję się</b> [ˈt͡ʂujɛ ɕɛ].</dd><dt>Etymologia</dt><dd>← psł. <i>*čuti</i> “to perceive, to feel” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> a <b>czujnik</b> (D39) <i>czuje</i> temperature; you <b>czujesz się</b> — you are your own sensor. Spanish <i>sentirse</i> + <i>bien/mal</i>: same reflexive, same adverb.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zimno · słabo · niedobrze</span><span class="e">cold · weak, faint · sick, queasy (it is …)</span><span class="tag">przysłówek</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>Predicative adverbs (Polish grammars call them <i>przysłówki</i> or <i>predykatywy</i>); they do not decline. With <b>być</b> in the <b>neuter 3rd person</b> and the person in the <b>Celownik</b> (§3B): <b>Jest mi zimno.</b> <b>Było mi słabo.</b> <b>Będzie ci niedobrze.</b> Partners: <b>zimno ↔ ciepło</b> (D57) <b>↔ gorąco</b> (row 8); <b>słabo</b> ← <i>słaby</i> “weak”; <b>niedobrze</b> = <i>nie</i> + <i>dobrze</i> (D1), written together when it means “queasy”: <i>Niedobrze mi</i> “I feel sick to my stomach”. Also plain adverbs: <i>Czuję się słabo.</i></dd><dt>Rozbiór</dt><dd><b>zim-n-o</b>: <i>zima</i> “winter” + <b>-n-</b> (adjective <i>zimny</i>) + <b>-o</b>. <b>słab-o</b> ← <i>słaby</i>. <b>nie-dobrz-e</b>: <b>r → rz</b> before the adverb ending <b>-e</b> (<i>dobry → dobrze</i>, the same change as <i>morze</i> ← <i>mor-</i>).</dd><dt>Wymowa</dt><dd><b>zimno</b> [ˈʑimnɔ]: <b>zi = [ʑ]</b>, the <b>mn</b> cluster without a vowel between. <b>słabo</b> [ˈswabɔ] (ł = [w]). <b>niedobrze</b> [ɲɛˈdɔbʐɛ]: <b>brz</b> stays voiced before a vowel; stress <b>nie-DO-brze</b>.</dd><dt>Etymologia</dt><dd><b>zima / zimno</b> ← psł. <i>*zima</i> ← PIE <i>*ǵʰeyṁ-</i> “winter” (łac. <i>hiems</i> → hiszp. <i>invierno</i>) — <b>RECALLED</b>. <b>słaby</b> ← psł. <i>*slabъ</i> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish says <i>tengo frío</i> (“I have cold”), Polish says <b>jest mi zimno</b> (“it is cold <i>to me</i>”) — like Spanish <i>me da frío</i>. <b>zima</b> ↔ <i>Himalaya</i> (Sanskrit <i>hima</i> “snow”) ↔ Latin <i>hiems</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tabletka · syrop · dawka</span><span class="e">tablet, pill · syrup · dose</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>tabletka</b> (ż.): <b>tabletki, tabletce</b> (k → c), <b>tabletkę, tabletką</b>; l.mn. <b>tabletki</b>, Dop. <b>tabletek</b> (fleeting e). <b>tabletka na ból głowy / na gorączkę</b> (na + Biern. = purpose). <b>syrop</b> (m.): <b>syropu, syropem, syropie</b> (p → pi). <b>dawka</b> (ż.): <b>dawki, dawce, dawkę</b>; l.mn. Dop. <b>dawek</b>. <b>dawkowanie</b> = “dosage” (the leaflet heading). Dosing language: <b>trzy razy dziennie</b> (<i>razy</i> D75), <b>po jednej tabletce</b> (po + Miejsc. distributive), <b>po jedzeniu / przed jedzeniem</b>.</dd><dt>Rozbiór</dt><dd><b>tablet-</b> + <b>-ka</b> (diminutive). <b>daw-</b> (from <i>dawać</i> D6, “to give”) + <b>-ka</b> = “a portion given” — the exact picture of Latin <i>dosis</i> (Greek “a giving”).</dd><dt>Wymowa</dt><dd><b>tabletka</b> [taˈblɛtka], <b>ta-BLET-ka</b>. <b>syrop</b> [ˈsɨrɔp]: <b>y = [ɨ]</b>, not Spanish <i>i</i>. <b>dawka</b> [ˈdafka]: <b>w</b> devoiced before <b>k</b> → [f].</dd><dt>Etymologia</dt><dd><b>tabletka</b> ← fr. <i>tablette</i> ← łac. <i>tabula</i> “board” — <b>RECALLED</b>. <b>syrop</b> ← śrdw. łac. <i>siropus / syrupus</i> ← arab. <i>šarāb</i> “drink” — <b>RECALLED</b>. <b>dawka</b>: native, ← <i>dawać</i> (psł. <i>*davati</i>) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Arabic <i>šarāb</i> gave Spanish both <b>jarabe</b> and <b>sirope</b> — and Polish <b>syrop</b>. <b>dawka</b> = what the doctor <b>daje</b> (gives) = Greek <i>dosis</i> “a giving”.</div></div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new tense, case or Tablica (still eleven). §3A is <b>new as a construction</b> (<i>boli mnie</i> + Mianownik was announced in the D81 preview and never taught). §3B <b>reactivates D6</b> (the Celownik’s “impersonal states”, one line then) and sets the Biernik and Celownik pronouns side by side.</p>
+
+<h3>§3A. Boli mnie głowa: część ciała = podmiot, osoba = Biernik</h3>
+<p><b>The mechanism.</b> In <i>Boli mnie głowa</i> the grammatical subject is <b>głowa</b> (Mianownik): it is the head that “does” the hurting. The verb <b>boli</b> therefore agrees with the <b>body part</b> — in number now, in number and gender in the past. The person is the <b>direct object</b>, the one the pain is aimed at, so it stands in the <b>Biernik</b>: <b>mnie, cię, go, ją, nas, was, ich, pana, panią</b>. Spanish builds the same sentence with the same subject (<i>me duele la cabeza</i>), but its “me/le” is the dative; Polish uses the accusative. That one difference is the whole trap: *<i>boli mi głowa</i> is a classic foreigner’s error, and <i>boli <b>go</b></i> (not *<i>mu</i>) is the Spanish <i>le duele</i>.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Czas</th><th>l.poj. podmiot</th><th>l.mn. podmiot</th><th>Why</th></tr>
+<tr><td>teraźniejszy</td><td><i>Boli mnie <b>głowa</b> / <b>gardło</b> (D53) / <b>brzuch</b>.</i></td><td><i>Bol<b>ą</b> mnie <b>plecy</b> / <b>oczy</b> / <b>uszy</b> / <b>zęby</b>.</i></td><td><i>plecy</i> has no singular, so it is <b>always</b> plural</td></tr>
+<tr><td>przeszły</td><td><i>Bolał<b>a</b> mnie głowa. Bolał<b>o</b> mnie gardło. Bolał mnie brzuch.</i></td><td><i>Bolał<b>y</b> mnie plecy.</i></td><td>the ending copies the gender of the <b>body part</b>, never of the person: Anna says <i>bolał mnie brzuch</i></td></tr>
+<tr><td>przyszły</td><td><i>Będzie mnie boleć głowa.</i></td><td><i>Będą mnie boleć plecy.</i></td><td>ndk. future: <i>będzie</i> + infinitive (or <i>będzie bolała</i>)</td></tr>
+<tr><td>początek (dk.)</td><td><i>Rozbolała mnie głowa.</i></td><td><i>Rozbolały mnie zęby.</i></td><td>one event, the pain started: dk. (D74 test)</td></tr>
+</table></div>
+<p><b>Questions and no-subject use.</b> <b>Co pana boli?</b> — <i>co</i> is the subject (Mianownik), <i>pana</i> the Biernik. <b>Gdzie pana boli?</b> — <b>Tutaj (mnie) boli.</b> Here there is no subject at all and the verb stays 3rd person singular (past neuter: <i>Tutaj bolało</i>). <b>Nic mnie nie boli</b> — “nothing hurts”: <i>nic</i> is the subject.</p>
+<p><b>Negation.</b> The genitive of negation (Dopełniacz pod przeczeniem): a <b>Biernik</b> object turns into the <b>Dopełniacz</b> under <i>nie</i>; the <b>subject</b> never changes. So the body part stays in the Mianownik, but the person moves to the Dopełniacz. For <i>mnie, cię/ciebie, go, nas, was, ich, pana</i> you see nothing, because the Biernik and Dopełniacz forms are identical — except one: <b>ją → jej</b>. <i>Boli <b>ją</b> głowa</i> → <i>Nie boli <b>jej</b> głowa.</i> (Also <i>panią → pani</i>: <i>Czy nie boli pani gardło?</i>)</p>
+<p><b>Word order (information structure, not freedom).</b> Polish puts the known first and the new last (D2, D80); the unstressed pronoun <b>mnie/cię/go</b> wants the second position and avoids the end.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Order</th><th>What it answers</th><th>Note</th></tr>
+<tr><td><i>Boli mnie głowa.</i></td><td>“What hurts?” — <i>głowa</i> is the new information</td><td>the neutral answer at the doctor’s</td></tr>
+<tr><td><i>Głowa mnie boli.</i></td><td>“And your head?” — the head is already the topic; the news is that it <b>hurts</b></td><td>clitic <i>mnie</i> still second</td></tr>
+<tr><td><i><b>Mnie</b> boli głowa, a jego brzuch.</i></td><td>contrast: <b>me</b>, not him</td><td>stressed <i>mnie</i> first, like Spanish <i>a mí</i></td></tr>
+<tr><td><i>Marka boli głowa.</i></td><td>Marek is the topic (known), the head is the news</td><td><i>Marka</i> = Biernik (= Dop., personal masculine); <i>Głowa boli Marka</i> is possible, but then the head is the topic and <i>Marka</i> the news</td></tr>
+</table></div>
+<p><b>The noun alternative: <i>mieć</i> + symptom (Biernik).</b> <i>Mam <b>ból głowy</b></i> (Biern. <i>ból</i> + Dop. <i>głowy</i>), <i>mam <b>gorączkę</b>, mam <b>kaszel</b>, mam <b>katar</b>, mam <b>grypę</b></i> — the Spanish <i>tengo fiebre / tos</i> pattern, which is also correct in Polish. And the medicine’s purpose: <b>na + Biernik</b> — <i>tabletka <b>na ból</b> głowy, syrop <b>na kaszel</b>, coś <b>na gorączkę</b></i> (the same <i>na</i> of goal as <i>zapisać się na wizytę</i>).</p>
+
+<h3>§3B. Jest mi zimno: Celownik osoby, która czegoś doznaje</h3>
+<p><b>The mechanism.</b> <i>Jest mi zimno</i> has <b>no subject</b>. The verb <b>być</b> stands in the “default” form Polish uses when nothing agrees with it: 3rd person singular, <b>neuter</b> in the past (<i>było</i>), and the predicate is an <b>adverb</b> (<i>zimno, ciepło, gorąco, słabo, niedobrze, dobrze, źle</i>). The person is in the <b>Celownik</b>, the case of the one <b>to whom</b> something happens (D6: <i>celownik ← cel</i>, the target): the cold “comes to” me. Spanish <i>tengo frío</i> says it with “have”; the Polish picture is Spanish <i>me da frío</i> or <i>me hace frío</i>: “it is cold <i>to me</i>”.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Czas</th><th>Forma</th><th>Przykład</th></tr>
+<tr><td>teraźniejszy</td><td><b>jest</b> + Cel. + przysłówek</td><td><i>Jest mi zimno. Jest jej słabo. Czy jest panu ciepło?</i></td></tr>
+<tr><td>przeszły</td><td><b>było</b> (neuter, for everybody)</td><td><i>W nocy <b>było</b> mu zimno.</i> — never *<i>był mu zimno</i>, even for Marek</td></tr>
+<tr><td>przyszły</td><td><b>będzie</b></td><td><i>W kurtce będzie ci ciepło.</i></td></tr>
+<tr><td>bez <i>jest</i> (mowa)</td><td>Cel. + przysłówek</td><td><i>Zimno mi. Niedobrze mi.</i> — <i>mi</i> after the adverb, because a clitic cannot open the sentence</td></tr>
+</table></div>
+<p><b>Three different sentences, three structures.</b> Polish separates what Spanish often blurs:</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Who/what</th><th>Polish</th><th>Mechanism</th><th>Spanish</th></tr>
+<tr><td>a thing has a property</td><td><i>Woda jest <b>zimna</b>.</i></td><td>subject + adjective that agrees (ż.)</td><td><i>el agua está fría</i></td></tr>
+<tr><td>a place has a state</td><td><i>W maszynowni jest <b>gorąco</b>.</i></td><td>no subject, adverb, no person</td><td><i>hace calor</i></td></tr>
+<tr><td>a person experiences it</td><td><i>Jest <b>mi</b> gorąco.</i></td><td>no subject, adverb + <b>Celownik</b></td><td><i>tengo calor</i></td></tr>
+</table></div>
+<p>Hence the error a Spaniard makes from <i>estoy frío</i>: *<i>Jestem zimny</i> means “I am cold to the touch” or “I am a cold person” — not “I feel cold”.</p>
+<p><b>Biernik or Celownik? One table for the clinic.</b> The two constructions often sit in one sentence (<i>Boli <b>mnie</b> głowa i jest <b>mi</b> zimno</i>), so learn the pronouns as pairs:</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Osoba</th><th>Biernik — <i>boli …</i></th><th>Celownik — <i>jest … zimno</i></th><th>Spanish</th></tr>
+<tr><td>ja</td><td><i>mnie</i></td><td><i>mi</i> (stressed <i>mnie</i>)</td><td>me</td></tr>
+<tr><td>ty</td><td><i>cię</i> (stressed <i>ciebie</i>)</td><td><i>ci</i> (stressed <i>tobie</i>)</td><td>te</td></tr>
+<tr><td>on</td><td><i>go</i> (stressed <i>jego</i>)</td><td><i>mu</i> (stressed <i>jemu</i>)</td><td>le</td></tr>
+<tr><td>ona</td><td><i>ją</i> (under negation <i>jej</i>)</td><td><i>jej</i></td><td>le</td></tr>
+<tr><td>my / wy / oni</td><td><i>nas / was / ich</i></td><td><i>nam / wam / im</i></td><td>nos / os / les</td></tr>
+<tr><td>pan / pani</td><td><i>pana / panią</i></td><td><i>panu / pani</i></td><td>le (usted)</td></tr>
+</table></div>
+<p><b>More Celownik at the doctor’s</b> (all D6 jobs): the recipient — <i>Lekarka przepisała <b>mu</b> syrop</i>, <i>farmaceutka wydała <b>mu</b> leki</i>; the person affected by an action on their body — <i>Pielęgniarka zmierzyła <b>mi</b> ciśnienie</i> (D9; Spanish <i>me tomó la presión</i>), <i>Kręci <b>mi</b> się w głowie</i> “I feel dizzy” (met in passing). Notice that Polish uses the Celownik exactly where Spanish uses <i>me/le</i> for “to/for me” — the only place the languages part is <i>boleć</i>, which takes the Biernik.</p>
+<div class="rule"><b>Rule of thumb.</b> <b>boli / bolą</b> → the person in the <b>Biernik</b> (<i>mnie, go, ją, pana</i>). <b>jest / było / będzie + zimno, słabo, niedobrze …</b> → the person in the <b>Celownik</b> (<i>mi, mu, jej, panu</i>). <b>czuć się</b> → the person is the <b>subject</b> (Mianownik): <i>Marek czuje się źle.</i> Three verbs, three cases for the same suffering man.</div>
+</section>
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Click a sentence for translation and note. <b>Sentences 8–10 carry the facts verified on 2026-11-19</b>; Marek’s illness, the doctor and every figure about him (38.5 °C, twenty minutes, three days) are invented. <b>Dialogue 11–14 is invented</b>, including the dosage — not medical advice. Open risk #5 (unshifted present in reported speech) appears in sentences 2 and 6 and in Question 3.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż / ukryj tłumaczenia</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. W poniedziałek rano Marek <span class="sp">czuł się</span> źle: <span class="sp">bolała go głowa</span> i gardło, a w nocy <span class="sp">było mu zimno</span>.</div>
+      <div class="t">On Monday morning Marek felt ill: his head and throat hurt, and at night he was cold.</div>
+      <div class="n">All three §3 structures in one sentence: <b>Marek czuł się</b> (subject, Mian.) + adverb <i>źle</i>; <b>bolała go głowa</b> (body part = subject, <i>go</i> = Biernik); <b>było mu zimno</b> (no subject, neuter <i>było</i>, <i>mu</i> = Celownik). <b>bolała</b> agrees with the <b>nearest</b> subject <i>głowa</i> (ż.) — normal when the verb comes before two coordinated subjects; <i>bolały go głowa i gardło</i> is also possible. <i>gardło</i> D53 (the bottleneck word, here literal). <i>w poniedziałek</i>: w + Biern. for a day.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Termometr pokazał trzydzieści osiem i pół stopnia, więc Marek wiedział, że <span class="sp">ma gorączkę</span>.</div>
+      <div class="t">The thermometer showed thirty-eight and a half degrees, so Marek knew he had a fever.</div>
+      <div class="n"><b>trzydzieści osiem i pół stopnia</b>: with <i>i pół</i> the noun goes to the <b>Dopełniacz singular</b> (<i>stopnia</i>, D27), as decimals do (D75). <b>wiedział, że ma</b>: past verb of knowing + <b>unshifted present</b> (open risk #5, D18): Spanish says <i>sabía que tenía</i>, Polish keeps <i>ma</i>. <b>mieć gorączkę</b> (Biern.). <i>termometr, pokazać</i> met in passing.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Zadzwonił do <span class="sp">przychodni</span> i <span class="sp">zapisał się na wizytę</span> u lekarza rodzinnego.</div>
+      <div class="t">He phoned the clinic and booked an appointment with the family doctor.</div>
+      <div class="n"><b>zadzwonić do</b> + Dop. (D72) — <i>przychodni</i> (soft feminine: Dop. = <i>-i</i>). <b>zapisać się na</b> + <b>Biernik</b> (<i>wizytę</i>: the slot you get). <b>u</b> + Dop. (<i>u lekarza</i>) = “at somebody’s”, the doctor as a person. <i>lekarz rodzinny</i> “family doctor” (<i>rodzinny</i> ← <i>rodzina</i>, met in passing). Two dk. verbs = two completed steps in sequence (D74).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. W <span class="sp">rejestracji</span> podał swój PESEL i czekał na korytarzu dwadzieścia minut.</div>
+      <div class="t">At the front desk he gave his PESEL number and waited in the corridor for twenty minutes.</div>
+      <div class="n"><b>w rejestracji</b>: w + Miejsc. <b>podał</b> (dk., one act) vs <b>czekał</b> (ndk., a stretch of time). <b>dwadzieścia minut</b>: duration as a bare <b>Biernik</b> (5+ → Dop. pl. <i>minut</i>); <i>przez dwadzieścia minut</i> (D81) is equally correct. <i>PESEL</i> = the Polish personal ID number (masculine, <i>numeru PESEL</i>). <i>czekać, korytarz, minuta</i> met in passing.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. <span class="sp">Lekarka</span> zbadała go, posłuchała płuc i zapytała: „Co pana <span class="sp">boli</span>?”</div>
+      <div class="t">The doctor examined him, listened to his lungs and asked: “What hurts?”</div>
+      <div class="n"><b>zbadała go</b>: <i>zbadać</i> (D65) + Biernik <i>go</i>. <b>posłuchać</b> + <b>Dopełniacz</b> (<i>płuc</i>, Dop. of <i>płuca</i>, met in passing) — verbs of listening and searching take the Dop. (as <i>szukać</i> D81). <b>Co pana boli?</b> — <i>co</i> = subject (Mian.), <i>pana</i> = Biernik of the polite <i>pan</i> (§3A). The past ending <b>-ła</b> shows the doctor is a woman.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Po badaniu powiedziała, że to jest <span class="sp">przeziębienie</span>, a nie <span class="sp">grypa</span>.</div>
+      <div class="t">After the examination she said it was a cold, not flu.</div>
+      <div class="n"><b>Open risk #5.</b> <b>powiedziała, że to jest</b> — Polish keeps the <b>present</b> (Spanish and English shift to <i>era / was</i>). <b>po badaniu</b>: po + Miejsc. (D65 <i>badanie</i>). <b>a nie</b> = “and not, rather than”: the contrastive <i>a</i>. Both <i>przeziębienie</i> and <i>grypa</i> are in the Mianownik after <i>to jest</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Przepisała mu syrop na kaszel</span> i <span class="sp">tabletki</span> na gorączkę; antybiotyk nie był potrzebny.</div>
+      <div class="t">She prescribed him a cough syrup and tablets for the fever; an antibiotic was not needed.</div>
+      <div class="n"><b>przepisać</b> + <b>Celownik</b> (recipient, <i>mu</i>) + <b>Biernik</b> (<i>syrop, tabletki</i>) — §3B. <b>na kaszel, na gorączkę</b>: <b>na + Biern.</b> = what the medicine is for (§3A). <i>przepisać</i> ↔ <i>przepis</i> D25 (the log already notes “lekarz przepisuje lek”). <b>nie był potrzebny</b>: subject <i>antybiotyk</i> (m.) → <i>był</i>, adjective agrees; <i>antybiotyk, potrzebny</i> met in passing.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. <span class="sp">Recepta</span> była elektroniczna: od ósmego stycznia dwa tysiące dwudziestego roku lekarze w Polsce muszą wystawiać <span class="sp">e-recepty</span>.</div>
+      <div class="t">The prescription was electronic: since 8 January 2020 doctors in Poland have had to issue e-prescriptions.</div>
+      <div class="n"><b>od</b> + the full date in the <b>Dopełniacz</b> (D77): <i>ósmego stycznia dwa tysiące dwudziestego roku</i> — only the last numeral word is an ordinal and declines; <i>dwa tysiące</i> stays. <b>muszą</b> (present): the rule is still in force; Polish uses <i>od</i> + present where English needs “have had to” (<i>od</i> + present, the D86 preview). <b>Fact:</b> RMF24 and Antyweb (verified 2026-11-19).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Marek dostał SMS z czterocyfrowym <span class="sp">kodem</span>; w <span class="sp">aptece</span> podał kod i numer PESEL, a <span class="sp">farmaceutka</span> wydała mu <span class="sp">leki</span>.</div>
+      <div class="t">Marek got a text message with a four-digit code; at the pharmacy he gave the code and his PESEL number, and the pharmacist handed him the medicines.</div>
+      <div class="n"><b>z czterocyfrowym kodem</b>: <b>z + Narzędnik</b> (“with”, accompaniment); <i>cztero-cyfrowy</i> = combining form <i>cztero-</i> (as <i>trój-</i> D61) + <i>cyfra</i> “digit”. <b>w aptece</b>: Miejsc., <b>k → c</b>. <b>wydała mu leki</b>: Cel. recipient + Biern. pl. <i>dostać SMS</i> (written) / <i>SMS-a</i> (spoken, treated like an animate noun) — both heard. <b>Fact:</b> 4-digit code + PESEL (RMF24, 2020).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Lekarka wystawiła mu też <span class="sp">zwolnienie lekarskie</span> na trzy dni — od pierwszego grudnia dwa tysiące osiemnastego roku takie zwolnienia są tylko elektroniczne.</div>
+      <div class="t">The doctor also gave him a sick note for three days — since 1 December 2018 such sick notes are only electronic.</div>
+      <div class="n"><b>wystawić</b> + Cel. + Biern. (same frame as <i>przepisać</i>). <b>na trzy dni</b>: <b>na + Biern.</b> = a planned period (D79: <i>na 35 lat</i>), not <i>przez</i>. <b>od</b> + full date in the Dop. again; <i>pierwszego grudnia</i>. <b>są</b>: present, still valid. <b>Fact:</b> ZUS (title and description, verified 2026-11-19).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. Farmaceutka: Dzień dobry, w czym mogę pomóc?</div>
+      <div class="t">Pharmacist: Good morning, how can I help?</div>
+      <div class="n"><b>w czym</b> = Miejsc. of <i>co</i> (“in what”). <i>pomóc</i> (dk.) normally takes the <b>Celownik</b> (<i>pomóc panu</i>, D6 <i>pomagać</i>); here the person is understood. The standard shop opener. <b>Invented dialogue (11–14).</b></div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. Marek: Mam <span class="sp">e-receptę</span>. Kod to cztery, siedem, jeden, dwa, a tu jest mój PESEL.</div>
+      <div class="t">Marek: I have an e-prescription. The code is four, seven, one, two, and here is my PESEL.</div>
+      <div class="n"><b>mam e-receptę</b>: Biernik <b>-ę</b>. <b>Kod to …</b>: <i>to</i> as a linking “is” in identifications (= <i>kod jest …</i>); digits are read one by one in the nominative. <b>a tu jest</b>: the <i>a</i> of “and, while” (next item).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. Farmaceutka: Syrop trzy razy dziennie po jednej łyżce, tabletki tylko przy gorączce. Jak się pan <span class="sp">czuje</span>?</div>
+      <div class="t">Pharmacist: The syrup three times a day, one spoonful each time; the tablets only when you have a fever. How are you feeling?</div>
+      <div class="n"><b>trzy razy dziennie</b> (<i>razy</i> D75). <b>po jednej łyżce</b>: distributive <b>po + Miejsc.</b> “one each time” (<i>łyżka</i> met in passing, <b>k → c</b>). <b>przy gorączce</b>: <b>przy + Miejsc.</b> “with, in the presence of”. <b>Jak się pan czuje?</b>: polite 3rd person + <i>czuć się</i>; <i>się</i> in second position after <i>jak</i>. <b>Dawkowanie</b> invented — not advice.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. Marek: <span class="sp">Słabo</span>: jest mi zimno i <span class="sp">bolą mnie plecy</span>. Ale za kilka dni na pewno <span class="sp">wyzdrowieję</span>.</div>
+      <div class="t">Marek: Weak: I’m cold and my back hurts. But in a few days I’ll surely be well again.</div>
+      <div class="n"><b>Słabo</b> answers <i>jak się czuje?</i> with an adverb. <b>jest mi zimno</b> (Cel.) + <b>bolą mnie plecy</b> (Biern., <b>plural</b> verb for <i>plecy</i>) — the two §3 frames side by side. <b>za kilka dni</b>: <b>za + Biern.</b> = “in (time from now)”; <i>kilka</i> + Dop. pl. <b>wyzdrowieję</b>: dk. present form = future (D71).</div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three sentences before revealing the answer). Click to reveal.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Co bolało Marka w poniedziałek rano?</div>
+    <div class="qh">Sentence 1. §3A: body part = subject; person in the Biernik; past agreement.</div>
+    <div class="a"><span class="pl">Marka bolała głowa i gardło.</span> (or <i>Bolały go głowa i gardło.</i>) The question has <b>co</b> as subject and <b>Marka</b> (Biernik) as the sufferer; the answer keeps both cases. <b>Marka</b> first: he is the known topic, the body parts are the news. Past: <b>bolała</b> agrees with the nearest subject <i>głowa</i>. Błąd: *<i>Marek bolał głowę</i> (that would mean Marek caused his head pain).</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz po polsku trzy zdania: (a) “My back hurts.” (b) “Yesterday I was cold.” (c) “Her ear doesn’t hurt any more.”</div>
+    <div class="qh">Written. §3A–B: plecy = plural; było + Celownik; ją → jej under negation.</div>
+    <div class="a"><span class="pl">(a) Bolą mnie plecy. (b) Wczoraj było mi zimno. (c) Już nie boli jej ucho.</span> (a) <b>bolą</b>: <i>plecy</i> is plural only. (b) <b>było</b> (neuter, no subject) + <b>mi</b> (Celownik) — never *<i>byłem zimny</i>. (c) under <b>nie</b> the Biernik <i>ją</i> becomes the Dopełniacz <b>jej</b>; <i>ucho</i> stays the subject (Mian.), so the verb is 3rd sg. <i>Już nie</i> = “no longer”. Also correct: <i>Ucho już jej nie boli.</i></div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co powiedziała lekarka po badaniu?</div>
+    <div class="qh">Sentence 6. Unshifted present after <b>powiedziała, że</b> (open risk #5).</div>
+    <div class="a"><span class="pl">Lekarka powiedziała, że to jest przeziębienie, a nie grypa.</span> Past verb of saying + <b>że</b> + the content in the <b>present</b> (<i>jest</i>), because Polish reports from the speaker’s “now” (D18, D77). Błąd: *<i>że to było przeziębienie</i> — that would mean the cold was already over when she spoke. <b>po badaniu</b>: po + Miejsc.</div></div>
+</section>
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Fourteen entries (about thirty-eight words)</b>: <i>lekarz · lekarka · lek · lekarstwo, apteka · farmaceuta · farmaceutka, recepta · e-recepta · kod, przychodnia · rejestracja · zapisać się · wizyta, boleć · rozboleć · ból, głowa · brzuch · plecy, ucho / uszy · nos, gorączka · gorący · gorąco, kaszel · kaszleć · katar, przeziębić się · przeziębienie · grypa, chory · zdrowy · zdrowie · wyzdrowieć, czuć się / poczuć się, zimno · słabo · niedobrze, tabletka · syrop · dawka</i>. <b>Debts closed:</b> <i>głowa</i> (D79), <i>chory</i> (D70). Links: <i>czuć się ↔ czujnik</i> (D39), <i>dawka ← dawać</i> (D6), <i>przepisać ↔ przepis</i> (D25), <i>gorąco ↔ ciepło</i> (D57), <i>gardło</i> (D53), <i>oko → oczy</i> (D14) ↔ <i>ucho → uszy</i>, <i>przychodnia ↔ maszynownia</i> (D63, place suffix).</li>
+<li><b>Grammar §3A:</b> <b>boli mnie głowa</b> — body part = subject (Mian.), verb agrees with it (<i>bolą mnie plecy, bolało mnie gardło</i>); person = <b>Biernik</b> (<i>mnie, go, ją, pana</i>), not the Spanish dative; under negation <i>ją → jej</i>; <i>Co pana boli?</i>; order known → new; <i>mieć</i> + symptom; <i>na</i> + Biern. for the medicine’s purpose. <b>§3B:</b> <b>jest mi zimno</b> — no subject, neuter <i>było</i>, adverb, person in the <b>Celownik</b>; thing / place / person: <i>woda jest zimna</i> / <i>jest zimno</i> / <i>jest mi zimno</i>; Biernik–Celownik pronoun pairs; Celownik of recipient (<i>przepisała mu</i>). No new Tablica (eleven).</li>
+<li><b>Facts (verified 2026-11-19):</b> e-prescriptions compulsory since 8 January 2020; four-digit code by SMS/e-mail + PESEL in the pharmacy; electronic-only sick notes since 1 December 2018 (ZUS title); NFZ out-of-hours care Mon–Fri 18:00–8:00 and round the clock on public holidays; 112 or 999 for a sudden threat to life. <b>Sources disagree:</b> default validity of an e-prescription (30 days vs not stated; antibiotics 7 days in one 2020 source) — not used in the reading. <b>Invented:</b> Marek’s illness, the doctor, the figures and the dosage in the dialogue.</li>
+<li><b>Difficulty (predicted):</b> (1) <b>*boli mi</b> instead of <b>boli mnie</b> (Spanish dative reflex); (2) <b>verb agreement with the body part</b>, especially plural <i>plecy</i> and the past (<i>bolało mnie gardło</i>); (3) <b>*byłem zimny</b> / <b>*był mi zimno</b> instead of <i>było mi zimno</i>; (4) <b>ją → jej</b> under negation; (5) <b>no backshift</b> (risk #5: sentences 2 and 6, Q3); (6) <b>katar ≠ catarro</b>, <b>recepta ≠ receta de cocina</b>; (7) sounds: <b>gorączka</b> [ɡɔˈrɔnt͡ʂka], <b>przeziębić</b> [pʂɛˈʑɛmbʲit͡ɕ], <b>farmaceuta</b> [farmaˈt͡sɛwta]. Reading held at ten sentences plus a four-line dialogue; one written question (Q2).</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 83, Mechanical / General Engineering):</b> <i>Oczyszczanie spalin: skrubery i katalizator SCR / Exhaust gas cleaning: scrubbers and SCR catalysts</i>. Back to the engine room: how a ship removes sulphur oxides with a scrubber and nitrogen oxides with urea in a selective catalytic reduction unit, and why the limits are stricter inside the emission control areas — facts to be verified by search, building on D36 (<i>silnik</i>), D58 (<i>paliwa</i>) and D63 (MARPOL). The grammar describes processes the way a manual does: the passive and the <i>się</i> forms of the D26 ladder (<i>spaliny są oczyszczane</i>). No quiz tomorrow; the next quiz is at session 84 (Days 82–83), so today’s <i>boli mnie</i> and <i>jest mi zimno</i> will come back then.</div>
+</section>
+<script type="application/json" id="lesson-meta">{"day": 82, "level": "A2", "domain": "general", "topic": "U lekarza i w aptece", "new_words": ["lekarz", "lekarka", "lekarski", "lek", "lekarstwo", "zwolnienie lekarskie", "apteka", "farmaceuta", "farmaceutka", "recepta", "e-recepta", "kod", "przychodnia", "rejestracja", "zapisać się", "zapisywać się", "wizyta", "boleć", "rozboleć", "ból", "głowa", "brzuch", "plecy", "ucho", "uszy", "nos", "gorączka", "gorący", "gorąco", "kaszel", "kaszleć", "katar", "przeziębić się", "przeziębiać się", "przeziębienie", "grypa", "chory", "zdrowy", "zdrowie", "wyzdrowieć", "czuć się", "poczuć się", "zimno", "słabo", "niedobrze", "tabletka", "syrop", "dawka"], "recycled_words": ["gardło", "ząb", "oko", "ręka", "noga", "objaw", "badać", "zbadać", "badanie", "temperatura", "stopień", "ciśnienie", "choroba", "ciepło", "dobrze", "dać", "dawać", "godzina", "dzień", "termin", "razy", "czujnik", "przepis", "przepisać", "zadzwonić", "pan", "pani", "wiedzieć", "dzwonić", "umowa", "elektroniczny", "maszynownia", "według", "połowa", "przez", "sekunda", "wynaleźć", "musieć", "mieć", "rok", "pierwszy", "styczeń", "grudzień"], "grammar_topics": ["case-nom", "case-acc", "case-dat", "pronouns-personal", "neg-gen", "prepositions", "word-order", "reported", "aspect"], "quiz": false}</script>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

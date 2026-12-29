@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 30 — Tolerancje i pasowania</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 30 — Tolerancje i pasowania <span class="en">/ Tolerances and fits</span></h1>
+  <div class="meta">Cykl: <b>General Engineering</b> · Sesja <b>30</b> · Gramatyka: <b>liczebnik w technice</b> · <b>QUIZ: Dni 28–29</b></div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Powtórka / Review quiz — Dni 28–29</h2>
+  <p><b>Session 30 is a multiple of three, so this is a quiz day.</b> It covers Day 28 (the rudder and
+  steering gear) and Day 29 (pumps and the hydraulic system), and it also carries five items that are not
+  about either lesson at all: the three <b>inaudible orthographic problems</b> and the <b>aspect-direction
+  test</b>, both untouched since Day 27 and due today by standing schedule, and the <b>light-verb
+  Spanish→Polish retest</b>. <b>Five of the eight items are marked WRITTEN.</b> Scoring: eight items,
+  below six correct → re-read Day 28 §3A and Day 29 §3A before Day 31; below four → also re-copy the three
+  orthography cards this week.</p>
+
+  <div class="toolbar"><button onclick="toggleAll('.q0','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">1. <b>NAPISZ.</b> Sześć słów: <i>rzecz,
+  zamarzać, wietrze, zmarzlina, morze, mierzić</i>. Dla każdego napisz D (prawdziwy dwuznak <span class="mono">rz=[ʐ]</span>) albo R+Z (dwa osobne dźwięki, jak w <i>marznąć</i>).</div>
+    <div class="qh">Open risk #7, last tested together on Day 27, due again today. Write it — this cannot
+    be scored by ear, since all six are spelled identically.</div>
+    <div class="a"><b>rzecz</b> — D (prawdziwy dwuznak, ← *rečь, palatalizowane r').<br>
+    <b>zamarzać</b> — R+Z (za- + marz-, jak <i>zamarznąć</i> D19).<br>
+    <b>wietrze</b> — D (locative of <i>wiatr</i>, D15: przegłos i r→rz strzelają razem, prawdziwy dwuznak).<br>
+    <b>zmarzlina</b> — R+Z (z- + marz- + -lina, ta sama rodzina co <i>zamarzać</i>).<br>
+    <b>morze</b> — D (← *morje, prawdziwy dwuznak, jak D19 zawsze podawał jako przykład kontrastowy).<br>
+    <b>mierzić</b> — R+Z (na wyjątkowej liście D19: <i>marznąć, zamarznąć, zmarzlina, mierzić, obmierzły,
+    tarzać się</i>).<br>
+    <b>3 na 3.</b> Diagnostyka: jeśli słowo jest na liście wyjątków albo słyszysz wyraźną granicę
+    morfemu (rdzeń kończący się na r, przyrostek zaczynający się na z), to R+Z; inaczej D.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Razem czy osobno? Sześć fraz: (a) niezależny zespół (b) Nie zassaliśmy cieczy przed uruchomieniem. (c) łożysko oporowe (d) niedokładny pomiar (e) Nie dokonano pomiaru szczelności. (f) nieszczelny zawór.</div>
+    <div class="qh">Open risk #3, last tested together on Day 27. One item has no <i>nie</i> in it at all —
+    the trick device Day 24 and Day 27 both used — and one item doubles as a check on the genitive-of-negation
+    boundary.</div>
+    <div class="a">(a) <b>niezależny</b> — RAZEM (przymiotnik zleksykalizowany, D28: „niezależny" znaczy
+    „independent" jako jedna cecha, nie „nie jest zależny w danej chwili").<br>
+    (b) <b>Nie zassaliśmy</b> — OSOBNO (przeczenie czasownika, zawsze osobno).<br>
+    (c) <b>łożysko oporowe</b> — ŻADNEGO „nie" W TEJ FRAZIE. To pułapka: „oporowe" nazywa łożysko od tego,
+    czemu się OPIERA, nie jest zaprzeczeniem niczego (D23).<br>
+    (d) <b>niedokładny</b> — RAZEM (przymiotnik zleksykalizowany: „niedokładny" = „inaccurate", jedna
+    cecha, nie chwilowy brak dokładności).<br>
+    (e) <b>Nie dokonano</b> — OSOBNO (przeczenie bezosobnika -no, D10). <b>I to NIE jest dopełniacz przeczenia:</b>
+    <i>dokonać</i> rządzi dopełniaczem niezależnie od przeczenia (dokładnie ta sama pułapka co D27's
+    item 4(c) z <i>unikać</i>), więc <i>pomiaru szczelności</i> zostałoby w dopełniaczu nawet w zdaniu
+    twierdzącym.<br>
+    (f) <b>nieszczelny</b> — RAZEM (przymiotnik zleksykalizowany: „nieszczelny" = „leaky", zbudowany od
+    dzisiejszego <i>szczelny</i> D21 tym samym mechanizmem co (a) i (d)).<br>
+    <b>Wzór do zapamiętania: gdy „nie" zmienia znaczenie przymiotnika w NOWE, ustalone słowo — RAZEM;
+    gdy tylko zaprzecza czasownikowi lub bezosobnikowi w danym zdaniu — OSOBNO.</b></div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Uzupełnij: (a) „___ spadku ciśnienia doszło do kawitacji" (as a result of) (b) „___ przekroczenie tolerancji, część odrzucono" (due to — uwaga na przypadek!) i powiedz, który z tych dwóch łączników pisze się JEDNYM słowem.</div>
+    <div class="qh">Open risk #8, the third inaudible orthographic problem — <i>na skutek</i> versus
+    <i>wskutek</i> versus the case-exception <i>ze względu na</i>, filed on Day 20's compound-preposition
+    table and untested since Day 21.</div>
+    <div class="a">(a) <b>Wskutek spadku ciśnienia doszło do kawitacji</b> (albo równie poprawnie: <i>Na
+    skutek spadku ciśnienia…</i>) — obie formy rządzą DOPEŁNIACZEM (<i>spadku</i>).<br>
+    (b) <b>Ze względu na przekroczenie tolerancji, część odrzucono</b> — <i>ze względu na</i> jest
+    WYJĄTKIEM z całej tabeli D20: rządzi BIERNIKIEM (<i>przekroczenie</i>, nie <i>przekroczenia</i>), nie
+    dopełniaczem.<br>
+    <b>Które pisze się jednym słowem?</b> Tylko <b>wskutek</b> (w + skutek zrosło się w jedno słowo);
+    <b>na skutek</b> to zawsze dwa osobne słowa, a <b>ze względu na</b> to trzy. Trzy różne łączniki, trzy
+    różne ortografie, jeden dopełniacz i jeden wyjątek biernikowy.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">4. Trzy nieznane czasowniki dokonane: <i>wybudować, wyjaśnić, zaokrąglić</i> (dzisiejsze!). Dla każdego zastosuj Procedurę 2 (zdejmij prefiks) i podaj niedokonany.</div>
+    <div class="qh">Open risk #10, due since Day 27. One of the three is today's own new verb — a fair
+    test of whether §2 was actually read before the quiz.</div>
+    <div class="a"><b>wybudować</b> → zdejmij <i>wy-</i> → <b>budować</b>, prawdziwe słowo (D1!), TO SAMO
+    znaczenie → <b>urządzenie 1</b>, niedokonany = <b>budować</b> (dokładnie ten sam mechanizm co
+    <i>budować/zbudować</i> z Dnia 1 — dwa różne prefiksy, jeden pusty rdzeń niedokonany).<br>
+    <b>wyjaśnić</b> → zdejmij <i>wy-</i> → <b>*jaśnić</b>, słowo nie istnieje w tym znaczeniu (jest
+    <i>jaśnieć</i> „to grow bright", INNE znaczenie) → <b>urządzenie 2</b>, niedokonany dorobiony
+    sufiksem = <b>wyjaśniać</b>.<br>
+    <b>zaokrąglić</b> → zdejmij <i>za-</i> → <b>*okrąglić</b>, nie istnieje jako czasownik (<i>okrągły</i>
+    to tylko przymiotnik) → <b>urządzenie 2</b>, niedokonany = <b>zaokrąglać</b> — dokładnie ta para
+    podana w §2 dzisiaj.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">5. Cztery zwroty, hiszpański nawyk kontra polski czasownik lekki: (a) tomar una medición (b) sacar una conclusión (c) someter a prueba (d) medir con precisión de.</div>
+    <div class="qh">Open risk #12, the Spanish→Polish direction, retested as required. All four have a
+    literal Polish translation that a Spanish speaker reaches for first and that is wrong.</div>
+    <div class="a">(a) <b>dokonać pomiaru</b> (D23) — NIE <i>*robić pomiar</i>.<br>
+    (b) <b>wyciągnąć wniosek</b> (D27) — NIE <i>*robić wniosek</i>.<br>
+    (c) <b>poddać próbie</b> (D23) — NIE <i>*robić próbę</i>.<br>
+    (d) <b>zmierzyć z dokładnością do</b> (dzisiejsza rama, §3) — regularne, ale warto zauważyć, że TO
+    jest dokładnie miejsce, gdzie hiszpańskie <i>con precisión de</i> i polskie <i>z dokładnością do</i>
+    faktycznie się pokrywają: pierwszy raz w tym zestawie hiszpański nawyk prowadzi do poprawnej
+    polskiej ramy zamiast do błędu.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">6. <b>NAPISZ.</b> Yesterday the mechanic said: "The shaft fits the hole with an interference fit." Write the Polish reported-speech version, keeping the tense you would expect from Spanish/English backshifting rules — or not.</div>
+    <div class="qh">Open risk #5, backshifting, heavily serviced across Days 28–29 and due for retest today
+    as production rather than recognition.</div>
+    <div class="a"><span class="pl">Mechanik powiedział wczoraj, że wałek pasuje do otworu z wciskiem.</span><br>
+    <b>pasuje</b> stays PRESENT even though the reporting verb <i>powiedział</i> is past and the statement
+    was made yesterday — Polish reported speech never backshifts (D18's rule, its eighth-or-so retest
+    since). A Spanish or English instinct writes <i>pasował</i>; that is the error, and it silently
+    changes the meaning to "the shaft fit the hole [at some past moment, possibly no longer true]".</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">7. Ile lat minęło między pierwszą pompą zębatą (Dzień 29) a pierwszą prawdziwą pompą odśrodkową Papina? Odpowiedz pełnym zdaniem po polsku, z liczebnikiem.</div>
+    <div class="qh">Days 28–29 factual recall, plus arithmetic inside a Polish sentence — a small preview
+    of today's own numeral grammar.</div>
+    <div class="a"><span class="pl">Między pierwszą pompą zębatą z tysiąc pięćset dziewięćdziesiątego
+    trzeciego roku a pompą Papina z tysiąc sześćset osiemdziesiątego dziewiątego roku minęło dziewięćdziesiąt
+    sześć lat.</span><br>
+    1689 − 1593 = 96. <b>dziewięćdziesiąt sześć lat</b> — the 5-and-up numeral bracket (D5), genitive
+    plural <i>lat</i> (the suppletive plural of <i>rok</i>, already owned).</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">8. <b>NAPISZ.</b> "The shaft has a nominal diameter of 50 mm and a limit deviation of ±0.02 mm, so a caliper reading of 49.99 mm falls within the tolerance interval." Translate into Polish.</div>
+    <div class="qh">The item that cannot be scored without writing, per the block's standing instruction —
+    it forces every piece of today's vocabulary and today's numeral grammar into one sentence at once.</div>
+    <div class="a"><span class="pl">Wałek ma wymiar nominalny pięćdziesięciu milimetrów i odchyłkę
+    graniczną plus minus zero przecinek zero dwa milimetra, więc odczyt suwmiarki czterdzieści dziewięć
+    przecinek dziewięćdziesiąt dziewięć milimetra mieści się w przedziale tolerancji.</span><br>
+    <b>ma wymiar</b> + dop. (a characteristic, D19's <i>o + miejscownik</i> frame is an equally valid
+    alternative: <i>wałek o wymiarze nominalnym pięćdziesięciu milimetrów</i>); <b>plus minus</b> read as
+    two separate words before the decimal; <b>przecinek</b> is the spoken decimal point, never
+    <i>kropka</i>; <b>mieści się w</b> + miejsc. — "falls within".</div></div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>Two more Day 3 words finally get their machinery.</b> <i>tolerancja</i> and <i>dokładność</i> and
+  <i>suwmiarka</i> arrived on the third day of this course, before you had anything precise enough to need
+  them for — you were given the instrument and the concept before you were given a single reason a real
+  drawing would specify either one. Today gives the reason: no dimension machined by any real process comes
+  out exactly as drawn, so every dimension on a professional drawing needs a stated <b>range</b> it is
+  allowed to fall inside, not a single number. A drawing with a bare "50 mm" and nothing else is not a
+  finished drawing — it is an instruction with no way to check whether it was followed.</p>
+
+  <p>The system built to solve this problem has a name, <b>pasowanie</b>, "a fit" — the deliberately chosen
+  relationship between two mating parts, always described as a <b>wałek</b> (the external member: a shaft,
+  a pin, anything that goes IN or AROUND) and an <b>otwór</b> (the internal member: a hole, a bore, anything
+  that RECEIVES) — vocabulary borrowed from an actual shaft-and-hole pair but applied to any two mating
+  dimensions at all, even a flat key in a flat slot. <b>otwór</b> is also a small piece of unfinished
+  business: it is built on Day 9's <i>otworzyć</i> by exactly the mechanism Day 23 gave you a diagnostic
+  for, and today is the diagnostic's first live re-use since it was taught.</p>
+
+  <div class="rule"><b>THE ONE IDEA THE WHOLE LESSON HANGS ON.</b> A fit is not one number, it is TWO:
+  where the hole's actual size can land, and where the shaft's actual size can land. If the smallest
+  allowed hole is still bigger than the largest allowed shaft, there will always be play between them —
+  <b>luz</b> (already yours, since Day 22). If the smallest allowed hole is smaller than the largest allowed
+  shaft, the shaft will not go in without force — <b>wcisk</b>, today's new word, and the direct opposite of
+  <i>luz</i>. Everything else in the lesson — <i>odchyłka, przedział, klasa</i> — exists to say precisely
+  how much of either one.</div>
+
+  <p><b>Twelve entries.</b> Two are genuine debt-closings you have already been warned about
+  (<b>otwór</b>, joining Day 23's ó/o family; <b>odchyłka</b>, reactivating Day 8's <i>przechył/chylić</i>
+  family, one word short since then). One is a reactivation of Day 2's <i>wał</i> wearing a diminutive it
+  has never worn. One, <b>pasować</b>, joins a very short and specific list — the <b>aspectually defective
+  verbs</b> — that Day 21 opened and Days 22 and 26 have each added one member to since.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Twelve entries, about sixteen words. <b>otwór</b> closes a debt from Day 9 (<i>otworzyć</i>
+  never produced its own zero-suffix noun) and re-applies Day 23's ó/o diagnostic live; <b>odchyłka</b>
+  reactivates Day 8's <i>przechył/chylić</i> family; <b>wałek</b> is Day 2's <i>wał</i> with a diminutive;
+  <b>graniczny</b> reactivates Day 5's <i>granica</i>. Genuinely new roots: <b>wcisk</b> (from the D9/D17
+  <i>cisnąć</i> family, so not entirely fresh either), <b>przedział</b>, <b>chropowatość</b>,
+  <b>nominalny</b>, <b>klasa</b>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pasowanie</span><span class="e">a fit (mechanical) → pasować</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Neuter, verbal noun in <b>-anie</b> (Day 29's class, from an <i>-ować</i> verb
+        exactly like <i>zawirowanie ← wirować</i>): Dop. <b>pasowania</b> · Cel./Miejsc. <b>pasowaniu</b> ·
+        Narz. <b>pasowaniem</b> · Nom./Biern. pl. <b>pasowania</b> · Dop. pl. <b>pasowań</b>. Three named
+        families: <b>pasowanie luźne</b> (clearance fit, built on <i>luz</i>) · <b>pasowanie wciskowe</b>
+        (interference fit, built on today's <i>wcisk</i>) · <b>pasowanie mieszane</b> (transition fit —
+        could go either way depending on where in its own tolerance each part actually lands).</dd>
+        <dt>Rozbiór</dt><dd>Verbal noun from <b>pasować</b> (below) + <b>-anie</b>, entirely regular.</dd>
+        <dt>Wymowa</dt><dd>[pasɔˈva.ɲɛ]. Stress penultimate, <span class="mono">-VA-</span>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>pasowanie</b> is not a single number — it is the CHOICE of
+      relationship between two parts, decided at the drawing board, long before either part exists.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pasować / dopasować</span><span class="e">to fit, suit / to fit-adjust, to make fit</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>pasować</b> (conj. III D2: <i>pasuję, pasujesz, pasuje, pasujemy, pasujecie,
+        pasują</i>) governs <b>DO + dopełniacz</b>: <i>wałek pasuje do otworu</i>. <b>dopasować</b> (dk.,
+        same class: <i>dopasuję, dopasujesz…</i>) / <b>dopasowywać</b> (ndk., the <b>-ywa-/-uj-</b> shape
+        change flagged since D21 and repeated on D27's <i>opanowywać/porównywać</i>: infinitive
+        <i>dopasowywać</i>, present <i>dopasowuję</i>) — an ACTION verb, "to adjust something until it
+        fits", biernik of what is adjusted, <i>do</i> + dop. of what it must fit.</dd>
+        <dt>Aspekt</dt><dd><b>pasować, in the "to fit/suit" sense, has NO perfective partner at all.</b>
+        It joins a short, specific list this course has been building since Day 21: <b>sterować</b> (D8),
+        <b>musieć, mieć, kosztować, zależeć, wyglądać</b> (D21), <b>dryfować</b> (D22), <b>obowiązywać,
+        przysługiwać</b> (D26) — verbs whose meaning is a <b>STATE</b>, and states, by the logic Day 21
+        gave you, do not have a moment of completion to name. <i>Pasować</i> is the <b>ninth</b> member of
+        this list, and the cleanest yet: a fit either holds or it does not, at every instant it is true,
+        and there is no event called "finishing to fit". <b>dopasować</b>, by contrast, names a real event
+        — the act of adjusting — and behaves like any ordinary verb, with a normal aspect pair.</dd>
+        <dt>Rozbiór</dt><dd><i>pasować</i> ← German <b>passen</b> ← Middle French <b>passer</b> ← Vulgar
+        Latin <span class="mono">*passāre</span> ← Latin <b>passus</b> "a step, a pace" — so Polish
+        <i>pasować</i> and Spanish <i>pasar</i> share exactly the same Latin ancestor, but arrived by
+        completely different roads: Spanish inherited it directly, Polish borrowed it back through German
+        with a naturalising <i>-ować</i>. <b>dopasować</b> = <b>do-</b> "up to a point, to completion" +
+        <i>pasować</i>.</dd>
+        <dt>Wymowa</dt><dd>[paˈsɔ.vatɕ]. <b>w = [v]</b>, never [w]; <b>dopasować</b> [dɔpaˈsɔ.vatɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>pasować</i> and Spanish <i>pasar</i> are cousins through Latin
+      <i>passus</i> — but <i>pasować</i> has no perfective, because "fitting" never finishes, it just
+      keeps being true.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wcisk</span><span class="e">interference (fit) → cisnąć, D9/D17</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>wcisku</b> · Cel. <b>wciskowi</b> · Narz.
+        <b>wciskiem</b> · Miejsc. <b>wcisku</b> · Nom./Biern. pl. <b>wciski</b> · Dop. pl. <b>wcisków</b>.
+        Verbs <b>wciskać</b> (ndk., III: <i>wciskam</i>) / <b>wcisnąć</b> (dk., -nąć class of D16's
+        <i>pęknąć</i>, but with the root's own s→ś: <i>wcisnę, wciśniesz, wciśnie, wciśniemy, wciśniecie,
+        wcisną</i>; past <b>wcisnął, wcisnęła, wcisnęli</b>, <b>-ną- kept</b> in the past, unlike
+        <i>pękł</i>, because the root <i>cis-</i> does not end in an unsupportable cluster). <b>pasowanie z
+        wciskiem</b> = an interference fit — <i>z</i> + narz., "with interference" — the exact structural
+        opposite of <i>luz</i> (D22).</dd>
+        <dt>Rozbiór</dt><dd><b>w-</b> "into" + zero-suffix deverbal noun from <b>wciskać/wcisnąć</b>, "to
+        press/squeeze IN" — the SAME ROOT as Day 9's <b>ciśnienie</b> (pressure, a verbal noun from bare
+        <i>cisnąć</i>) and Day 17's <b>ściskanie</b> (compression, <i>ś-/z-</i> "together" + <i>cisnąć</i>).
+        Three members of one family now: <i>ciśnienie</i> presses everywhere at once, <i>ściskanie</i>
+        presses two things together, and <i>wcisk</i> presses one thing INTO another — three prefixes on
+        one verb, three different technical meanings.</dd>
+        <dt>Wymowa</dt><dd>[fˈtɕisk]. <b>w devoices to [f]</b> before the voiceless <i>ć</i>, the same rule
+        as Day 15's <i>powtarzać</i> [pɔf-]. <b>wciśniesz</b> [ˈftɕiɕɲɛʂ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>wcisk</b> joins <i>ciśnienie</i> (D9) and <i>ściskanie</i> (D17) as
+      the third member of the "press" family — this time the pressing is directional, one part forced
+      INTO another.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odchyłka</span><span class="e">deviation → przechył, D8</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, velar class (D3's <i>suwmiarka</i> pattern): Dop. <b>odchyłki</b> ·
+        Cel./Miejsc. <b>odchyłce</b> (<b>k→c</b>) · Biern. <b>odchyłkę</b> · Narz. <b>odchyłką</b> · Dop.
+        pl. <b>odchyłek</b> (fleeting <i>-e-</i>, the same insertion as D3's own <i>-ek</i> plurals).
+        <b>odchyłka górna/dolna</b> = upper/lower deviation; <b>odchyłka graniczna</b> = the limit
+        deviation, today's quiz vocabulary.</dd>
+        <dt>Rozbiór</dt><dd><b>od-</b> "away" + <b>chył-</b> + <b>-ka</b>. <span class="gloss">This root is
+        NOT new: Day 8 gave you <b>przechył</b> ("heel, list") ← <i>prze- + chył ← chylić ← PSl
+        <span class="mono">*xyliti</span> "to bend"</i>, with the family already listed there —
+        <i>pochylić, wychylić, schylić się, pochyły, pochylnia</i> (a slipway, met again Day 21). Today's
+        word simply supplies an eighth family member with a NEW prefix: <i>od-</i> "away", so an
+        <i>odchyłka</i> is, transparently, "a small leaning-away" — a dimension caught in the act of
+        drifting off its nominal value, in either direction.</span></dd>
+        <dt>Wymowa</dt><dd>[ɔˈdxɨw.ka]. Locative <b>odchyłce</b> [ɔˈdxɨw.tsɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a ship <b>heels</b> (<i>przechył</i>, D8) and a dimension
+      <b>deviates</b> (<i>odchyłka</i>) — the same root, "to lean", applied to a hull and to a number, eight
+      lessons apart.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">otwór</span><span class="e">a hole, a bore → otworzyć, D9</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Mian./Biern. <b>otwór</b> · <b>DOP. OTWORU</b> (ó→o) · Cel.
+        <b>otworowi</b> · Narz. <b>otworem</b> · <b>MIEJSC. OTWORZE</b> (r→rz, like D23's <i>oporze</i>,
+        D24's <i>odbiorze</i>, D26's <i>sporze</i>) · Nom./Biern. pl. <b>otwory</b> · Dop. pl.
+        <b>otworów</b>.</dd>
+        <dt>Rozbiór</dt><dd>A <b>zero-suffix deverbal noun</b> (D23's category, joining <i>obrót, odbiór,
+        opór, spór, wypór, obieg</i>) from <b>otworzyć/otwierać</b> (D9), "to open". <b>Day 23's own
+        diagnostic applied live, for the first time since it was taught:</b> does the family have a
+        "clean" <i>o</i> anywhere else? Yes — <i>otworzę, otworzysz, otwieram</i> all show plain <i>o</i>,
+        so the <i>ó</i> in bare <i>otwór</i> is secondary lengthening from the closed final syllable, and it
+        alternates back to <i>o</i> the moment a case ending opens that syllable — exactly the rule, exactly
+        the prediction, and exactly what <i>otworu</i> does.</dd>
+        <dt>Wymowa</dt><dd>[ˈɔt.fur]. <b>ó=[u]</b>; genitive <b>otworu</b> [ɔtˈfɔ.ru], vowel AND stress
+        both shift together, D23's usual signature.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>otwór</b> was owed since Day 9 — <i>otworzyć</i> gave you the verb
+      and never its own noun. And it is the cleanest possible demonstration of Day 23's ó/o diagnostic,
+      because the "clean o" evidence (<i>otworzę</i>) sits inside a verb you already know cold.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wałek</span><span class="e">a shaft, a pin (fit terminology) → wał, D2</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate, <b>fleeting -e-</b> (D28's <i>rumpel/rumpla</i> pattern):
+        Mian./Biern. <b>wałek</b> · <b>DOP. WAŁKA</b> (the <i>e</i> drops the moment a vowel ending is
+        added) · Cel. <b>wałkowi</b> · Narz. <b>wałkiem</b> · Miejsc. <b>wałku</b> · Nom./Biern. pl.
+        <b>wałki</b> · Dop. pl. <b>wałków</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>wał</b> (D2, "a shaft; also a rampart, a roller") + the diminutive
+        <b>-ek</b>. Not really "small" here — the diminutive has narrowed to a TECHNICAL sense: a
+        <i>wał</i> is the big drive shaft of a whole machine (D2's original context, an engine's crankshaft),
+        while a <i>wałek</i> is any precision-machined shaft or pin considered as one half of a fit — the
+        standard ISO term for the external, "male" member of any pasowanie, paired always with
+        <i>otwór</i>.</dd>
+        <dt>Wymowa</dt><dd>[ˈva.wɛk]. <b>ł=[w]</b>. Genitive <b>wałka</b> [ˈvaw.ka], the <i>e</i> gone.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>wałek</b> and <b>otwór</b> are the two words every ISO fit table is
+      built around — a <i>wałek</i> goes into an <i>otwór</i>, and the whole vocabulary of today's lesson is
+      just describing how well.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nominalny</span><span class="e">nominal</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>nominalny</b> · f. <b>nominalna</b> · n. <b>nominalne</b> · virile pl.
+        <b>nominalni</b> · non-virile pl. <b>nominalne</b>. <b>wymiar nominalny</b> = the nominal dimension
+        (D3's <i>wymiar</i> reactivated) — the "50" in "Ø50", the round number the drawing is built around,
+        as against the <i>rzeczywisty</i> (actual, measured) dimension.</dd>
+        <dt>Rozbiór</dt><dd>← Latin <b>nōminālis</b> ← <b>nōmen</b> "a name" ← PIE
+        <span class="mono">*h₁nómn̥</span> — a direct Latin loan, an exact cognate of Spanish
+        <i>nominal</i>. <span class="gloss">Worth noting once: Polish's OWN native word for "name",
+        <i>imię</i>, descends from the very same PIE root by direct inheritance rather than borrowing —
+        so <i>nominalny</i> and <i>imię</i> are, underneath, the same word arriving in Polish by two
+        different roads five thousand years apart, the identical situation Day 27 found between
+        <i>przyczyna</i> and Greek <i>poiéō</i>.</span></dd>
+        <dt>Wymowa</dt><dd>[nɔmiˈnal.nɨ]. Straightforward; no traps.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a completely free cognate — <b>nominalny = nominal</b> — and a bonus:
+      Polish's <i>imię</i> is secretly the same PIE word wearing native clothes.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">graniczny</span><span class="e">limit (adj.) → granica, D5</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>graniczny</b> · f. <b>graniczna</b> · n. <b>graniczne</b> · virile pl.
+        <b>graniczni</b> · non-virile pl. <b>graniczne</b>. <b>wymiar graniczny</b> = a limit dimension (the
+        largest or smallest value still inside tolerance); <b>odchyłka graniczna</b> = limit deviation
+        (today's quiz item 8); everyday sense reactivated: <b>przejście graniczne</b> "a border crossing",
+        <b>strefa graniczna</b> "a border zone" — the same word doing geopolitics and metrology.</dd>
+        <dt>Rozbiór</dt><dd><b>granica</b> (D5, "border, frontier" ← <i>grań</i> + <i>-ica</i>) + <b>-ny</b>
+        (Tablica 7's plain relational suffix, D3/D17/D29). §3A of Day 29 predicted exactly this choice:
+        <i>granica</i> already ends in a settled native suffix (<i>-ica</i>), so the new adjective reaches
+        for the default <i>-ny</i> rather than <i>-owy</i> — no competition, no ambiguity, the easy case
+        of the rule.</dd>
+        <dt>Wymowa</dt><dd>[ɡraˈnit͡ʂ.nɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a <b>wymiar graniczny</b> is a "border dimension" in exactly the sense
+      D5's <i>granica</i> already gave you — a line a value is not allowed to cross.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">chropowatość</span><span class="e">(surface) roughness</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, <b>-ość</b> class (D2, D24's <i>jakość</i> pattern): Dop./Cel./Miejsc.
+        <b>chropowatości</b> · Narz. <b>chropowatością</b>. Adjective <b>chropowaty</b> "rough, coarse".
+        <b>chropowatość powierzchni</b> = surface roughness, quantified in engineering as <i>Ra</i> (an
+        average) — a specification that sits alongside <i>pasowanie</i> on any complete drawing, since a
+        rough surface behaves differently inside the same nominal fit than a smooth one.</dd>
+        <dt>Rozbiór</dt><dd><i>chropowaty</i> ← <i>chropawy</i> ← Proto-Slavic <span class="mono">*chorpa</span>
+        (from an earlier <span class="mono">*skorpa</span>) "an uneven, scabrous surface" ← PIE
+        <span class="mono">*(s)ker-</span> "to cut, to scrape" — the same root, by a completely separate
+        branch, as <b>skrobać</b> "to scrape" and <b>szczerba</b> "a notch, a chip" (both met in passing,
+        not counted). <span class="gloss">The same PIE root also underlies Latin <i>curtus</i> "cut short"
+        (→ Sp. <i>corto</i>), by yet another road — three descendants of one ancient idea, "cutting",
+        arriving at "rough", "short" and "a notch" by three separate paths.</span></dd>
+        <dt>Wymowa</dt><dd>[xrɔpɔvaˈtɔɕtɕ]. Five syllables; <b>ch=[x]</b>, a sound Spanish lacks outright
+        (closest is the Spanish <i>j</i>, e.g. in <i>jamón</i>), stress on <span class="mono">-TOŚĆ</span>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>chropowatość</b> shares a five-thousand-year-old root with Latin
+      <i>curtus</i> ("cut short", → Sp. <i>corto</i>) — "cutting" a surface and "cutting" it short turn out
+      to be the same idea, wearing two very different faces.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przedział</span><span class="e">interval, range (of tolerance) → dzielić</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>przedziału</b> (NO ó/o alternation — see below) ·
+        Cel. <b>przedziałowi</b> · Narz. <b>przedziałem</b> · Miejsc. <b>przedziale</b> (<b>ł→l</b>, D2's
+        alternation) · Nom./Biern. pl. <b>przedziały</b> · Dop. pl. <b>przedziałów</b>. <b>przedział
+        tolerancji</b> = the tolerance interval/zone; same word, unrelated-feeling but identical sense,
+        names a train compartment (a bounded interval of space) and a statistical confidence interval — one
+        idea, "a bounded stretch between two limits", in three unrelated-sounding contexts.</dd>
+        <dt>Rozbiór</dt><dd><b>prze-</b> "across, through" + <b>dział</b>, a zero-suffix deverbal noun from
+        <b>dzielić</b> "to divide" ← Proto-Slavic <span class="mono">*děliti</span> ← <span class="mono">*dělъ</span>
+        ← PIE <span class="mono">*dhh₁i-lo-</span> "to divide" — cognate with <b>German <i>Teil</i></b>
+        "part" and, through Germanic, with <b>English <i>deal</i> and <i>dole</i></b> (a "deal" is
+        literally a "division" — of cards, of business). <b>A genuine minimal pair with today's otwór:</b>
+        <i>dział</i> never had an <i>ó</i> to lose — its vowel was never lengthened, because the root simply
+        does not contain the vowel <i>o</i> that D2's rule lengthens — so <i>przedziału</i> stays flat
+        while <i>otworu</i> alternates, and the reason is not the word's shape but its history.</dd>
+        <dt>Wymowa</dt><dd>[pʂɛˈdʑaw]. <b>dz</b> before <b>i</b> = <span class="mono">[dʑ]</span>, soft;
+        <b>ł=[w]</b>. Locative <b>przedziale</b> [pʂɛˈdʑa.lɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a <b>przedział</b> — a train compartment, a statistical interval, a
+      tolerance zone — is always "a division", and it shares its root with English <i>deal</i>: dealing
+      cards is dividing them.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">klasa</span><span class="e">class, grade (accuracy)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, hard stem: Dop. <b>klasy</b> · Cel./Miejsc. <b>klasie</b> (<b>s→si</b>)
+        · Biern. <b>klasę</b> · Narz. <b>klasą</b> · Dop. pl. <b>klas</b>. <b>klasa dokładności</b> = the
+        accuracy class of an instrument or a fit — a coarser, everyday synonym for the ISO IT-grade system
+        introduced in §3.</dd>
+        <dt>Rozbiór</dt><dd>← Latin <b>classis</b>, one of the Servian census divisions of early Rome,
+        the citizen bodies "called up" for the army and for voting — connected by most etymologists to an
+        old root meaning "to call" (cf. <i>calāre</i> "to summon"). A free cognate: Spanish <i>clase</i>
+        comes from exactly the same Latin word.</dd>
+        <dt>Wymowa</dt><dd>[ˈkla.sa]. Locative <b>klasie</b> [ˈkla.ɕɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a Roman census category and a caliper's accuracy grade are the same
+      Latin word, <i>classis</i> — both are a way of sorting things into ranked groups.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zaokrąglać / zaokrąglić</span><span class="e">to round (a number) → krąg, okrągły</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>zaokrąglać</b> (ndk., III: <i>zaokrąglam, zaokrąglasz…</i>) / <b>zaokrąglić</b>
+        (dk., II: <i>zaokrąglę, zaokrąglisz…</i>). Government <b>BIERNIK</b> of what is rounded, <b>DO +
+        dopełniacz</b> of the place: <i>zaokrąglić wynik do dwóch miejsc po przecinku</i> "to round the
+        result to two decimal places" — today's own frame from §3.</dd>
+        <dt>Aspekt</dt><dd>Tested live in quiz item 4: strip <i>za-</i> from <i>zaokrąglić</i> and you get
+        <span class="mono">*okrąglić</span>, which does not exist as a verb (<i>okrągły</i> is only an
+        adjective) — so this is <b>device 2</b>, the imperfective built by suffixation onto the
+        perfective stem, exactly the shape of D27's <i>opanować/opanowywać</i> family but with a plainer
+        <i>-ać</i> rather than the <i>-ywa-</i> alternation.</dd>
+        <dt>Rozbiór</dt><dd><b>za-</b> (completive) + <b>okrągły</b> "round" (<b>o-</b> + <b>krąg</b> +
+        <b>-ły</b>) + <b>-ać/-ić</b>. <span class="gloss"><b>krąg</b> "a ring, a circle" is one of the
+        oldest identified Germanic loanwords in the whole Slavic family, from Proto-Germanic
+        <span class="mono">*hringaz</span> — the direct ancestor of English <b>ring</b> and German
+        <b>Ring</b>. So <i>zaokrąglić</i>, "to round a number", and English "ring" ultimately share a
+        Germanic root: a round number is, at the etymological root, "put into a ring".</span></dd>
+        <dt>Wymowa</dt><dd>[zaɔˈkrɔ̃.ɡlatɕ]. <b>ą before g</b> stays a true nasal vowel
+        <span class="mono">[ɔ̃]</span> rather than splitting into a vowel+consonant sequence, because
+        <i>g</i> is not one of the dentals/labials that force the split (D2's rule).</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>zaokrąglić</b> and English <b>ring</b> share a Germanic root —
+      rounding a number in Polish is, underneath, putting it into a ring.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — LICZEBNIK W TECHNICE</h3>
+  <p>No new case, no new form — this consolidates and completes Day 19's <i>ilość i miara</i> from the side
+  a working drawing actually needs: decimals, ranges, plus-minus, and the handful of frozen technical
+  frames a fit specification is built from.</p>
+
+  <div class="rule"><b>(a) PRZECINEK, not <i>kropka</i>.</b> Polish uses a comma as the decimal separator,
+  never a period: <b>49,99</b>, read aloud <i>czterdzieści dziewięć przecinek dziewięćdziesiąt dziewięć</i>.
+  The convention that carries the most traffic in engineering speech: the whole-number part is read as an
+  ordinary cardinal, <i>przecinek</i> names the comma, and a TWO-DIGIT decimal is read as its own two-digit
+  number rather than digit by digit (<i>dziewięćdziesiąt dziewięć</i>, not <i>dziewięć dziewięć</i>) — the
+  identical convention Polish uses for a temperature like <i>36,6°C</i>, "trzydzieści sześć przecinek sześć".
+  Longer strings of decimals (three digits or more) switch to reading digit by digit.</div>
+
+  <div class="rule"><b>(b) DECIMAL PLACES AS Day 19's FRACTIONS, extended.</b> Day 19 gave you fractions as
+  feminine nouns governing the genitive and agreeing by numerator under D5's brackets (<i>jedna trzecia,
+  dwie trzecie, pięć szóstych</i>). Decimal places reuse exactly this machinery with two new fraction-nouns:
+  <b>setna</b> "a hundredth" and <b>tysięczna</b> "a thousandth" (both substantivised feminine adjectives,
+  like <i>krzywa</i> — D29). <b>0,01 mm = jedna setna milimetra</b> (the 1-bracket, nominative singular);
+  <b>0,02 mm = dwie setne milimetra</b> (the 2–4 bracket, nominative plural <i>setne</i>); <b>0,05 mm = pięć
+  setnych milimetra</b> (the 5-and-up bracket, genitive plural <i>setnych</i>) — the SAME three brackets
+  that already govern <i>rok/lata/lat</i>, now governing a fraction noun instead of an ordinary one.</div>
+
+  <div class="rule"><b>(c) ± and RANGES.</b> <b>plus minus</b> is read as two separate Polish words before
+  the figure: <i>pięćdziesiąt plus minus zero przecinek zero dwa milimetra</i>. A stated range reactivates
+  Day 19's <b>od … do + dopełniacz</b>: <i>przedział od czterdziestu dziewięciu przecinek dziewięćdziesięciu
+  ośmiu do pięćdziesięciu przecinek zero dwa milimetra</i> — note that BOTH numbers in an <i>od…do</i>
+  range go into the genitive, including every digit of a written-out decimal.</div>
+
+  <div class="rule"><b>(d) RZĘDU + dopełniacz</b>, "on the order of, roughly". <i>Rzędu</i> is the frozen
+  genitive singular of the ordinary noun <b>rząd</b> ("a row; an order/rank", unrelated to the government
+  sense of the same spelling) used adverbially: <i>odchyłka rzędu setnych części milimetra</i>, "a deviation
+  on the order of hundredths of a millimetre". <b>The mechanism is different from Day 19's transparent
+  particles</b> (<i>ponad, prawie</i>, which change nothing and can be deleted) precisely because <i>rzędu</i>
+  is not a particle at all — it is a real noun that GOVERNS the genitive itself, the way <i>około</i> does,
+  but arrived at that job by a visible, traceable grammaticalisation rather than being a preposition from
+  the start.</div>
+
+  <div class="rule"><b>(e) CO DO + dopełniacz</b>, "as regards, with respect to" — <i>co do wymiaru
+  nominalnego, nie ma wątpliwości</i>, "as regards the nominal dimension, there is no doubt". A new row on
+  Day 20's existing compound-preposition table, no new Tablica: like every entry on that sheet, two words
+  already owned, governing a case already owned.</div>
+
+  <div class="rule"><b>(f) Z DOKŁADNOŚCIĄ DO + dopełniacz</b>, "to an accuracy/precision of" — the single
+  most useful frozen frame in this lesson, and it is built from two case-government rules you already had
+  separately: <b>z + narzędnik</b> ("with", reactivating D3's <i>dokładność</i> in the instrumental) +
+  <b>do + dopełniacz</b> ("up to", D1's <i>do</i>) of the figure: <i>zmierzono z dokładnością do 0,01 mm</i>,
+  "measured to an accuracy of 0.01 mm". Nothing here is new grammar — it is two familiar case-governors
+  bolted together into one professional-register phrase.</div>
+
+  <h3>§3B — CZYTANIE OZNACZENIA PASOWANIA</h3>
+  <p>A short worked example rather than new material. A fit is written, e.g., <b>Ø50H7/g6</b>, read aloud
+  <i>fi pięćdziesiąt, ha siedem, gie sześć</i> — Polish letter names for the ISO letters. <b>The
+  convention itself carries real information, the way a case ending does: a CAPITAL letter always names the
+  otwór's tolerance, a LOWERCASE letter always names the wałka's</b> — so H7 is the hole's grade and g6 is
+  the shaft's, and reading the code correctly requires knowing this rule, not just the alphabet.</p>
+  <div class="card"><table class="g tight">
+    <tr><th>System ISO</th><th>Data</th><th>Fakt</th></tr>
+    <tr><td>IT01 … IT18</td><td>brak jednej daty — system rozwijany etapami</td><td>18–20 znormalizowanych klas dokładności; od IT6 w górę wartość rośnie ×10 co pięć stopni</td></tr>
+    <tr><td>ISA Biuletyn 25</td><td>1940</td><td>amerykański system tolerancji i pasowań, podstawa dzisiejszej normy</td></tr>
+    <tr><td>ISO/R 286</td><td>1962</td><td>formalna norma ISO, sformalizowanie Biuletynu 25 dwadzieścia dwa lata później</td></tr>
+    <tr><td>Zasada Taylora</td><td>opatentowana 30.09.1905</td><td>sprawdzian GO obejmuje wymiar maksymalny materiału (MMC), NOGO — minimalny (LMC)</td></tr>
+  </table></div>
+  <p class="gloss">No word-order instalment and no new Tablica — everything here is vocabulary and usage
+  filed under existing sheets.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for: one unshifted
+  present in reported speech (sentence 10); <i>proszę</i> + bezokolicznik, one negated, in the dialogue's
+  first line; decimal numbers read aloud in sentences 4 and the dialogue; and <b>otwór</b> and
+  <b>przedział</b> used side by side so you can apply Day 23's diagnostic to each in real time.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. <span class="sp">Pasowanie</span> to zależność między wymiarem <span class="sp">otworu</span> a wymiarem <span class="sp">wałka</span>, którą inżynier wybiera już na etapie projektu, a nie dopiero podczas montażu.</div>
+      <div class="t">A fit is the relationship between the hole's dimension and the shaft's dimension, chosen by the engineer at the design stage, not only during assembly.</div>
+      <div class="n"><b>między X a Y</b> — "between X and Y" (met in passing D20, now live), both nouns in
+      the instrumental-flavoured genitive-of-belonging pair <i>wymiarem otworu / wymiarem wałka</i>.<br>
+      <b>już … a nie dopiero</b> — "already … and not only", a contrastive time frame.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Jeżeli <span class="sp">otwór</span> jest większy od <span class="sp">wałka</span>, mamy do czynienia z <span class="sp">luzem</span>; jeżeli <span class="sp">wałek</span> jest większy od otworu, mówimy o <span class="sp">wcisku</span>.</div>
+      <div class="t">If the hole is bigger than the shaft, we're dealing with clearance; if the shaft is bigger than the hole, we speak of interference.</div>
+      <div class="n"><b>większy od</b> + dop. — D8's comparative frame, reactivated symmetrically both ways.<br>
+      <b>mieć do czynienia z</b> + narz. — a fixed idiom, "to be dealing with".<br>
+      <b>mówić o</b> + miejsc. — D16's <i>o</i>-as-"about" frame, reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Wymiar <span class="sp">nominalny</span> wałka wynosi pięćdziesiąt milimetrów, a jego <span class="sp">odchyłka</span> górna i dolna określają <span class="sp">przedział</span>, w którym wymiar rzeczywisty musi się zmieścić.</div>
+      <div class="t">The shaft's nominal dimension is 50 mm, and its upper and lower deviation define the interval within which the actual dimension must fit.</div>
+      <div class="n"><b>wynosi</b> + biernik — D19's official/technical frame for stating a dimension,
+      reactivated exactly as promised.<br>
+      <b>w którym</b> — locative relative pronoun, "in which", agreeing with <i>przedział</i> (masculine).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. <span class="sp">Suwmiarka</span> pokazała czterdzieści dziewięć przecinek dziewięćdziesiąt dziewięć milimetra, czyli wynik mieści się w <span class="sp">przedziale</span> tolerancji.</div>
+      <div class="t">The caliper showed 49.99 mm, which means the result falls within the tolerance interval.</div>
+      <div class="n"><b>czterdzieści dziewięć przecinek dziewięćdziesiąt dziewięć</b> — §3(a)'s reading
+      convention, live.<br>
+      <b>mieści się w</b> + miejsc. — "falls/fits within", locative of location.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. <span class="sp">Klasa</span> dokładności wałka to g6, a otworu H7 — wielka litera oznacza zawsze otwór, a mała zawsze wałek.</div>
+      <div class="t">The shaft's accuracy class is g6, and the hole's H7 — a capital letter always denotes the hole, a lowercase one always the shaft.</div>
+      <div class="n"><b>to</b> as a copula linking two noun phrases (D4), not the conjunction <i>to</i>
+      from D27's <i>jeżeli…to</i>.<br>
+      <b>a mała [litera]</b> — <i>mała</i> substantivised, an adjective standing for a dropped noun, the
+      same trick as D29's <i>krzywa</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Im wyższa <span class="sp">klasa</span> dokładności, tym węższy <span class="sp">przedział</span> tolerancji i tym droższa obróbka.</div>
+      <div class="t">The higher the accuracy class, the narrower the tolerance interval and the more expensive the machining.</div>
+      <div class="n"><b>im … tym … i tym</b> — D25/27's correlative pair, extended here to a THIRD clause
+      sharing one <i>im</i>-clause; comparative in every branch (<i>wyższa, węższy, droższa</i>), exactly
+      as the rule demands.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Chropowatość</span> powierzchni wałka wpływa na to, jak ciasno <span class="sp">pasowanie</span> będzie się zachowywać w eksploatacji, dlatego rysunek bez podanej chropowatości nie jest rysunkiem skończonym.</div>
+      <div class="t">The shaft surface's roughness affects how tightly the fit will behave in service, which is why a drawing without a stated roughness is not a finished drawing.</div>
+      <div class="n"><b>wpływać na to, jak</b> — "to affect how", a verb governing a whole clause through the
+      dummy pronoun <i>to</i>.<br>
+      <b>będzie się zachowywać</b> — future imperfective (D7's compound future), an ongoing behaviour rather
+      than a single event.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. W tysiąc dziewięćset piątym roku William Taylor opatentował zasadę, według której sprawdzian GO musi obejmować wymiar maksymalny materiału, a sprawdzian NOGO — wymiar minimalny.</div>
+      <div class="t">In 1905 William Taylor patented the principle according to which the GO gauge must cover the maximum material dimension, and the NOGO gauge — the minimum material dimension.</div>
+      <div class="n"><b>w tysiąc dziewięćset piątym roku</b> — the standard year-reading pattern, D28/D29's
+      device, ordinal on the last two digits, locative to agree with <i>roku</i>.<br>
+      <b>według której</b> — <i>według</i> + dop. (D3's family of genitive-governing prepositions), a
+      relative clause referring back to <i>zasadę</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. <span class="sp">Norma</span> ISO dwieście osiemdziesiąt sześć powstała z amerykańskiego biuletynu ISA numer dwadzieścia pięć z tysiąc dziewięćset czterdziestego roku, sformalizowanego przez ISO dopiero w tysiąc dziewięćset sześćdziesiątym drugim.</div>
+      <div class="t">ISO standard 286 arose from American ISA Bulletin No. 25 from 1940, formalized by ISO only in 1962.</div>
+      <div class="n"><b>norma</b> (D10) reactivated by name, plain cardinal reading for a standard number
+      (<i>dwieście osiemdziesiąt sześć</i>), against the ordinal-based reading for a YEAR two clauses later.<br>
+      <b>dopiero</b> — "only then, not until", an adverb of delayed timing, contrasting expectation against
+      fact.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Kontroler <span class="sp">jakości</span> stwierdził, że ta partia wałków <span class="sp">ma</span> odchyłkę w <span class="sp">granicach</span> normy i że <span class="sp">nie trzeba</span> jej odrzucać.</div>
+      <div class="t">The quality controller stated that this batch of shafts has a deviation within the norm's limits and that it need not be rejected.</div>
+      <div class="n"><b>ma … nie trzeba</b> — two unshifted presents after the past reporting verb
+      <i>stwierdził</i> (D18's rule, open risk #5, one clean instance today after the heavy dosing of Days
+      28–29).<br>
+      <b>w granicach</b> + dop. pl. — reactivates D5's <i>granica</i> family a second time in one lesson,
+      here as a plain plural noun rather than today's adjective <i>graniczny</i>.<br>
+      <b>nie trzeba</b> + bezokolicznik — D15's "needn't", set correctly against <i>nie wolno</i>
+      "mustn't", the four-way negation ladder from D26/27.</div></div>
+
+    <h4>Dialog — w biurze kontroli jakości</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Panie inżynierze, <span class="sp">proszę sprawdzić</span> <span class="sp">pasowanie</span> tego wałka i <span class="sp">proszę nie zaokrąglać</span> wyniku przed wpisaniem go do protokołu.</div>
+      <div class="t">— Engineer, please check this shaft's fit, and please don't round the result before entering it into the report.</div>
+      <div class="n"><b>proszę + bezokolicznik, twice, the second negated</b> — the standard default when
+      addressing a person (open risk #11), the eighth lesson running.<br>
+      <b>przed wpisaniem</b> — <i>przed</i> + narz. (D5) governing a verbal noun.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Sprawdziłem: wałek ma czterdzieści dziewięć przecinek dziewięćdziesiąt osiem milimetra, czyli mieści się w dolnej części <span class="sp">przedziału</span>.</div>
+      <div class="t">— I checked: the shaft is 49.98 mm, so it falls in the lower part of the interval.</div>
+      <div class="n"><b>w dolnej części</b> + dop. — a plain genitive of belonging, <i>przedziału</i>
+      declining exactly as §2 gave it.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A jaka jest <span class="sp">odchyłka</span> <span class="sp">graniczna</span> dolna dla tej klasy?</div>
+      <div class="t">— And what is the lower limit deviation for this class?</div>
+      <div class="n"><b>dla</b> + dop. — "for", a plain genitive-governing preposition, reactivated without
+      comment.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Minus zero przecinek zero dwa, więc jesteśmy dokładnie na <span class="sp">granicy</span>, ale jeszcze w normie.</div>
+      <div class="t">— Minus 0.02, so we're exactly on the boundary, but still within spec.</div>
+      <div class="n"><b>na granicy</b> — locative of <i>granica</i> (D5), reactivated a third time in one
+      lesson, this time in its oldest and plainest sense.<br>
+      <b>w normie</b> — "within spec", D10's <i>norma</i> in the locative, an idiom worth keeping whole.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <p class="gloss">Three questions. Q1 sends you back through §1's central distinction. Q2 runs Procedure 1
+  on today's own vocabulary. <b>Q3 is written</b> and forces today's <i>z dokładnością do</i> frame
+  together with reported speech.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Czym różni się <b>luz</b> od <b>wcisku</b>? Podaj definicję każdego w jednym zdaniu po polsku.</div>
+    <div class="qh">Reactivates Day 22's <i>luz</i> against today's <i>wcisk</i> — the central distinction §1 built the whole lesson around.</div>
+    <div class="a"><span class="pl">Luz oznacza, że otwór jest zawsze większy od wałka, więc wałek wchodzi
+    swobodnie, a wcisk oznacza, że wałek jest większy od otworu, więc trzeba go wcisnąć siłą.</span><br>
+    <b>Grammar in the answer:</b> <b>oznacza, że</b> + clause; <b>większy od</b> + dop., D8's comparative,
+    used symmetrically in both halves exactly as reading sentence 2 modelled it.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Rozłóż na morfemy słowo <b>odchyłka</b> (Procedura 1) i powiedz, z jakim słowem z Dnia 8 dzieli rdzeń.</div>
+    <div class="qh">The decomposition is in §2, but do it yourself first.</div>
+    <div class="a"><b>Rozbiór:</b> <b>od-</b> + <b>chył-</b> (← <i>chylić</i>) + <b>-ka</b>.<br>
+    <b>Ten sam rdzeń co <i>przechył</i></b> (Dzień 8, "heel, list"). <span class="gloss">Różnica jest w
+    prefiksie i w polu zastosowania: <i>prze-</i> daje przechylenie CAŁEGO obiektu (statku) na bok,
+    <i>od-</i> daje odchylenie JEDNEJ WARTOŚCI od tego, czym powinna być — jeden rdzeń, dwa zupełnie różne
+    przedmioty, którym może się "przechylić" albo "odchylić".</span></div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>ZAPISZ.</b> Translate into Polish, using today's <i>z dokładnością do</i> frame: "The mechanic measured the shaft's diameter to an accuracy of 0.01 mm and stated that it fit the hole with a clearance fit."</div>
+    <div class="qh">Written. Combines §3's frozen frame with reported-speech present-tense retention — the same mechanism as today's quiz item 6, applied to fresh material.</div>
+    <div class="a"><span class="pl">Mechanik zmierzył średnicę wałka z dokładnością do zero przecinek zero
+    jeden milimetra i stwierdził, że pasuje do otworu z luzem.</span><br>
+    <b>z dokładnością do</b> + dop. — §3(f)'s frame, exactly as taught.<br>
+    <b>pasuje</b> — PRESENT, unshifted, even though <i>stwierdził</i> is past (open risk #5 again): the
+    mechanic's report of an ongoing, still-true fact keeps its own tense.<br>
+    <b>z luzem</b> — narz. of <i>luz</i>, "with clearance", the structural mirror of §2's <i>z wciskiem</i>.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Two more Day 3 debts closed.</b> <i>tolerancja, dokładność</i> and <i>suwmiarka</i> arrived
+    before you had a real reason to need them; today supplied the reason — no dimension is ever exact, so
+    every dimension needs a stated range — and the vocabulary of fits (<b>pasowanie, wałek, otwór, luz,
+    wcisk, odchyłka, przedział, klasa</b>) to describe that range precisely.</li>
+
+    <li><b>Day 23's ó/o diagnostic ran live for the first time since it was taught</b>, on <b>otwór</b>
+    (which alternates, because <i>otworzę</i> proves the <i>ó</i> is secondary) against <b>przedział</b>
+    (which does not, because <i>dział</i> never had an <i>o</i> to lengthen in the first place) — the same
+    procedure, two opposite outcomes, both correctly predicted.</li>
+
+    <li><b>pasować joined the aspectually-defective list as its ninth member</b> — after <i>sterować,
+    musieć, mieć, kosztować, zależeć, wyglądać, dryfować, obowiązywać, przysługiwać</i> — because a fit
+    holding or not holding is a state, and states have no moment of completion.</li>
+
+    <li><b>Real dates, verified.</b> William Taylor's Go/No-Go gauging principle, patented <b>30 September
+    1905</b>; the American ISA Bulletin 25 of <b>1940</b>, the direct ancestor of the ISO system of limits
+    and fits, formalized as ISO/R 286 only in <b>1962</b> — 22 years later.</li>
+
+    <li><b>Two genuine cognate finds.</b> <i>chropowatość</i> ← PIE <span class="mono">*(s)ker-</span>
+    "to cut", the same distant root as Latin <i>curtus</i> (→ Sp. <i>corto</i>). <i>krąg</i>, inside
+    today's <i>zaokrąglić</i>, is one of the oldest Germanic loans in Slavic, from
+    <span class="mono">*hringaz</span> — the direct ancestor of English <b>ring</b>.</li>
+
+    <li><b>Day 19's numeral grammar finally met engineering</b>: the decimal comma, <i>setna/tysięczna</i>
+    as fraction-nouns under the same brackets as <i>rok/lata/lat</i>, <i>rzędu</i> as a grammaticalised
+    noun rather than a transparent particle, and <i>z dokładnością do</i> as two owned case-frames bolted
+    together.</li>
+
+    <li><b>Still no submitted answers — thirty sessions now.</b> Today's quiz carried five written items
+    by design, including one, item 8, built so it cannot be scored in your head at all. If you skipped
+    writing today, that is still a piece of data — just notice that you skipped it.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 31: Żagle i przejście na parę / Sail and the transition to steam.</b>
+  Slot 4, Maritime History. <b>No review quiz</b> (session 31 is not a multiple of 3; the next falls on
+  session 33 and covers Days 31–32). Topic: the clipper, the compound engine, the Suez Canal of 1869 and
+  why it killed sail on the Asia run, and the <i>Dar Pomorza</i> and Polish sail training — closing the arc
+  Day 30's own metrology sits apart from and returning this course to history. Grammar takes <b>czasy w
+  narracji historycznej</b>: the imperfective/perfective contrast worked as a narrative skill rather than a
+  rule — background against event, and the historic present — reactivating Day 4 rather than adding
+  anything closed-class.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

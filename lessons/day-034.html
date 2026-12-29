@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 34 — Blok trzeci na jednej stronie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 34 — Blok trzeci na jednej stronie <span class="en">/ Block three, on one page</span></h1>
+  <div class="meta">Cykl: <b>Review/Mixed</b> · Sesja <b>34</b> · Gramatyka: <b>konsolidacja pięciu wątków, bez nowego materiału</b> · Brak quizu (34 nie dzieli się przez 3)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>This is the last day of the D26–D34 block, and it does two things neither of the last thirty-three
+  sessions has done.</b> First, it puts five separate register and grammar threads from this block — D26's
+  legal prose, D28's operating-manual register, D30's engineering numerals, D32's comparison connectors and
+  D33's reported speech — on one page together, so you can see them as one connected skill rather than five
+  unrelated lessons. Second, and more important: <b>it asks you, directly, to write something back.</b> Not a
+  quiz answer scored against a key — an honest paragraph, in Polish or Spanish or English, about how this
+  course itself is going. Section 5 explains why and asks the question plainly.</p>
+
+  <p><b>No new vocabulary today, and no new grammar.</b> Every word and every rule below has already been
+  taught, most of them in the last five sessions. The only thing this lesson adds is the connections between
+  them — the same sentence can carry a legal obligation, an operating instruction, a tolerance, a comparison
+  and a reported claim, because a real technical report does exactly that.</p>
+
+  <div class="rule"><b>THE FIVE THREADS, IN ORDER.</b> <b>D26</b> — <i>akt prawny</i>: the deontic ladder
+  (<i>powinien</i>, <i>wolno</i>, <i>nie wolno</i>) and the three agent-removing devices of legal Polish.
+  <b>D28</b> — <i>instrukcja obsługi</i>: the bare infinitive as a directive, the impersonal, numbered steps.
+  <b>D30</b> — <i>liczebnik w technice</i>: decimals, ranges, <i>rzędu</i>, <i>co do</i>, <i>z dokładnością
+  do</i>. <b>D32</b> — <i>porównanie i zestawienie</i>: six connectors (<i>w porównaniu z, w przeciwieństwie
+  do, natomiast, podczas gdy, o ile … o tyle, odpowiednio</i>). <b>D33</b> — <i>mowa zależna i cytat</i>: no
+  backshift, ever, and the punctuation that tells a direct quotation from a reported one.</div>
+
+  <p>Also drafted today: <b>PLAN-D35-D43.md</b>, the plan governing the next block, since PLAN-D26-D34.md has
+  no content left after this session. Section 6 previews what it opens with tomorrow.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / Vocabulary recap</h2>
+  <p class="gloss"><b>Zero new headwords today — this is deliberate.</b> Every item below is a reactivation.
+  The five cards are organised by thread rather than by part of speech, each with its two or three
+  highest-value terms and the collocation each thread is built on. Nothing here should feel unfamiliar; if
+  something does, that is itself useful information for section 5.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D26 — akt prawny</span><span class="e">legal prose: obligation and the passive frame</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>powinien / powinna / powinno</b> (agrees like an adjective, no infinitive);
+        <b>wolno / nie wolno</b> + celownik; <b>dostęp (do)</b> + dop.; <b>obowiązywać</b> (aspectually
+        defective).</dd>
+        <dt>Kolokacja</dt><dd><b>mieć dostęp do morza</b> — "to have access to the sea", the phrase the whole
+        D26 lesson was built around.</dd>
+        <dt>Przykład</dt><dd><i>Zgodnie z ustawą, kapitan portu <b>powinien</b> zgłosić awarię w ciągu
+        dwudziestu czterech godzin.</i> — "By law, the harbour master should report a fault within
+        twenty-four hours."</dd>
+      </dl></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D28 — instrukcja obsługi</span><span class="e">operating-manual register</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>bezokolicznik jako polecenie</b> (<i>sprawdzić, uruchomić, nie
+        przekraczać</i>) — the fourth agent-removing device, alongside the passive, the impersonal and
+        nominalisation; sequencing adverbs <b>najpierw / następnie / na końcu</b>.</dd>
+        <dt>Kolokacja</dt><dd><b>w razie awarii</b> + dop. — "in case of a fault", D28's own addition to
+        D20's compound-preposition sheet.</dd>
+        <dt>Przykład</dt><dd><i>W razie awarii: <b>najpierw sprawdzić</b> ciśnienie, <b>następnie
+        uruchomić</b> siłownik zapasowy, <b>na końcu potwierdzić</b> działanie sterownicy.</i></dd>
+      </dl></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D30 — liczebnik w technice</span><span class="e">engineering numerals: decimals and tolerances</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>przedział</b> (od…do), <b>rzędu</b> + dop. (a grammaticalised noun, not a
+        deletable approximator), <b>z dokładnością do</b> + dop., <b>±</b> read as <i>plus minus</i>.</dd>
+        <dt>Kolokacja</dt><dd><b>mieścić się w przedziale od X do Y</b> — "to fall within the range from X
+        to Y".</dd>
+        <dt>Przykład</dt><dd><i>Luz na wale śrubowym powinien <b>mieścić się w przedziale</b> od 0,10 do 0,15
+        milimetra, <b>z dokładnością do</b> setnej części milimetra.</i></dd>
+      </dl></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D32 — porównanie i zestawienie</span><span class="e">the analytical-comparison register</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>w porównaniu z</b> + narz.; <b>w przeciwieństwie do</b> + dop.; <b>o ile … o
+        tyle</b> (correlative, biernik); <b>podczas gdy</b> (no government).</dd>
+        <dt>Kolokacja</dt><dd><b>o ile X, o tyle Y</b> — "whereas X, Y [by contrast]", the pair that carries
+        the most analytical weight of the six connectors.</dd>
+        <dt>Przykład</dt><dd><i><b>W porównaniu z</b> Gdynią, Gdańsk przeładowuje dziś niemal trzy razy więcej
+        kontenerów; <b>o ile</b> Gdańsk rośnie najszybciej, <b>o tyle</b> Kaliningrad zależy od jednej linii
+        kolejowej.</i></dd>
+      </dl></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">D33 — mowa zależna i cytat</span><span class="e">reported speech and direct quotation</span><span class="tag f">powtórka</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Kluczowe</dt><dd><b>NO BACKSHIFT, ever</b> — the tense in a <i>że</i>-clause stays exactly what it
+        was in the original utterance; <b>cytat</b> = colon + <i>cudzysłów</i>, period before the closing
+        mark; <b>mowa zależna</b> = <i>że</i>-clause, D11's comma, no marks at all.</dd>
+        <dt>Kolokacja</dt><dd><b>rzekomo / podobno / według</b> + dop. — the three hedges, from sceptical to
+        neutral to attributed.</dd>
+        <dt>Przykład</dt><dd><i>Inspektor napisał w raporcie: „Stan techniczny jest dobry." — Innymi słowy,
+        inspektor <b>stwierdził, że</b> stan techniczny <b>jest</b> dobry.</i> — the tense (<i>jest</i>,
+        present) never moves.</dd>
+      </dl></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new rule anywhere on this page. The table below is the whole block's grammar compressed into one
+  reference — the kind of thing you should be able to reconstruct from memory before D35.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Dzień</th><th>Wątek</th><th>Reguła w jednym zdaniu</th><th>Rządzi</th></tr>
+    <tr><td>D26</td><td>Akt prawny</td><td><i>powinien</i> agrees like an adjective and has no infinitive;
+    three devices remove the agent: passive, impersonal <i>-no/-to</i>, nominalisation.</td><td>—</td></tr>
+    <tr><td>D28</td><td>Instrukcja obsługi</td><td>Bare infinitive as a directive removes speaker AND
+    addressee at once — the fourth agent-removing device.</td><td>—</td></tr>
+    <tr><td>D30</td><td>Liczebnik w technice</td><td><i>rzędu</i> cannot be deleted the way D19's
+    approximators can; it behaves as a noun governing the genitive.</td><td>rzędu + DOP.</td></tr>
+    <tr><td>D32</td><td>Porównanie</td><td>Comparison is standing two things side by side (<i>z</i> +
+    narz.); contrast is orientation toward the opposite pole (<i>do</i> + dop.).</td><td>z NARZ. / do DOP.</td></tr>
+    <tr><td>D33</td><td>Mowa zależna</td><td>The tense never shifts; only the punctuation and the deixis
+    (<i>ja→on, tu→tam</i>) change between a quote and a report.</td><td>że + przecinek</td></tr>
+  </table></div>
+
+  <div class="rule"><b>WHAT TIES ALL FIVE TOGETHER.</b> Every one of these is a register choice, not a new
+  case or a new tense — this course finished teaching new closed-class structure on D16, and everything
+  since has been about how the same grammar you already own gets dressed differently depending on who is
+  speaking to whom, and why. A law speaks to no one in particular, forever (D26). A manual speaks to an
+  unknown future reader, once, in steps (D28). A comparison holds two named things apart in the same breath
+  (D32). A report keeps someone else's exact words visible without endorsing them (D33). D30 is the odd one
+  out — a genuinely closed technical vocabulary rather than a register — and stands in the table as the piece
+  none of the others needed.</div>
+
+  <p class="gloss">No new Tablica, no word-order instalment — both threads have been closed since D21/D24 and
+  every session since D22 has correctly said so, including this one.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22 — the last time this format
+  appears in the D26–D34 block. All five threads appear at least once; watch for two unshifted presents
+  inside reported speech (sentences 7 and 8, open risk #5) and a direct <i>cytat</i> against its own reported
+  version (sentence 8, echoing D33's own sentences 3–4).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Zgodnie z ustawą, kapitan portu <span class="sp">powinien</span> zgłosić awarię urządzenia sterowego w ciągu dwudziestu czterech godzin.</div>
+      <div class="t">By law, the harbour master should report a fault in the steering gear within twenty-four hours.</div>
+      <div class="n"><b>powinien</b> — D26's own headline form, the deontic ladder in one clause.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. W razie awarii: <span class="sp">najpierw sprawdzić</span> ciśnienie w układzie hydraulicznym, <span class="sp">następnie uruchomić</span> siłownik zapasowy, <span class="sp">na końcu potwierdzić</span> działanie sterownicy.</div>
+      <div class="t">In case of a fault: first check the pressure in the hydraulic system, then start the reserve actuator, finally confirm the steering unit's operation.</div>
+      <div class="n"><b>bezokolicznik jako polecenie, trzy razy</b> — D28's manual register, in its own
+      numbered-step form.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Luz na wale śrubowym <span class="sp">powinien mieścić się w przedziale</span> od 0,10 do 0,15 milimetra, <span class="sp">z dokładnością do</span> setnej części milimetra.</div>
+      <div class="t">Clearance on the propeller shaft should fall within the range of 0.10 to 0.15 millimetres, to an accuracy of one hundredth of a millimetre.</div>
+      <div class="n"><b>przedział, z dokładnością do</b> — D30's own numeral apparatus, and D26's <i>powinien</i>
+      reused in the same sentence, showing the two threads compose without friction.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Odchyłka <span class="sp">rzędu</span> dwóch dziesiątych milimetra jest już niedopuszczalna przy tym pasowaniu.</div>
+      <div class="t">A deviation on the order of two tenths of a millimetre is already unacceptable for this fit.</div>
+      <div class="n"><b>rzędu</b> — D30's grammaticalised noun, not a deletable approximator.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. <span class="sp">W porównaniu z</span> Gdynią, Gdańsk przeładowuje dziś niemal trzy razy więcej kontenerów.</div>
+      <div class="t">Compared with Gdynia, Gdańsk today handles almost three times as many containers.</div>
+      <div class="n"><b>w porównaniu z</b> + narz. — D32's neutral comparison connector, its case
+      government stated mechanistically in §3.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. <span class="sp">O ile</span> port w Gdańsku rośnie najszybciej ze wszystkich portów bałtyckich, <span class="sp">o tyle</span> Kaliningrad zależy niemal wyłącznie od jednej linii kolejowej.</div>
+      <div class="t">Whereas the port of Gdańsk is growing fastest of all the Baltic ports, Kaliningrad depends almost entirely on a single rail line.</div>
+      <div class="n"><b>o ile … o tyle</b> — D32's correlative pair, carrying the sentence's own contrast.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Kapitan <span class="sp">powiedział</span>, że luz na wale <span class="sp">jest</span> w normie i że statek <span class="sp">może</span> wyjść w morze.</div>
+      <div class="t">The captain said that the clearance on the shaft is within spec and that the ship can put to sea.</div>
+      <div class="n"><b>jest, może</b> — TWO unshifted presents in one reported sentence (open risk #5): D33's
+      headline rule, no backshift, doubled for emphasis on the block's own final reading passage.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Inspektor napisał w raporcie: „Stan techniczny urządzenia sterowego <span class="sp">jest</span> dobry." Innymi słowy, inspektor <span class="sp">stwierdził</span>, że stan techniczny <span class="sp">jest</span> dobry.</div>
+      <div class="t">The inspector wrote in the report: "The technical condition of the steering gear is good." In other words, the inspector stated that the technical condition is good.</div>
+      <div class="n"><b>CYTAT przeciw MOWIE ZALEŻNEJ</b> — the same sentence twice, exactly as D33's own
+      sentences 3–4 demonstrated; the tense (<i>jest</i>) never moves between the two forms, only the
+      punctuation does.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. <span class="sp">Podobno</span> ta sama procedura obowiązuje w każdym porcie, który ma <span class="sp">dostęp do morza</span> otwartego.</div>
+      <div class="t">Supposedly the same procedure applies in every port that has access to the open sea.</div>
+      <div class="n"><b>podobno, obowiązywać, dostęp do</b> — D33's hedge and D26's own headline collocation,
+      reactivated together.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Trzydzieści cztery sesje temu ten kurs zaczynał się od jednego słowa dziennie — dziś jedno zdanie <span class="sp">mieści</span> pięć różnych rejestrów naraz.</div>
+      <div class="t">Thirty-four sessions ago this course began with one word a day — today a single sentence holds five different registers at once.</div>
+      <div class="n">The lesson's own closing sentence, summarising the block rather than reporting a fact —
+      no new grammar, a plain present tense.</div></div>
+
+    <h4>Dialog — dwóch inżynierów przegląda raport końcowy</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Proszę sprawdzić</span> jeszcze raz przedział tolerancji, zanim <span class="sp">wyślemy</span> raport.</div>
+      <div class="t">— Please check the tolerance range one more time before we send the report.</div>
+      <div class="n"><b>proszę + bezokolicznik</b> — no longer explicitly flagged since D33, but still the
+      default address form; used here without comment.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Dobrze. <span class="sp">Według</span> pomiaru, luz mieści się w normie, ale <span class="sp">rzekomo</span> inspektor chce dodatkowej kontroli.</div>
+      <div class="t">— Fine. According to the measurement, the clearance is within spec, but supposedly the inspector wants an additional check.</div>
+      <div class="n"><b>według, rzekomo</b> — D33's two hedges, one attributed and one sceptical, in one
+      line.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">W przeciwieństwie do</span> zeszłego roku, dziś nie mamy żadnych odchyłek poza normą.</div>
+      <div class="t">— Unlike last year, today we have no deviations outside the norm.</div>
+      <div class="n"><b>w przeciwieństwie do</b> + dop. — D32's contrast connector, closing the loop this
+      block opened.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— To dobrze — bo <span class="sp">zgodnie z</span> procedurą, statek <span class="sp">powinien</span> wyjść w morze jutro rano.</div>
+      <div class="t">— Good — because per procedure, the ship should put to sea tomorrow morning.</div>
+      <div class="n"><b>zgodnie z, powinien</b> — D26's legal register, the dialogue's own closing line and
+      the block's own final word of new-old vocabulary.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Two ordinary comprehension questions first, with answers to reveal as usual. Then one
+  question that is not like the others — read its own box carefully, because it has no answer to reveal.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi (pytania 1–2)</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. W zdaniu 8, czym różni się interpunkcja cytatu od interpunkcji mowy zależnej?</div>
+    <div class="qh">Sends you back through D33's §3A, reactivated in §3 above.</div>
+    <div class="a"><span class="pl">Cytat</span> ma dwukropek i cudzysłów, a kropka stoi PRZED zamknięciem
+    cudzysłowu. <span class="pl">Mowa zależna</span> nie ma żadnych znaków — samo <i>że</i> plus przecinek
+    (D11) wystarczą.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Jaka jest różnica między <b>w porównaniu z</b> a <b>w przeciwieństwie do</b> — i jakiego przypadka wymaga każde z nich?</div>
+    <div class="qh">Sends you back through D32's §3A, reactivated in §3 above.</div>
+    <div class="a"><span class="pl">w porównaniu z</span> + NARZĘDNIK — neutralne zestawienie, stawianie
+    dwóch rzeczy obok siebie. <span class="pl">w przeciwieństwie do</span> + DOPEŁNIACZ — zakłada
+    przeciwieństwo, orientację w stronę bieguna przeciwnego.</div></div>
+
+  <div class="selfbox">
+    <h3>3. Pytanie osobiste — po raz pierwszy w trzydziestu czterech sesjach</h3>
+    <p><b>Proszę napisać krótką, szczerą samoocenę tego kursu do tej pory.</b> <span class="gloss">Please
+    write a short, honest self-assessment of this course so far.</span> To nie jest pytanie testowe — nie ma
+    tu "dobrej odpowiedzi" do odkrycia, nie ma przycisku, który pokaże wzorcową odpowiedź, bo żadnej nie
+    napisałem. <span class="gloss">This is not a test question — there is no "right answer" to reveal, and
+    no button will show a model answer, because none was written.</span></p>
+    <p>Kilka pytań, na które warto odpowiedzieć (nie trzeba po kolei, nie trzeba po polsku):</p>
+    <ul>
+      <li><b>Co zostało w pamięci?</b> Które słowa, zdania albo fakty wracają same, bez wysiłku? <span class="gloss">What has actually stuck — which words, sentences, or facts come back on their own?</span></li>
+      <li><b>Co wciąż jest trudne?</b> Odmiana przez przypadki? Aspekt (dokonany/niedokonany)? Mowa zależna?
+      Coś innego? <span class="gloss">What still feels hard — the case system? aspect? reported speech?
+      something else?</span></li>
+      <li><b>Które zagadnienie gramatyczne chciałbyś powtórzyć mocniej</b>, zanim kurs pójdzie dalej? <span class="gloss">Which grammar point would you like reinforced before we move on?</span></li>
+      <li><b>Czy tempo i format działają?</b> Za szybko, za wolno, za dużo słownictwa naraz, za mało
+      pisania, za dużo czytania? <span class="gloss">Is the pace and format working — too fast, too slow,
+      too much vocabulary at once, not enough writing, too much reading?</span></li>
+    </ul>
+    <textarea placeholder="Napisz tutaj — po polsku, hiszpańsku albo angielsku, jak wygodniej… / Write here — in Polish, Spanish, or English, whichever is easier…"></textarea>
+    <p class="note">Ten kurs przeczyta tę odpowiedź na następnej sesji i naprawdę coś w niej zmieni — tempo,
+    nacisk gramatyczny, proporcję pytań pisemnych w quizach. <span class="gloss">This course will read this
+    answer next session and actually let it change something — the pace, the grammar emphasis, the ratio of
+    written quiz items.</span> Trzydzieści trzy sesje minęły bez ani jednej odpowiedzi; to pierwsza, która o
+    nią naprawdę prosi.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Zero new vocabulary, zero new grammar — by design.</b> Every item in §2, §3 and §4 was already in
+    the log before today; the only new thing on this page is the connections drawn between five prior
+    threads (D26, D28, D30, D32, D33), plus one written reading exercise that layers all five in a single
+    ten-sentence passage.</li>
+
+    <li><b>A written self-assessment was requested directly for the first time in thirty-four sessions</b>
+    (§5, question 3) — the D26–D34 block's own third stated purpose, unmet until today. The next session
+    will read whatever answer, if any, comes back and let it steer something concrete.</li>
+
+    <li><b>Open risk #5 (backshifting) serviced three times</b> — reading sentences 7 (doubled) and 8 — a
+    deliberately heavy dose since this closes out the D26–D34 block's own retest cycle for that risk.</li>
+
+    <li><b>PLAN-D35-D43.md drafted and now governs</b>, since PLAN-D26-D34.md has no content after this
+    session. Rotation resumes at slot 1 (Marine/Ocean Engineering); quizzes fall on sessions 36, 39 and 42.</li>
+
+    <li><b>The D26–D34 block is now closed.</b> Its own three stated purposes — close the last two
+    first-week debts (done, D28/D29), finish the register series (done, D22/D26/D28/D32), and get written
+    production out of him (asked directly today, for the first time) — are all discharged or, in the third
+    case, finally and explicitly attempted.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 35: Śruba napędowa, wał śrubowy i dławnica.</b> Slot 1, Marine/Ocean
+  Engineering — the propeller, the propeller (tail) shaft and the stern tube seal; pitch, slip and cavitation
+  examined from the thrust-producing end of the shaft line rather than the steering end D28 covered. Grammar:
+  <b>słowotwórstwo — przymiotnik złożony</b>, compound technical adjectives (<i>wysokoprężny,
+  szybkoobrotowy</i>) filed under the existing Tablica 7. <b>Before anything else, D35 will check whether
+  today's question 3 got an answer</b> — and if it did, that answer becomes real data for the first time in
+  this course.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# ----------------------------------------------------------------------------------------
+# PRIVATE course memory — used by the lesson generator on this computer, never published.
+# The website only needs the generated, sanitised data in data/ (built by tools/build_site_data.py).
+log.md
+state.json
+PLAN-*.md
+RAPORT-*.md
+archive/
+progress/
+backups/
+*.bak-*
+# audit documents describe the private setup; publish them only if you want to
+PROJECT-AUDIT.md
+PROJECT-AUDIT.html
+# local tooling
+tests/node_modules/
+__pycache__/
+*.pyc
+.build/
+# generator instructions (personal) and unfinished audio
+tools/generator/
+*.part

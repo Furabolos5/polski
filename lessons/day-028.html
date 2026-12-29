@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 28 — Ster i urządzenie sterowe</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 28 — Ster i urządzenie sterowe <span class="en">/ The rudder and the steering gear</span></h1>
+  <div class="meta">Cykl: <b>Marine Engineering</b> · Sesja <b>28</b> · Gramatyka: <b>rejestr: instrukcja obsługi</b> · Brak quizu (następny: sesja 30, Dni 28–29)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>A debt from the first fortnight, paid twenty days late.</b> You were given <i>ster</i> and
+  <i>sterować</i> on <b>Day 8</b>, inside the lesson on stability, and you have used both words in nearly
+  every lesson since without ever being shown the machinery that makes them true. Today closes that gap:
+  the blade itself, how it is hung on the hull, and the two independent systems that SOLAS requires to
+  move it.</p>
+
+  <p>The lesson sits on three things you already own. <b>Day 8's</b> <i>ster/sterować</i> gives the verb
+  and the everyday noun. <b>Day 24's</b> <i>łożysko</i> gives you the bearing that lets anything rotate
+  under load — a rudder stock turns in one, just as a shaft does. <b>Day 25's</b> SOLAS gives you the
+  regulatory habit of the course: a rule written because something failed. Today's SOLAS rule is not
+  written after a disaster in the way the lifeboat scale was — it is written because a ship that loses
+  steering in a strait or a channel is a disaster waiting for a second cause, and the convention insists on
+  a duplicate before the first failure ever happens.</p>
+
+  <div class="rule"><b>THE ENGINEERING IN ONE SENTENCE.</b> A rudder is a blade (<i>płetwa</i>) fixed to a
+  vertical shaft (<i>trzon</i>) that turns in bearings; something must supply the torque to turn that shaft
+  against the full force of the water, and <b>that something is duplicated</b> — two separate power units,
+  either of which alone can steer the ship, because a ship that can only be steered by one system is a ship
+  that can be steered by zero systems the day that system fails.</div>
+
+  <p><b>Thirteen entries, and the shape is different from Day 27's.</b> This is not a review day, so the
+  vocabulary is mostly genuine new roots — this is one of the least decomposable vocabulary sets since the
+  materials block. But two of the thirteen are not new at all, only <b>extended</b>: <b>trzon</b> was
+  already sitting inside Day 22's <i>kotwica</i> entry (<i>trzon/łapa/pazur</i>, the shank of an anchor) and
+  is given its own forms only now, and <b>niezależny</b> reactivates Day 12's <b>zależeć</b> with a prefix
+  it has never worn. I will flag both before you reach them.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Thirteen entries, seventeen words. Unlike the last several lessons, most of these are
+  genuinely new roots rather than assemblies — the rudder brings its own vocabulary and little of it
+  overlaps with what you already hold. Two exceptions are worth reading before the table: <b>trzon</b>
+  reuses the word Day 22 named in passing inside <i>kotwica</i> and never explained (the anchor's shank and
+  the rudder's stock are, structurally, the same idea — the central spine a mechanism pivots or hangs on);
+  and <b>niezależny</b> is Day 12's <b>zależeć</b> ("to depend" ← <i>za-</i> + <i>leżeć</i> "to lie") wearing
+  <i>nie-</i> and an adjectival <i>-ny</i> for the first time — which means it shares its root with Day 2's
+  and Day 24's <b>łożysko</b>, since both come from the same verb "to lie". You will meet that payoff again
+  in the questions.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">płetwa (steru)</span><span class="e">the rudder blade; a fin, a flipper</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, hard stem: Nom. <b>płetwa</b> · Dop. <b>płetwy</b> · <b>Cel./Miejsc. płetwie</b> · Biern. <b>płetwę</b> · Narz. <b>płetwą</b> · Nom./Biern. pl. <b>płetwy</b> · <b>Dop. pl. płetw</b> (zero ending; the cluster <i>-tw</i> needs no repair vowel, unlike <i>okien</i> or <i>bitew</i>).<br>Phrases: <b>płetwa steru</b> / <b>płetwa sterowa</b> = the rudder blade · <b>płetwa stabilizująca</b> = a stabiliser fin (the retractable kind that damps rolling, D15's <i>kołysanie boczne</i>) · everyday use: <b>płetwy do pływania</b> = swim fins, and biological <b>płetwa grzbietowa</b> = a dorsal fin. One word covers the ship's rudder, the fish's fin and the diver's flipper — all three are "the thing that pushes water to one side".</dd>
+        <dt>Rozbiór</dt><dd>Most likely from an earlier <b>płytwa</b> (also reconstructed <b>*płutwa</b>), from Proto-Slavic <span class="mono">*plytva/*plutva</span>, built on <span class="mono">*plyti/*pluti</span> "to flow, to swim" with the action-noun suffix <span class="mono">*-tva</span>. The original sense was abstract — "a swimming, a floating" — and only later narrowed to "the thing that does the swimming". Family: <b>pływać</b> (to swim, iterative), <b>płynąć</b> (to flow, to sail — a ship's most basic verb, "statek płynie"), <b>pławić</b> (to float something, to bathe livestock). <span class="gloss">No Spanish cognate: <i>aleta</i> ← Lat. <i>ala</i> "wing" takes a completely different metaphor, a wing rather than a swim.</span></dd>
+        <dt>Wymowa</dt><dd>[ˈpwɛtfa]. <b>ł = [w]</b>, and <b>tw</b> is a genuine two-consonant cluster with the <i>w</i> devoiced to <b>[f]</b> before the voiceless <i>t</i>'s neighbour — say <i>PWET-fa</i>, not "pletva". Locative <b>płetwie</b> [ˈpwɛt.fʲɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a <b>płetwa</b> is anything that swims by pushing water — a rudder's blade, a fish's fin, a diver's flipper. One root, <i>pływać</i>, three machines.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">trzon (steru)</span><span class="e">the (rudder) stock, the shaft — met in passing D22</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Nom./Biern. <b>trzon</b> · Dop. <b>trzonu</b> · Cel. <b>trzonowi</b> · Narz. <b>trzonem</b> · Miejsc. <b>trzonie</b> · Nom./Biern. pl. <b>trzony</b> · Dop. pl. <b>trzonów</b>.<br>Phrases beyond the rudder: <b>trzon śruby</b> = a bolt's shank · <b>trzon zęba</b> = a tooth's root (see below — this is the oldest attested sense) · <b>trzon kolumny</b> = a column's shaft, in architecture · figuratively <b>trzon zespołu</b> = the core of a team, and <b>trzon armii</b> = the main body of an army. In every use, <i>trzon</i> is <b>the central, load-bearing part that everything else attaches to or pivots on</b>.</dd>
+        <dt>Rozbiór</dt><dd>A Proto-Slavic word attested with three distinct medieval senses, and the historical dictionaries do not resolve them into one clean story — worth stating honestly rather than smoothing over. <b>(1)</b> "a molar tooth", with Old Church Slavonic and Czech/Sorbian cognates and even a proposed Celtic parallel (Irish <i>cern</i> "jaw"); <b>(2)</b> "a handle, a grip", attested in Old Church Slavonic and Russian <i>čeren</i>; <b>(3)</b> a salt-works term for an evaporating vat, in 14th–16th-century Polish documents. The modern technical sense — <b>the central shaft you grip, mount things on, or that pivots</b> — grows most plausibly out of sense (2), and it is the sense that survived into engineering while the other two became historical curiosities.<br><b>Reactivated from Day 22:</b> the anchor entry gave you <i>trzon/łapa/pazur</i> (shank/fluke/palm) as a set of forms with no explanation. An anchor's <i>trzon</i> is its straight central bar; a rudder's <i>trzon</i> is its vertical turning shaft. <b>Same word, same idea — the spine of a mechanism</b> — two different machines.</dd>
+        <dt>Wymowa</dt><dd>[tʂɔn]. <b>trz</b> here is <b>not</b> the <i>rz</i> digraph of Day 19/26/27's diagnostic — it is <i>t</i> + the digraph <i>rz</i> = [tʂ], a single affricate very close to English <i>ch</i> in "church" but retracted. Genitive <b>trzonu</b> [ˈtʂɔ.nu].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> you already had <i>trzon</i> — it was the anchor's shank on Day 22, unexplained. Today it turns, rather than lying straight, but it is the same word for the same job: the spine of the mechanism.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">czop</span><span class="e">a pintle, a pin, a journal</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>czopu</b> · Cel. <b>czopowi</b> · Narz. <b>czopem</b> · Miejsc. <b>czopie</b> · Nom./Biern. pl. <b>czopy</b> · Dop. pl. <b>czopów</b>.<br>Verb <b>czopować</b> (D2's <i>-ować</i>) = to dowel, to peg — a carpentry term before it was an engineering one. <b>złącze czopowe</b> = a mortise-and-tenon joint, the classic wood joint where a <i>czop</i> (the tenon) fits into a matching socket. In a rudder, the <i>czop</i> is the pin at the top or bottom of the stock (or a separate pintle on the blade) that engages a <b>panewka</b> and lets the whole assembly turn.</dd>
+        <dt>Rozbiór</dt><dd>A native Slavic technical word with no wide Indo-European family beyond Slavic itself — Brückner and the standard dictionaries treat it as a old craft term of unclear deeper origin, tied to the verb <i>czepiać się</i> "to catch hold of, to cling" in some accounts (a <i>czop</i> is a thing gripped or a thing that grips). <span class="gloss">No Spanish cognate: <i>gorrón, muñón, espiga</i> are all unrelated words for the same three ideas (journal, stub, tenon) that Polish covers with one.</span></dd>
+        <dt>Wymowa</dt><dd>[t͡ʂɔp]. <b>cz = [t͡ʂ]</b>, hard and always voiceless — never softened the way Spanish <i>ch</i> can be. One syllable. Genitive <b>czopu</b> [ˈt͡ʂɔ.pu].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a <b>czop</b> is whatever lets one part turn inside another — a carpenter's tenon and a rudder's pintle are the same word, because they are the same idea.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">panewka</span><span class="e">a bushing, a bearing shell → panew</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, velar class (D3's <i>suwmiarka</i>, D20's <i>barka</i>): Dop. <b>panewki</b> · <b>Cel./Miejsc. panewce</b> (<b>k→c</b>) · Biern. <b>panewkę</b> · Narz. <b>panewką</b> · Nom./Biern. pl. <b>panewki</b> · <b>Dop. pl. panewek</b> (fleeting <i>-e-</i>, like <i>bitew</i>, <i>uszczelek</i> D21).<br>Definition worth learning by heart because it names exactly the relationship in this lesson: <b>panewka</b> = "the part of a bearing on which the <i>czop</i> of a shaft or axle rests". A <b>czop</b> turns; a <b>panewka</b> is what it turns in — together they are the plain bearing that Day 24's <i>łożysko</i> named without describing its two halves.</dd>
+        <dt>Rozbiór</dt><dd><i>panewka</i> is a diminutive of <b>panew</b> — itself a loan, via Czech <i>pánev</i>, from Old High German <i>pfanna</i>, from Latin <b>patina</b> "a shallow dish, a pan" (the same Latin word that gives Sp./Eng. <i>patena</i>, and, through French, <i>plate</i>). So a <i>panewka</i> is literally "a little pan" — the bearing shell is named for its <b>shape</b>, the shallow cupped seat that cradles the pin, exactly as a pan cradles what is cooked in it.<br><b>And the idiom is the best evidence that the metaphor is old and everyday.</b> <b>Spalić na panewce</b>, literally "to burn on the pan", means <b>to misfire, to come to nothing</b> — it dates from flintlock firearms, where the <i>panewka</i> was the small pan holding the priming powder; if that powder burned without setting off the main charge, the gun made a flash and a noise and did not fire. <b>Zamiar spalił na panewce</b> = "the plan fell through".</dd>
+        <dt>Wymowa</dt><dd>[paˈnɛf.ka]. <b>w</b> devoices to <b>[f]</b> before the voiceless <i>k</i>, so the middle syllable is <span class="mono">[nɛf]</span>, not <span class="mono">[nɛv]</span>. Locative <b>w panewce</b> [fpaˈnɛf.t͡sɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>panewka = "little pan"</b>, from the same Latin <i>patina</i> as English <i>paten</i>. A bearing shell cradles a pin the way a pan cradles food — and if the priming pan of an old flintlock ever "burned" without firing the gun, you now know exactly why <i>spalić na panewce</i> means "to fizzle out".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sektor (sterowy)</span><span class="e">the (rudder) quadrant; a sector</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>sektora</b> · Cel. <b>sektorowi</b> · Narz. <b>sektorem</b> · Miejsc. <b>sektorze</b> · Nom./Biern. pl. <b>sektory</b> · Dop. pl. <b>sektorów</b>.<br>In the steering gear, the <b>sektor sterowy</b> is the fan-shaped or circular arm keyed onto the top of the rudder stock; the steering engine's rams push on its rim, and the geometry of that arm converts a straight hydraulic push into a rotation of the stock. Also the everyday senses you may meet elsewhere: <b>sektor gospodarki</b> = a sector of the economy, and the plain geometric sense, a slice of a circle between two radii.</dd>
+        <dt>Rozbiór</dt><dd>← Latin <b>sector</b> "one who cuts, a cutter", from <b>secāre</b> "to cut" — the geometric sense (a circle's slice between two radii) is the oldest use of the borrowed word, and the mechanical sense (an arm shaped like that slice) follows directly from it. <span class="gloss">A loanword shared unchanged with Spanish <i>sector</i>, so this entry costs nothing to keep.</span><br><b>And Polish did not need to borrow the underlying idea, only this one derived noun</b>: the Proto-Indo-European root <span class="mono">*sek-</span> "to cut" is also inherited natively into Slavic, giving Old Church Slavonic <i>sekǫ, sešti</i> "to cut" and — still alive in Polish today — <b>siekać</b> "to chop, to mince" and <b>siekiera</b> "an axe". <i>sektor</i> and <i>siekiera</i> are, at the deepest level, the same root arriving by two different roads: one through Rome, one straight down from Proto-Slavic.</dd>
+        <dt>Wymowa</dt><dd>[ˈsɛk.tɔr]. Straightforward; every consonant as written, stress on the first syllable (penultimate of two). Genitive <b>sektora</b> [sɛkˈtɔ.ra].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>sektor = sector</b>, free. And Polish already had the same Proto-Indo-European root natively, in <i>siekiera</i>, "an axe" — cutting, one way or another, is the idea in both.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">siłownik</span><span class="e">a hydraulic ram, an actuator → siła</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine, animate-pattern <i>-nik</i> declension used for devices: Dop. <b>siłownika</b> · Cel. <b>siłownikowi</b> · Narz. <b>siłownikiem</b> · Miejsc. <b>siłowniku</b> · Nom./Biern. pl. <b>siłowniki</b> · Dop. pl. <b>siłowników</b>. <span class="gloss">Device nouns built with <i>-nik</i> conventionally take the <i>-a</i> genitive whether or not the referent is alive — compare <i>wskaźnik → wskaźnika</i> below.</span><br><b>Keep it apart from <i>siłownia</i></b> (feminine!), which means <b>a gym</b> in everyday speech and <b>a power plant</b> in engineering — same root, a different suffix, a completely different object. A ship has <i>siłowniki</i> in its steering gear and a <i>siłownia</i> (the engine room, in the power-plant sense) below.</dd>
+        <dt>Rozbiór</dt><dd><b>siła</b> (D8, "force") + the interfix <b>-ow-</b> + <b>-nik</b> (D16's device/part suffix). The interfix works the same way as Day 19's <i>-o-</i> in <i>lodołamacz</i>, just with the back-vowel variant that appears after a stem ending in a soft or palatal consonant class — <b>"the device that supplies force"</b>, transparently. Compare <b>wskaźnik</b> below, built the same way on a verb rather than a noun.</dd>
+        <dt>Wymowa</dt><dd>[ɕiˈwɔv.ɲik]. <b>ł→ 0, ó→[ɔ]? No</b> — this word has no <i>ł</i> or <i>ó</i>; the trap is <b>si = [ɕ]</b>, the soft sibilant (as in <i>siła</i> itself), and the <b>-nik</b> ending softening the preceding <i>k</i> to <span class="mono">[ɲ]</span>-adjacent territory only in the plural (<i>siłowniki</i>); singular Miejsc. <b>siłowniku</b> keeps <i>k</i> hard.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a <b>siłownik</b> is a "force-giver" — <i>siła</i> plus the same <i>-nik</i> that makes a <i>sternik</i> a helmsman. Do not confuse it with <b>siłownia</b>, the gym or the power station: one letter, one suffix, two different rooms of the ship.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">telemotor</span><span class="e">the telemotor (hydraulic helm transmitter)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate, borrowed and declined as a regular <i>-or</i> noun: Dop. <b>telemotoru</b> · Cel. <b>telemotorowi</b> · Narz. <b>telemotorem</b> · Miejsc. <b>telemotorze</b> · Nom./Biern. pl. <b>telemotory</b> · Dop. pl. <b>telemotorów</b>.<br>Function: it takes the movement of the wheel on the bridge and transmits it, by pressurised hydraulic fluid running through small-bore pipes, to a receiving unit at the steering engine — no mechanical linkage of rods and chains running the length of the ship, which is what it replaced.</dd>
+        <dt>Rozbiór</dt><dd>Greek <b>tēle-</b> "far off" (as in <i>telefon, telegraf</i>) + Latin <b>motor</b> ← <b>movēre</b> "to move" — "a far-mover", a device that moves something at a distance. <b>A real, dateable invention rather than an abstraction:</b> the telemotor was patented in the early 1870s by the Scottish engineer <b>Andrew Betts Brown</b>; his brother David joined him and the two formed <b>Brown Brothers &amp; Co.</b> in 1900, which by <b>1906</b> was supplying the steering gear for Cunard's <i>Lusitania</i> and <i>Mauretania</i>. <b>And it steered the ship at the centre of Day 25's lesson</b>: <i>RMS Titanic</i>'s main wheel on the navigating bridge was connected to a Brown's Patent Telemotor, which drove the hydraulic steering engine at the stern — so the telemotor and the disaster you studied three days ago are the same machine.</dd>
+        <dt>Wymowa</dt><dd>[tɛlɛˈmɔ.tɔr]. Four syllables, stress on the third from the end is wrong for Polish — remember the rule: <b>always penultimate</b>, so <span class="mono">-MO-</span> carries it. Genitive <b>telemotoru</b> [tɛlɛmɔˈtɔ.ru].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>tele- + motor = "a far-mover"</b> — and the far-mover that steered the <i>Titanic</i> from her bridge was a real, patented, dated Scottish invention, not an abstraction. Andrew Betts Brown built it in the 1870s; forty years later it was still standard.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rumpel</span><span class="e">a tiller</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine, fleeting <i>-e-</i> class (like <i>kufel/kufla</i> "a mug"): Dop. <b>rumpla</b> · Cel. <b>rumplowi</b> · Narz. <b>rumplem</b> · Miejsc. <b>rumplu</b> · Nom./Biern. pl. <b>rumple</b> · Dop. pl. <b>rumpli</b>.<br>A <b>rumpel</b> is the simplest steering device there is: a lever fixed directly to the rudder's trzon, worked by hand. On a modern ship it survives only as the last-resort emergency control, in the steering flat aft, for use if the telemotor and every hydraulic system fail at once — SOLAS requires that this direct mechanical means exist even on the largest vessel.</dd>
+        <dt>Rozbiór</dt><dd>The standard account traces the nautical word to Dutch <b>roerpen</b> — <i>roer</i> "rudder" + <i>pen</i> "a pin, a peg" — borrowed into Russian as <i>rúmpel'</i> and from there, alongside a great deal of the rest of Europe's core nautical vocabulary, into Polish (compare the German cognate family <i>Ruder, Rumpel</i>, and note that a "peg" is exactly what Day 22's <i>czop</i> means: the tiller and the pintle were named from the same idea, "the thing you fix a lever or a pivot on", in two different Germanic languages independently).</dd>
+        <dt>Wymowa</dt><dd>[ˈrum.pɛl]. Genitive <b>rumpla</b> [ˈrum.pla] — the fleeting <i>-e-</i> disappears exactly as in <i>kufel/kufla</i> and <i>wafel/wafla</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a <b>rumpel</b> is a lever on a peg — <i>roer</i> "rudder" + <i>pen</i> "peg" in the Dutch it likely comes from — and it is the one steering device on a modern ship that needs no electricity, no hydraulics and no telemotor at all.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zrównoważony</span><span class="e">balanced → równoważyć, D8</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>zrównoważony</b> · f. <b>zrównoważona</b> · n. <b>zrównoważone</b> · virile pl. <b>zrównoważeni</b> · non-virile pl. <b>zrównoważone</b>. Comparative <i>bardziej zrównoważony</i> (a participial adjective, no synthetic comparative).<br><b>ster zrównoważony</b> = a balanced rudder: part of the blade sits <b>forward</b> of the trzon, so water pressure on that forward sliver partly cancels the turning force on the much larger aft portion, and the steering gear needs to supply a smaller torque. A rudder with <b>none</b> of its area forward of the stock is <i>ster niewyważony</i> "unbalanced"; with roughly a fifth to two-fifths forward, engineers grade it <i>zrównoważony</i> or <i>częściowo zrównoważony</i> depending on the fraction.<br>Applied to a person: <b>zrównoważony charakter</b> = an even-tempered, level-headed character — the same metaphor as English "balanced" and Spanish <i>equilibrado</i>.</dd>
+        <dt>Rozbiór</dt><dd>Passive participle of <b>zrównoważyć</b> (pf.) ← <b>z-</b> + <b>równoważyć</b> — and <i>równoważyć/równowaga</i> have been yours since <b>Day 8</b>, where they were shown as a morpheme-for-morpheme calque of Latin <i>aequilibrium</i>. Today's word simply perfectivises and adjectivises that verb: "having been made equal on both sides".</dd>
+        <dt>Wymowa</dt><dd>[zruvnɔvaˈʐɔ.nɨ]. Six syllables; the <b>rz→ż</b> here is a true digraph <span class="mono">[ʐ]</span> (it alternates with plain <i>g</i> in <i>waga/ważyć</i>, D8's first-palatalisation pair), and <b>w</b> is <b>[v]</b> throughout, never [w] — do not confuse it with <i>ł</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>zrównoważony</b> is what happens when you put <i>równowaga</i>, "balance", to work as a participle — a rudder that is <i>zrównoważony</i> and a person who is <i>zrównoważony</i> are balanced in exactly the same grammatical sense.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">niezależny</span><span class="e">independent → zależeć, D12</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>niezależny</b> · f. <b>niezależna</b> · n. <b>niezależne</b> · virile pl. <b>niezależni</b> · non-virile pl. <b>niezależne</b>. Adverb <b>niezależnie</b>, and the frame worth owning: <b>niezależnie od</b> + DOPEŁNIACZ = "irrespective of, regardless of" (<i>niezależnie od pogody</i>).<br>The SOLAS phrase of the day: <b>dwa niezależne zespoły napędowe</b> = two independent power units, each able to steer the ship alone.</dd>
+        <dt>Rozbiór</dt><dd><b>nie-</b> + <b>zależny</b> (an adjective built on <b>zależeć</b>, D12: <i>za-</i> + <i>leżeć</i> "to lie", literally "to lie behind [something], to depend on it"). <span class="gloss">You already had <i>zależeć</i>; today gives it, for the first time, the adjective built on it and negates that adjective.</span><br><b>And here is the payoff promised in §1:</b> <i>leżeć</i> "to lie" is the same root as Day 2's and Day 24's <b>łożysko</b> — a bearing is, etymologically, "a thing to lie in/on" — and as Day 12's <b>złoże</b>, a mineral deposit ("that which lies [in the ground]"). <b>Independence and a bearing come from the same Polish verb for "to lie".</b> Nothing lies flatter under load than a well-fitted panewka; nothing is more independent than a system nothing else lies upon.</dd>
+        <dt>Wymowa</dt><dd>[ɲɛzaˈlɛʐ.nɨ]. <b>ż = [ʐ]</b>, the true digraph's un-hyphenated cousin, voiced throughout since it sits between two vowels-adjacent sonorants; no devoicing trap here, unlike <i>lód</i> or <i>ląd</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>niezależny</b> and <b>łożysko</b> both come from <i>leżeć</i>, "to lie". A bearing is a thing to lie on; independence is <b>not lying on anything</b> — the same root gives you both ends of the idea.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zespół</span><span class="e">a unit, an assembly; a team</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine, with the <b>ó/o</b> and <b>ł/l</b> alternations together: Dop. <b>zespołu</b> · Cel. <b>zespołowi</b> · Narz. <b>zespołem</b> · <b>Miejsc. zespole</b> (<b>ł→l</b> before <i>e</i>) · Nom./Biern. pl. <b>zespoły</b> · Dop. pl. <b>zespołów</b>.<br><b>zespół napędowy</b> = a power/drive unit (today's SOLAS phrase) · <b>zespół sterowy</b> = the steering unit as a whole · everyday: <b>zespół muzyczny</b> = a band, <b>zespół roboczy</b> = a working group.</dd>
+        <dt>Rozbiór</dt><dd>← the old adverb <b>społu</b> (also <b>społem</b>, surviving in the cooperative-movement name <i>Społem</i>) "together", which produced an obsolete verb <b>spolić</b> "to join" and its prefixed perfective <b>zespolić</b> "to unite, to fuse" (still alive) — <b>zespół</b> is the noun made from that verb. The whole family is built on the same idea as <b>wspólny</b> "common, shared" and <b>spółka</b> "a company, a partnership": <b>a zespół is, at root, a "togethering"</b>.</dd>
+        <dt>Wymowa</dt><dd>[ˈzɛs.pɔw]. <b>ł = [w]</b> at the end. Locative <b>zespole</b> [zɛˈspɔ.lɛ], where the <i>ł</i> softens to plain <i>l</i> before <i>e</i> — the same alternation you have seen in <i>kocioł/kotle</i>-type words, now on a word you will use constantly.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>zespół = "a togethering"</b>, from the old adverb <i>społem</i>, "together" — the same root as <i>wspólny</i>. A power unit and a rock band are both, structurally, things that work <i>społem</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wskaźnik</span><span class="e">an indicator → wskazywać / wskazać</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine <i>-nik</i>: Dop. <b>wskaźnika</b> · Cel. <b>wskaźnikowi</b> · Narz. <b>wskaźnikiem</b> · Miejsc. <b>wskaźniku</b> · Nom./Biern. pl. <b>wskaźniki</b> · Dop. pl. <b>wskaźników</b>.<br>The verb, with the <b>-ywa- / -uj-</b> shape change flagged since Day 21: <b>wskazywać</b> (ndk., III: <i>wskazuję, wskazujesz, wskazuje</i>) / <b>wskazać</b> (dk., klasa I with a first-palatalisation mutation: <i>wskażę, wskażesz, wskaże</i>). Government <b>NA</b> + biernik ("to point to/at") or bare biernik ("to indicate, to name" — <i>wskazać przyczynę</i>).<br><b>wskaźnik kąta steru</b> = the rudder angle indicator, the display on the bridge that shows the blade's actual position and is checked against the order given — the instrument in today's reading.</dd>
+        <dt>Rozbiór</dt><dd><b>w(s)-</b> + <b>kaz-</b> ← Proto-Slavic <span class="mono">*kazati</span>, a root with <b>two meanings from the start</b>: "to make visible, to show" and "to speak, to command" — exactly the split you have already met inside single roots elsewhere in this course. From it: <b>pokazać</b> "to show" · <b>rozkazać</b> "to command" (D22's register) · <b>nakazać</b> "to order, to mandate" · <b>zakazać</b> "to forbid" — the very verb behind Day 26's <b>zakaz</b>, which you had the noun for but not the root. <b>Today closes that debt too</b>: a <i>zakaz</i> is what results when someone <i>każe</i> you not to.</dd>
+        <dt>Wymowa</dt><dd>[ˈfska.ʑɲik]. <b>w</b> devoices to <b>[f]</b> before the voiceless <i>s</i>; <b>ź</b> before <i>n</i> softens further towards <span class="mono">[ʑɲ]</span>. Verb <b>wskazać</b> [ˈfska.zat͡ɕ], present <b>wskażę</b> [ˈfska.ʐɛ] — the <i>z→ż</i> mutation you have met before in first-palatalisation verbs.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>wskaźnik</b> is built on <i>kazać</i>, the same root that gives you Day 26's <i>zakaz</i> — to indicate and to forbid are, in Polish, two branches of one very old verb meaning both "to show" and "to say".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dublować / zdublować</span><span class="e">to duplicate → zdublowany, duplicated</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>dublować</b> (ndk., III: <i>dubluję, dublujesz, dubluje, dublujemy, dublujecie, dublują</i>) / <b>zdublować</b> (dk., same pattern). Government <b>BIERNIK</b>: <i>zdublować układ, zdublować zasilanie</i>.<br>Passive participle/adjective <b>zdublowany</b> (m.) / <b>zdublowana</b> (f.) / <b>zdublowane</b> (n.) = "duplicated, backed up in parallel" — <i>dwa zdublowane układy hydrauliczne</i>, exactly today's SOLAS requirement stated as an adjective.<br>Non-technical relatives: <b>dubler</b> (m., a stand-in, an understudy — a body-double or a stunt double in film) and <b>dublować rolę</b> = to understudy a part, on stage or on screen.</dd>
+        <dt>Aspekt</dt><dd>Regular <b>device 2</b> shape, prefix <i>z-</i> for completion, no meaning change worth separating — but included here for the vocabulary, not for a new aspect fact.</dd>
+        <dt>Rozbiór</dt><dd>← French <b>doubler</b> ← Old French <b>dobler</b> ← Late Latin <b>dūplāre</b> ← Latin <b>duplus</b> "twofold" (<i>duo</i> + the same <i>-plus</i>/<i>-plex</i> element as in <i>complex, triplex</i>). <b>Spanish reaches the identical Latin ancestor by a shorter road</b>: <i>doblar/doble</i> ← <i>duplus</i> directly, no French intermediary. So <b>dublować</b> and <b>doblar</b> are the same Latin word twice over, once relayed through Paris and once inherited straight from Rome.</dd>
+        <dt>Wymowa</dt><dd>[dubˈlɔ.vat͡ɕ]. Straightforward; <b>u</b> always [u], never a diphthong the way a Spanish eye might read <i>ou</i>-shaped spellings. <b>zdublowany</b> [zdublɔˈva.nɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>dublować</b> and Spanish <b>doblar</b> are the same Latin <i>duplus</i>, "twofold" — one arrived via French, one came straight from Rome, and SOLAS's <i>zdublowane</i> steering gear is simply everything built twice.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — REJESTR: INSTRUKCJA OBSŁUGI</h3>
+  <p>The third and last of the register sections. Day 22 gave you the register of a <b>command</b> given
+  to a present person; Day 26 gave you the register of a <b>treaty or a statute</b>, written for no one in
+  particular and binding forever. Today gives you the register in between — <b>the operating manual</b>,
+  written for an unknown future reader who is not present, is not being ordered by a superior, and is
+  simply following a sequence of steps. <b>After today these three registers, plus Day 32's forthcoming
+  analytical report, are essentially everything you will read professionally in Polish.</b></p>
+
+  <div class="scroll"><table class="g">
+    <tr><th>Rejestr</th><th>Adresat</th><th>Typowa forma</th><th>Przykład</th></tr>
+    <tr><td>Rozkaz (D22)</td><td>osoba obecna, teraz</td><td>tryb rozkazujący / <i>proszę</i> + bezokolicznik</td><td><i>Wyłącz silnik! · Proszę sprawdzić poziom.</i></td></tr>
+    <tr><td>Akt prawny (D26)</td><td>nikt konkretny, zawsze</td><td><i>powinien</i>, strona bezosobowa, <i>ma obowiązek</i></td><td><i>Statek powinien posiadać świadectwo.</i></td></tr>
+    <tr><td>Instrukcja obsługi (dziś)</td><td>nieznany przyszły czytelnik, po kolei</td><td><b>goły bezokolicznik</b> jako polecenie</td><td><i>Sprawdzić poziom. Uruchomić pompę.</i></td></tr>
+  </table></div>
+
+  <div class="rule"><b>WHY THE MANUAL USES A BARE INFINITIVE AND NOT AN IMPERATIVE.</b> Day 22 established
+  that the imperative (<i>sprawdź!</i>) implies a <b>power relation</b> between a speaker and a present
+  addressee — someone giving the order and someone standing there to receive it. A manual has neither:
+  there is no speaker (the text was written once, by no one the reader will ever meet) and no particular
+  addressee (it will be read by whoever happens to be holding it, on any day, in any order of urgency). The
+  <b>bare infinitive</b> — <i>sprawdzić, uruchomić, nie przekraczać</i> — removes both the speaker and the
+  addressee from the sentence at once, exactly as Day 26's passive, impersonal and nominalisation removed
+  the <b>agent</b>. This is the fourth agent/addressee-removing device the course has given you, and it is
+  the one written specifically for a reader who is not there yet.</div>
+
+  <p><b>The three devices this register consolidates, none of them new:</b></p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Urządzenie</th><th>Skąd</th><th>Rola w instrukcji</th></tr>
+    <tr><td>goły bezokolicznik jako polecenie</td><td>dziś, z <i>proszę</i> + bezokolicznik D22</td><td>każdy krok procedury</td></tr>
+    <tr><td>bezosobnik <i>się</i> / <i>-no/-to</i></td><td>D10, D20, D26</td><td>opis tego, co robi samo urządzenie</td></tr>
+    <tr><td>liczebnik porządkowy + przysłówek kolejności</td><td>D5 (liczebniki), D27 (<i>kolejność</i>)</td><td><i>najpierw, następnie, na końcu</i></td></tr>
+  </table></div>
+
+  <p>A short excerpt, exactly as a real card in a steering-gear room would read it, showing all three at
+  once:</p>
+  <div class="card"><p class="pl">Przed uruchomieniem sprawdzić poziom oleju w siłowniku. Najpierw
+  odpowietrzyć układ, następnie uruchomić pompę zapasową. Nie przekraczać ciśnienia podanego przez
+  producenta. W razie awarii jednego zespołu ster nadal działa na drugim.</p>
+  <p class="gloss">"Before starting, check the oil level in the ram. First bleed the system, then start
+  the standby pump. Do not exceed the pressure specified by the manufacturer. In the event of one unit
+  failing, the rudder still works on the other." Four bare infinitives as steps (<i>sprawdzić,
+  odpowietrzyć, uruchomić, nie przekraczać</i>), one impersonal-free simple present describing the machine
+  itself (<i>działa</i>, no <i>się</i> needed because there genuinely is a subject, <i>ster</i>), and the
+  sequencing pair <i>najpierw … następnie</i>. <b>Not one imperative and not one <i>proszę</i> anywhere</b> —
+  compare that against the dialogue below, which is full of both, because a dialogue has a speaker and an
+  addressee and a manual does not.</p></div>
+
+  <h3>§3B — W RAZIE / W PRZYPADKU + DOPEŁNIACZ</h3>
+  <p>One frame belongs specifically to this register and completes a set. Day 20 gave you compound
+  prepositions governing the genitive for <b>purpose</b> (<i>w celu</i>) and <b>cause</b> (<i>na
+  skutek/wskutek, ze względu na</i> — the last one taking <i>na</i> + biernik, the exception). Today adds
+  the <b>conditional/contingency</b> member: <b>w razie</b> + DOPEŁNIACZ and its exact synonym <b>w
+  przypadku</b> + DOPEŁNIACZ, "in the event of, in case of" — the phrase that opens almost every safety
+  clause in a manual. <i>w razie awarii</i>, <i>w przypadku uszkodzenia</i>, <i>w razie potrzeby</i> "if
+  needed". <span class="gloss">No new Tablica — this files as a fourth row on Day 20's existing sheet of
+  genitive-governing compound prepositions, not a new one.</span></p>
+
+  <p><b>No word-order instalment.</b> The thread closed at instalment twenty-one on Day 21, and today adds
+  nothing to it; where the reading needs a note on order, it is in sentences 1 and 10.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. The sentences describe the
+  machinery in expository register; the dialogue is a live exchange on the bridge, in the command register
+  of Day 22, so the two registers of §3A sit side by side on the page. Watch for: an <b>unshifted present</b>
+  in reported speech in sentences 8 and in the dialogue; the impersonal <b>-no</b> in sentence 9; the
+  numeral-in-oblique-case pattern in sentence 1; and <i>kazać</i>'s whole family closing the passage in
+  sentence 10.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. <span class="sp">Płetwa</span> steru, przymocowana do <span class="sp">trzonu</span> za pomocą dwóch <span class="sp">czopów</span>, obraca się w <span class="sp">panewkach</span> osadzonych w kadłubie.</div>
+      <div class="t">The rudder blade, fastened to the stock by means of two pintles, turns in bushings set into the hull.</div>
+      <div class="n"><b>za pomocą dwóch czopów</b> — <i>za pomocą</i> (D20's compound preposition) governs the DOPEŁNIACZ, so the whole numeral phrase goes genitive too: <b>dwóch</b> is the oblique-case form of <i>dwa</i> (the same form serves masculine and neuter once outside the nominative/accusative), and <i>czopów</i> is the genitive plural it agrees with. <b>In the nominative you would say <i>dwa czopy</i></b> — the numeral changes shape depending on the case the whole phrase needs, exactly like any adjective.<br><b>przymocowana</b> — the <b>-ny/-na</b> passive participle (D9), agreeing with the feminine <i>płetwa</i>, three words before it — Polish can let a participle wait for its noun because the ending carries the agreement regardless of distance.<br><b>obraca się</b> — a true reflexive here (D2), not the impersonal: the blade turns <b>itself</b>, there is a real subject.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Im większa jest część <span class="sp">płetwy</span> przed <span class="sp">trzonem</span>, tym mniejszy moment potrzebny do jej obrócenia — dlatego większość dzisiejszych sterów ma od dwudziestu do czterdziestu procent powierzchni przed osią.</div>
+      <div class="t">The larger the part of the blade forward of the stock, the smaller the torque needed to turn it — which is why most rudders today have between twenty and forty per cent of their area forward of the axis.</div>
+      <div class="n"><b>Im większa … tym mniejszy</b> — Day 25/27's correlative, <b>comparative in both halves</b> as the rule requires (<i>większa, mniejszy</i>), comma at the seam.<br><b>od dwudziestu do czterdziestu procent</b> — <i>od</i> + dop. … <i>do</i> + dop., a range, with both numerals in the genitive because both prepositions demand it; <i>procent</i> keeps its D24-style zero genitive plural.<br><b>potrzebny do</b> + dop. — an adjective governing a verbal noun, the inheritance rule (D24) again: <i>potrzebować</i> governs the dopełniacz and so does the adjective built on it.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Rzeczoznawca sprawdził, czy <span class="sp">panewki</span> nie są zużyte, i orzekł, że luz na <span class="sp">czopie</span> mieści się w granicach tolerancji.</div>
+      <div class="t">The surveyor checked whether the bushings were not worn, and ruled that the clearance on the pintle fell within the tolerance limits.</div>
+      <div class="n"><b>czy … nie są zużyte</b> — <i>czy</i> introduces an indirect yes/no question ("whether"), distinct from <i>że</i>'s plain reported statement; the negation here is ordinary predicate negation, no case is converted because <i>być</i> takes no object.<br><b>mieści się w granicach</b> — <i>granica</i> (D5) in its abstract plural, "within the limits of", the same noun as the political border of Day 5 doing abstract duty, as <i>koszt</i> and <i>siła</i> have both done before it.<br><b>orzekł</b> — D26's verb, reactivated silently.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Maszyna sterowa składa się z dwóch <span class="sp">niezależnych</span> <span class="sp">zespołów</span> napędowych, z których każdy jest w stanie samodzielnie poruszać sterem.</div>
+      <div class="t">The steering gear consists of two independent power units, each of which is capable of moving the rudder on its own.</div>
+      <div class="n"><b>składa się z</b> + narz. — reactivated from Day 27's welding sentence, the standard "consists of" frame.<br><b>z których każdy</b> — a relative pronoun in the genitive after <i>z</i>, picking one member out of the pair named just before: "of which each one".<br><b>poruszać sterem</b> — narzędnik after a verb of operating (Tablica 11's <i>sterować/kierować</i> field, open risk #2, used silently and correctly with a different verb from the usual pair).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Według konwencji SOLAS główna maszyna sterowa musi przełożyć ster z trzydziestu pięciu stopni na jedną burtę na trzydzieści stopni na drugą w czasie nie dłuższym niż dwadzieścia osiem sekund.</div>
+      <div class="t">According to the SOLAS convention, the main steering gear must move the rudder from thirty-five degrees on one side to thirty degrees on the other within a time no longer than twenty-eight seconds.</div>
+      <div class="n"><b>The regulation itself, verified:</b> the main steering gear must be able to put the rudder over from 35° on one side to 35° on the other at full speed and draught, and specifically from 35° to 30° on the opposite side within 28 seconds. <span class="gloss">The auxiliary gear, by contrast, need only manage 15° to 15° within 60 seconds at half speed or 7 knots, whichever is greater — a much gentler standard, because it exists only to get the ship somewhere safe, not to manoeuvre her.</span><br><b>z trzydziestu pięciu stopni</b> — <i>z</i> + dop., "from", with both parts of the compound numeral in the genitive; <b>na trzydzieści stopni</b> — <i>na</i> + biern., "to/onto", the ordinary D20 rule that the last word decides the case, here landing on the accusative because <i>na</i> here marks a destination rather than a location.<br><b>w czasie nie dłuższym niż</b> — a comparative inside a fixed technical phrase, "in a time no longer than", <i>niż</i> + nominative as Day 8 taught it.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. <span class="sp">Telemotor</span>, wynaleziony w latach siedemdziesiątych dziewiętnastego wieku przez szkockiego inżyniera Andrew Betts Browna, przenosił ruch koła sterowego na maszynę sterową za pomocą oleju pod ciśnieniem.</div>
+      <div class="t">The telemotor, invented in the 1870s by the Scottish engineer Andrew Betts Brown, transmitted the movement of the steering wheel to the steering gear by means of oil under pressure.</div>
+      <div class="n"><b>wynaleziony … przez + biern.</b> — the passive participle with its agent phrase, exactly Day 21's pattern; <i>przez szkockiego inżyniera</i>, accusative because <i>przez</i> always takes it, regardless of what the participle itself governs.<br><b>w latach siedemdziesiątych dziewiętnastego wieku</b> — "in the seventies of the nineteenth century", i.e. the 1870s: <i>siedemdziesiątych</i> is the genitive-plural-shaped ordinal (decade), <i>dziewiętnastego wieku</i> the ordinal century in the genitive, both agreeing with the implicit <i>lat</i>.<br><b>koła sterowego</b> — a plain genitive of belonging, "of the steering wheel"; <i>koło</i> (D2) doing double duty again, as it did for the railway on Day 27.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. To <span class="sp">telemotor</span> Browna sterował „Titanikiem" z mostku, a dwa tłoki hydrauliczne w maszynowni rufowej rzeczywiście obracały <span class="sp">płetwą</span> steru.</div>
+      <div class="t">It was Brown's telemotor that steered the <i>Titanic</i> from the bridge, while two hydraulic pistons in the after engine room were what actually turned the rudder blade.</div>
+      <div class="n"><b>sterował „Titanikiem"</b> — narzędnik again, open risk #2, and note the ship's name declines like any masculine noun even inside quotation marks.<br><b>obracały płetwą</b> — <i>obracać</i> "to turn/rotate something" governs the <b>narzędnik</b> of the thing turned (Tablica 11's "occupied with/operate" field, the same field as <i>sterować</i>), <b>not</b> the accusative a Spanish <i>girar la pala</i> would suggest.<br><b>a</b> — the plain contrastive (D3), not the concessive machinery of later lessons: two facts set side by side, the visible bridge and the invisible engine room.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Kapitan zapewnił wtedy pasażerów, że układ sterowy <span class="sp">jest zdublowany</span> i że w razie awarii jednego zespołu ster nadal <span class="sp">działa</span>.</div>
+      <div class="t">The captain assured the passengers at the time that the steering system was duplicated and that in the event of one unit failing, the rudder still worked.</div>
+      <div class="n"><b>jest zdublowany … działa</b> — <b>two unshifted presents</b> reported after the past verb <i>zapewnił</i> (D18's rule, serviced again): Polish keeps the tense the captain actually used, so the sentence still reads as a present-tense fact rather than a completed state — say it in Polish exactly as it was said, and let context carry the "at the time".<br><b>w razie awarii jednego zespołu</b> — today's §3B frame, <i>w razie</i> + dop., with <i>jednego zespołu</i> a genitive of specification stacked onto it.<br><b>zapewnić kogoś, że…</b> — biernik for the person reassured (<i>pasażerów</i>), from the same two-object family as D18's verbs of speaking.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Na <span class="sp">wskaźniku</span> kąta steru widać było wychylenie piętnastu stopni na prawą burtę, chociaż <span class="sp">rumpel</span> na rufie <span class="sp">ustawiono</span> na zero.</div>
+      <div class="t">On the rudder angle indicator a deflection of fifteen degrees to starboard could be seen, although the tiller aft had been set to zero.</div>
+      <div class="n"><b>ustawiono</b> — the bezosobnik <b>-no</b> (D10), the register that names no one: nobody says who set the tiller, only that it was done. Compare the diagnostic: <i>rumpel</i> stands as the biernik-shaped object here (masculine inanimate, so nominative and accusative coincide), which is what marks this as impersonal rather than passive.<br><b>widać było</b> — the impersonal predicative of sight (D27's <i>widać</i>) in the past, formed, like <i>trzeba było</i>, with the neuter <i>było</i> because there is no subject to agree with.<br><b>chociaż</b> — the concessive of Day 25, and the sentence is deliberately a small mystery: the manual system says zero, the electric indicator says fifteen degrees — which one is lying is a question for the next survey, not for this lesson.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Instrukcja obsługi <span class="sp">każe</span> najpierw sprawdzić poziom oleju w siłowniku, następnie uruchomić pompę zapasową, a na końcu nie przekraczać ciśnienia podanego przez producenta.</div>
+      <div class="t">The operating manual calls for first checking the oil level in the ram, then starting the standby pump, and finally not exceeding the pressure specified by the manufacturer.</div>
+      <div class="n"><b>każe</b> — today's <i>kazać</i> itself, live in the passage after being unpacked as <i>wskaźnik</i>'s root in §2: "the manual orders/calls for", governing the bezokolicznik exactly like <i>proszę</i> does, but with no politeness marker at all, because a manual is not being polite to anyone.<br><b>sprawdzić … uruchomić … nie przekraczać</b> — three bare infinitives as steps, §3A's whole point stated as a sentence rather than a rule; note the third is <b>imperfective</b> under negation, Day 22's rule holding even inside a register that has otherwise abandoned the imperative entirely.<br><b>podanego przez producenta</b> — the D21 passive participle plus its agent phrase, agreeing with <i>ciśnienia</i> (genitive, because <i>przekraczać</i> governs the accusative and here it is negated — <b>the genitive of negation, live once more</b>).</div></div>
+
+    <h4>Dialog — na mostku, podczas przeglądu</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Panie mechaniku, <span class="sp">proszę sprawdzić</span> wskaźnik kąta steru i <span class="sp">proszę nie zostawiać</span> rumpla odblokowanego.</div>
+      <div class="t">— Chief, please check the rudder angle indicator, and please don't leave the tiller unlocked.</div>
+      <div class="n"><b>proszę + bezokolicznik, twice, the second negated</b> — the command register of Day 22, in direct contrast with sentence 10's manual register in the same passage: a live person is being addressed, so the politeness marker returns and the bare infinitive of §3A disappears. <i>zostawiać</i> stays imperfective under negation, as the rule requires.<br><b>Panie mechaniku</b> — wołacz on both words (D5).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Sprawdziłem: oba <span class="sp">zespoły</span> napędowe działają, a różnica między nimi wynosi tylko jeden stopień.</div>
+      <div class="t">— I checked: both power units are working, and the difference between them is only one degree.</div>
+      <div class="n"><b>oba zespoły</b> — <i>oba</i> "both" declines like a numeral and takes the nominative/accusative plural for a masculine inanimate noun, exactly like <i>dwa</i> would.<br><b>między nimi</b> — <i>między</i> + narz. (instrumental "between", one of the small set of prepositions that takes it, alongside <i>nad, pod, przed, za</i>).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Rzeczoznawca powiedział wczoraj, że układ <span class="sp">jest</span> w pełni <span class="sp">zdublowany</span> i że <span class="sp">nie trzeba</span> wymieniać panewki przed przeglądem.</div>
+      <div class="t">— The surveyor said yesterday that the system was fully duplicated and that it wasn't necessary to replace the bushing before the survey.</div>
+      <div class="n"><b>jest zdublowany … nie trzeba</b> — two more unshifted presents after a past verb of saying, the fifth and sixth instances of open risk #5 across today's page.<br><b>nie trzeba</b> — Day 26's deontic ladder, silently correct: "not necessary", permitting the postponement, not forbidding it.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Zgoda, ale i tak zapiszę w dzienniku, że luz na czopie zbliża się do granicy tolerancji.</div>
+      <div class="t">— Agreed, but I'll note in the log anyway that the clearance on the pintle is approaching the tolerance limit.</div>
+      <div class="n"><b>zbliżać się do</b> + dop. — "to approach, to draw near to", a verb of motion taking the genitive destination, the same case pattern as <i>dochodzić do, dążyć do</i>.<br><b>i tak</b> — "anyway, regardless" — a small discourse particle worth owning, met in passing and not counted as a headword.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <p class="gloss">Three questions. Q1 is the engineering, in your own words. Q2 sends you back through
+  Procedure 1 on today's own vocabulary and asks you to find the etymological link promised in §1 without
+  being told it again. <b>Q3 is written</b> and asks for both registers of the day in one short passage.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Dlaczego <b>ster zrównoważony</b> wymaga mniejszego momentu niż ster, którego cała powierzchnia leży za trzonem? Odpowiedz po polsku w jednym lub dwóch zdaniach.</div>
+    <div class="qh">The physics is in §2's <i>zrównoważony</i> entry and in reading sentence 2. State it in your own words rather than quoting the lesson.</div>
+    <div class="a"><span class="pl">Ster zrównoważony ma część płetwy przed trzonem, więc ciśnienie wody po obu stronach osi częściowo się znosi i maszyna sterowa musi pokonać mniejszy moment obrotowy niż wtedy, gdy cała powierzchnia działa po jednej stronie.</span><br>
+    <b>Grammar in the answer:</b> <b>częściowo się znosi</b> — a reciprocal-flavoured reflexive, "cancels itself out [between the two sides]", the same <i>się</i> family as D2's ordinary reflexive rather than the impersonal. <b>musi pokonać</b> — modal + biernik, <i>moment</i> being the direct object of "overcome". <b>niż wtedy, gdy</b> — <i>niż</i> + a full clause rather than a noun, an extension of D8's comparative frame you have not been shown before but can build from what you own.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Rozłóż na morfemy słowo <b>niezależny</b> (Procedura 1) i powiedz, z jakim słowem z Dnia 24 dzieli ten sam rdzeń — i dlaczego to ma sens.</div>
+    <div class="qh">The answer is given directly in §2, but do the decomposition yourself before you check it — that is the whole point of Procedure 1.</div>
+    <div class="a"><b>Rozbiór:</b> <b>nie-</b> + <b>za-</b> + <b>leż-</b> (← <i>leżeć</i>, "to lie") + <b>-ny</b>.<br>
+    <b>Ten sam rdzeń co <i>łożysko</i></b> (Dzień 24, i pierwotnie Dzień 2) — obydwa słowa pochodzą od <i>leżeć</i>. <b>Dlaczego to ma sens:</b> <i>zależeć</i> znaczy dosłownie "leżeć za czymś, opierać się na czymś" — coś, co <i>zależy</i>, leży oparte na czymś innym. <i>Łożysko</i> to miejsce, w którym coś <b>leży</b> i się obraca. <b>Niezależny</b> to więc, dosłownie, "taki, który na niczym nie leży" — dokładne przeciwieństwo tego, czym jest łożysko dla wału. <span class="gloss">Also worth noting: Day 12's <i>złoże</i>, a mineral deposit, is a third member of the same family — "that which lies [in the ground]".</span></div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>ZAPISZ.</b> Translate into Polish, keeping the two registers apart: "The manual calls for first checking the level, then starting the pump, and not exceeding the pressure. The surveyor said yesterday that the system was duplicated."</div>
+    <div class="qh">Written. Sentence one is the manual register of §3A — bare infinitives, no <i>proszę</i>, no imperative. Sentence two reports speech and must not shift its tense.</div>
+    <div class="a"><span class="pl">Instrukcja każe najpierw sprawdzić poziom, następnie uruchomić pompę, i nie przekraczać ciśnienia. Rzeczoznawca powiedział wczoraj, że układ jest zdublowany.</span><br>
+    <b>1. każe + three bare infinitives</b> — no <i>proszę</i> anywhere, because the manual is not addressing a person present; the third infinitive, <i>nie przekraczać</i>, stays <b>imperfective</b> under negation exactly as a spoken prohibition would.<br>
+    <b>2. jest zdublowany</b> — <b>present</b>, not <i>był zdublowany</i>: the surveyor said "is", and Polish reports him verbatim, no backshift, regardless of the fact that yesterday is now in the past.<br>
+    <span class="gloss">A version that leans harder on today's register contrast: <i>Zgodnie z instrukcją należy najpierw sprawdzić poziom…</i>, using D15's formal predicative <i>należy</i> instead of <i>każe</i> — both are correct, and <i>należy</i> is in fact the more common real-world choice, but <i>każe</i> makes the connection to <i>wskaźnik</i> and <i>zakaz</i> visible, which is why the model answer uses it.</span></div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>A twenty-day debt closed.</b> <i>ster</i> and <i>sterować</i> arrived on Day 8 with no machinery
+    behind them. Today supplied it: the blade (<i>płetwa</i>) on its stock (<i>trzon</i>), pivoting on a
+    pintle (<i>czop</i>) inside a bushing (<i>panewka</i>), turned by a quadrant (<i>sektor</i>) that a
+    hydraulic ram (<i>siłownik</i>) pushes, commanded from the bridge by a telemotor and backed up, in the
+    last resort, by a hand tiller (<i>rumpel</i>). After Day 29 closes <i>pompa</i>, the last of the
+    first-week debts named in passing and never explained will be gone.</li>
+
+    <li><b>SOLAS's steering-gear rule, and why it differs from the lifeboat rule of Day 25.</b> The
+    lifeboat scale was rewritten <b>after</b> the <i>Titanic</i>. The duplicated-steering-gear rule is
+    written to prevent a specific failure from ever having a chance to matter: the main gear must move the
+    rudder 35° to 30° on the opposite side within <b>28 seconds</b>, and — the fact worth keeping — <b>two
+    independent power units</b> means the ship can still make that number if one unit dies completely.
+    <i>Titanic</i> herself, in 1912, was steered by a Brown's Patent Telemotor, the same device family this
+    lesson describes; the rule that duplicates it was written for the ships that came after her, for
+    entirely separate reasons than the lifeboats were.</li>
+
+    <li><b>The etymological find of the day.</b> <b>niezależny</b> and <b>łożysko</b> come from the same
+    verb, <i>leżeć</i> "to lie" — independence is "lying on nothing", a bearing is "a thing to lie in". Two
+    lessons and sixteen days apart, one root.</li>
+
+    <li><b><i>kazać</i>, recovered.</b> Day 26 gave you <i>zakaz</i> "a ban" with no verb behind it. Today's
+    <i>wskaźnik</i> ← <i>wskazać</i> ← <i>kazać</i> supplies it: one Proto-Slavic root split, from the
+    start, into "to show" and "to say/command" — <i>pokazać, wskazać, nakazać, rozkazać, zakazać</i> are all
+    one family, and you can now place every one of them.</li>
+
+    <li><b>The register series is complete.</b> Rozkaz (D22, a person present) → akt prawny (D26, no one,
+    forever) → instrukcja obsługi (D28, an absent future reader, step by step). All three remove either the
+    speaker, the addressee, or both, and today's reading put two of the three side by side deliberately —
+    sentence 10's bare-infinitive manual against the dialogue's <i>proszę</i>-and-imperative bridge speech.</li>
+
+    <li><b>Panewka's idiom is worth keeping past the lesson.</b> <b>Spalić na panewce</b> — literally "to
+    burn on the [flintlock's priming] pan" — means "to fall through, to come to nothing", and now you know
+    exactly which pan and exactly which kind of failure it names.</li>
+
+    <li><b>Still no submitted answers.</b> This is now the twenty-eighth session. Q3 today is short and
+    written for a reason: two sentences, seven small decisions, five minutes with a pen. The block's plan
+    calls for Session 30's quiz to include at least one item that cannot be scored honestly without
+    writing it down — today is a low-stakes place to start that habit before it is required.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 29: Pompy i układ hydrauliczny / Pumps and the hydraulic system.</b>
+  Slot 2, Mechanical Engineering, and the last first-week debt: <i>pompa</i> and <i>pompować</i> were named
+  on <b>Day 2</b> and never explained, alongside Day 9's <i>ciśnienie</i> and Day 17's <i>naprężenie</i>.
+  Tomorrow separates centrifugal from positive-displacement pumps, introduces <b>head</b> and
+  <b>cavitation</b>, and reads a pump curve — all of it sitting directly on today's <i>siłownik</i>, which
+  is nothing but a very simple positive-displacement device run backwards.<br>
+  Grammar takes <b>słowotwórstwo: przymiotnik odrzeczownikowy</b> — the noun-to-adjective suffixes
+  <i>-owy, -ny, -alny, -iczny, -ski, -aty, -isty</i> gathered onto one sheet (filed under Tablica 7), with
+  the real question being <b>which suffix a given technical noun takes and why</b> — a system, not a list,
+  in the spirit of Day 27's guessing tools for verb government. <b>No quiz</b> tomorrow either; the next
+  falls on <b>session 30</b> and covers Days 28–29, and per the block's standing plan it is built to demand
+  at least one written, unscoreable-in-the-head answer.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

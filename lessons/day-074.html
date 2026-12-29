@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 74 — Okręt Wasa (1628)</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 74 — Okręt Wasa (1628) <span class="en">/ The warship Vasa (1628)</span></h1>
+  <div class="meta">Cykl: <b>Maritime History</b> · Sesja <b>74</b> · Gramatyka: <b>narracja w czasie przeszłym: dk = zdarzenie, ndk = tło, trwanie, powtarzanie (siedem testów); opowiadanie bez sprawcy (wydobyto / została wydobyta / były wydobywane; zginęło około trzydziestu osób)</b> · Quiz: <b>nie</b> (następny w sesji 75, Dni 73–74)</div>
+</header>
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Today is a <b>maritime history</b> day: <b>the Swedish warship <i>Wasa</i> (Vasa) of 1628</b>. In 1627 the Swedish and Polish navies fought at Oliwa (D11), and in 1626–1629 King Gustavus Adolphus was waging war in Poland (D66 gave you the ship of the line; D31 the age of sail). A brand-new warship with two gun decks then sank on her <b>maiden voyage</b>, a little more than a kilometre after leaving the harbour. She lay on the bottom for <b>333 years</b>, was found, raised in 1961, conserved and is now shown in a museum in Stockholm. The story is a perfect exercise for the <b>Polish past tense</b>, because every sentence must decide: <i>was this an <b>event</b> (dk) or the <b>background</b> (ndk)?</i></p>
+  <p>Polish: <i>Dziesiątego sierpnia 1628 roku nowy okręt wojenny Wasa wypłynął ze Sztokholmu i po około tysiącu trzystu metrach zatonął. Przez ponad trzysta lat leżał na dnie. W 1956 roku odnalazł go Anders Franzén, a w 1961 roku wydobyto go na powierzchnię. Dziś stoi w muzeum w Sztokholmie. Gramatyka: czas przeszły w opowiadaniu (dk i ndk) oraz zdania bez sprawcy: wydobyto, została wydobyta, były wydobywane.</i></p>
+  <div class="card"><b>Facts verified by search on 2026-10-27</b> (<i>Wikipedia</i>, “Vasa (ship)”; <i>Encyclopaedia Britannica</i>, “Vasa” — the Britannica page confirmed only the date, the museum and the casualty ratio):
+  <ul>
+  <li><b>Date and place of sinking:</b> <b>10 August 1628</b>, maiden voyage from Stockholm; she sank about <b>120 m</b> from shore in the harbour, at a depth of <b>32 m</b>, after sailing roughly <b>1,300 m</b>. She was commissioned by <b>Gustavus Adolphus</b> for the <b>Polish–Swedish War (1626–1629)</b>; he was leading the army in Poland at the time.</li>
+  <li><b>Building:</b> contract with <b>Henrik Hybertsson</b> and <b>Arendt de Groote</b> (January 1625); keel laid early 1626; launched March 1627; Hybertsson died in 1627, <b>Henrik Jacobsson</b> finished the ship. Length between perpendiculars <b>47.5 m</b> (about <b>69 m</b> sparred), beam <b>11.7 m</b>, draught <b>4.8 m</b>, displacement about <b>1,210 t</b>, <b>two gun decks</b>, <b>64 guns</b> in the data box (eight not yet delivered when she sailed). Over <b>600 m³ of oak</b>.</li>
+  <li><b>Cause:</b> very little initial stability — centre of gravity too high; ballast could not fix it; with the lower <b>gunports open</b> a gust heeled her and water flooded in.</li>
+  <li><b>Deaths:</b> Britannica: about <b>30</b> of roughly <b>150</b> aboard drowned. (Wikipedia gives the intended complement — 145 sailors and 300 soldiers — and “about 30” dead; it does not give a confirmed number aboard on the day. The lesson says “about”.)</li>
+  <li><b>Inquest:</b> <b>5 September 1628</b>, a tribunal of the Privy Council and Admiralty; <b>no one was found guilty or punished</b>.</li>
+  <li><b>Salvage of the guns:</b> <b>1663–1665</b>, Albrecht von Treileben and Andreas Peckell, <b>diving bell</b>, more than <b>50 guns</b>.</li>
+  <li><b>Rediscovery and raising:</b> <b>Anders Franzén</b> (amateur archaeologist) located the wreck in <b>1956</b> with a homemade coring probe; divers dug tunnels under the hull and a series of pontoon lifts followed; the <b>final lift began on 8 April 1961</b>, the first timbers <b>broke the surface on 24 April 1961</b>.</li>
+  <li><b>Conservation and museum:</b> the hull was sprayed with <b>polyethylene glycol (PEG)</b> for <b>17 years</b> and then slowly dried; temporary <b>Wasavarvet</b> 1961–1988; moved into the <b>Vasa Museum in December 1988</b>; opened to the public in <b>1990</b> (Djurgården, Stockholm). At the end of 2023 the museum announced a <b>SEK 150 million</b> project for a replacement cradle and internal supports because the oak has lost much of its strength (progress after 2023 <b>not checked</b>).</li>
+  <li><b>Not verified (recalled or my reading):</b> that Gustavus Adolphus and Sigismund III Vasa were cousins and that the ship is named after the House of Vasa (Polish <i>Wazowie</i>, <i>Waza</i>); that the inquest heard witnesses; that the Swedes and Poles fought at Oliwa in 1627 (taken from the course, D11); every etymology (flagged); the Polish naval terms <i>furta</i>, <i>dzwon nurkowy</i>; the translation of “timbers” as <i>belki</i>. The reading, the names Anna and Marek and the dialogue are mine.</li>
+  </ul></div>
+</section>
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Thirteen table entries, about twenty-five words. Click a row to expand. <b>Debts / links:</b> <i>muzeum</i> is a <b>closed debt</b> (class example in D16 and D42, never tabled); <i>nurek</i> grows out of <i>zanurzenie</i> (D42); <i>dzwon</i> out of <i>dzwonić</i> (D72); <i>zwiedzać</i> out of <i>wiedzieć</i> (D72); <i>przesłuchać</i> out of the prefix <i>prze-</i> and <i>słuchać</i>; <i>furta</i> sits beside <i>burta</i> (t → c in <i>burcie</i>, <i>furcie</i>); <i>wrak</i> beside <i>zatonąć</i> (D11); <i>podmuch</i> beside <i>wiatr</i> (D15). Every headword was checked in <code>log.md</code> with <code>course_tools.py find</code> and a text search; <i>wypłynąć / wypływać</i> (D60) and <i>tonąć / zatonąć</i> (D11), <i>przechylać się</i> (D8), <i>zalewać</i> (D42), <i>balast</i> (D42), <i>stateczność</i> (D8), <i>środek ciężkości</i> (D8), <i>wydobywać</i> (D13), <i>działo</i> (D11), <i>pokład</i> (D15), <i>kadłub</i> (D1), <i>burta</i> (D22), <i>kopać</i> (D67), <i>wzmacniać</i> (D56), <i>śledztwo, wina</i> (D25), <i>ginąć / zginąć</i> (D65), <i>ratować</i> (D10), <i>pobierać</i> (D73), <i>próbka</i> (D17), <i>dno</i> (D22), <i>głębokość</i> (D67), <i>brzeg</i> (D54) were already tabled and are <b>reused</b>. Met in passing and <b>not</b> counted: <i>komisja, uznać, ukarać, podpora, używać, zbyt, odwiedzać, glikol, furtka</i>, the dates and the numerals.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odnajdywać · odnaleźć</span><span class="e">to find (again), to track down</span><span class="tag">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>odnaleźć</b> (dk): <b>odnajdę, odnajdziesz, odnajdzie, odnajdziemy, odnajdziecie, odnajdą</b>; przeszły <b>odnalazł, odnalazła, odnalazło, odnaleźli, odnalazły</b>. <b>odnajdywać</b> (ndk): <b>odnajduję, odnajdujesz, odnajduje, odnajdujemy, odnajdujecie, odnajdują</b>; przeszły <b>odnajdywał</b>. Rząd: + <b>Biernik</b> (<i>odnaleźć wrak</i>). Bazowego <b>znaleźć / znajdować</b> nie ma w indeksie; tu zostaje „poznane mimochodem”.</dd><dt>Rozbiór</dt><dd><b>od-</b> („z powrotem, znowu”, jak w <i>odnowić</i>) + <b>na-</b> („na”) + <b>leźć</b> („łazić, wspinać się”). Dosłownie „wejść na coś ponownie”, czyli <b>natrafić i odzyskać</b>. Czas teraźniejszy dk <b>-najdę</b> nie pochodzi od <i>leźć</i>, lecz od pnia <b>-jd-</b> jak w <i>idę, przyjdę</i> (<b>PROBABLE</b>); przeszły ma pień <b>-lazł-</b> (<i>znalazł</i>), stąd nieregularność. Ndk <b>odnajdywać</b> powstaje z pnia dk <b>-najd-</b> + <b>-ywa-</b> (silnik z D21: <i>prefiks + -ywać</i>).</dd><dt>Wymowa</dt><dd><b>odnaleźć</b> [ɔdnaˈlɛɕt͡ɕ]: <b>dn</b> bez samogłoski; <b>źć</b> → [ɕt͡ɕ]. <b>odnalazł</b> [ɔdˈnalasw]: <b>zł</b> na końcu ubezdźwięcznia się i <b>ł</b> = [w]. <b>odnajdę</b> [ɔdˈnajdɛ] (akcent na <b>naj</b>). Akcent zawsze na przedostatniej sylabie.</dd><dt>Etymologia</dt><dd><b>leźć</b> ← psł. *<i>lězti</i> „wspinać się, pełzać” — <b>RECALLED</b> (por. czes. <i>lézt</i>, ros. <i>лезть</i>). <b>znaleźć</b> ← <i>z- + na- + leźć</i> — <b>PROBABLE</b>. Czasownik ma więc prawdopodobnie ten sam rdzeń co <i>włazić, wyłazić</i> (<b>PROBABLE</b>).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>re-encontrar</i>: <b>od-</b> = <i>re-</i>. „Franzén <b>od</b>-<b>na</b>-<b>lazł</b> wrak” = znalazł go <i>ponownie</i> po 328 latach.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wrak</span><span class="e">wreck (of a ship, a car)</span><span class="tag">rzeczownik m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wrak</b> (m., nieżywotny, twardy): Dop. <b>wraku</b> · Cel. <b>wrakowi</b> · Biern. <b>wrak</b> · Narz. <b>wrakiem</b> · Miejsc. <b>wraku</b>; l.mn. <b>wraki</b>, Dop. <b>wraków</b>. Zwroty: <b>wrak statku</b>, <b>z wraku</b>, <b>na wraku</b>, <b>nurkować na wraku</b>. Przenośnie <b>wrak człowieka</b>.</dd><dt>Rozbiór</dt><dd>Jeden morfem (rdzeń <b>wrak-</b>). Zwróć uwagę: słowo oznacza <b>to, co zostało</b> (statek, który już nie pływa), a nie „katastrofę”; katastrofa to <b>zatonięcie</b> (D11) lub <b>wypadek</b>. Dzisiejszy tekst opowiada, jak z wraku zrobiono <b>muzeum</b>.</dd><dt>Wymowa</dt><dd><b>wrak</b> [vrak]: <b>wr-</b> to dwie spółgłoski na początku; <b>w</b> = [v]. Brak samogłoski między <b>w</b> i <b>r</b> (jak w <i>wrzeć</i>, D60). Akcent: jedna sylaba.</dd><dt>Etymologia</dt><dd>← niem. <i>Wrack</i> ← śrdn. <i>wrak</i> „uszkodzony”, ten sam rdzeń co ang. <i>wreck</i> i <i>wrack</i> — <b>RECALLED</b>. Słowo weszło do polszczyzny przez niemiecki w żargonie żeglarskim — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> ang. <i>wreck</i> bez <i>e</i>. Hiszp. <i>pecio</i> / <i>naufragio</i>: <i>pecio</i> = rzecz (wrak), <i>naufragio</i> = zdarzenie (zatonięcie).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nurek · nurkować</span><span class="e">diver · to dive</span><span class="tag">rzeczownik m. · czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>nurek</b> (m. osobowy, <b>-ek z ruchomym e</b>): Dop./Biern. <b>nurka</b> · Cel. <b>nurkowi</b> · Narz. <b>nurkiem</b> · Miejsc. <b>nurku</b>; l.mn. <b>nurkowie</b> (męskoosobowy!), Dop./Biern. <b>nurków</b>, Cel. <b>nurkom</b>, Narz. <b>nurkami</b>, Miejsc. <b>nurkach</b>. <b>nurkować</b> (ndk, -<b>ować</b>): <b>nurkuję, nurkujesz, nurkuje, nurkujemy, nurkujecie, nurkują</b>; przeszły <b>nurkował, nurkowała, nurkowali</b>; dk <b>zanurkować</b> („zacząć nurkować; zejść pod wodę”). Rzeczownik odczasownikowy <b>nurkowanie</b>.</dd><dt>Rozbiór</dt><dd><b>nur-</b> (rdzeń „zanurzać się”) + <b>-ek</b> (przyrostek wykonawcy lub zdrobniały, D16/D17: <i>silnik, tłumik</i> miały <i>-ik/-nik</i>). Ten sam rdzeń kryje się w <b>zanurzenie</b> (zanurzenie statku, D42): <b>za-nur-z-enie</b> = „ile statku weszło w wodę”. Czasownik <b>nurkować</b> = <b>nurek</b> + <b>-ować</b> (D6, odrzeczownikowe -ować; stąd <i>-uję</i> w 1. os.).</dd><dt>Wymowa</dt><dd><b>nurek</b> [ˈnurɛk]; w <b>nurka</b> [ˈnurka] <b>e</b> znika (akcent na <b>nur-</b>). <b>nurkowie</b> [nurˈkɔvjɛ]: akcent na przedostatniej sylabie <b>-ko-</b>. <b>nurkować</b> [nurˈkɔvat͡ɕ].</dd><dt>Etymologia</dt><dd><b>nurek</b> ← rdzeń psł. *<i>nur-</i> / *<i>nyr-</i> „zanurzać się, nurkować” — <b>RECALLED</b> (por. <i>nurzać</i>, <i>zanurzyć</i>); głębszy związek indoeuropejski <b>nie jest tu twierdzony</b>. <b>nurek</b> znaczy też ptaka wodnego — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Znasz już <b>zanurzenie</b>: ten, kto się <b>zanurza</b>, to <b>nurek</b>. Hiszp. <i>buzo</i> / <i>buceador</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dzwon nurkowy</span><span class="e">diving bell</span><span class="tag">rzeczownik m. + przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>dzwon</b> (m., nieżywotny): Dop. <b>dzwonu</b> · Cel. <b>dzwonowi</b> · Biern. <b>dzwon</b> · Narz. <b>dzwonem</b> · Miejsc. <b>dzwonie</b>; l.mn. <b>dzwony</b>, Dop. <b>dzwonów</b>. <b>nurkowy</b> (przym.): <b>nurkowy, nurkowa, nurkowe</b>; D. <b>dzwonu nurkowego</b>, Narz. <b>dzwonem nurkowym</b>. Używać + Dop.: <i>używali <b>dzwonu nurkowego</b></i>.</dd><dt>Rozbiór</dt><dd><b>dzwon</b> to rzeczownik od <b>dzwonić</b> (D72, „brzmieć, telefonować”): to, co dzwoni = <b>dzwon</b>. <b>nurk-</b> (z <i>nurek / nurkować</i>) + <b>-owy</b> (przymiotnik relacyjny: „dotyczący nurkowania”, jak <i>olejowy, pompowy</i>). Dzwon nurkowy to <b>opuszczana pod wodę komora</b>, w której pod dachem pozostaje powietrze (zasada fizyczna — <b>RECALLED</b>).</dd><dt>Wymowa</dt><dd><b>dzwon</b> [dzvɔn]: <b>dzw-</b> = [dzv] (jedna głoska zwarto-szczelinowa + <b>w</b>). <b>dzwonie</b> [ˈdzvɔɲɛ]: <b>n</b> przed <b>ie</b> zmiękcza się do [ɲ]. <b>nurkowego</b> [nurˈkɔvɛɡɔ].</dd><dt>Etymologia</dt><dd><b>dzwon</b> ← psł. *<i>zvonъ</i> „dźwięk, brzęk” — <b>PROBABLE</b> (rdzeń także w <i>dzwonić</i>, D72, i w ros. <i>звон</i>). Dzwon nurkowy jako urządzenie jest znany od XVI/XVII wieku — <b>RECALLED</b>; w 1663–1665 użyli go Treileben i Peckell przy Wasie (<b>zweryfikowane</b>).</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>dzwon</b> = hiszp. <i>campana</i>; <i>campana de buceo</i> = <b>dzwon nurkowy</b>. Ten sam „dzwon”, który „dzwoni” w telefonie z D72.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ponton</span><span class="e">pontoon</span><span class="tag">rzeczownik m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ponton</b> (m., nieżywotny): Dop. <b>pontonu</b> · Cel. <b>pontonowi</b> · Biern. <b>ponton</b> · Narz. <b>pontonem</b> · Miejsc. <b>pontonie</b>; l.mn. <b>pontony</b>, Dop. <b>pontonów</b>. Zwroty: <b>na pontonach</b> (Miejsc. l.mn.), <b>podnieść na pontonach</b>, <b>most pontonowy</b>.</dd><dt>Rozbiór</dt><dd>Jeden morfem w polszczyźnie. W środku słowa <b>-on-</b> to <b>zwykłe o + n</b>, a nie samogłoska nosowa — Polacy czytają tylko <b>ą</b> i <b>ę</b> jako nosowe.</dd><dt>Wymowa</dt><dd><b>ponton</b> [ˈpɔntɔn]: <b>on</b> czyta się jako [ɔn], z wyraźnym <b>n</b> (nie [ɔ̃]); tak samo <i>front, kontener, konto</i>. Akcent na <b>pon-</b> (przedostatnia). Porównaj <b>ząb</b> [zɔmp], gdzie <b>ą</b> ma już nosowość.</dd><dt>Etymologia</dt><dd>← fr. <i>ponton</i> ← łac. <i>pontō, -ōnis</i> „płaskodenna łódź” ← <i>pōns, pontis</i> „most” — <b>RECALLED</b> (por. hiszp. <i>pontón</i>, <i>puente</i>). Polskie <b>most</b> jest innego pochodzenia.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>pontón</i> = identyczne. <b>Wasę</b> podniesiono w serii podniesień na <b>pontonach</b>, a ostatnie rozpoczęło się 8 IV 1961 (<b>zweryfikowane</b>: seria podniesień na pontonach; szczegóły techniczne nie są tu twierdzone).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szczątki</span><span class="e">remains (of a ship or a body)</span><span class="tag">rzeczownik, tylko l.mn.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>szczątki</b> (nieosobowy, tylko l.mn.): Mian./Biern. <b>szczątki</b> · Dop. <b>szczątków</b> · Cel. <b>szczątkom</b> · Narz. <b>szczątkami</b> · Miejsc. <b>szczątkach</b>. Zwroty: <b>ludzkie szczątki</b>, <b>szczątki okrętu</b>, <b>szczątki piętnastu osób</b> (Dop. liczebnika + Dop. rzeczownika). Rzadkie l.poj. <b>szczątek</b>.</dd><dt>Rozbiór</dt><dd>Tylko liczba mnoga, jak <i>spodnie, wakacje, opiłki</i> (D73). Zwróć uwagę na <b>nieosobową</b> końcówkę <b>-i</b> w Mian. (<i>szczątki leżały</i>) — czasownik ma formę <b>niemęskoosobową</b> (<i>leżały</i>, <i>zostały znalezione</i>), nawet gdy szczątki są <b>ludzkie</b>.</dd><dt>Wymowa</dt><dd><b>szczątki</b> [ˈʂt͡ʂɔntki]: <b>szcz</b> = [ʂt͡ʂ]; <b>ą</b> przed <b>t</b> = [ɔn] (jak <i>pątnik, wątpić</i>). <b>szcz</b> to dwie głoski [ʂ] + [t͡ʂ] zapisane czterema literami.</dd><dt>Etymologia</dt><dd>Pochodzenie <b>niezweryfikowane</b>: <b>szczątek</b> to „to, co zostało z całości”, ale dokładnej etymologii nie podaję (<b>UNVERIFIED</b>). Po hiszpańsku <i>restos</i> (<i>restos humanos</i>).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>restos</i>: <i>restos humanos</i> = <b>ludzkie szczątki</b>. W 1961 r. znaleziono szczątki co najmniej <b>piętnastu</b> osób (<b>zweryfikowane</b>, Wikipedia).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">furta (działowa)</span><span class="e">gunport</span><span class="tag">rzeczownik f.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>furta</b> (f., twardy): Dop. <b>furty</b> · Cel./Miejsc. <b>furcie</b> (<b>t → c</b> przed <b>-e</b>, jak <i>burta → burcie</i> w D22) · Biern. <b>furtę</b> · Narz. <b>furtą</b>; l.mn. <b>furty</b>, Dop. <b>furt</b> (zero). Pełna nazwa <b>furta działowa</b> (też <i>otwór działowy</i>, <i>otwór</i> D30). Zdrobnienie <b>furtka</b> = mała bramka w płocie.</dd><dt>Rozbiór</dt><dd><b>furt-</b> (rdzeń „brama, otwór w murze lub burcie”) + <b>-a</b> (końcówka f.). <b>furta działowa</b> = <b>furta</b> + <b>działo</b> (D11) w przymiotniku <b>działowy</b>: „taka, przez którą wychodzi lufa działa”. Na Wasie <b>otwarte furty dolnego pokładu</b> były drogą wody (<b>zweryfikowane</b>: dolne furty były otwarte).</dd><dt>Wymowa</dt><dd><b>furta</b> [ˈfurta]; <b>furcie</b> [ˈfurt͡ɕɛ]: <b>cie</b> = [t͡ɕɛ]. Akcent na <b>fur-</b>.</dd><dt>Etymologia</dt><dd>← niem. <i>Pforte</i> „brama” ← łac. <i>porta</i> „brama, drzwi” — <b>PROBABLE</b> dla drogi przez niemiecki, <b>RECALLED</b> dla łaciny. Por. hiszp. <i>puerta</i>, <i>portal</i>, ang. <i>port</i> („gunport”). <b>furtka</b> od <b>furta</b> — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>puerta</i> / <i>porta</i>: łac. <i>porta</i>. <b>Furta</b> i <b>port</b> (D1, „miejsce, gdzie się wpływa”) wyglądają podobnie, ale <b>port</b> to inne słowo (łac. <i>portus</i>).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podmuch</span><span class="e">gust (of wind)</span><span class="tag">rzeczownik m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>podmuch</b> (m., nieżywotny): Dop. <b>podmuchu</b> · Cel. <b>podmuchowi</b> · Biern. <b>podmuch</b> · Narz. <b>podmuchem</b> · Miejsc. <b>podmuchu</b>; l.mn. <b>podmuchy</b>, Dop. <b>podmuchów</b>. Zwroty: <b>podmuch wiatru</b> (D15 <i>wiatr</i>), <b>silny podmuch</b>, <b>przechylić pod wpływem podmuchu</b>.</dd><dt>Rozbiór</dt><dd><b>pod-</b> („pod, od dołu”) + <b>(d)much</b> (rdzeń czasownika <i>dmuchać</i>, „dąć”): <b>podmuch</b> = „coś, co dmucha (z dołu)”. <b>d</b> rdzenia prawdopodobnie upraszcza się po <b>pod-</b> (<i>pod-dmuch → podmuch</i>) — <b>PROBABLE, nie sprawdzone</b>. Rdzeń <b>-much-</b> „dmuchać” widzisz też w <b>dmuchawa</b>.</dd><dt>Wymowa</dt><dd><b>podmuch</b> [ˈpɔdmux]: <b>dm</b> to dwie spółgłoski; <b>d</b> NIE ubezdźwięcznia się, bo po nim jest dźwięczne <b>m</b>; <b>ch</b> = [x] (hiszp. <i>j</i>). Akcent na <b>pod-</b>. <b>podmuchy</b> [pɔdˈmuxɨ].</dd><dt>Etymologia</dt><dd><b>dmuchać</b> ← psł. rdzeń *<i>dъm-</i> „dąć” — <b>PROBABLE</b> (por. <i>dąć</i>, <i>dym</i>); dokładna forma prasłowiańska <b>niesprawdzona</b>. W technice <b>podmuch</b> to też uderzenie powietrza, np. po wybuchu (<b>RECALLED</b>).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>ráfaga</i>. Wyobraź sobie: <b>pod-</b> + <b>much</b> — „<i>pod</i>-<i>much</i>”: coś, co <b>dmucha</b> w żagiel i przechyla okręt.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">konserwować · zakonserwować</span><span class="e">to preserve, to conserve</span><span class="tag">czasownik (ndk · dk)</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>konserwować</b> (ndk, -<b>ować</b>): <b>konserwuję, konserwujesz, konserwuje, konserwujemy, konserwujecie, konserwują</b>; przeszły <b>konserwował, konserwowała, konserwowali</b>. Dk <b>zakonserwować</b> (<b>za-</b> = „doprowadzić do końca”): <b>zakonserwuję, zakonserwujesz, …</b>. Rząd: + <b>Biernik</b> + <b>Narz.</b> środka: <i>konserwować kadłub <b>środkiem PEG</b></i>. Rodzina: <b>konserwa</b> (puszka z jedzeniem), <b>konserwator</b> (osoba), <b>konserwacja</b> (proces).</dd><dt>Rozbiór</dt><dd><b>konserw-</b> (rdzeń, z łac. <i>conservare</i>) + <b>-ować</b> (czasownik odrzeczownikowy z obcego pnia, jak <i>kontrolować</i>, <i>projektować</i> — stąd <i>-uję</i>). Ndk = proces trwający długo (siedemnaście lat spryskiwania — <b>zweryfikowane</b>), dk <b>zakonserwować</b> = efekt (zakonserwowany kadłub).</dd><dt>Wymowa</dt><dd><b>konserwować</b> [kɔnsɛrˈvɔvat͡ɕ]: <b>w</b> = [v]; akcent na <b>wo</b> (przedostatnia); <b>ns</b> to dwie spółgłoski. <b>konserwuję</b> [kɔnˈsɛrvuɛ̃] z <b>ę</b> na końcu (nosowa zanika, [ɛ] z lekką nosowością).</dd><dt>Etymologia</dt><dd>← łac. <i>cōnservāre</i> „zachowywać” (<i>con-</i> + <i>servāre</i> „strzec”), do Polski prawdopodobnie przez niemieckie <i>konservieren</i> — <b>RECALLED</b> dla łaciny, <b>PROBABLE</b> dla drogi. Hiszp. <i>conservar</i> to to samo słowo.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>conservar</i> i <i>conserva</i> (puszka) — identyczne. „Konserwa” w polskim to <b>puszka z mięsem</b>, nie „konserwatyzm”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">muzeum</span><span class="e">museum</span><span class="tag">rzeczownik n.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>muzeum</b> (n., klasa wyrazów na <b>-um</b>): w <b>liczbie pojedynczej nieodmienne</b>: Mian. = Dop. = Cel. = Biern. = Narz. = Miejsc. <b>muzeum</b> (<i>do muzeum, w muzeum, z muzeum, o muzeum</i>); l.mn. <b>muzea</b> · Dop. <b>muzeów</b> · Cel. <b>muzeom</b> · Biern. <b>muzea</b> · Narz. <b>muzeami</b> · Miejsc. <b>muzeach</b>. Rodzaj nijaki: <b>to muzeum jest duże</b>, <b>Muzeum Wasa jest otwarte</b>. <b>DŁUG ZAMKNIĘTY</b>: słowo było przykładem klasy w D16 (też <i>liceum</i>, <i>metacentrum</i> D42, <i>moratorium</i> D46), ale nie było tabelowane.</dd><dt>Rozbiór</dt><dd><b>muze-</b> + <b>-um</b> (łacińska końcówka n. sg.). Wyrazy na <b>-um</b> tworzą w liczbie pojedynczej klasę <b>nieodmienną</b>; w l.mn. łacińskie <b>-a</b> daje <b>muzea</b>, Dop. l.mn. <b>-ów</b> (<i>muzeów</i>). Dlatego <b>w muzeum</b>, nie *<i>w muzeu</i>.</dd><dt>Wymowa</dt><dd><b>muzeum</b> [muˈzɛum]: trzy sylaby, <b>e + u</b> w jednej grupie (hiat <b>eu</b> wymawiaj wyraźnie); akcent na <b>ze</b> (przedostatnia). <b>muzea</b> [muˈzɛa].</dd><dt>Etymologia</dt><dd>← łac. <i>mūsēum</i> ← gr. <i>mouseîon</i> „świątynia Muz” ← <i>Moûsa</i> „Muza” — <b>RECALLED</b>. Hiszp. <i>museo</i> ← to samo.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>museo</i>: tylko dodaj <b>-um</b>. „Muzeum Wasa” stoi w Sztokholmie od grudnia 1988, publicznie od 1990 (<b>zweryfikowane</b>).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zwiedzać · zwiedzić</span><span class="e">to tour, to visit (a place) as a sightseer</span><span class="tag">czasownik (ndk · dk)</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zwiedzać</b> (ndk, -<b>am</b>): <b>zwiedzam, zwiedzasz, zwiedza, zwiedzamy, zwiedzacie, zwiedzają</b>; przeszły <b>zwiedzał, zwiedzała, zwiedzali</b>. <b>zwiedzić</b> (dk, -<b>ić</b>): <b>zwiedzę, zwiedzisz, zwiedzi, zwiedzimy, zwiedzicie, zwiedzą</b> (miękkie <b>dzi</b> w bezokoliczniku staje się <b>dz</b> przed <b>-ę</b> i <b>-ą</b>), przeszły <b>zwiedził, zwiedziła, zwiedzili</b>. Rząd: + <b>Biernik</b> (<i>zwiedzać muzeum</i>). Rzeczownik <b>zwiedzający</b> („ten, który zwiedza”, przymiotnik użyty jak rzeczownik, D66 <i>ranni</i>).</dd><dt>Rozbiór</dt><dd><b>z-</b> (przedrostek dokonujący i „całość”) + <b>-wiedzać / -wiedzić</b> (rdzeń czasownika <b>wiedzieć</b>, D72). Dosłownie „poznać (miejsce) w całości”. Porównaj <b>odwiedzać / odwiedzić</b> = „iść do kogoś”: <i>odwiedzam przyjaciela</i>, ale <i>zwiedzam muzeum</i>. Pierwsze dotyczy <b>osoby</b>, drugie <b>miejsca z zabytkami</b>. Ndk <b>zwiedzać</b> powstaje z dk <b>zwiedzić</b> przez zmianę <b>-ić → -ać</b> (para jak w D21), nie przez <i>-ywa-</i>.</dd><dt>Wymowa</dt><dd><b>zwiedzać</b> [ˈzvjɛd͡zat͡ɕ]: <b>zw-</b> = [zv]; <b>dz</b> = [d͡z]; <b>wie</b> = [vjɛ]; akcent na <b>zwie-</b> (przedostatnia). <b>zwiedziłem</b> [zvjɛˈd͡ʑiwɛm]: <b>dzi</b> = [d͡ʑi]; <b>ł</b> = [w].</dd><dt>Etymologia</dt><dd><b>wiedzieć</b> ← psł. *<i>vědětь</i> ← PIE *<i>weyd-</i> „widzieć, wiedzieć” — <b>RECALLED</b> (D72). Dla <b>zwiedzać</b> „poznać miejsce” jako sens pierwotny — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>conocer</i> (poznać) i <i>visitar</i>: <b>zwiedzać</b> = „poznawać jakieś miejsce”, nie „odwiedzać gościa”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dąb</span><span class="e">oak</span><span class="tag">rzeczownik m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>dąb</b> (m., nieżywotny): Dop. <b>dębu</b> · Cel. <b>dębowi</b> · Biern. <b>dąb</b> · Narz. <b>dębem</b> · Miejsc. <b>dębie</b>; l.mn. <b>dęby</b>, Dop. <b>dębów</b>. Przymiotnik <b>dębowy</b> (<i>dębowe belki</i>). Materiał: <b>z dębu</b> (Dop.) — <i>kadłub zbudowano z dębu</i> (por. <i>ze stali</i>, D1; <i>drewno</i> D45).</dd><dt>Rozbiór</dt><dd><b>dąb</b> ma <b>przemianę ą ~ ę</b> (jak <i>ząb → zęba</i>): <b>ą</b> w Mian. i Biern. l.poj., <b>ę</b> we wszystkich pozostałych formach i w <i>dębowy</i>. Dla ucznia: <b>jeśli dochodzi końcówka, pisz <i>ę</i></b>. Mechanizm historyczny (rozwój psł. nosowej *<i>ǫ</i> w różnych pozycjach) nie jest tu twierdzony (<b>UNVERIFIED</b>).</dd><dt>Wymowa</dt><dd><b>dąb</b> [dɔmp]: <b>ą</b> przed <b>b</b> = [ɔm]; końcowe <b>b</b> ubezdźwięcznia się do [p]. <b>dębu</b> [ˈdɛmbu]: <b>ę</b> przed <b>b</b> = [ɛm]; <b>b</b> zostaje dźwięczne, bo po nim samogłoska. <b>dębowy</b> [dɛmˈbɔvɨ].</dd><dt>Etymologia</dt><dd>← psł. *<i>dǫbъ</i> — <b>RECALLED</b> (por. czes. <i>dub</i>, ros. <i>дуб</i>, serb. <i>dub</i>). Głębsza etymologia indoeuropejska <b>nie jest tu twierdzona</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> czes. i ros. <i>dub</i>. Kadłub Wasy to ponad 600 m³ dębu (<b>zweryfikowane</b>); hiszp. <i>roble</i>, łac. <i>quercus</i> — to inne rodziny.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przesłuchiwać · przesłuchać</span><span class="e">to interrogate, to hear (a witness); to listen through</span><span class="tag">czasownik (ndk · dk)</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przesłuchać</b> (dk, -<b>am</b>): <b>przesłucham, przesłuchasz, przesłucha, przesłuchamy, przesłuchacie, przesłuchają</b>; przeszły <b>przesłuchał, przesłuchała, przesłuchali</b>. <b>przesłuchiwać</b> (ndk, -<b>uję</b>): <b>przesłuchuję, przesłuchujesz, przesłuchuje, przesłuchujemy, przesłuchujecie, przesłuchują</b>; przeszły <b>przesłuchiwał</b>. Rząd: + <b>Biernik</b> osoby (<i>przesłuchać świadków</i>); też <i>przesłuchać płytę</i> („od początku do końca”).</dd><dt>Rozbiór</dt><dd><b>prze-</b> („przez, na wylot, do końca”) + <b>słuch-</b> (rdzeń „słyszeć, słuchać”) + <b>-ać</b>. Dosłownie „wysłuchać na wylot”. Ndk: dk <b>-słuchać</b> → <b>-słuchiwać</b> (suffix <b>-iwa-</b> po <b>ch</b>, bo spółgłoska miękka lub welarna; D6, D21 — maszyna <i>prefiks + -iwać / -ywać</i>). W 1. os. ndk <b>-uję</b>, nie *<i>-iwam</i>.</dd><dt>Wymowa</dt><dd><b>przesłuchać</b> [pʂɛˈswuxat͡ɕ] (<b>sł</b> = [sw]); <b>ch</b> = [x]. <b>przesłuchiwać</b> [pʂɛswuˈxʲivat͡ɕ] (<b>chi</b> = [xʲi], <b>w</b> = [v]). Akcent na przedostatniej: <b>-chi-</b> w ndk, <b>-słu-</b> w dk.</dd><dt>Etymologia</dt><dd><b>słuchać</b> ← psł. *<i>slušati</i> / *<i>slyšati</i> ← PIE *<i>ḱleu-</i> „słyszeć” — <b>RECALLED</b>. Hiszp. <i>escuchar</i> ma inne pochodzenie (łac. <i>auscultāre</i>).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>interrogar</i>, <i>audiencia</i>: <b>słuch</b> = <i>oído</i>. Komisja <b>przesłuchała</b> świadków 5 września 1628 (data i brak winnych <b>zweryfikowane</b>; że „przesłuchano świadków” — zwykły przebieg śledztwa, <b>RECALLED</b>).</div></div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new tense, case or Tablica (still eleven). §3A reactivates the narrative use of the past and the two aspects (D4, D21, D31, D52, D66) and pushes it further than before: <b>seven tests</b> that decide dk or ndk in a story, including the duration/completion frame, negation, interrupted action and the gender of <i>Wasa</i>. §3B reactivates the <b>bezosobnik -no / -to</b> (D10) and the passive and adds the neuter default of D19 for “about thirty people died”.</p>
+
+<h3>§3A. Opowiadać po polsku: siedem testów aspektu w czasie przeszłym</h3>
+<p>Spanish tells a story with <b>two</b> past tenses: <i>navegaba</i> (imperfecto) and <i>naufragó</i> (indefinido). English uses “was sailing” and “sank”. Polish has <b>one</b> past tense — the old <b>l-participle</b> plus the person ending (<i>zatonął, zatonęła, zatonęli</i>, D4) — and puts the whole contrast in the <b>verb itself</b>: <b>dk</b> or <b>ndk</b>. Historically Old Polish also had an <b>aorist</b> and an <b>imperfect</b> (like the Bulgarian that still has them); both disappeared and the aspect of the verb took over their job (<b>RECALLED</b>). So every past verb in a story answers one question: <b>does this verb advance the clock (dk) or does it describe the stage, the duration or the repetition (ndk)?</b></p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Test</th><th>Pytanie</th><th>Wasa</th><th>Aspekt i hiszp.</th></tr>
+  <tr><td>1. Łańcuch zdarzeń</td><td>Czy zdarzenie następuje <b>po</b> poprzednim?</td><td><i>Wasa <b>wypłynęła</b>, <b>przepłynęła</b> około tysiąca trzystu metrów i <b>zatonęła</b>.</i></td><td><b>dk, dk, dk</b> = kolejne punkty na osi czasu (hiszp. indefinido, <i>salió, navegó, naufragó</i>). Kolejność czasowników = kolejność zdarzeń.</td></tr>
+  <tr><td>2. Tło i stan</td><td>Czy to scena, a nie zdarzenie?</td><td><i>Król <b>dowodził</b> wtedy armią w Polsce. Okręt <b>miał</b> zbyt wysoki środek ciężkości.</i></td><td><b>ndk</b> = scena, stan (hiszp. imperfecto, <i>dirigía, tenía</i>). Nie przesuwa zegara.</td></tr>
+  <tr><td>3. Przerwany proces</td><td>Czy coś trwało, gdy coś się stało?</td><td><i>Okręt <b>płynął</b>, gdy podmuch <b>przechylił</b> go.</i></td><td><b>ndk … gdy … dk</b> (hiszp. <i>navegaba cuando… lo inclinó</i>). Zdarzenie dk wpada w ndk.</td></tr>
+  <tr><td>4. Powtarzanie</td><td>Czy to się działo wiele razy?</td><td><i>Nurkowie <b>kopali</b> tunele; okręt <b>podnoszono</b> kilka razy.</i></td><td><b>ndk</b> (hiszp. imperfecto iterativo, <i>cavaban, levantaban</i>); ndk z <b>kilka razy, często, zawsze</b>.</td></tr>
+  <tr><td>5. Ramka czasu</td><td><b>Przez</b> ile czasu? czy <b>w ciągu</b> ile?</td><td><i><b>Przez siedemnaście lat</b> konserwowano kadłub.</i> · (przykład wymyślony) <i><b>W ciągu godziny</b> zwiedziłem całe muzeum.</i></td><td><b>przez + Biern. → ndk</b> („trwało”); <b>w ciągu + Dop. / w + Miejsc. → dk</b> („zdążyłem skończyć w tym czasie”). Test, który nie zawodzi.</td></tr>
+  <tr><td>6. Zaprzeczenie</td><td>Czy chodzi o <b>wynik</b>, czy o <b>czynność</b>?</td><td><i>Nikt nie <b>wydobył</b> Wasy przed 1961 rokiem.</i> (nikomu się nie udało) · <i>Nikt nie <b>wydobywał</b> dział w 1800 roku.</i> (nikt się tym nie zajmował) (przykład wymyślony)</td><td><b>nie + dk</b> = „nie osiągnął wyniku”, <b>nie + ndk</b> = „nie robił tego”. Wzmocnione przez <b>nikt, nigdy, żaden</b> (D16).</td></tr>
+  <tr><td>7. Doświadczenie a całość</td><td>Czy pytam, czy <b>zaliczył</b>, czy tylko <b>miał kontakt</b>?</td><td><i>Czy <b>zwiedzałeś</b> Muzeum Wasa?</i> (ogólnie: byłeś tam?) · <i>Czy <b>zwiedziłeś</b> całe muzeum?</i> (do końca?)</td><td><b>ndk</b> = fakt z doświadczenia; <b>dk</b> = całość lub wynik. Hiszp. <i>¿has visitado…?</i> pasuje do obu — wybierz po pytaniu: „czy w ogóle?” / „czy do końca?”.</td></tr>
+</table></div>
+<div class="rule"><b>Zasada praktyczna.</b> Zanim wybierzesz formę, zadaj trzy pytania w tej kolejności: <b>(1)</b> Czy to zdarzenie ma <b>początek, koniec i wynik</b>? → dk. <b>(2)</b> Czy mówię o <b>czasie trwania</b> (<i>przez</i>, <i>długo</i>), <b>powtarzaniu</b> (<i>kilka razy, zawsze</i>) lub <b>scenie</b>? → ndk. <b>(3)</b> Czy w jednym zdaniu jest <i>gdy</i>? → ndk dla tła, dk dla tego, co je przerywa. W tekście o Wasie: <i>dowodził, miał, kopali, podnoszono, konserwowano</i> = ndk (sceny i procesy); <i>wypłynął, przepłynął, zatonął, przechylił, zalała, zginęło, odnalazł, wydobyto, przeniesiono</i> = dk (zdarzenia).</div>
+<h4>Dlaczego rodzaj czasownika zależy od podmiotu: <i>okręt Wasa wypłynął</i>, ale <i>Wasa wypłynęła</i></h4>
+<p>Czas przeszły zgadza się z <b>gramatycznym podmiotem</b>, nie ze „znaczeniem”. <b>Okręt</b> jest rodzaju męskiego, więc <i>okręt Wasa wypłynął</i>; samo <b>Wasa</b> jest rzeczownikiem żeńskim (końcówka <b>-a</b>, odmiana jak <i>Warszawa</i>: <i>Wasa, Wasy, Wasie, Wasę, Wasą</i>), więc <i>Wasa wypłynęła</i>. Podobnie ludzie: <i>nurkowie wydobyli</i> (męskoosobowe), <i>armaty zatonęły</i> (niemęskoosobowe). Tak samo tłumaczysz <i>utonęli</i> (ludzie) a <i>zatonęły</i> (okręty): <b>zatonąć</b> mówi się o rzeczach, <b>utonąć</b> o ludziach (poznane mimochodem).</p>
+<h4>Szyk w narracji (informacja nowa na końcu)</h4>
+<p>Polski szyk w opowiadaniu jest <b>informacyjny</b>: temat (to, co znamy) stoi na początku, a nowa informacja idzie <b>na koniec</b>. <i>Dziesiątego sierpnia okręt wypłynął ze Sztokholmu</i> (ramka czasu jako temat, potem wydarzenie) kontra <i>Okręt wypłynął ze Sztokholmu dziesiątego sierpnia</i> (nowa informacja = data, np. odpowiedź na <i>kiedy?</i>). Przestawienie podmiotu na koniec daje <b>prezentację</b>: <i>W porcie zatonął nowy okręt</i> (czytelnik jeszcze nie zna okrętu, więc dostaje go na końcu). Hiszpańskie <i>El barco nuevo naufragó en el puerto</i> nie robi tego rozróżnienia szykiem.</p>
+
+<h3>§3B. Zdania bez sprawcy: wydobyto, została wydobyta, były wydobywane</h3>
+<p>Historia Wasy po 1628 roku to opowieść o <b>wielu ludziach</b>, ale zdania nie potrzebują nazwisk. Polski ma trzy sposoby, aby nie wymienić sprawcy, i każdy ma inny aspekt i inną gramatykę.</p>
+<div class="scroll"><table class="g tight">
+  <tr><th>Sposób</th><th>Przykład</th><th>Aspekt</th><th>Mechanizm</th></tr>
+  <tr><td>Bezosobnik <b>-no / -to</b> (D10)</td><td><i>Wasę <b>wydobyto</b> w 1961 roku.</i> · <i><b>Wydobyto</b> ponad pięćdziesiąt dział.</i> · <i>Nikogo nie <b>ukarano</b>.</i></td><td>dk <i>wydobyto</i>, ndk <i>wydobywano</i></td><td>Forma niezmienna, bez podmiotu; dopełnienie zostaje w <b>Bierniku</b> (<i>Wasę</i>; <i>ponad pięćdziesiąt dział</i>, D67) lub w <b>Dop.</b> po negacji (<i>nikogo</i>).</td></tr>
+  <tr><td>Strona bierna dk: <b>została + imiesłów</b></td><td><i>Wasa <b>została wydobyta</b> w 1961 roku.</i> · <i>Armaty <b>zostały wydobyte</b> w XVII wieku.</i> · <i>…<b>przez nurków</b>.</i></td><td>dk (wynik)</td><td>Dopełnienie → <b>podmiot</b> (Mian.); <b>została</b> zgadza się z podmiotem w rodzaju, imiesłów też (<i>wydobyta</i> f., <i>wydobyte</i> pl.); sprawca w <b>przez + Biern.</b> (<i>przez nurków</i>).</td></tr>
+  <tr><td>Strona bierna ndk / stan: <b>była + imiesłów</b></td><td><i>Armaty <b>były wydobywane</b> przez dwa lata.</i> · <i>Kadłub <b>był zbudowany</b> z dębu.</i></td><td>ndk (proces) lub stan wyniku</td><td>Ndk imiesłów <b>-ywany</b>/<b>-any</b> = proces; dk imiesłów po <b>był</b> = opis stanu (<i>był zbudowany</i> „miał taką budowę”).</td></tr>
+  <tr><td>Domyślny nijaki (D19)</td><td><i><b>Zginęło</b> około trzydziestu osób.</i> · <i>Zostało uratowanych około stu dwudziestu osób.</i> (przykład wymyślony)</td><td>dowolny</td><td>Liczba w Dop. jako podmiot → czasownik w <b>3. os. l.poj. nijakim</b>, nawet gdy to ludzie (<i>zginęło</i>, nie *<i>zginęli</i>).</td></tr>
+</table></div>
+<div class="rule"><b>Który wybrać?</b> Gdy sprawca jest nieważny, a historia ma pozostać „czysto zdarzeniowa”, wybierz <b>bezosobnik</b> (najkrótszy, najczęstszy w tekstach muzealnych i prasowych). Gdy chcesz mówić o <b>przedmiocie</b> (<i>Wasa</i>) jako bohaterze zdania, użyj <b>została wydobyta</b>. Gdy chcesz podkreślić <b>proces</b>, użyj <b>były wydobywane</b> lub <b>wydobywano</b>.</div>
+</section>
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Click a sentence for translation and note. <b>Sentences 1–10 follow the facts verified on 2026-10-27</b> (see §1; sentence 6 adds that witnesses were heard — recalled); the <b>dialogue (11–14)</b> is invented except the facts it repeats (oak weakened, support project announced). Open risk #5 (unshifted present in reported speech) appears in sentences 6, 12 and 14 and Question 3.</p>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Dziesiątego sierpnia 1628 roku okręt Wasa wypłynął ze Sztokholmu w swój pierwszy rejs, a król Gustaw Adolf dowodził wtedy armią w Polsce.</div>
+      <div class="t">On 10 August 1628 the ship Vasa sailed out of Stockholm on her first voyage, while King Gustavus Adolphus was then commanding the army in Poland.</div>
+      <div class="n"><b>dziesiątego sierpnia</b> = data w <b>Dop.</b> (porządkowy D13); <b>wypłynął</b> dk (D60), rodzaj <b>męski</b>, bo podmiot gramatyczny to <b>okręt</b>; <b>wypłynąć w rejs</b> (<i>w</i> + Biern., kierunek). <b>dowodził</b> ndk = <b>tło</b> (król był wtedy gdzie indziej): <b>dowodzić + Narz.</b> (D11). <b>a</b> = zestawienie. <b>Zweryfikowane</b> (Wikipedia): 10 VIII 1628, pierwszy rejs, Gustaw Adolf z armią w Polsce w czasie wojny polsko-szwedzkiej 1626–1629.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Przepłynął około tysiąca trzystu metrów i zatonął w porcie, około stu dwudziestu metrów od brzegu, na głębokości trzydziestu dwóch metrów.</div>
+      <div class="t">It sailed about 1,300 metres and sank in the harbour, about 120 metres from the shore, at a depth of 32 metres.</div>
+      <div class="n"><b>przepłynął</b> i <b>zatonął</b> to <b>dwa dk po sobie</b> (każdy popycha oś czasu; ten sam podmiot, więc bez powtórzenia). <b>około tysiąca trzystu metrów</b>: <b>około + Dop.</b> i liczebniki w Dop. (<b>tysiąc → tysiąca</b>, <b>trzysta → trzystu</b>, D73). <b>od brzegu</b> (D54; <i>od</i> + Dop.). <b>na głębokości trzydziestu dwóch metrów</b>: Dop. miary po rzeczowniku (D73), <b>trzydzieści dwa → trzydziestu dwóch</b>. <b>Zweryfikowane</b>: około 1300 m, około 120 m od brzegu, głębokość 32 m.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Okręt miał zbyt wysoko położony środek ciężkości, a balast nie mógł tego naprawić.</div>
+      <div class="t">The ship had a centre of gravity placed too high, and the ballast could not fix that.</div>
+      <div class="n"><b>miał</b> ndk = <b>stan</b>, nie zdarzenie; <b>zbyt wysoko położony</b> (imiesłów bierny D9, <b>-ony</b>; <i>zbyt</i> poznane mimochodem); <b>środek ciężkości</b> (D8), <b>balast</b> (D42), <b>nie mógł</b> (ndk, brak możliwości trwa); <b>tego</b> = <i>to</i> w Dop. po zaprzeczeniu (D16): <i>nie mógł tego naprawić</i>. <b>Zweryfikowane</b>: bardzo mała początkowa stateczność, zbyt wysoki środek ciężkości, balast tego nie naprawiał.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Gdy podmuch przechylił okręt, woda zalała dolny pokład przez otwarte furty.</div>
+      <div class="t">When a gust heeled the ship over, water flooded the lower deck through the open gunports.</div>
+      <div class="n"><b>gdy … przechylił … zalała</b>: dwa dk w kolejności: <b>podmuch → przechył → woda</b> (D66, order of events). <b>przechylić</b> (D8) przechodni + Biernik <i>okręt</i>; <b>zalać</b> (D42) + Biernik <i>pokład</i>; <b>przez + Biern.</b> (<i>przez furty</i>, droga). <b>otwarte furty</b>: imiesłów bierny w l.mn. nieosobowej (D9). <b>Zweryfikowane</b>: dolne furty były otwarte, gdy podmuch przechylił okręt, woda wpłynęła do środka.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Zginęło około trzydziestu osób, a reszta uratowała się.</div>
+      <div class="t">About thirty people died, and the rest saved themselves.</div>
+      <div class="n"><b>zginęło</b> (dk, D65) w <b>rodzaju nijakim</b>: podmiot to fraza z liczebnikiem w Dop. (<b>około trzydziestu osób</b>) i czasownik <b>nie ma rodzaju męskoosobowego</b> (D19: Dop. w podmiocie → nijaki). <b>a reszta uratowała się</b>: <b>ratować się</b> (D10 <i>uratować</i> + się = „uciec cało”); <b>reszta</b> f. → <b>uratowała</b>. <b>Zweryfikowane</b> (Britannica): około 30 z około 150 osób na pokładzie zginęło; Wikipedia podaje inną rubrykę (planowana załoga 145 marynarzy i 300 żołnierzy) — dlatego „około”.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Piątego września komisja przesłuchała świadków i uznała, że nikt nie jest winny; nikogo nie ukarano.</div>
+      <div class="t">On 5 September the commission heard witnesses and concluded that no one was to blame; no one was punished.</div>
+      <div class="n"><b>piątego września</b> (D13); <b>przesłuchała … i uznała</b> = dwa dk, ten sam podmiot (<b>komisja</b>, f.); <b>uznała, że nikt nie jest winny</b> = <b>mowa zależna z niezmienionym czasem teraźniejszym</b> (ryzyko #5: po <i>uznała</i> jest <i>jest</i>, nie *<i>był</i>, D18); <b>nikt nie jest winny</b> = podwójna negacja (D16, D25 <i>wina, winny</i>); <b>nikogo nie ukarano</b> = bezosobnik <b>-no</b> (D10) + Dop. po negacji (<i>nikogo</i>). <b>Zweryfikowane</b>: trybunał Tajnej Rady i Admiralicji, 5 IX 1628, nikogo nie uznano za winnego ani nie ukarano; <b>przesłuchanie świadków</b> — RECALLED.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. W latach 1663–1665 Albrecht von Treileben i Andreas Peckell wydobyli z wraku ponad pięćdziesiąt dział, a nurkowie używali dzwonu nurkowego.</div>
+      <div class="t">In 1663–1665 Albrecht von Treileben and Andreas Peckell recovered more than fifty guns from the wreck, and the divers used a diving bell.</div>
+      <div class="n"><b>w latach 1663–1665</b> (<i>w</i> + Miejsc. l.mn.); <b>wydobyli</b> dk, <b>męskoosobowy</b> (dwaj mężczyźni); <b>z wraku</b> (<i>z</i> + Dop.: „ze środka, z powierzchni”); <b>ponad pięćdziesiąt dział</b>: <b>ponad + Biern.</b>, liczebnik 5+ rządzi Dop. l.mn. (<i>działo → dział</i>, D11, zero końcówki); <b>używali</b> ndk (cały proces) + <b>Dop.</b>: <i>dzwonu nurkowego</i>. <b>Zweryfikowane</b>: Treileben i Peckell, 1663–1665, dzwon nurkowy, ponad 50 dział.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. W 1956 roku badacz-amator Anders Franzén odnalazł wrak za pomocą własnej sondy do pobierania próbek z dna.</div>
+      <div class="t">In 1956 the amateur researcher Anders Franzén found the wreck with his own probe for taking samples from the seabed.</div>
+      <div class="n"><b>odnalazł</b> dk, 3. os. m. (D4 -ł-): wynik, nie próba; <b>badacz-amator</b> (apozycja); <b>za pomocą + Dop.</b> (instrument, <i>pomoc</i> → <i>pomocy</i>); <b>własnej sondy</b> (Dop. f.); <b>do pobierania próbek</b>: <b>do + Dop.</b> rzeczownika odczasownikowego (<i>pobierać</i>, D73), <b>próbka → próbek</b> (Dop. l.mn. z zerem); <b>z dna</b> (D22). <b>Zweryfikowane</b>: Franzén zlokalizował wrak w 1956 roku za pomocą własnej sondy rdzeniowej.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Nurkowie kopali tunele pod kadłubem, a okręt podnoszono kilka razy na pontonach; ostatnie podnoszenie zaczęło się ósmego kwietnia 1961 roku, a pierwsze belki pojawiły się nad wodą dwudziestego czwartego kwietnia.</div>
+      <div class="t">Divers dug tunnels under the hull and the ship was lifted several times on pontoons; the final lift began on 8 April 1961, and the first timbers appeared above the water on 24 April.</div>
+      <div class="n"><b>kopali</b> ndk = proces (D67); <b>podnoszono</b> ndk bezosobnik <b>-no</b> + <b>kilka razy</b> (powtarzanie → ndk); <b>zaczęło się</b> dk z „się” (<i>zaczynać się</i>); <b>ósmego kwietnia 1961 roku</b>, <b>dwudziestego czwartego kwietnia</b> (data w Dop. D13); <b>pojawiły się</b> dk, l.mn. nieosobowa (<i>belki</i>). Jeden zapis opowiada całą historię w kolejności: <b>ndk (tło)</b> → <b>ndk (powtarzanie)</b> → <b>dk (zdarzenie)</b>. <b>Zweryfikowane</b>: tunele i seria podniesień na pontonach; ostatnie podnoszenie od 8 IV 1961; pierwsze elementy nad wodą 24 IV 1961. „Belki” — tłumaczenie angielskiego <i>timbers</i> (PROBABLE).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Przez siedemnaście lat konserwowano kadłub środkiem PEG, a w grudniu 1988 roku przeniesiono okręt do muzeum, które otwarto w 1990 roku.</div>
+      <div class="t">For seventeen years the hull was preserved with a PEG agent, and in December 1988 the ship was moved to the museum, which was opened in 1990.</div>
+      <div class="n"><b>przez siedemnaście lat</b> = czas trwania w Biernik → <b>ndk</b> <i>konserwowano</i> (bezosobnik ndk); <b>środkiem PEG</b> (Narz. instrumentu; PEG, glikol polietylenowy, to skrót liter); <b>w grudniu 1988 roku</b> + dk <b>przeniesiono</b> (D23, bezosobnik dk) — jedno zdarzenie; <b>do muzeum</b> (nieodmienne, <i>muzeum</i> w tabeli powyżej); <b>które otwarto</b> (zaimek względny n. w Bierniku + bezosobnik dk). <b>Zweryfikowane</b>: kadłub spryskiwano PEG przez 17 lat; tymczasowa hala 1961–1988, przeniesienie do muzeum w grudniu 1988, otwarcie w 1990.</div></div>
+    <div style="height:8px"></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. <span class="sp">Anna:</span> Czy w końcu zwiedziłeś Muzeum Wasa w Sztokholmie?</div>
+      <div class="t">Anna: Did you finally tour the Vasa Museum in Stockholm?</div>
+      <div class="n"><b>zwiedziłeś</b> dk (D4, -łeś): pytanie o <b>skończony cel</b> (<i>w końcu</i> = „wreszcie”); <b>Muzeum Wasa</b>: nazwa własna, <b>Wasa</b> stoi bez odmiany jako apozycja; <b>w Sztokholmie</b> (Miejsc. <b>-ie</b>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. <span class="sp">Marek:</span> Tak! Zwiedzałem je prawie cztery godziny. Przewodnik powiedział, że dąb jest dziś dużo słabszy niż w 1628 roku.</div>
+      <div class="t">Marek: Yes! I toured it for almost four hours. The guide said the oak is today much weaker than in 1628.</div>
+      <div class="n"><b>zwiedzałem</b> ndk + czas trwania (<b>prawie cztery godziny</b>, 4 → Mian./Biern. l.mn., D73); <b>powiedział, że … jest</b>: czas teraźniejszy <b>bez zmian</b> w mowie zależnej (<b>ryzyko #5</b>); <b>słabszy niż w 1628 roku</b> (stopień wyższy + <i>niż</i> D8). <b>Zweryfikowane</b>: dąb stracił dużo wytrzymałości.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. <span class="sp">Anna:</span> Jak to możliwe, że okręt jeszcze stoi?</div>
+      <div class="t">Anna: How is it possible that the ship is still standing?</div>
+      <div class="n"><b>jak to możliwe</b> = „jak to możliwe” (predykatywny, D15); <b>że okręt jeszcze stoi</b> (zdanie dopełnieniowe, przecinek D11); <b>stoi</b> ndk — stan trwający.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. <span class="sp">Marek:</span> Muzeum planuje nowe podpory kadłuba i ogłosiło, że ten projekt kosztuje sto pięćdziesiąt milionów koron.</div>
+      <div class="t">Marek: The museum is planning new supports for the hull and has announced that this project costs 150 million kronor.</div>
+      <div class="n"><b>planuje</b> ndk; <b>nowe podpory kadłuba</b> (podpory — poznane mimochodem; <b>kadłuba</b> = Dop. przynależności); <b>ogłosiło, że … kosztuje</b>: czas teraźniejszy <b>bez zmian</b> po przeszłym (ryzyko #5); <b>sto pięćdziesiąt milionów koron</b>: liczebniki 5+ i <b>milion → milionów</b> + <b>korona → koron</b> (Dop. l.mn., D73). <b>Zweryfikowane</b>: koniec 2023 r. ogłoszono projekt wartości 150 mln SEK (stan realizacji <b>nie sprawdzany</b>).</div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the answer before revealing it). Click to reveal.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Skąd i kiedy wypłynęła Wasa i co się stało potem?</div>
+    <div class="qh">Sentences 1–2. Chain of dk events.</div>
+    <div class="a"><span class="pl">Wasa wypłynęła ze Sztokholmu dziesiątego sierpnia 1628 roku. Przepłynęła około tysiąca trzystu metrów i zatonęła.</span> <b>wypłynęła, przepłynęła, zatonęła</b> to trzy dk po kolei (każdy czasownik przesuwa zegar); <b>Wasa</b> to rzeczownik <b>żeński</b> (Wasa, Wasy, Wasie, Wasę, Wasą), więc <b>-ła</b>, ale <i>okręt Wasa wypłynął</i>; <b>ze Sztokholmu</b> (<i>z</i> + Dop.); <b>około tysiąca trzystu metrów</b> (Dop. liczebnika, D73).</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz dwa zdania o odnalezieniu i wydobyciu Wasy. Użyj: <b>odnaleźć</b>, <b>nurkowie</b> (ndk), <b>wydobyto</b> (dk), <b>ponton</b>, <b>1956</b>, <b>1961</b>.</div>
+    <div class="qh">Written. §3A narrative aspect + §3B bezosobnik.</div>
+    <div class="a"><span class="pl">W 1956 roku Anders Franzén odnalazł wrak Wasy, a nurkowie potem kopali tunele pod kadłubem. W kwietniu 1961 roku wydobyto okręt na pontonach.</span> <b>odnalazł</b> (dk, wynik), <b>kopali</b> (ndk, trwający proces — tło), <b>wydobyto</b> (dk bezosobnik, Wasa jako przedmiot = <b>okręt</b> w Bierniku), <b>na pontonach</b> (Miejsc. l.mn.), <b>wrak Wasy</b> (Dop. przynależności). Typowy błąd: *<i>wydobywał</i> (ndk) dla jednorazowego wydarzenia, albo *<i>wydobyto okręt na ponton</i> (Biernik zamiast Miejscownika).</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co stwierdziła komisja w 1628 roku?</div>
+    <div class="qh">Sentence 6. Open risk #5.</div>
+    <div class="a"><span class="pl">Komisja stwierdziła, że nikt nie jest winny.</span> <b>stwierdziła, że … jest</b> (czas teraźniejszy <b>bez zmian</b> po przeszłym, D18, nie *<i>był</i>); <b>nikt nie jest winny</b> (podwójna negacja: <i>nikt</i> + <i>nie</i>); <b>komisja</b> (f.) → <b>-ła</b>.</div></div>
+</section>
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Thirteen entries (about twenty-five words)</b>: <i>odnajdywać / odnaleźć, wrak, nurek / nurkować, dzwon nurkowy, ponton, szczątki, furta (działowa), podmuch, konserwować / zakonserwować, muzeum, zwiedzać / zwiedzić, dąb, przesłuchiwać / przesłuchać</i>. <b>One debt closed</b>: <i>muzeum</i> (D16/D42). Links: <i>zanurzenie</i> (D42) → <i>nurek</i>; <i>dzwonić</i> (D72) → <i>dzwon</i>; <i>wiedzieć</i> (D72) → <i>zwiedzać</i>; <i>burta</i> (D22) ↔ <i>furta</i> (t → c); <i>wiatr</i> (D15) beside <i>podmuch</i>. Reused: <i>wypłynąć, zatonąć, przechylić, zalać, balast, stateczność, środek ciężkości, wydobywać, działo, pokład, kadłub, kopać, wzmacniać, śledztwo, wina, zginąć, uratować, pobierać, próbka, dno, głębokość, brzeg</i>.</li>
+    <li><b>Grammar §3A:</b> one Polish past tense, aspect carries the story: <b>dk</b> = events that advance the clock (łańcuch), <b>ndk</b> = scene, state, repetition, duration (<i>przez + Biern.</i>), <b>ndk … gdy … dk</b> = interrupted process, <b>nie + dk</b> (result failed) vs <b>nie + ndk</b> (not done), experience vs completion (<i>zwiedzałeś / zwiedziłeś</i>); agreement with the grammatical subject (<i>okręt Wasa wypłynął</i>, <i>Wasa wypłynęła</i>); information-structured order. <b>§3B:</b> events without a doer: <b>wydobyto</b> (bezosobnik), <b>została wydobyta</b> (dk passive), <b>były wydobywane</b> (ndk), <b>zginęło około trzydziestu osób</b> (neuter default, D19). No new Tablica (eleven).</li>
+    <li><b>Facts (verified 2026-10-27; Wikipedia, Britannica):</b> sank 10 Aug 1628 on her maiden voyage from Stockholm after about 1,300 m, about 120 m from shore, 32 m deep; ordered by Gustavus Adolphus during the Polish–Swedish War 1626–1629; 47.5 m between perpendiculars, beam 11.7 m, draught 4.8 m, about 1,210 t, two gun decks, 64 guns; unstable (high centre of gravity, open lower gunports, a gust); about 30 of about 150 died; inquest 5 Sept 1628, nobody guilty or punished; 1663–1665 Treileben and Peckell recovered more than 50 guns with a diving bell; Franzén located the wreck in 1956; final lift began 8 Apr 1961, first timbers broke the surface 24 Apr 1961; PEG for 17 years; temporary hall 1961–1988; moved into the Vasa Museum Dec 1988, opened 1990; SEK 150 million support project announced end of 2023. <b>Sources differ</b> on how many were aboard; the lesson says “about”. <b>Mine / invented:</b> the names Anna and Marek, the dialogue, the two illustrative sentences in §3A tests 5–6. <b>Recalled, not verified:</b> Vasa–Waza link, witnesses heard at the inquest, every etymology, <i>furta</i> and <i>dzwon nurkowy</i> as Polish terms, the physics of the diving bell.</li>
+    <li><b>Difficulty (predicted):</b> (1) <b>test 5</b> (<i>przez</i> + ndk vs <i>w ciągu</i> + dk) and <b>test 6</b> (<i>nie</i> + dk vs ndk); (2) <b>gender of the verb</b> with <i>Wasa</i> vs <i>okręt Wasa</i>, and <i>zginęło</i> vs <i>zginęli</i>; (3) <b>numerals in the Dop.</b> in dates and measures (<i>tysiąca trzystu, dwudziestu, pięćdziesięciu milionów koron</i>); (4) <b>ą ~ ę</b> and the nasal before <b>b/p</b> in <i>dąb → dębu</i>; (5) <b>on ≠ nasal</b> in <i>ponton</i>; (6) <b>risk #5</b> in sentences 6, 12, 14 and Question 3; (7) clusters <i>szcz</i>, <i>dzw</i>, <i>dm</i>.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro &mdash; Dzień 75.</b> <b>Naval / Marine Engineering</b> &mdash; <b>Morskie farmy wiatrowe na Bałtyku i statki instalacyjne</b>: jack-up installation vessels, cable laying and the Polish offshore wind projects; current status will be verified by search. It rests on D39 (kable) and D46. Grammar: <b>comparison and quantity expressions in a project report</b>. Tomorrow is session 75, so there is a <b>REVIEW QUIZ</b> (Days 73&ndash;74): lubrication and viscosity (D73) and the Wasa story (D74), with at least two <b>NAPISZ</b> items.</div>
+</section>
+<script type="application/json" id="lesson-meta">{"day": 74, "level": "A2", "domain": "history", "topic": "Okręt Wasa (1628)", "new_words": ["odnajdywać","odnaleźć","wrak","nurek","nurkować","zanurkować","dzwon nurkowy","ponton","szczątki","furta","furta działowa","furtka","podmuch","konserwować","zakonserwować","muzeum","zwiedzać","zwiedzić","dąb","dębowy","przesłuchiwać","przesłuchać"], "recycled_words": ["wypłynąć","zatonąć","przechylić","zalać","balast","stateczność","środek ciężkości","wydobywać","działo","pokład","kadłub","kopać","wzmacniać","śledztwo","wina","zginąć","uratować","pobierać","próbka","dno","głębokość","brzeg","dowodzić","okręt","port","rejs","wiatr","burta","zanurzenie","dzwonić","wiedzieć","przenieść"], "grammar_topics": ["past","aspect","numerals","word-order","reported","clauses"], "quiz": false}</script>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

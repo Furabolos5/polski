@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 51 — Materiały kompozytowe: laminat GRP</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 51 — Materiały kompozytowe: laminat GRP <span class="en">/ Composite materials: GRP laminate</span></h1>
+  <div class="meta">Cykl: <b>General Engineering</b> · Sesja <b>51</b> · Gramatyka: <b>tylko konsolidacja — bez nowej formy</b> · <b>QUIZ: Dni 49–50</b></div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz — powtórka Dni 49–50</h2>
+  <div class="quizbox">
+  <p class="gloss">Due this session (51 is a multiple of three — the last of this block's three quizzes,
+  per PLAN-D44-D52.md's own schedule: 45, 48, 51). Seven items, <b>four marked NAPISZ</b> — write the
+  answer down before revealing it. Item 4 is the standing every-third-session retest of <b>open risk #5</b>
+  (no backshifting in reported speech), on a sentence combining D49's and D50's own vocabulary that you have
+  not seen before. Standing rule: more than three clear failures → re-read D49 §2–§3 and D50 §2–§3 tonight
+  before D52.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q0','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">1. D49 — czym różni się <b>ster strumieniowy</b> od <b>pędnika azymutalnego</b>, jeśli chodzi o kierunek ciągu?</div>
+    <div class="qh">Recall of D49's own technical boundary.</div>
+    <div class="a"><span class="pl">Ster strumieniowy pcha wodę tylko w jednym ustalonym kierunku, w
+    poprzek kadłuba, z tunelu przelotowego; pędnik azymutalny obraca się o pełne trzysta sześćdziesiąt
+    stopni wokół osi pionowej.</span> Dlatego dwa pędniki azymutalne, bez żadnego steru, wystarczą, żeby
+    statek dokował sam.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Podaj dopełniacz liczby mnogiej rzeczownika <b>spaliny</b> oraz miejscownik liczby pojedynczej rzeczownika <b>turbina</b> (oba D50).</div>
+    <div class="qh">Written. Case-form production on two different declension shapes.</div>
+    <div class="a"><span class="pl">spaliny: dop. pl. <b>spalin</b> (zero, pluralne tantum); turbina:
+    miejsc. <b>turbinie</b> (n→ni).</span> Spaliny nie ma w liczbie pojedynczej w tym technicznym sensie —
+    dop. pl. jest jedyną formą dopełniacza, jaką to słowo w ogóle ma.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">3. D49 — jak tworzy się przymiotnik <b>dwukierunkowy</b>, i czym różni się ten sposób złożenia od D35's <b>wodoszczelny</b>?</div>
+    <div class="qh">Recall of D49's numeral-compounding variant of D35's own compound-adjective pattern.</div>
+    <div class="a"><span class="pl">Dwukierunkowy = DWU- (liczebnikowy człon łączący) + kierunkowy, BEZ
+    interfiksu -o-; wodoszczelny = woda + interfiks -o- + szczelny.</span> Człon liczebnikowy sam kończy się
+    już gotową spółgłoską do złączenia, więc żaden dodatkowy łącznik nie jest tu potrzebny — dwa pełne
+    rdzenie za to zawsze wymagają interfiksu.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">4. <b>NAPISZ — OTWARTE RYZYKO #5.</b> Przetłumacz bez cofania czasu: "The inspector said that the turbocharger works together with the azimuth thruster without any problems."</div>
+    <div class="qh">Written. The direct retest due every third session — a fresh sentence, combining D49's and D50's own vocabulary.</div>
+    <div class="a"><span class="pl">Rzeczoznawca powiedział, że turbosprężarka pracuje razem z pędnikiem
+    azymutalnym bez żadnych problemów.</span> <b>Czas teraźniejszy, nieprzesunięty.</b> Polski nie cofa czasu
+    (D18/D33/D40/D42–D50): <i>pracuje</i> zostaje w teraźniejszym, mimo że <i>powiedział</i> jest w
+    przeszłym — cofnięcie na <span class="mono">*pracowała</span> zmieniłoby znaczenie na "pracowała [kiedyś,
+    już nie pracuje]".</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">5. <b>NAPISZ.</b> Podaj dopełniacz i narzędnik liczby pojedynczej rzeczownika <b>kierunek</b> (D49) oraz miejscownik rzeczownika <b>dysza</b> (D50).</div>
+    <div class="qh">Written. Case-form production, two different declension classes in one item.</div>
+    <div class="a"><span class="pl">kierunek: dop. <b>kierunku</b> (ruchome -e- znika), narz.
+    <b>kierunkiem</b>; dysza: miejsc. <b>dyszy</b>.</span> Kierunek — męski nieżywotny, welarne -u jak
+    silnik D1; dysza — temat funkcjonalnie miękki na sz, trzy przypadki (dop./cel./miejsc.) jedna forma
+    -y, jak awarii D23 ale z -y zamiast -i.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">6. D50 — na czym polega <b>opóźnienie doładowania</b> (turbo lag), i dlaczego sprężarka napędzana mechanicznie z Dnia czterdziestego trzeciego go nie ma?</div>
+    <div class="qh">Recall of D50's own central concept.</div>
+    <div class="a"><span class="pl">To chwila zwłoki, zanim turbina, rozkręcana samymi spalinami, nabierze
+    dość obrotów, żeby dać pełne ciśnienie doładowania.</span> Sprężarka napędzana mechanicznie reaguje
+    natychmiast, bo nie ma żadnego elementu, który musiałby się dopiero rozpędzić.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">7. <b>NAPISZ.</b> Rozbierz słowo <b>turbosprężarka</b> (D50) na morfemy i przetłumacz dosłownie.</div>
+    <div class="qh">Written. Morpheme decomposition, D50's own compound noun.</div>
+    <div class="a"><span class="pl">TURBO- (skrócona forma turbiny, człon łączący międzynarodowy) +
+    SPRĘŻARKA (D43: sprężać + -arka, rzeczownik narzędzia) = dosłownie "sprężarka napędzana turbiną".</span>
+    Ta sama maszyna co D43's sprężarka tłokowa/śrubowa, z innym źródłem napędu.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>A genuinely new materials family, the third since D17's metals: <b>laminat GRP</b> (glass-reinforced
+  plastic — szkło-wzmocnione tworzywo sztuczne), the material that let small craft — dinghies, yachts,
+  fishing boats, lifeboats — leave both wood and steel behind over the second half of the twentieth century.
+  Sits on D17 (naprężenie, odkształcenie, stop, kruchy) without repeating any of its specific content: today's
+  material is not a metal at all, and its own failure modes (osmoza) are entirely different from D17's
+  (pęknięcie kruche) and D21's (korozja).</p>
+
+  <p class="gloss">Twelve new headwords, fourteen words. Two genuine word-family closures worth noting up
+  front: <b>utwardzacz/utwardzać</b> reactivates D17's own <i>twardy</i> on a brand-new derivational branch,
+  and <b>rdzeń</b> — the everyday word this whole course has used dozens of times to mean "root" in its own
+  etymology boxes — gets its own table today in its OTHER sense, "core," the same homograph split D47 already
+  flagged for oko/okno.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Twelve entries, fourteen words. No standing debts closed today — this is a genuinely new
+  materials family with no prior "met in passing" mentions to track down.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">laminat</span><span class="e">laminate, composite material</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny, jak stop D17: Dop. <b>laminatu</b> -u · Cel. laminatowi · Narz.
+        laminatem · MIEJSC. <b>LAMINACIE</b> t→ci · Nom./Biern. pl. laminaty · Dop. pl. laminatów.<br>
+        LAMINAT GRP (Glass-Reinforced Plastic, dziś's własny angielski skrót) = szkło-wzmocnione tworzywo
+        sztuczne; budowa jednostki (D1's statek/jednostka pływająca) z laminatu.</dd>
+        <dt>Rozbiór</dt><dd>← fr./ang. <b>laminate</b> ← łac. <b>LAMINA</b> „cienka płytka, blaszka" + -AT,
+        polski sufiks przymiotnikowo-rzeczownikowy na obcych podstawach (jak <i>koncentrat, kondensat</i>);
+        WOLNY KOGNAT hiszp. <b>lámina, laminado, laminar</b> — to samo łacińskie słowo, ta sama warstwowa
+        idea po obu stronach.</dd>
+        <dt>Wymowa</dt><dd>[laˈmi.nat], laminacie [laˈmi.na.tɕɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> laminat and Spanish laminado share the same Latin "thin plate" — a
+      laminate really is just plates, stacked.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żywica</span><span class="e">resin</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., temat funkcjonalnie miękki (c już miękkie): Dop./Cel./Miejsc. <b>żywicy</b> —
+        TRZY PRZYPADKI JEDNA FORMA, jak dyszy dziś niżej — Biern. żywicę · Narz. żywicą · Nom./Biern. pl.
+        żywice · Dop. pl. żywic zero.<br>
+        ŻYWICA POLIESTROWA / EPOKSYDOWA / WINYLOESTROWA — trzy główne rodzaje, rosnące w cenie i w
+        odporności na wodę w tej właśnie kolejności.</dd>
+        <dt>Rozbiór</dt><dd>← psł. <b>*žьvica</b> ← <b>ŻYWY</b> „alive" (ta sama rodzina co ŻYĆ, ŻYCIE —
+        poznane mimochodem od Dnia pierwszego, ale bez własnej tabeli) — żywica to dosłownie „sok żywego
+        drzewa", naturalna wydzielina drzew iglastych, ZANIM technika przejęła słowo dla syntetycznego
+        odpowiednika; ŻADNEGO związku etymologicznego z łac. resina → hiszp. resina/resinar, inny obraz
+        w każdym języku dla tej samej substancji.</dd>
+        <dt>Wymowa</dt><dd>[ʐɨˈvi.tsa].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> żywica shares its root with życie "life" — resin was named for oozing
+      from a LIVING tree, centuries before anyone synthesised it in a factory.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">utwardzacz / utwardzać</span><span class="e">hardener; to harden, to cure</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>UTWARDZACZ</b> (m. nieżywotny, -acz jak słuchacz): Dop. utwardzacza · Cel.
+        utwardzaczowi · Narz. utwardzaczem · Miejsc. utwardzaczu · Nom./Biern. pl. utwardzacze · Dop. pl.
+        utwardzaczy. <b>UTWARDZAĆ</b> (ndk., klasa I: utwardzam/utwardzasz/utwardza/utwardzają) /
+        <b>UTWARDZIĆ</b> (dk., klasa II: utwardzę/utwardzisz/utwardzi/utwardzą) + BIERNIK — utwardzić
+        żywicę, laminat utwardza się (zwrotnie, samoistnie).</dd>
+        <dt>Rozbiór</dt><dd>U- (przedrostek dopełniający) + <b>TWARDY</b> „hard" (D17, W PEŁNI POSIADANE —
+        REAKTYWACJA na nowej gałęzi derywacyjnej) + -IĆ (kauzatywny czasownik: „czynić twardym") + -ACZ
+        (sufiks narzędzia/sprawcy czynności, jak słuchacz „ten, kto słucha" — tu „to, co utwardza"). Rodzina
+        D17: twardy → twardość → UTWARDZIĆ → UTWARDZACZ, czwarty człon.</dd>
+        <dt>Wymowa</dt><dd>utwardzacz [utˈfar.dzatʂ], utwardzać [utˈfar.dzatɕ], utwardzić [utˈfar.dzitɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a straight line back to D17's own twardy "hard" — resin doesn't harden
+      on its own, it needs the same root that gave you "hardness" fifty-one lessons ago, now wearing a
+      brand-new suffix.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">włókno</span><span class="e">fibre</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., klasa -no z RUCHOMYM Ó/O jak okno D47: Dop. <b>włókna</b> ó→o · Cel./Miejsc.
+        <b>włóknie</b> n→ni · Narz. włóknem · Nom./Biern. pl. włókna · DOP. PL. <b>WŁÓKIEN</b> ruchome -e-,
+        jak okien D47.<br>
+        WŁÓKNO SZKLANE = fibreglass, dziś's tema przewodni; przym. włóknisty.</dd>
+        <dt>Rozbiór</dt><dd>← psł. <b>*vъlkno</b>, ta sama rodzina co WEŁNA „wool" — obie nazwy dla cienkich,
+        ciągnących się nici naturalnego pochodzenia, zanim któraś z nich objęła sztuczne włókna techniczne;
+        głębszy rdzeń pie. (być może *wl̥h₁-, ten sam co łac. VELLUS → hiszp. vellón, ang. wool) NIE jest
+        pewny w sprawdzonych źródłach dla tej gałęzi, więc FLAGOWANY, jak czas D7 i siła D8.</dd>
+        <dt>Wymowa</dt><dd>[ˈvwuk.nɔ], ł=[w]; włóknie [ˈvwuk.ɲɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> włókno and wełna "wool" are, most likely, the same old word for "a thin
+      strand" — one now means sheep's fleece, the other means the glass thread inside a boat's hull.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tkanina</span><span class="e">woven fabric</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., TWARDA jak amplituda D16: Dop. tkaniny · Cel./Miejsc. <b>tkaninie</b> n→ni ·
+        Biern. tkaninę · Narz. tkaniną · Nom./Biern. pl. tkaniny · Dop. pl. tkanin zero.<br>
+        TKANINA SZKLANA (woven roving) przeciw MACIE SZKLANEJ (dziś niżej) — dwa różne sposoby ułożenia
+        tego samego włókna, jedna GRANICA jak D42's trym/przegłębienie.</dd>
+        <dt>Rozbiór</dt><dd>← <b>TKAĆ</b> „to weave" (psł. *tъkati, czasownik ogólnosłowiański) + -ANINA,
+        sufiks tworzący rzeczownik OZNACZAJĄCY WYNIK (LUB NADMIAR) czynności, ta sama rodzina co pisanina
+        „scribbling" i bieganina „running about" — tkanina to dosłownie „to, co się natkało".</dd>
+        <dt>Wymowa</dt><dd>[tkaˈɲi.na].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the -ANINA suffix always names the leftover PRODUCT of an activity —
+      tkanina is simply "the woven stuff," in the same family as "scribbling" and "running about."</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">mata</span><span class="e">mat (chopped strand mat)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., TWARDA: Dop. maty · CEL./MIEJSC. <b>MACIE</b> t→ci · Biern. matę · Narz. matą ·
+        Nom./Biern. pl. maty · Dop. pl. mat zero.<br>
+        MATA SZKLANA = chopped strand mat, włókna cięte i ułożone bezładnie, przeciw uporządkowanej TKANINIE
+        wyżej.</dd>
+        <dt>Rozbiór</dt><dd>← niem. <b>Matte</b> ← łac. <b>MATTA</b> „mata z sitowia" — łacińskie słowo samo
+        jest prawdopodobnie zapożyczeniem z języka Fenicjan lub innego języka semickiego sprzed łaciny,
+        niepewne dalej. FAŁSZYWY PRZYJACIEL: hiszp. <b>MATA</b> nie znaczy „mata", tylko „krzew, kępa
+        roślin" — zupełnie inne słowo o innym pochodzeniu, mimo identycznej pisowni.</dd>
+        <dt>Wymowa</dt><dd>[ˈma.ta], macie [ˈma.tɕɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a genuine trap for a Spanish speaker — Polish mata "mat" and Spanish
+      mata "bush" look identical and mean nothing alike.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żelkot</span><span class="e">gelcoat</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. żelkotu -u · Cel. żelkotowi · Narz. żelkotem · MIEJSC.
+        <b>ŻELKOCIE</b> t→ci · Nom./Biern. pl. żelkoty · Dop. pl. żelkotów.<br>
+        ŻELKOT kładzie się do formy JAKO PIERWSZY, zanim jakakolwiek tkanina czy mata — patrz dialog niżej.</dd>
+        <dt>Rozbiór</dt><dd>ANGIELSKA POŻYCZKA CAŁYM SŁOWEM: <b>gelcoat</b> = gel (← ang. gel, skrót od
+        gelatin ← łac. GELU „mróz, lód", ten sam rdzeń co hiszp. HELAR/HIELO, więc daleki kognat) + coat
+        (← st.fr. cote „ubiór, płaszcz"). JEDNA Z NIEWIELU BEZPOŚREDNICH POŻYCZEK ANGIELSKICH w całym
+        kursie — większość warsztatowych zapożyczeń (dok D21, holować D20, luz D22, dysza D50) przyszła
+        przez niemiecki, nie wprost z angielskiego.</dd>
+        <dt>Wymowa</dt><dd>[ˈʐɛl.kɔt].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> almost every workshop loanword in this course came through German —
+      żelkot is one of the rare ones that jumped straight from English, no German layover.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">forma</span><span class="e">mould (for lay-up)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., TWARDA: Dop. formy · Cel./Miejsc. formie · Biern. formę · Narz. formą ·
+        Nom./Biern. pl. formy · Dop. pl. form zero.<br>
+        FORMA LAMINATOWA = a lay-up mould; forma dodatnia/ujemna (male/female mould); wyjąć kadłub z formy.</dd>
+        <dt>Rozbiór</dt><dd>← łac. <b>FORMA</b> „kształt, wzór" wprost, bez pośrednika — WOLNY KOGNAT hiszp.
+        <b>FORMA, FORMAR, MOLDE</b>, ten sam rdzeń co polskie „formować, formalny, uniform." Ta sama forma
+        techniczna (rzeczownik konkretny, „narzędzie do nadawania kształtu") i forma ogólna („kształt,
+        postać") to w polskim jedno i to samo słowo, tak jak w angielskim mould znaczy zarówno „forma
+        odlewnicza", jak i „pleśń" — tu jednak bez tej drugiej dwuznaczności.</dd>
+        <dt>Wymowa</dt><dd>[ˈfɔr.ma].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> forma is simply Latin forma, unchanged — the same word Spanish uses for
+      both "shape" and "mould," borrowed into Polish without a single sound shift.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">warstwa</span><span class="e">layer</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., temat na spółgłoskową grupę -stw-: Dop. warstwy · Cel./Miejsc. warstwie ·
+        Biern. warstwę · Narz. warstwą · Nom./Biern. pl. warstwy · DOP. PL. <b>WARSTW</b> zero, zbitka
+        spółgłoskowa bez samogłoski.<br>
+        WARSTWA PO WARSTWIE = layer by layer, dzisiejszej lekcji własna fraza-klucz.</dd>
+        <dt>Rozbiór</dt><dd>← psł. <b>*vьrstva</b>, prawdopodobnie spokrewnione z WIERSZ „row, line" i
+        RÓWIEŚNIK „peer, of the same age/rank" — wspólny obraz „rzędu, kolejności, tego samego poziomu";
+        głębszy rdzeń pie. NIEPEWNY w sprawdzonych źródłach dla tej konkretnej gałęzi, więc FLAGOWANY jak
+        czas D7 i siła D8.</dd>
+        <dt>Wymowa</dt><dd>[ˈvar.stfa], w ubezdźwięcznia się do [f] przed bezdźwięcznym t.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> warstwa may share a root with wiersz "a line of verse" — both, at
+      bottom, mean nothing more than "a row, one after another."</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rdzeń</span><span class="e">core (met in passing as "root," never as "core")</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny, temat miękki na ń jak koń: Dop. <b>rdzenia</b> · Cel. rdzeniowi ·
+        Narz. rdzeniem · Miejsc. rdzeniu · Nom./Biern. pl. rdzenie · Dop. pl. rdzeni.<br>
+        RDZEŃ PRZEKŁADKOWY (sandwich core) między dwiema warstwami laminatu, dziś's tekst §4 zdanie 9.</dd>
+        <dt>Rozbiór</dt><dd>← psł. <b>*drъzьnь</b>, pierwotnie „rdzeń, twardy środek pnia drzewa" (RDZEŃ
+        DRZEWA), dopiero później uogólnione metaforycznie na „środek, jądro czegokolwiek" — DOKŁADNIE TA
+        SAMA metafora, której ten kurs sam używał od Dnia pierwszego w KAŻDYM boksie etymologicznym
+        („ten sam rdzeń co…"), nigdy jednak nie objaśniona jako osobne hasło aż do dziś. Dzisiejszy sens
+        techniczny — rdzeń jako warstwa środkowa (często dosłownie z drewna balsy, patrz §4) — jest bliżej
+        oryginalnego, drzewnego znaczenia niż lingwistyczny „rdzeń", który sam jest metaforą.</dd>
+        <dt>Wymowa</dt><dd>[rdzɛɲ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the word this whole course has used fifty times to mean "root" finally
+      gets its own table — and its technical sense, a sandwich laminate's balsa-wood core, is actually
+      closer to the word's ORIGINAL meaning than the linguistic one is.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nasycać / nasycić</span><span class="e">to saturate, to impregnate</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>NASYCAĆ</b> (ndk., klasa I: nasycam/nasycasz/nasyca/nasycają) /
+        <b>NASYCIĆ</b> (dk., klasa II: nasycę/nasycisz/nasyci/nasycą) — Rząd: NASYCIĆ COŚ + goły NARZĘDNIK
+        (D3's bez-przyimkowy narzędnik reaktywowany) — nasycić włókno żywicą, DOSŁOWNIE „to saturate the
+        fibre WITH resin," bez przyimka, tak jak D3's own ze stali/stalą pattern.</dd>
+        <dt>Rozbiór</dt><dd>NA- (przedrostek dopełniający, „do pełna") + <b>SYCIĆ</b> „to satiate, to feed
+        fully" ← psł. <b>*sytъ</b> „sated, full" — TEN SAM PIE RDZEŃ CO ŁAC. <b>SATIS</b> „enough" → hiszp.
+        SACIAR, SATISFACER, i (przez inną gałąź germańską) ang. archaiczne SAD, które pierwotnie też
+        znaczyło „sated, full," nie „smutny." Przymiotnik NASYCONY = "saturated" (tłuszcze nasycone =
+        saturated fats, ten sam przymiotnik w zupełnie innej dziedzinie).</dd>
+        <dt>Wymowa</dt><dd>nasycać [naˈsɨ.tsatɕ], nasycić [naˈsɨ.tɕitɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> nasycić shares its deepest root with Spanish saciar and English "sad" —
+      all three, at bottom, mean "to be completely filled up."</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">osmoza</span><span class="e">osmosis (blistering)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., TWARDA: Dop./Cel./Miejsc. osmozy/osmozie · Biern. osmozę · Narz. osmozą —
+        liczba mnoga rzadka, jak korozja D21.<br>
+        PĘCHERZE OSMOTYCZNE (osmotic blisters) — dziś's własny problem laminatu, patrz §4 zdanie 8.</dd>
+        <dt>Rozbiór</dt><dd>← gr. <b>ὠσμός (ōsmós)</b> „pchnięcie, napór" ← <b>ὠθεῖν (ōthein)</b> „pchać" —
+        UKUTY TERMIN NAUKOWY XIX WIEKU (jak turbina D50), nie stare zapożyczenie; WOLNY KOGNAT hiszp.
+        ÓSMOSIS, niemal identyczna forma w obu językach z tego samego świeżego greckiego ukucia.</dd>
+        <dt>Wymowa</dt><dd>[ɔsˈmɔ.za].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the second 19th-century scientific coinage in two lessons, after
+      turbina D50 — Greek "push" gave the word for the one real long-term enemy of a fibreglass hull.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">forma dodatnia / ujemna</span><span class="e">male / female mould (frozen phrase, no own table)</span><span class="tag">wyrażenie</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nie osobne hasło — DODATNI/UJEMNY już posiadane w innym sensie technicznym (znaki
+        liczbowe); tu jako mrożona para przymiotnikowa opisująca kształt formy względem gotowego kadłuba.</dd>
+        <dt>Rozbiór</dt><dd>Wspomniane wyłącznie dla kompletności obok głównego hasła FORMA wyżej — nie
+        liczy się jako osobny nowy wpis dnia.</dd>
+        <dt>Wymowa</dt><dd>—</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a bonus phrase riding on today's own forma, not a thirteenth headword —
+      the count for today stays at twelve.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new case, tense, or Tablica today — still eleven, unchanged since D24 — and no word-order instalment,
+  exactly as PLAN-D44-D52.md predicted for a "likely none" grammar day. Two existing structures are
+  reactivated on new material instead.</p>
+
+  <div class="rule"><b>§3A — D3's GOŁY NARZĘDNIK BEZ PRZYIMKA, REAKTYWOWANY.</b> Just as D3 taught
+  <i>zbudowany ze stali</i> beside a bare instrumental for the material something is made WITH or FILLED
+  WITH, today's <i>nasycić włókno żywicą</i> "to saturate the fibre with resin" uses the same bare
+  instrumental — no <i>z</i>/<i>za pomocą</i> needed. English needs "with"; Polish needs nothing but the
+  case ending.</div>
+
+  <div class="rule"><b>§3B — D30/D43/D50's LICZEBNIK W TECHNICE, CZWARTA REAKTYWACJA.</b> Unchanged
+  mechanism, new domain — fibre-to-resin ratios by weight: <i>trzydzieści pięć procent włókna</i> (hand
+  lay-up) against <i>siedemdziesiąt procent włókna</i> (vacuum infusion), D19's 5+ genitive-plural rule
+  automatically governing <i>procent</i> itself in both figures.</div>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Element</th><th>Wzór</th><th>Przykład z dziś</th></tr>
+    <tr><td>narzędnik bez przyimka</td><td>rzeczownik w narzędniku, brak przyimka</td><td>nasycić włókno żywicą</td></tr>
+    <tr><td>procent + rzeczownik</td><td>liczebnik 5+ + dop. l.mn. (D19)</td><td>siedemdziesiąt procent włókna</td></tr>
+  </table></div>
+
+  <p class="gloss">Beyond these two reactivations, today is vocabulary and a new materials family — stated
+  explicitly, as the plan required either way. No new closed grammatical class beyond D26's own standing
+  exception, <i>powinien</i>.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Do lat pięćdziesiątych dwudziestego wieku większość małych jednostek budowano z drewna albo ze stali, tak jak Dzień siedemnasty opisał materiały metalowe.</div>
+      <div class="t">Until the 1950s most small craft were built of wood or steel, as Day 17 described metal materials.</div>
+      <div class="n">D3's bare instrumental (ze stali) reactivated, D17's stop/materiały.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Laminat GRP łączy dwa składniki: włókno szklane, które daje wytrzymałość na rozciąganie, i żywicę, która po utwardzeniu wiąże wszystkie włókna w jedną sztywną powłokę.</div>
+      <div class="t">GRP laminate combines two components: glass fibre, which gives tensile strength, and resin, which once cured binds all the fibres into one rigid shell.</div>
+      <div class="n">D17's wytrzymałość, rozciąganie reactivated; today's włókno/żywica/utwardzić together.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Pierwszy kadłub z włókna szklanego zbudował w tysiąc dziewięćset czterdziestym drugim roku Amerykanin Ray Greene w Toledo, w stanie Ohio, łącząc próbki włókna od firmy Owens Corning z żywicą poliestrową.</div>
+      <div class="t">The first fibreglass hull was built in 1942 by the American Ray Greene in Toledo, Ohio, combining fibre samples from Owens Corning with polyester resin.</div>
+      <div class="n">D13's date system (w + locative on the year) reactivated on a verified fact.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Technikę tę rozwinięto najpierw dla wojska — z tego samego laminatu budowano radiolokacyjne osłony anten, ponieważ włókno szklane, w przeciwieństwie do stali, nie zakłóca fal radiowych.</div>
+      <div class="t">The technique was developed first for the military — the same laminate was used to build radar antenna covers, because glass fibre, unlike steel, does not interfere with radio waves.</div>
+      <div class="n">D32's w przeciwieństwie do reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. W formie laminatowej robotnik układa warstwa po warstwie matę albo tkaninę szklaną i nasyca każdą warstwę żywicą, aż laminat osiągnie żądaną grubość.</div>
+      <div class="t">In the lay-up mould the worker lays, layer by layer, mat or woven glass fabric and saturates each layer with resin, until the laminate reaches the required thickness.</div>
+      <div class="n">§3A's bare instrumental (nasyca … żywicą); today's forma/warstwa/mata/tkanina together.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Inżynier powiedział, że nowoczesna stocznia w Ostródzie stosuje infuzję próżniową, więc laminat zawiera nawet siedemdziesiąt procent włókna, a nie tylko trzydzieści pięć, jak przy zwykłym ręcznym nasycaniu.</div>
+      <div class="t">The engineer said that a modern shipyard in Ostróda uses vacuum infusion, so the laminate contains as much as seventy percent fibre, not just thirty-five, as with ordinary hand lay-up.</div>
+      <div class="n">OPEN RISK #5, serviced here: powiedział past, stosuje/zawiera unshifted present. §3B's procent figures.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Laminat GRP, w przeciwieństwie do stali z Dnia siedemnastego, w ogóle nie koroduje, więc kadłub nie potrzebuje ani ochrony katodowej, ani protektorów cynkowych.</div>
+      <div class="t">GRP laminate, unlike Day 17's steel, does not corrode at all, so the hull needs neither cathodic protection nor zinc anodes.</div>
+      <div class="n">D21's korozja/ochrona katodowa reactivated by direct contrast.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Laminat ma jednak swoją własną słabość: jeśli woda przenika przez żelkot do środka drogą osmozy, na kadłubie po latach mogą pojawić się pęcherze.</div>
+      <div class="t">The laminate does have its own weakness, though: if water penetrates through the gelcoat by osmosis, blisters can appear on the hull after years.</div>
+      <div class="n">Today's żelkot and osmoza together.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. W kadłubach o dużej powierzchni, na przykład w pokładach jachtów, między dwiema warstwami laminatu montuje się lekki rdzeń przekładkowy, często z drewna balsy.</div>
+      <div class="t">In large-area hulls, decks for instance, a light sandwich core, often made of balsa wood, is fitted between two layers of laminate.</div>
+      <div class="n">Today's rdzeń in its technical sense, closing the etymology box's own long-running metaphor.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Dzięki laminatowi i rdzeniowi przekładkowemu współczesny jacht bywa lżejszy od drewnianej łodzi tej samej wielkości sprzed stu lat, a mimo to równie sztywny.</div>
+      <div class="t">Thanks to laminate and sandwich core, a modern yacht can be lighter than a wooden boat of the same size from a hundred years ago, yet just as stiff.</div>
+      <div class="n">Closing sentence, ties §1's whole introduction together.</div></div>
+
+    <h4>Dialog — w warsztacie laminatowym</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Dlaczego warstwę żelkotu kładzie się do formy jako pierwszą, a nie na końcu?</div>
+      <div class="t">— Why is the gelcoat layer put into the mould first, not last?</div>
+      <div class="n">Today's forma, żelkot.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Bo żelkot ma być zewnętrzną, gładką powłoką kadłuba, więc musi leżeć bezpośrednio przy ściance formy.</div>
+      <div class="t">— Because the gelcoat is meant to be the hull's outer, smooth skin, so it has to lie right against the mould's wall.</div>
+      <div class="n">D1's kadłub reactivated with today's own forma.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A czy laminat trzeba jakoś utwardzać, czy sam twardnieje?</div>
+      <div class="t">— And does the laminate have to be cured somehow, or does it harden by itself?</div>
+      <div class="n">Today's utwardzać.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Utwardzacz dodany do żywicy uruchamia reakcję chemiczną, więc żywica twardnieje sama, bez pieca i bez ognia.</div>
+      <div class="t">— A hardener added to the resin starts a chemical reaction, so the resin hardens by itself, with no oven and no flame.</div>
+      <div class="n">Today's utwardzacz, żywica, closing sentence.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three comprehension questions in Polish. Click to reveal the model answer.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Z czego składa się laminat GRP, i jaką rolę pełni każdy z dwóch składników?</div>
+    <div class="qh">Sends you back to §1 and §2's own włókno/żywica entries.</div>
+    <div class="a"><span class="pl">Włókno szklane daje wytrzymałość na rozciąganie, a żywica, po
+    utwardzeniu, wiąże włókna razem i nadaje kadłubowi kształt i sztywność.</span> Włókno niesie siłę,
+    żywica ją przekazuje między poszczególnymi włóknami — dokładnie tak, jak zbrojenie i beton działają
+    razem w konstrukcji budowlanej.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Dlaczego laminat GRP, w przeciwieństwie do stali, nie potrzebuje ochrony katodowej?</div>
+    <div class="qh">Written. Forces both D21's own vocabulary and today's own contrast as production.</div>
+    <div class="a"><span class="pl">Bo laminat to tworzywo niemetaliczne i nie może korodować
+    elektrochemicznie tak jak metal.</span> Korozja (D21) jest procesem elektrochemicznym możliwym tylko
+    w metalach; problemem laminatu jest coś zupełnie innego — osmoza i pęcherze, nie rdza.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Czym różni się infuzja próżniowa od zwykłego ręcznego nasycania, jeśli chodzi o udział włókna w laminacie?</div>
+    <div class="qh">Sends you back to §4 sentence 6 and §3B's own numbers.</div>
+    <div class="a"><span class="pl">Przy ręcznym nasycaniu włókno stanowi tylko około trzydziestu pięciu
+    procent wagi laminatu; infuzja próżniowa, jak w stoczni w Ostródzie, podnosi ten udział nawet do
+    siedemdziesięciu procent.</span> Więcej włókna, mniej żywicy w tej samej objętości — laminat wychodzi
+    lżejszy i mocniejszy przy tej samej grubości.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Twelve new headwords, fourteen words — a genuinely new materials family, no standing debts.</b>
+    Unlike most recent sessions, nothing today was "met in passing" and left waiting; every headword is
+    freshly introduced from a topic the course has never touched before.</li>
+
+    <li><b>Two words reach back into the course's own machinery.</b> <i>Utwardzacz/utwardzać</i> reactivates
+    D17's own <i>twardy</i> "hard" on a new derivational branch; <i>rdzeń</i> finally tables the word this
+    course has used constantly, since Day 1, to mean "root" in its own etymology boxes — today, for the
+    first time, in its OTHER sense, "core," which turns out to be closer to the word's original meaning
+    (the pith of a tree trunk) than the linguistic sense is.</li>
+
+    <li><b>No new grammar row.</b> D3's bare instrumental (no preposition for "with") and D30/D43/D50's
+    liczebnik w technice (now a fourth reactivation, on fibre-to-resin percentages) both return on new
+    material. No new Tablica, case, tense or word-order instalment, exactly as PLAN-D44-D52.md predicted
+    for this "likely none" day.</li>
+
+    <li><b>One real engineering honesty point.</b> GRP eliminates D21's corrosion entirely — but trades it
+    for a different failure mode, osmotic blistering, that no metal ever has. The lesson does not claim
+    composites are simply "better," only different, with their own weakness.</li>
+
+    <li><b>Quiz over Days 49–50, the block's third and final scheduled quiz, is done.</b> Section 0 retested
+    open risk #5 directly on a fresh sentence combining D49's and D50's own vocabulary, per
+    PLAN-D44-D52.md's own schedule (quizzes at 45, 48, 51).</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 52.</b> Maritime History — slot 4, closing the D44–D52 block. Topic per
+  PLAN-D44-D52.md: <b>Wielkie odkrycia geograficzne i nawigacja</b> — the Age of Discovery's own navigational
+  toolkit (astrolabe, cross-staff, dead reckoning, the longitude problem) as the technological precondition
+  for D45's Hanse-to-global-trade jump, a genuinely new period again. Grammar: D31/D38/D45's historic
+  present and TŁO A WYDARZENIE reactivated a fourth time; no new form expected. <b>No quiz</b> (52 is not a
+  multiple of three; this block's three quizzes — 45, 48, 51 — are now complete). As the block's own final
+  day, <b>D52 should draft the next plan (PLAN-D53-…md) before or during that session</b>, per this course's
+  standing practice (the same instruction D42 gave D43 for this very block).</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

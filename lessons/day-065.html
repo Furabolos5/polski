@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 65 — Spawanie i zmęczenie materiału</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 65 — Spawanie i zmęczenie materiału <span class="en">/ Welding and material fatigue</span></h1>
+  <div class="meta">Cykl: <b>General Engineering</b> · Sesja <b>65</b> · Gramatyka: <b>łączniki porównania po raz czwarty (nity a spoiny) · czasowniki na -nąć: rósł, pękł, ginął</b> · Quiz: <b>nie</b> (następny w sesji 66, Dni 64–65)</div>
+</header>
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>You already know the vocabulary of the <i>result</i> of metal failing: <i>naprężenie</i> (D17), <i>pękać / pęknąć</i> and <i>zmęczenie</i> (D16), <i>spoina</i> and <i>spawać</i> (D24), and last time <i>erozja</i> and <i>wżer</i> (D64). Today is the <b>mechanism</b> that connects them: how a steel structure that never carries more than its design load can still crack, because the load <b>repeats</b>. The chain has four links: <b>a weld has a notch (<i>karb</i>) &rarr; the stress is concentrated in the notch &rarr; every wave is one load <i>cykl</i> &rarr; the crack grows (<i>narasta</i>) a little with each cycle, until the final <i>przełom</i></b>.</p>
+  <p><b>Wprowadzenie po polsku:</b> Dziś jeden temat: dlaczego konstrukcja spawana pęka, mimo że obciążenie nigdy nie jest większe niż projektowe. Odpowiedź: obciążenie się <b>powtarza</b>. Poznasz czternaście nowych haseł (karb, szczelina, cykl, rosnąć/narastać, przełom, badanie, wykrywać, kontrola, szlifować, trwałość, nadmiarowość, platforma wiertnicza, ginąć) i zobaczysz je w dwóch prawdziwych historiach: <b>„Fullagar” (1920)</b> i <b>platformie „Alexander L. Kielland” (1980)</b>.</p>
+  <div class="card"><b>Fakty sprawdzone wyszukiwaniem 2026-10-14</b> (Lloyd&rsquo;s Register Foundation Heritage; English Wikipedia <i>Alexander L. Kielland (platform)</i>; ideastatica.com/pl):
+  <ul>
+  <li><b>Fullagar</b>: zbudowany przez Cammell Laird w Birkenhead dla T &amp; J Brocklebank, budowa od 1919, zwodowany <b>1920</b>, ok. 150 stóp, 420 BRT; &bdquo;pierwszy w pełni spawany statek oceaniczny&rdquo;; zatonął w 1937 po zderzeniu u wybrzeży Baja California (&asymp; 17 lat służby). Spawanie zamiast nitowania: mniejsze grupy robotników (nitowacz uczył się ok. pięć lat), lżejszy kadłub, prefabrykacja. Spawanie stało się standardem dopiero w czasie II wojny światowej.</li>
+  <li><b>Alexander L. Kielland</b>: <b>27 marca 1980</b>, pole Ekofisk, Morze Północne; zginęło <b>123 z 212</b> osób; zbudowana we Francji (CFEM, Dunkierka), zwodowana 5 czerwca 1976; platforma półzanurzalna używana jako mieszkalna (&bdquo;flotel&rdquo;). <b>Bezpośrednia przyczyna</b>: pęknięcie zmęczeniowe w stężeniu D-6, które zaczęło się w <b>małej, 6-milimetrowej spoinie pachwinowej</b> mocującej niebędącą nośną płytę z urządzeniem hydrolokacyjnym; w płycie i w spoinie czołowej pod nią wykryto też rozwarstwienie (<i>lamellar tearing</i>) i pęknięcia zimne; słaby profil spoiny obniżył jej wytrzymałość zmęczeniową; komisja (marzec 1981) uznała, że projekt nie miał nadmiarowości konstrukcji.</li>
+  <li><b>Zmęczenie stali</b> (ideastatica.com): uszkodzenie od powtarzających się cykli naprężeń, które może wystąpić <b>nawet przy naprężeniach niższych niż granica plastyczności</b>; trzy etapy: zarodkowanie (pęknięcie liczone, gdy szerokość &gt; 10 &micro;m), wzrost, końcowe złamanie; zarodki powstają przy koncentratorach naprężeń, np. na krawędziach.</li>
+  </ul>
+  <span class="gloss">Dwie uczciwe uwagi: (1) Polska nazwa elementu D-6 (&bdquo;stężenie&rdquo;, ang. <i>bracing</i>) <b>nie została sprawdzona</b> &mdash; w lekcji mówię po prostu <i>element nośny D-6</i>. (2) Że krawędź spoiny jest typowym miejscem zarodkowania pęknięć zmęczeniowych, znam z podręczników (<b>z pamięci</b>); wyszukiwanie dziś potwierdziło ogólną zasadę (krawędzie i koncentratory), a w przypadku Kielland &mdash; zły profil spoiny.</span></div>
+</section>
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen table entries, about twenty-seven words. Click a row to expand. <b>One debt closed</b>: <i>trwałość</i> (D25, only inside <i>trwać / przetrwać</i>). Each headword was checked in <code>log.md</code> first; <i>spoina, spawać, pęknięcie, pękać, zmęczenie, naprężenie, wytrzymałość, obciążenie, odkształcenie, amplituda, kruchy, wada, przekrój, otwór, niszczyć, szczelność, katastrofa, wzmocnić, stocznia, kadłub, wodować, zatonąć, zderzenie</i> were already tabled and are <b>reused</b>. Met in passing and <b>not</b> counted: <i>nit / nitować, granica plastyczności, wywrócić się, nośny, uznać, komisja, raport, inspektor, ultradźwięki, zastrzał</i>. <b>Families with older words:</b> <i>zmęczeniowy</i> &larr; <i>zmęczenie</i> (D16); <i>szczelina</i> &larr; <i>szczelność</i> (D29); <i>wiercić</i> &larr; <i>wir</i> (<i>wirnik</i>, D16); <i>badanie</i> and <i>kontrola</i> are -anie / -ować patterns from D43 and D63.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">karb</span><span class="e">notch; stress concentrator</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>karb</b> (m. nieżyw.): Dop. <b>karbu</b> · Cel. <b>karbowi</b> · Biern. = Mian. · Narz. <b>karbem</b> · Miejsc. <b>o karbie</b> (b → bi przed <i>-e</i>) · l.mn. <b>karby</b> · Dop. l.mn. <b>karbów</b>. Frazy: <b>karb na krawędzi spoiny</b>, <b>współczynnik karbu</b> (stress-concentration factor — my rendering, to check in a textbook).</dd><dt>Rozbiór</dt><dd>Rzeczownik jednosylabowy, bez rozbioru. Z nim spokrewniony jest czasownik <b>karbować</b> („nacinać, żłobić”). <b>Logika:</b> naprężenie płynie przez blachę jak woda przez rurę; <b>karb</b> (ostry kąt, rysa, krawędź spoiny) zagęszcza linie przepływu, więc w jego dnie naprężenie jest <b>kilka razy większe</b> niż średnie (<i>naprężenie</i> D17). Spoina jest z natury karbem: jej brzeg („palec spoiny”) przechodzi w blachę pod ostrym kątem.</dd><dt>Etymologia</dt><dd>Pochodzenie <b>nie sprawdzone</b> — nie podaję go. Rodzina <i>karbować</i> jest widoczna w samych słowach.</dd><dt>Wymowa</dt><dd><b>karb</b> [karp] — końcowe <b>b</b> ogłusza się do [p] (ogłuszenie wygłosowe, D4); jedna sylaba, akcent oczywisty. W <i>karbie</i> głoska wraca: [ˈkarbʲɛ].</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>muesca</i> / <i>entalla</i> (corte en la pieza). Obraz: kartka papieru rozrywa się od nacięcia, nie od środka — nacięcie to <b>karb</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szczelina</span><span class="e">narrow gap, slit, fissure</span><span class="tag f">rodzaj żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>szczelina</b> (f.): Dop. <b>szczeliny</b> · Cel./Miejsc. <b>szczelinie</b> (l → <i>li</i> przed <i>-ie</i>) · Biern. <b>szczelinę</b> · Narz. <b>szczeliną</b> · l.mn. <b>szczeliny</b> · Dop. l.mn. <b>szczelin</b> (końcówka zerowa).</dd><dt>Rozbiór</dt><dd><b>szczel-</b> + <b>-ina</b> (rzeczownik żeński oznaczający „to, co ma cechę X”). Ta sama rodzina co <b>szczelność</b> (D29) i <b>szczelny</b>: <i>nieszczelny</i> = „taki, w którym jest szczelina”. W technice <b>szczelina</b> to także przerwa między dwoma elementami (<i>szczelina w spoinie</i>, <i>szczelina korozyjna</i>).</dd><dt>Etymologia</dt><dd>Rdzeń <b>szczel-</b> — dalsze pochodzenie <b>nie sprawdzone</b>, nie podaję. Powiązanie z <i>szczelność</i> wynika z samych słów.</dd><dt>Wymowa</dt><dd><b>szczelina</b> [ʂtʂɛˈlina] — <b>szcz</b> = [ʂtʂ] (to samo zbitek co w <i>oczyszczać</i>, D63); akcent na przedostatnią: szcze-<b>LI</b>-na. Uwaga: <i>szcz-</i> to jedna grupa, nie cztery litery do osobnego czytania.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>rendija</i>, <i>grieta</i>. Łącznik z D29: <b>szczelność</b> = „brak szczelin”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">cykl · cykliczny</span><span class="e">cycle · cyclic</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>cykl</b> (m. nieżyw.): Dop. <b>cyklu</b> · Cel. <b>cyklowi</b> · Biern. = Mian. · Narz. <b>cyklem</b> · Miejsc. <b>o cyklu</b> (po k końcówka <i>-u</i>) · l.mn. <b>cykle</b> · Dop. l.mn. <b>cykli</b>. Przymiotnik <b>cykliczny</b> (-a, -e), przysłówek <b>cyklicznie</b>. Frazy: <b>liczba cykli</b>, <b>obciążenie cykliczne</b>, <b>do pęknięcia</b> (<i>do</i> + Dop.).</dd><dt>Rozbiór</dt><dd><b>cykl</b> + <b>-iczny</b> (przymiotnik relacyjny: „dotyczący cyklu”, jak <i>techniczny</i>, <i>mechaniczny</i>). <b>Logika:</b> jedna fala = jedno obciążenie i odciążenie = jeden cykl. Przy fali co dziesięć sekund kadłub ma ich ponad trzy miliony rocznie (<b>moje obliczenie</b>: 365 · 24 · 3600 ÷ 10).</dd><dt>Etymologia</dt><dd>Z gr. <i>kýklos</i> „koło, krąg” przez łac. <i>cyclus</i> (<b>z pamięci</b>). Ten sam praindoeuropejski rdzeń co słow. <i>koło</i> i ang. <i>wheel</i> — <b>z pamięci</b>, powszechnie podawane, nie sprawdzone dziś.</dd><dt>Wymowa</dt><dd><b>cykl</b> [tsɨkl] — <b>c</b> = [ts]; <b>y</b> = [ɨ] (nigdy [i]); końcowa grupa <b>-kl</b> bez samogłoski; jedna sylaba. <b>cykli</b> [ˈtsɨkli].</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>ciclo</i>, <i>cíclico</i>; <i>bicicleta</i> = „dwa koła”. Recykling (<i>recykling</i>) to „puszczenie w kółko jeszcze raz”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zmęczeniowy</span><span class="e">fatigue (adj.) — relating to fatigue</span><span class="tag n">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zmęczeniowy</b> (-a, -e): Mian. <b>zmęczeniowy / zmęczeniowa / zmęczeniowe</b> · Narz. m./n. <b>zmęczeniowym</b> · Miejsc. m./n. <b>zmęczeniowym</b>. Frazy: <b>pęknięcie zmęczeniowe</b> (D16), <b>wytrzymałość zmęczeniowa</b>, <b>obciążenie zmęczeniowe</b>, <b>trwałość zmęczeniowa</b>.</dd><dt>Rozbiór</dt><dd><b>zmęczenie</b> (D16) + <b>-owy</b> → <b>zmęczeniowy</b>. <b>Logika zlania:</b> przy rzeczowniku na <i>-nie</i> przymiotnik relacyjny dostaje <i>-nio-</i> + <i>-wy</i> (<i>zmęczenie → zmęczeniowy</i>, <i>naprężenie → naprężeniowy</i>, <i>ciśnienie → ciśnieniowy</i>). Dlatego <b>zmęczeniowy</b> ≠ <b>zmęczony</b>: pierwsze dotyczy <b>materiału</b>, drugie <b>człowieka</b>.</dd><dt>Etymologia</dt><dd><b>zmęczyć</b> ← z- + <b>męczyć</b> ← <b>męka</b> „cierpienie, tortura” (<b>z pamięci</b>). Hiszp. <i>fatiga</i> ← łac. <i>fatigāre</i>; polskie słowo patrzy na „męczenie”, nie na „fatigare”.</dd><dt>Wymowa</dt><dd><b>zmęczeniowy</b> [zmɛnˈtʂɛɲɔvɨ] — <b>ę</b> przed <b>cz</b> brzmi jak <b>en</b> [ɛn] (przed zwarto-szczelinową); <b>nio</b> = [ɲɔ]; akcent na przedostatnią: zmę-cze-<b>NIO</b>-wy.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>de fatiga</i> (<i>fisura por fatiga</i>); <i>cansancio</i> to człowiek, <i>fatiga</i> to metal.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rosnąć · narastać · wzrost</span><span class="e">to grow · to build up · growth</span><span class="tag v">ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>rosnąć</b> (ndk, klasa <b>-nąć</b>): rosnę · rośniesz · rośnie · rośniemy · rośniecie · rosną · przeszły <b>rósł · rosła · rosło · rośli · rosły</b>. <b>narastać</b> (ndk): narasta, narastają, narastał · para dk <b>narosnąć</b> (narośnie; narósł, narosła, narośli). <b>wzrastać / wzrosnąć</b> (wzrósł) · rzecz. <b>wzrost</b> (m.): Dop. <b>wzrostu</b>. Dk <b>urosnąć</b> = „urosnąć duży”.</dd><dt>Rozbiór</dt><dd><b>ros-</b> + <b>-nąć</b> (czasownik stanu/procesu). <b>na-</b> („na wierzch, narastająco, jedno na drugim”) + <b>-rast-</b> (<i>o → a</i> w rdzeniu jak <i>mocn-/macn-</i> w D56): <b>narastać</b> = „rosnąć warstwa po warstwie”. <b>wz-</b> + <b>rost</b> = „wzrost”. W <b>rósł</b> działa <b>ó</b> w zamkniętej sylabie, a w <b>rośli</b> <b>s → ś</b> przed <i>-i</i>; w <b>rosły</b> nie ma palatalizacji.</dd><dt>Etymologia</dt><dd><b>*rasti</b> (psł.) „rosnąć”, rzeczownik <b>*rostъ</b> (<b>z pamięci</b>). Z tej rodziny: <b>roślina</b> („to, co rośnie”), <b>rosły</b> („krzepki”), <b>wzrost</b>, <b>przyrost</b>.</dd><dt>Wymowa</dt><dd><b>rośnie</b> [ˈrɔɕɲɛ] — <b>ś</b> + <b>n</b> miękkie, jak w <i>wiosna</i>; <b>rósł</b> [rusw] — <b>ó</b> = [u], <b>ł</b> = [w]; <b>narastać</b> [naˈrastatɕ].</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>crecer</i>, <i>crecimiento</i>; <i>crece la grieta</i> = <b>pęknięcie rośnie</b>. Ostrzeżenie: <i>rosnąć</i> nie ma nic wspólnego z <i>rosa</i> w sensie słownikowym, choć brzmi podobnie.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przełom</span><span class="e">fracture surface; breakthrough; gorge</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przełom</b> (m. nieżyw.): Dop. <b>przełomu</b> · Cel. <b>przełomowi</b> · Narz. <b>przełomem</b> · Miejsc. <b>o przełomie</b> · l.mn. <b>przełomy</b> · Dop. l.mn. <b>przełomów</b>. Trzy znaczenia: <b>(1)</b> w metalurgii powierzchnia pęknięcia, <b>(2)</b> „punkt zwrotny” (<i>przełom w badaniach</i>), <b>(3)</b> wąski wąwóz rzeki. Przymiotnik <b>przełomowy</b>.</dd><dt>Rozbiór</dt><dd><b>prze-</b> („przez, na wylot”) + <b>łom</b> („to, co powstaje przy łamaniu”) → <b>przełom</b> = „miejsce, gdzie coś zostało złamane na wylot”. <b>Logika zlania:</b> trzy znaczenia to jeden obraz: metal, epoka i skała <b>zostają złamane na dwie części</b>. Uwaga: <b>łom</b> to też „pręt do podważania” (<i>crowbar</i>) — osobne znaczenie tego samego rdzenia.</dd><dt>Etymologia</dt><dd><b>*lomъ</b> ← <b>*lomiti</b> „łamać” (psł., <b>z pamięci</b>); czasownik <b>łamać / złamać</b> jest w tej rodzinie. Innych połączeń nie twierdzę.</dd><dt>Wymowa</dt><dd><b>przełom</b> [ˈpʂɛwɔm] — <b>prz</b> = [pʂ] (nie [pr̥z]); <b>ł</b> = [w]; dwie sylaby, akcent na przedostatnią: <b>PRZE</b>-łom.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>superficie de fractura</i>, <i>fractura</i>. Na przełomie zmęczeniowym zwykle widać gładką strefę wzrostu pęknięcia i szorstką strefę końcowego złamania (<b>z pamięci</b>, powszechnie opisywane; polskiego nazwy „linii” nie sprawdzałem).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">badanie · badać · zbadać</span><span class="e">examination, test · to examine · to examine (dk)</span><span class="tag n">n. / ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>badanie</b> (n.): Dop. <b>badania</b> · Cel. <b>badaniu</b> · Narz. <b>badaniem</b> · Miejsc. <b>o badaniu</b> · l.mn. <b>badania</b> · Dop. l.mn. <b>badań</b>. <b>badać</b> (ndk, klasa <b>-ać</b>): badam · badasz · bada · badamy · badacie · badają · badał. Dk <b>zbadać</b> (z- = wynik). <b>badania nieniszczące</b> = non-destructive testing (NDT).</dd><dt>Rozbiór</dt><dd><b>bad-</b> + <b>-anie</b> (rzeczownik odsłowny od czasownika, jak <i>chłodzenie</i>, D43). <b>nie-</b> + <b>niszczący</b> (imiesłów czynny od <i>niszczyć</i>, D24: „ten, który niszczy”) → <b>nieniszczący</b> = „niezniszczający badanego elementu”. Klasyczne metody: ultradźwięki, proszki magnetyczne, penetranty, radiografia (<b>z pamięci</b>).</dd><dt>Etymologia</dt><dd><b>badać</b> ← <b>*badati</b> (psł., <b>z pamięci</b>); głębsze pochodzenie <b>nie sprawdzone</b>, nie podaję.</dd><dt>Wymowa</dt><dd><b>badań</b> [ˈbadaɲ] — końcowe <b>ń</b> = [ɲ]; <b>badanie</b> [baˈdaɲɛ]; akcent na przedostatnią: ba-<b>DA</b>-nie.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>examen</i> / <i>ensayo</i> — <i>ensayo no destructivo</i> = <b>badanie nieniszczące</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wykrywać · wykryć</span><span class="e">to detect, to uncover</span><span class="tag v">ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wykrywać</b> (ndk, klasa <b>-ać</b>): wykrywam · wykrywasz · wykrywa · wykrywamy · wykrywacie · wykrywają · wykrywał. <b>wykryć</b> (dk, klasa <b>-ić/-yć → -j-</b>): wykryję · wykryjesz · wykryje · wykryjemy · wykryjecie · wykryją · przeszły <b>wykrył, wykryła, wykryli</b>. + <b>BIERNIK</b>: <i>wykryć pęknięcie</i>. Bierny: <b>wykryty</b>.</dd><dt>Rozbiór</dt><dd><b>wy-</b> („na zewnątrz”) + <b>kryć</b> („zakrywać”) → <b>wykryć</b> = „zdjąć przykrycie, odsłonić”. Ta sama rodzina: <b>ukryć</b> („zakryć”), <b>odkryć</b> („zdjąć nakrycie → dokonać odkrycia”). Para aspektowa przez <b>wzór -ywać</b>: <i>wykryć → wykrywać</i> (<i>ry → ryw</i>), jak <i>zakrywać</i> / <i>zakryć</i>.</dd><dt>Etymologia</dt><dd><b>kryć</b> ← <b>*kryti</b> „zakrywać” (psł., <b>z pamięci</b>).</dd><dt>Wymowa</dt><dd><b>wykryć</b> [ˈvɨkrɨtɕ] — <b>w</b> = [v]; końcowe <b>ć</b> = [tɕ]; <b>wykrywać</b> [vɨˈkrɨvatɕ] — akcent przesuwa się: <b>WY</b>kryć ~ wy<b>KRY</b>wać.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>descubrir</i> = <i>des-</i> + <i>cubrir</i> — <b>dokładnie</b> to samo co <i>wy-</i> + <i>kryć</i>, <i>odkryć</i>. Kalka, jakby językami od jednej matki.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kontrola · kontrolować</span><span class="e">inspection, check · to inspect, to check</span><span class="tag f">rodzaj żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kontrola</b> (f.): Dop. <b>kontroli</b> · Cel./Miejsc. <b>kontroli</b> · Biern. <b>kontrolę</b> · Narz. <b>kontrolą</b> · l.mn. <b>kontrole</b> · Dop. l.mn. <b>kontroli</b>. <b>kontrolować</b> (ndk, klasa <b>-ować → -uj-</b>): kontroluję · kontrolujesz · kontroluje · kontrolujemy · kontrolujecie · kontrolują · kontrolował. Dk <b>skontrolować</b>. Frazy: <b>kontrola spoin</b>, <b>kontrola jakości</b>.</dd><dt>Rozbiór</dt><dd><b>kontrol-</b> + <b>-ować</b> (czasownik z obcego rdzenia, jak <i>filtrować</i> D63). <b>Logika:</b> po polsku <b>kontrola</b> to przede wszystkim <b>sprawdzenie</b> („inspekcja”), a nie „władza” czy „sterowanie” (do tego służą <i>władza</i>, <i>sterowanie</i>) — to różni polskie słowo od hiszp. <i>control</i>.</dd><dt>Etymologia</dt><dd>Z fr. <i>contrôle</i> ← <i>contre-rôle</i> „drugi rejestr, z którym porównuje się pierwszy” (<i>contre</i> „przeciw” + <i>rôle</i> „rulon, lista”) — <b>z pamięci</b>; droga do polskiego (przez niem. lub bezpośrednio z fr.) <b>nie sprawdzona</b>.</dd><dt>Wymowa</dt><dd><b>kontrola</b> [kɔnˈtrɔla] — <b>ntr</b> bez samogłoski; akcent na przedostatnią: kon-<b>TRO</b>-la; <b>kontroli</b> [kɔnˈtrɔli].</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>control</i>, <i>controlar</i> — uważaj: <i>control de calidad</i> = <b>kontrola jakości</b>, ale <i>tener el control</i> to nie <i>mieć kontrolę</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szlifować · zeszlifować</span><span class="e">to grind, to polish · to grind off</span><span class="tag v">ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>szlifować</b> (ndk, klasa <b>-ować → -uj-</b>): szlifuję · szlifujesz · szlifuje · szlifujemy · szlifujecie · szlifują · szlifował. Dk <b>zeszlifować</b> („zeszlifować nadlew”, z- + <i>e</i> przed <i>szl</i>) lub <b>oszlifować</b>. Rzecz. <b>szlif</b>, <b>szlifierka</b> (f.). + <b>BIERNIK</b>: <i>szlifować spoinę</i>.</dd><dt>Rozbiór</dt><dd><b>szlif-</b> + <b>-ować</b>. <b>Logika techniczna:</b> szlifowanie <b>palca spoiny</b> wygładza przejście spoiny w blachę i zmniejsza <b>karb</b> — to znana metoda poprawy trwałości zmęczeniowej połączeń spawanych (<b>z pamięci</b>, w tej sesji nie sprawdzane).</dd><dt>Etymologia</dt><dd>Z niem. <b>schleifen</b> „szlifować, ostrzyć” (<b>z pamięci</b>, standardowy wywód) — kolejna niemiecka pożyczka w słownictwie technicznym, razem z <i>szlam</i> (D63).</dd><dt>Wymowa</dt><dd><b>szlifować</b> [ʂliˈfɔvatɕ] — <b>szl</b> = [ʂl] bez samogłoski; akcent na <b>-O-</b>: szli-<b>FO</b>-wać (przedostatnia); w <b>szlifuję</b> akcent na <b>FU</b>: [ʂliˈfujɛ̃].</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>esmerilar</i>, <i>pulir</i>; ang. <i>grind</i>. Obraz: szlifierka kątowa przy krawędzi spoiny — iskry.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">trwałość</span><span class="e">durability; (fatigue) life</span><span class="tag f">rodzaj żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>trwałość</b> (f.; miękki temat): Dop. <b>trwałości</b> · Cel./Miejsc. <b>trwałości</b> · Biern. = Mian. · Narz. <b>trwałością</b> · rzadko l.mn. Przymiotnik <b>trwały</b>. Fraza: <b>trwałość zmęczeniowa</b> = fatigue life (liczba cykli do uszkodzenia) — <b>polski termin z pamięci</b>, nie sprawdzony w tej sesji.</dd><dt>Rozbiór</dt><dd><b>trw-</b> (<i>trwać</i> „trwać”, D25) + <b>-ały</b> (przymiotnik odczasownikowy: „taki, który trwa”) + <b>-ość</b> (rzeczownik abstrakcyjny: „cecha bycia X”, jak <i>szczelność</i> D29, <i>wytrzymałość</i> D2). <b>DŁUG ZAMKNIĘTY</b>: <i>trwałość</i> była w D25 tylko w rodzinie <i>trwać / przetrwać</i>.</dd><dt>Etymologia</dt><dd><b>trwać</b> ← <b>*trъvati</b> (psł., <b>z pamięci</b>); związek z <i>twardy</i> (<i>*tvьrdъ</i>) bywa podawany, ale <b>nie sprawdziłem</b>, więc go nie twierdzę.</dd><dt>Wymowa</dt><dd><b>trwałość</b> [ˈtrfawɔɕtɕ] — <b>trw</b>: <b>w</b> ogłusza się do [f] po bezdźwięcznym <b>t</b> ([trf]); <b>ł</b> = [w]; <b>ść</b> = [ɕtɕ]; akcent na przedostatnią sylabę: <b>TRWA</b>-łość (trwa-łość = dwie sylaby).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>durabilidad</i>, <i>vida a fatiga</i>; łac. <i>dūrāre</i> „trwać” — ta sama „trwałość” idei, inny rdzeń.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nadmiar · nadmiarowość</span><span class="e">excess · redundancy (structural)</span><span class="tag">rodzaj męski / żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>nadmiar</b> (m.): Dop. <b>nadmiaru</b> · Cel. <b>nadmiarowi</b> · Narz. <b>nadmiarem</b> · Miejsc. <b>o nadmiarze</b> (r → rz). <b>nadmiarowość</b> (f., miękki temat): Dop. <b>nadmiarowości</b> · Narz. <b>nadmiarowością</b>. Przymiotnik <b>nadmiarowy</b>. Fraza: <b>nadmiarowość konstrukcji</b> = „structural redundancy”.</dd><dt>Rozbiór</dt><dd><b>nad-</b> („ponad”) + <b>miar-</b> (<b>miara</b> „miara, wymiar”) = <b>nadmiar</b>. + <b>-owy</b> (przymiotnik) + <b>-ość</b> (abstrakt) = <b>nadmiarowość</b>: „cecha posiadania ponad minimum”. <b>Logika techniczna:</b> konstrukcja z nadmiarowością ma więcej dróg przenoszenia sił, niż trzeba — gdy pęknie jeden element, obciążenie idzie inną drogą. <b>Kielland</b> jej nie miał (źródło poniżej).</dd><dt>Etymologia</dt><dd><b>miara</b> ← <b>*měra</b> ← PIE <b>*meh₁-</b> „mierzyć” (<b>z pamięci</b>); ta sama rodzina co łac. <i>mēnsūra</i> i ang. <i>measure</i>. W polskim żargonie występuje też <b>redundancja</b> (<b>z pamięci</b>).</dd><dt>Wymowa</dt><dd><b>nadmiarowość</b> [nadmjaˈrɔvɔɕtɕ] — grupa <b>dmj</b>; <b>nad-</b> + <b>m</b>: nie czytać jako [nam-]; akcent na przedostatnią: nad-mia-<b>RO</b>-wość.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>redundancia estructural</i>, <i>exceso</i>; ang. <i>redundancy</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">platforma wiertnicza</span><span class="e">drilling rig (offshore)</span><span class="tag f">rzeczownik + przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>platforma</b> (f.): Dop. <b>platformy</b> · Cel./Miejsc. <b>platformie</b> · Biern. <b>platformę</b> · Narz. <b>platformą</b> · l.mn. <b>platformy</b> · Dop. l.mn. <b>platform</b>. <b>wiertniczy</b> (-a, -e): <b>platforma wiertnicza</b> (jak <i>morska platforma wiertnicza</i>), <b>wieża wiertnicza</b>. Czasownik: <b>wiercić</b> (ndk): wiercę · wiercisz · wierci · wiercimy · wiercicie · wiercą · wiercił; dk <b>wywiercić</b>. Pokrewne: <b>wiertło</b>, <b>wiertarka</b>.</dd><dt>Rozbiór</dt><dd><b>platforma</b> — obce, nie rozbiera się. <b>wiert-</b> (<i>wiercić</i>; wymiana <b>rc ~ rt</b>: <i>wiercić → wiertło, wiertnica</i>) + <b>-nicz-</b> (<b>-nica</b> „urządzenie”, <i>-niczy</i> „dotyczący urządzenia”) + <b>-y</b> → <b>wiertniczy</b> = „dotyczący wiercenia”. <b>Logika:</b> <i>platforma</i> to „płaska konstrukcja na wodzie”; <i>wiertnicza</i> mówi, <b>co</b> na niej robi; platforma mieszkalna (<i>flotel</i>) jest inna.</dd><dt>Etymologia</dt><dd><b>platforma</b> ← fr. <i>plate-forme</i> „płaska forma” (<i>plat</i> + <i>forme</i>) (<b>z pamięci</b>). <b>wiercić</b> ← <b>*vьrtěti</b> „obracać” (psł., <b>z pamięci</b>) — ta sama rodzina co <i>wirnik</i> (D16, <i>wir</i>, <i>wirować</i>).</dd><dt>Wymowa</dt><dd><b>wiertnicza</b> [vjɛrtˈɲitɕa] — <b>w</b> = [v], <b>iertn</b> = [jɛrtɲ]; <b>cz</b> = [tʂ]: [vjɛrtˈɲitʂa]; akcent na przedostatnią: wiert-<b>NI</b>-cza; <b>platforma</b> [plaˈtfɔrma] (grupa <b>tf</b>).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>plataforma petrolífera</i> / <i>de perforación</i>. Łącznik: <b>wiercić</b> = „kręcić w kółko” ← <b>wir</b> (<i>wirnik</i> D16).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ginąć · zginąć</span><span class="e">to perish, to die (accident, war); to go missing</span><span class="tag v">ndk / dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ginąć</b> (ndk, klasa <b>-nąć</b>): ginę · giniesz · ginie · giniemy · giniecie · giną · przeszły <b>ginął · ginęła · ginęło · ginęli · ginęły</b>. <b>zginąć</b> (dk): zginę · zginiesz · zginie… · <b>zginął · zginęła · zginęli</b>. Frazy: <b>zginęło wielu ludzi</b> · <b>123 osoby zginęły</b> (liczebnik złożony — czasownik w l.mn.); <b>zginął mi klucz</b> = „zgubił mi się klucz”.</dd><dt>Rozbiór</dt><dd><b>gi-</b> + <b>-nąć</b>; <b>z-</b> (dk, „do końca”) + <b>ginąć</b> = „zginąć”. <b>Logika znaczeń:</b> <b>umrzeć</b> to zwykła śmierć; <b>zginąć</b> to śmierć gwałtowna lub w wypadku, albo „przepaść, zniknąć”. W przeszłości rdzeń przed <i>-nąć</i> jest samogłoską, więc <b>-nął</b> zostaje (<i>ginął</i>), w przeciwieństwie do <i>pękł</i> i <i>rósł</i> (§3B).</dd><dt>Etymologia</dt><dd><b>*gybnǫti</b> „ginąć” (psł., <b>z pamięci</b>); rodziny nie rozbieram — <b>nie sprawdzone</b>.</dd><dt>Wymowa</dt><dd><b>ginąć</b> [ˈɡinɔ̃ɲtɕ] — <b>ą</b> przed <b>ć</b> brzmi jak <b>ɔ̃ɲ</b> (nosowa + miękkie ń); <b>ginęła</b> [ɡiˈnɛwa]; dwie sylaby, akcent na przedostatnią: <b>GI</b>-nąć.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>perecer</i> (nie <i>morir</i>): <i>perecieron 123 personas</i> = <b>123 osoby zginęły</b>.</div></div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p class="gloss">No new tense, case or Tablica (still eleven). §3A reactivates the <b>comparison connectors</b> (D32/D46/D53) for the fourth time, on a real comparison: <b>riveting versus welding</b>. §3B explains <b>why</b> D16&rsquo;s &ldquo;memorise the six&rdquo; <i>pękł</i> forms behave as they do, by comparing three verbs in <b>-nąć</b>: <i>rosnąć, pęknąć, ginąć</i>.</p>
+
+  <h3>§3A. W porównaniu z nitami, natomiast spoiny &mdash; łączniki porównania po raz czwarty</h3>
+  <p>Six connectors, <b>same rection as before</b>; only the content is new. The point of the section is to see them do <b>different jobs</b>:</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Łącznik</th><th>Rząd</th><th>Zdanie (nity / spoiny)</th><th>Funkcja</th></tr>
+    <tr><td>w porównaniu z</td><td>+ <b>Narz.</b></td><td><i>W porównaniu z nitami spoina jest lżejsza.</i></td><td>zestawienie dwóch rzeczy tej samej klasy</td></tr>
+    <tr><td>w przeciwieństwie do</td><td>+ <b>Dop.</b></td><td><i>W przeciwieństwie do nitów spoina nie ma otworów w blasze.</i></td><td>kontrast, bieguny</td></tr>
+    <tr><td>natomiast</td><td>bez rządu, <b>2. pozycja</b></td><td><i>Nity są łatwe w kontroli. Spoina natomiast ma karb.</i></td><td>przeciwstawienie w nowym zdaniu</td></tr>
+    <tr><td>podczas gdy</td><td>spójnik podrzędny, <b>przecinek</b></td><td><i>Nitowacz uczy się pięć lat, podczas gdy spawacz uczy się krócej.</i></td><td>przeciwstawienie w jednym zdaniu</td></tr>
+    <tr><td>o ile … o tyle</td><td>korelatyw</td><td><i>O ile spoina jest lżejsza, o tyle trudniej ją kontrolować.</i></td><td>zgoda + ograniczenie</td></tr>
+    <tr><td>odpowiednio</td><td>przysłówek</td><td><i>Nity i spoiny mają odpowiednio otwory i karby.</i></td><td>mapuje listę na listę</td></tr>
+  </table></div>
+  <div class="rule"><b>Dlaczego te dwa przypadki.</b> <b>w porównaniu z + Narz.</b>: <i>z</i> znaczy „razem z, obok”; porównanie to <b>postawienie obok siebie</b>, więc Narz. towarzyszący, ten sam co w <i>idę z kolegą</i>. <b>w przeciwieństwie do + Dop.</b>: <i>przeciwieństwo</i> jest „kierunkiem ku przeciwnemu biegunowi” i bierze <i>do</i> jak <i>dążyć do, zbliżać się do</i> &mdash; <i>do</i> sam wymaga Dop. Dlatego: <i>z nitami</i> (Narz. l.mn. na <b>-ami</b>), ale <i>do nitów</i> (Dop. l.mn. na <b>-ów</b>). Narz. l.mn. <b>-ami</b> pochodzi historycznie z rzeczowników żeńskich i rozszerzył się na inne rodzaje (<b>z pamięci</b>; standardowy wywód z historii języka).</div>
+  <p><b>Szyk.</b> Polski szyk nie jest „wolny”, tylko <b>ustawiony według informacji</b>: temat (to, co znane) idzie na początek, nowość na koniec. <i>Spoina natomiast ma karb</i> &mdash; <b>natomiast</b> stoi na 2. pozycji, bo pierwsze miejsce zajmuje temat (<i>spoina</i>), o którym zdanie się właśnie zmienia. Gdy przestawisz <i>Natomiast spoina ma karb</i>, zdanie jest poprawne, ale odczuwa się je jako <b>ostrzejsze</b>, zaczynające kontrast od zera. Gdy przestawisz <i>Ma karb spoina natomiast</i> &mdash; błąd. W <b>podczas gdy</b> pierwszy człon jest zdaniem podrzędnym: <i>Podczas gdy nit potrzebuje otworu, spoina go nie potrzebuje</i> &mdash; przecinek między dwoma członami jest <b>obowiązkowy</b> (tak jak <i>gdy, że, żeby</i>).</p>
+  <p><b>Powtórka w kontekście (nowe słowa tabelki w zdaniu):</b> <i><b>Im</b> większy karb, <b>tym</b> krótsza trwałość zmęczeniowa.</i> (<i>im &hellip; tym</i> + stopień wyższy, D8; &ldquo;the bigger the notch, the shorter the life&rdquo;). <i>W porównaniu z blachą szlifowaną blacha nieszlifowana ma wyższy karb.</i> (Narz. po <i>w porównaniu z</i>). <i>W przeciwieństwie do kadłuba nitowanego kadłub spawany jest szczelny bez uszczelek.</i> Wprowadzenie dla tej lekcji: <b>nity</b> (<i>nit</i>, m.: Dop. <b>nitu</b>, l.mn. <b>nity</b>, Dop. l.mn. <b>nitów</b>, Narz. l.mn. <b>nitami</b>) &mdash; spotkane mimochodem, nie liczone jako nowe.</p>
+  <div class="card"><b>Test (po hiszpańsku):</b> <i>Comparado con los remaches, la soldadura es más ligera, mientras que tiene una entalla</i> &rarr; <b>W porównaniu z nitami spoina jest lżejsza, natomiast ma karb.</b> Dwa hiszpańskie łączniki (<i>comparado con</i>, <i>mientras que</i>) odpowiadają dwóm polskim, ale <i>mientras que</i> ≈ <i>podczas gdy</i> (przecinek!) i <i>natomiast</i> (nowe zdanie).</div>
+
+  <h3>§3B. rosnąć, pęknąć, ginąć &mdash; trzy czasowniki na -nąć, trzy przeszłości</h3>
+  <p>D16 kazało „zapamiętać sześć form” <i>pękł</i>. Dziś mechanizm: w przeszłości <b>-nąć</b> zachowuje się różnie zależnie od tego, <b>co stoi przed nim</b>.</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Bezok.</th><th>Teraźn. (ja)</th><th>on</th><th>ona</th><th>oni (męskoosob.)</th><th>one</th><th>Rdzeń przed -nąć</th></tr>
+    <tr><td>ginąć</td><td>ginę</td><td><b>ginął</b></td><td><b>ginęła</b></td><td><b>ginęli</b></td><td>ginęły</td><td>samogłoska <b>i</b></td></tr>
+    <tr><td>zatonąć</td><td>zatonę</td><td><b>zatonął</b></td><td>zatonęła</td><td>zatonęli</td><td>zatonęły</td><td>samogłoska <b>o</b></td></tr>
+    <tr><td>pęknąć</td><td>pęknę</td><td><b>pękł</b></td><td><b>pękła</b></td><td><b>pękli</b></td><td>pękły</td><td>spółgłoska <b>k</b></td></tr>
+    <tr><td>rosnąć</td><td>rosnę</td><td><b>rósł</b></td><td><b>rosła</b></td><td><b>rośli</b></td><td>rosły</td><td>spółgłoska <b>s</b></td></tr>
+    <tr><td>narosnąć</td><td>narosnę</td><td>narósł</td><td>narosła</td><td>narośli</td><td>narosły</td><td>spółgłoska <b>s</b></td></tr>
+  </table></div>
+  <div class="rule"><b>Reguła (tradycyjna):</b> po <b>spółgłosce</b> sufiks <i>-nąć</i> w przeszłości <b>zanika</b> (<i>pęk-nąć → pękł</i>, <i>ros-nąć → rósł</i>), po <b>samogłosce</b> zostaje (<i>gi-nąć → ginął</i>, <i>zato-nąć → zatonął</i>); w żeńskim i męskoosobowym samogłoskowych pojawia się <b>ę</b> (<i>ginęła, ginęli</i>), którego nie wyprowadzamy &mdash; trzeba je zapamiętać (<b>z pamięci</b>, jako fakt opisowy). Dodatkowe zjawiska przy <i>rosnąć</i>: <b>o → ó</b> w zamkniętej sylabie przed <i>-ł</i> (<i>rósł</i>, jak <i>kość / kości</i>); <b>s → ś</b> przed <i>-i</i> w <i>rośli</i> (palatalizacja męskoosobowa), ale <i>rosły</i> bez zmiękczenia. Odmiana „ich” <b>rosły</b> = niemęskoosobowe.</div>
+  <p><b>Aspekt.</b> <i>rosnąć</i> (ndk) ma kilka partnerów dk w zależności od znaczenia: <b>urosnąć</b> („stać się dużym”), <b>wzrosnąć</b> (liczba wzrasta), <b>narosnąć</b> (odłożyć się warstwa po warstwie). Wszystkie trzy mają partnera ndk na <b>-rastać</b> (<i>o → a</i>, jak <i>mocn- / macn-</i> w D56): <b>wzrastać</b>, <b>narastać</b>. <b>Pęknięcie narasta</b> = „rośnie, odkładając się z każdym cyklem”. <i>zginąć</i> jest dk; ndk <i>ginąć</i> opisuje proces („ludzie ginęli codziennie”). W zdaniu <i>Pęknięcie rosło z każdym cyklem</i> aspekt ndk jest konieczny, bo czynność jest <b>powtarzana</b>.</p>
+  <p><b>Szyk.</b> <i>Pęknięcie rośnie.</i> (temat: pęknięcie) vs <i>Rośnie pęknięcie.</i> (nowość: pęknięcie rośnie &mdash; stwierdzenie na marginesie raportu, „coś się dzieje, mianowicie wzrost pęknięcia”). W raporcie technicznym wybierz pierwszą.</p>
+</section>
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Click a sentence for translation and note. <b>Sentences 2&ndash;4 and 8&ndash;9 carry facts verified on 2026-10-14</b> (see §1); sentence 5 is my arithmetic; the dialogue scene is invented.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. W porównaniu z nitami spoina jest lżejsza, natomiast ma jedną wadę: przy jej krawędzi powstaje karb.</div>
+      <div class="t">Compared with rivets a weld is lighter; however it has one flaw: a notch forms at its edge.</div>
+      <div class="n"><b>w porównaniu z nitami</b> (Narz. l.mn., §3A); <b>natomiast</b> na 2. pozycji po orzeczeniu; <b>wadę</b> (D24, Biern.); <b>przy jej krawędzi</b> (przy + Miejsc.); <b>powstaje</b> (D64); podmiot <b>karb</b> na końcu = nowość. Recykling: spoina, lekki, krawędź.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Statek „Fullagar” zbudowano w 1920 roku w Birkenhead; był to pierwszy w pełni spawany statek oceaniczny.</div>
+      <div class="t">The ship Fullagar was built in 1920 at Birkenhead; it was the first fully welded ocean-going ship.</div>
+      <div class="n"><b>zbudowano</b> (bezosobowe -no/-to, D12); <b>w 1920 roku</b> (w + Miejsc., rok); <b>w pełni spawany</b> (w + Miejsc. pełnia → przysłówkowe; spawany = imiesłów bierny od <i>spawać</i>); <b>oceaniczny</b> (D1). Fakt: LR Heritage; zwodowany 1920.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Pływał przez około siedemnaście lat i zatonął w 1937 roku po zderzeniu z innym statkiem.</div>
+      <div class="t">It sailed for about seventeen years and sank in 1937 after a collision with another ship.</div>
+      <div class="n"><b>pływał przez około siedemnaście lat</b> (przez + Biern.; około + liczebnik, D19); <b>zatonął</b> (zatonąć dk, §3B: samogłoska przed -nąć, więc <b>-nął</b>); <b>po zderzeniu z</b> (po + Miejsc.; zderzenie D25, <i>z</i> + Narz.). Fakt: zatonął w 1937 po zderzeniu u wybrzeży Baja California (LR Heritage).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Spawanie stało się normą dopiero podczas drugiej wojny światowej.</div>
+      <div class="t">Welding became the norm only during the Second World War.</div>
+      <div class="n"><b>stało się</b> (stać się dk + Narz. <i>normą</i>, D10 <i>norma</i>); <b>dopiero</b> = „not until”; <b>podczas</b> + Dop. (<i>podczas gdy</i> w §3A to zamrożona forma); <b>drugiej wojny światowej</b> (Dop. f.). Fakt: LR Heritage.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Każda fala daje kadłubowi jeden cykl obciążenia, więc w ciągu roku kadłub przechodzi przez ponad trzy miliony cykli.</div>
+      <div class="t">Each wave gives the hull one load cycle, so in the course of a year the hull passes through more than three million cycles.</div>
+      <div class="n"><b>daje kadłubowi</b> (dawać + Cel., D12); <b>jeden cykl obciążenia</b> (Dop., D16); <b>w ciągu roku</b> (w ciągu + Dop.); <b>przez ponad trzy miliony cykli</b> (przez + Biern.; <i>ponad</i> + Biern.; po <i>trzy miliony</i> rzeczownik w Dop. l.mn. <i>cykli</i>, D63). <b>Obliczenie moje</b>: fala co 10 s ≈ 3,15 mln rocznie (365 · 24 · 3600 ÷ 10).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Zmęczenie materiału oznacza pękanie przy naprężeniach niższych niż granica plastyczności.</div>
+      <div class="t">Material fatigue means cracking at stresses lower than the yield strength.</div>
+      <div class="n"><b>przy naprężeniach niższych niż</b> (przy + Miejsc. l.mn.; <b>niższych niż</b> = stopień wyższy + <i>niż</i> + Mian./Dop.; D8); <b>granica plastyczności</b> (granica D5 + Dop., „plastyczność” mimochodem). Fakt: ideastatica.com/pl.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Pęknięcie zaczyna się w karbie na krawędzi spoiny, a potem narasta z każdym cyklem, aż do końcowego przełomu.</div>
+      <div class="t">The crack begins in a notch on the weld edge, and then grows with each cycle, until the final fracture.</div>
+      <div class="n"><b>zaczyna się w karbie</b> (w + Miejsc.); <b>narasta</b> (§3B, ndk powtarzane); <b>z każdym cyklem</b> (Narz., D5); <b>aż do końcowego przełomu</b> (aż do + Dop.); trzy etapy z ideastatica.com. Krawędź spoiny jako miejsce zarodkowania: <b>z pamięci</b>, zgodnie z ogólną zasadą źródła.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. 27 marca 1980 roku na polu Ekofisk na Morzu Północnym przewróciła się platforma „Alexander L. Kielland”; 123 osoby zginęły.</div>
+      <div class="t">On 27 March 1980 at the Ekofisk field in the North Sea the platform Alexander L. Kielland capsized; 123 people were killed.</div>
+      <div class="n"><b>27 marca 1980 roku</b> (data: Dop. m-ca + Dop.); <b>na polu</b> (pole, Miejsc.); <b>przewróciła się</b> (mimochodem, „przewrócić się”); <b>123 osoby zginęły</b> (§3B: zginąć dk; liczebnik złożony → l.mn. czasownika); „z 212 osób” w tekście wyżej. Fakt: Wikipedia.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Komisja uznała, że projekt nie miał nadmiarowości, więc po pęknięciu jednego elementu zawaliła się cała konstrukcja.</div>
+      <div class="t">The commission concluded that the design had no redundancy, so after one member cracked the whole structure collapsed.</div>
+      <div class="n"><b>uznała, że</b> (mowa zależna z <i>że</i>; <i>uznać</i> mimochodem); <b>nie miał nadmiarowości</b> (negacja → <b>Dop.</b>, D2); <b>po pęknięciu jednego elementu</b> (po + Miejsc.; Dop. po <i>jednego</i>); <b>zawaliła się cała konstrukcja</b> (podmiot po czasowniku = nowość). <b>Uproszczone przeze mnie</b>: w rzeczywistości kolejne elementy zawodziły po sobie (źródło).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Po katastrofie inżynier tłumaczył studentom, że pęknięcie zmęczeniowe zaczyna się w karbie i że każda spoina ma karb.</div>
+      <div class="t">After the disaster the engineer explained to the students that a fatigue crack begins in a notch and that every weld has a notch.</div>
+      <div class="n"><b>po katastrofie</b> (po + Miejsc., D25); <b>tłumaczył</b> (przeszły) &rarr; <b>zaczyna się</b>, <b>ma</b> (teraźniejszy <b>niezmieniony</b> w mowie zależnej &mdash; <i>nie</i> *zaczynało się; ryzyko otwarte #5); <b>studentom</b> (Cel. l.mn.); <b>że &hellip; i że</b> (powtórzone <i>że</i> przed drugim zdaniem podrzędnym).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Dialog w stoczni.</b><br>
+      &mdash; Co widzisz przy krawędzi tej spoiny?<br>
+      &mdash; Widzę małą szczelinę, ale nie wiem, czy ona rośnie.<br>
+      &mdash; Zrobimy badanie nieniszczące i zeszlifujemy krawędź.<br>
+      &mdash; A kontrola mówi, że pęknięcie jest dopuszczalne.</div>
+      <div class="t">&mdash; What do you see at the edge of this weld? &mdash; I see a small gap, but I don&rsquo;t know whether it is growing. &mdash; We will do a non-destructive test and grind the edge off. &mdash; And the inspection says the crack is acceptable.</div>
+      <div class="n"><b>Co widzisz przy</b> (Biern. <i>co</i>; przy + Miejsc.); <b>szczelinę</b> (Biern. f.); <b>czy ona rośnie</b> (pytanie zależne, D12, teraźn. ndk); <b>zrobimy</b> (dk, przyszły prosty D18); <b>zeszlifujemy</b> (dk, przyszły); <b>kontrola mówi, że pęknięcie jest dopuszczalne</b> (ryzyko #5: <i>jest</i> niezmienione; <i>dopuszczalne</i> D63). Scena wymyślona. Uwaga rzeczowa: pęknięcie wykryte w realnej spoinie zwykle wymaga naprawy, nie „akceptacji” &mdash; dialog jest uproszczeniem.</div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the answer before revealing it). Click to reveal.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Co stało się 27 marca 1980 roku i jaka była bezpośrednia przyczyna?</div>
+    <div class="qh">Sentences 8&ndash;9, §1.</div>
+    <div class="a"><span class="pl">27 marca 1980 roku na polu Ekofisk na Morzu Północnym przewróciła się platforma „Alexander L. Kielland”, a 123 osoby zginęły. Przyczyną było pęknięcie zmęczeniowe, które zaczęło się w małej spoinie.</span> Grammar: <b>27 marca 1980 roku</b>; <b>przewróciła się</b>; <b>123 osoby zginęły</b> (liczebnik złożony + czasownik l.mn.); <b>przyczyną było</b> (Narz. orzecznika po <i>było</i>); <b>które zaczęło się</b> (zdanie względne, rodzaj nijaki zgodny z <i>pęknięcie</i>). Błąd do sprawdzenia: *<i>123 osoby zginęło</i>.</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz dwa zdania: porównaj spawanie i nitowanie, używając <i>w porównaniu z</i> i <i>natomiast</i>.</div>
+    <div class="qh">Written. §3A (Narz. po <i>w porównaniu z</i>; <i>natomiast</i> na 2. pozycji).</div>
+    <div class="a"><span class="pl">W porównaniu z nitami spawanie jest szybsze i lżejsze. Spoina natomiast ma karb, a nit ma otwór.</span> Grammar: <b>w porównaniu z nitami</b> (Narz. l.mn. -ami); <b>szybsze i lżejsze</b> (stopień wyższy, nijaki, D8); <b>natomiast</b> po podmiocie (2. pozycja); drugie zdanie: <b>ma</b> + Biern. Akceptowalne: każde dwa poprawne zdania z obydwoma łącznikami. Błędy do sprawdzenia: *<i>w porównaniu z nity</i> (Narz., nie Mian.); *<i>natomiast</i> wstawione między przyimek a rzeczownik (*<i>w natomiast spoinie</i>).</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co inżynier powiedział studentom o pęknięciu zmęczeniowym?</div>
+    <div class="qh">Sentence 10 &mdash; open risk #5.</div>
+    <div class="a"><span class="pl">Inżynier powiedział, że pęknięcie zmęczeniowe zaczyna się w karbie i że każda spoina ma karb.</span> Grammar: <b>powiedział, że</b> + <b>teraźniejszy niezmieniony</b> (<i>zaczyna się</i>, <i>ma</i>), nie *<i>zaczynało się</i>; <b>w karbie</b> (Miejsc.); powtórzone <b>że</b>. Wersja z <i>tłumaczył</i> też poprawna.</div></div>
+</section>
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+
+  <div class="sum"><ul>
+    <li><b>Fourteen entries (about twenty-seven words)</b>: <i>karb, szczelina, cykl/cykliczny, zmęczeniowy, rosnąć/narastać/wzrost, przełom, badanie/badać/zbadać, wykrywać/wykryć, kontrola/kontrolować, szlifować, trwałość, nadmiar/nadmiarowość, platforma wiertnicza (+ wiercić), ginąć/zginąć</i>.</li>
+    <li><b>One debt closed</b>: <i>trwałość</i> (D25, only inside <i>trwać / przetrwać</i>). Reused, not re-introduced: <i>spoina, spawać, pęknięcie, pękać, zmęczenie, naprężenie, wytrzymałość, obciążenie, amplituda, kruchy, wada, szczelność, katastrofa, zatonąć, zderzenie, kadłub, stocznia, norma</i>.</li>
+    <li><b>Grammar §3A</b>: comparison connectors, <b>fourth</b> reactivation: <i>w porównaniu z</i> + Narz. (<i>z nitami</i>) · <i>w przeciwieństwie do</i> + Dop. (<i>do nitów</i>) · <i>natomiast</i> (2nd position) · <i>podczas gdy</i> (comma) · <i>o ile … o tyle</i> · <i>odpowiednio</i>; <i>im … tym</i> + comparative. <b>§3B</b>: three verbs in <b>-nąć</b>: after a <b>consonant</b> the suffix drops in the past (<i>pękł, rósł</i>), after a <b>vowel</b> it stays (<i>ginął, zatonął</i>, but <i>ginęła, ginęli</i>); <i>rosnąć</i> has several dk partners (<i>urosnąć, wzrosnąć, narosnąć</i>) and ndk <i>-rastać</i> (<i>o → a</i>). No new Tablica (eleven).</li>
+    <li><b>Facts (verified 2026-10-14):</b> Fullagar: Cammell Laird, Birkenhead, launched 1920, ≈150 ft / 420 GRT, first fully welded ocean-going ship, sank 1937 after a collision; welding became standard only in WWII; Alexander L. Kielland: 27 March 1980, Ekofisk, 123 of 212 killed, fatigue crack in brace D-6 from a 6 mm fillet weld, poor weld profile, no structural redundancy; fatigue: damage from repeated cycles even below yield, crack counted from 10 µm, three stages. <b>Recalled, not re-fetched:</b> weld toe as a typical initiation site, toe grinding, beach marks on fatigue fractures, NDT method names, Polish term <i>trwałość zmęczeniowa</i>. <b>My arithmetic:</b> 3.15 million cycles per year at one wave per ten seconds.</li>
+    <li><b>Open risk #5</b> (unshifted present in reported speech) was exercised in sentence 10, the dialogue (line 4) and Question 3.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro &mdash; Dzień 66.</b> Maritime History &mdash; slot 4: <b>Bitwa pod Trafalgarem (1805) i floty żaglowe</b> (the Battle of Trafalgar and the sailing fleets). <b>REVIEW QUIZ DUE</b> (section 0) covering Days 64&ndash;65: numerals in oblique cases, <i>zapobiegać</i> + Cel., NPSH words, and today&rsquo;s <i>karb, cykl, rosnąć / pękł / ginął</i>, <i>w porównaniu z / natomiast</i>. Grammar: <b>tło a wydarzenie</b> (background vs. event in the past) and the <b>historic present</b>. Facts to verify by search tomorrow: date, fleets, admirals and casualty figures.</div>
+</section>
+<script type="application/json" id="lesson-meta">{"day": 65, "level": "A2", "domain": "general", "topic": "Spawanie i zmęczenie materiału", "new_words": ["karb", "szczelina", "cykl", "cykliczny", "zmęczeniowy", "rosnąć", "narastać", "narosnąć", "wzrost", "przełom", "badanie", "badać", "zbadać", "wykrywać", "wykryć", "kontrola", "kontrolować", "skontrolować", "szlifować", "zeszlifować", "trwałość", "nadmiar", "nadmiarowość", "platforma", "wiertniczy", "wiercić", "ginąć", "zginąć"], "recycled_words": ["spoina", "spawać", "pęknięcie", "pękać", "zmęczenie", "naprężenie", "wytrzymałość", "obciążenie", "wada", "szczelność", "katastrofa", "zatonąć", "zderzenie", "kadłub", "stocznia", "norma", "dopuszczalny", "niszczyć", "wirnik", "granica", "przekrój", "kruchy", "krawędź", "fala"], "grammar_topics": ["comparison", "past", "aspect", "reported"], "quiz": false}</script>
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

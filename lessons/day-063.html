@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 63 — Instalacja zęzowa i separator wód zaolejonych</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 63 — Instalacja zęzowa i separator wód zaolejonych <span class="en">/ The bilge system and the oily-water separator</span></h1>
+  <div class="meta">Cykl: <b>Marine/Ocean Engineering</b> · Sesja <b>63</b> · Gramatyka: <b>do / poniżej / powyżej / nie więcej niż · oczyścić–oczyszczać, ść ~ szcz</b> · Quiz: <b>tak</b> (Dni 61–62, sekcja 0)</div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz — powtórka Dni 61–62</h2>
+  <div class="quizbox">
+  <p class="gloss">Due this session (63 is a multiple of three). Seven items, <b>four marked NAPISZ</b> (items 1, 3, 5, 7) &mdash; write the answer down before revealing it. Item 7 is the standing retest of <b>open risk #5</b> (no backshifting in reported speech) on a fresh sentence. Standing rule: more than three clear failures &rarr; re-read D61 §3A and D62 §3A tonight before D64.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q0','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">1. <b>NAPISZ.</b> Przetłumacz na polski: „The minister proposed that the government invest in the south.” (D61)</div>
+    <div class="qh">Written. D61: <i>zaproponować, żeby</i> + <i>-ł-</i>, zmiana podmiotu.</div>
+    <div class="a"><span class="pl">Minister zaproponował, żeby rząd inwestował na południu.</span> <i>żeby</i> + forma na <i>-ł-</i> z <b>własnym podmiotem</b> (<i>rząd</i>); <i>na południu</i> (Miejsc.). Błędy do sprawdzenia: *<i>zaproponował inwestować</i> (inny podmiot), *<i>że rząd inwestuje</i> (fakt, nie propozycja).</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">2. <b>D61 — utwórz słowo z przedrostkiem:</b> <b>osoba bez pracy</b> · <b>figura z trzema kątami</b> · <b>zastępca premiera</b></div>
+    <div class="qh">Recall: <i>bez-, trój-, wice-</i>.</div>
+    <div class="a"><span class="pl">bezrobotny · trójkąt · wicepremier</span> <i>bez-</i> + <i>robota</i> (+ <i>-ny</i>) → <b>bezrobotny</b> („bez roboty”); <i>trzy</i> w złożeniu daje <b>trój-</b> (<i>trój-kąt</i>); <i>wice-</i> ← łac. <i>vice</i> „zamiast” → <b>wicepremier</b>.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Napisz dwa zdania: jedno z czasownikiem <b>zakazać</b>, drugie z <b>zawiadomić</b>. Pamiętaj o przypadkach. (D60)</div>
+    <div class="qh">Written. Three rections: <i>zakazać komu czego</i>, <i>zezwolić komu na co</i>, <i>zawiadomić kogo o czym</i>.</div>
+    <div class="a"><span class="pl">Rząd zakazał firmom eksportu zboża. Armator zawiadomił kapitana o awarii.</span> <b>zakazać komu</b> (Cel.) <b>czego</b> (Dop.); <b>zawiadomić kogo</b> (Biern.) <b>o czym</b> (Miejsc.). Błędy: *<i>zakazał firmy eksport</i>, *<i>zawiadomił kapitanowi</i>.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">4. <b>D61 — wstaw odpowiednią formę <b>Stalowej Woli</b> / <b>Stalowa Wola</b>:</b> „Mieszkam w ______ , a jutro jadę do ______ .” (Stalowa Wola)</div>
+    <div class="qh">Recall: both halves decline.</div>
+    <div class="a"><span class="pl">Mieszkam w Stalowej Woli, a jutro jadę do Stalowej Woli.</span> Obie części odmieniają się jak przymiotnik + rzeczownik żeński: <b>w Stalowej Woli</b> (Miejsc.), <b>do Stalowej Woli</b> (Dop.).</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">5. <b>NAPISZ.</b> Zapisz <b>słowami</b>: „od 400 do 700 tysięcy ludzi” (D61).</div>
+    <div class="qh">Written. Numerals in the genitive after <i>od … do …</i>.</div>
+    <div class="a"><span class="pl">od czterystu do siedmiuset tysięcy ludzi</span> <i>od</i> i <i>do</i> żądają Dop.: <b>czterystu</b> (400), <b>siedmiuset</b> (700); <i>tysięcy</i> Dop. l.mn.; <i>ludzi</i> Dop. l.mn.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">6. <b>D62 — zamień na teraźniejszy historyczny:</b> „Rząd <b>założył</b> Stalową Wolę w Puszczy Sandomierskiej.”</div>
+    <div class="qh">Recall: historic present = imperfective partner.</div>
+    <div class="a"><span class="pl">Rząd zakłada Stalową Wolę w Puszczy Sandomierskiej.</span> <b>zakładać</b> (ndk); *<i>założy</i> byłoby przyszłością. <i>puszcza</i> (D62): Miejsc. <b>w puszczy</b>, <b>w Puszczy Sandomierskiej</b>.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">7. <b>NAPISZ. (Ryzyko #5.)</b> Zamień na mowę zależną: Starszy mechanik powiedział: „Zęza jest pusta.”</div>
+    <div class="qh">Written. A fresh sentence — do not shift the tense.</div>
+    <div class="a"><span class="pl">Starszy mechanik powiedział, że zęza jest pusta.</span> Czas teraźniejszy zostaje <b>bez zmiany</b> po <i>powiedział</i>; przecinek przed <i>że</i> obowiązkowy.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+
+  <p>Every ship that burns fuel and turns shafts leaks a little. Oil weeps from gaskets, water drips from glands, condensate collects under the engine &mdash; and all of it runs downhill to the lowest point of the hull: the <b>zęza</b>, the <b>bilge</b>. A ship cannot keep this liquid on board for ever, and it cannot simply pump it out either, because it is a <b>mixture of water, oil and dirt</b>. International law therefore says exactly how clean the water must be before it may leave the ship, and it demands a machine that proves it: the <b>separator wód zaolejonych</b>, the oily-water separator (OWS), watched by an <b>alarm</b> that shuts the discharge the moment the <b>oil content passes 15 ppm</b>.</p>
+  <p>You already own the plumbing of this story: <i>pompa, zbiornik, zawór, rura</i> (D9), <i>balast</i> (D42), <i>uszczelka</i> (D21), <i>czujnik</i> (D39), <i>zanieczyszczenie</i> and <i>odprowadzać</i> (D57), <i>gęstość</i> (D58), and from D60 <i>zakaz</i>. Today&rsquo;s words fall into three groups: <b>the liquid</b> (<i>zęza, olej, zaolejony, szlam, osad, wyciek</i>), <b>the machine</b> (<i>maszynownia, separator, filtr, oczyścić</i>) and <b>the limit</b> (<i>stężenie, zawartość, ppm, milion, dopuszczalny, zrzucić, poniżej, powyżej</i>).</p>
+  <p><b>Cel po polsku:</b> po tej lekcji potrafisz powiedzieć, <i>jakie stężenie oleju jest dopuszczalne</i>, <i>kiedy wolno zrzucić wodę za burtę</i> i <i>co robi separator</i>; rozumiesz zwroty <b>do / poniżej / powyżej piętnastu ppm</b>.</p>
+  <p class="gloss"><b>Facts verified by search on 2026-10-11</b> (English Wikipedia <i>MARPOL Annex I</i>; marineinsight.com <i>MARPOL Annex 1 explained</i>; rivertrace.com <i>What is a 15 ppm bilge alarm</i>; ling.pl dictionary for the word <i>zęza</i>): MARPOL <b>Annex I</b> began to be enforced on <b>2 October 1983</b>; the Annex has <b>ten Special Areas</b> &mdash; Mediterranean, <b>Baltic</b>, Black Sea, Red Sea, the &ldquo;Gulfs&rdquo; area, Gulf of Aden, Antarctic area, North West European waters, Oman area of the Arabian Sea, Southern South African waters; oily mixtures from <b>machinery spaces</b> may be discharged only if the ship is <b>en route</b>, the oil content of the effluent <b>without dilution does not exceed 15 ppm</b>, the mixture has passed <b>oil filtering equipment</b> (ships of <b>400 GT</b> and above), and (on tankers) it does not come from cargo pump-room bilges or mix with cargo residues; outside Special Areas, one source (marineinsight) adds the condition <b>more than 12 nautical miles from the nearest land</b> &mdash; the page&rsquo;s own comment section questions that point, so the lesson states it as &ldquo;one source says&rdquo;; in the Antarctic area discharge is prohibited; the OWS reduces oil by <b>gravity, coalescence and sometimes filtration</b>; the <b>15 ppm alarm</b> (oil content monitor) draws a small continuous sample, measures optically, and <b>closes the discharge valve automatically above 15 ppm</b>; <b>15 ppm &asymp; 15 mL of oil per 1,000 L of water</b>; <b>Oil Record Book Part I</b> records discharges of machinery-space bilge water and is <b>kept three years after the last entry</b>; sludge that cannot be discharged goes to <b>port reception facilities</b>.</p>
+  <p class="gloss"><b>Not verified, not claimed:</b> the adoption years of the convention (1973) and its Protocol (1978) &mdash; recalled, so the reading uses only the verified 1983 date; the Polish term <i>pojemność brutto</i> for gross tonnage (recalled); every etymology marked <i>z pamięci</i>; the origin of the Polish word <i>zęza</i> (I found none); whether any Polish port or the Polish flag applies extra rules. The dialogue scene (an inspector in a port) is invented.</p>
+
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen entries, about twenty-nine words. Click a row to expand. <b>One debt closed</b> (a word met in passing, never tabled): <i>czyścić</i> (D57, base of <i>zanieczyścić</i>). Each headword was checked in <code>log.md</code> first; <i>pompa, zbiornik, zawór, rura, balast, uszczelka, czujnik, zanieczyszczenie, odprowadzać, gęstość, zakaz, przepis, konwencja, burta, terminal</i> were already tabled and are <b>reused</b>, not re-introduced. Met in passing and <b>not</b> counted: <i>zbierać się, mieszanina, brud, wynosić, włączać, przekraczać, wpisywać, dziennik, zapisać, lekki/lżejszy, starszy, obszar specjalny, pojemność brutto</i>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zęza · zęzowy</span><span class="e">bilge · bilge-(adj.)</span><span class="tag">rodzaj żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zęza</b> (f., temat na <b>-z-</b>): Dop. <b>zęzy</b> · Cel./Miejsc. <b>zęzie</b> (z→ź przed -e, zapis <i>zi</i>: [ʑ], jak <i>zima → w zimie</i> D1) · Biern. <b>zęzę</b> · Narz. <b>zęzą</b> · l.mn. <b>zęzy</b> · Dop. l.mn. <b>zęz</b>. Przym. <b>zęzowy</b> (<i>pompa zęzowa</i>, <i>woda zęzowa</i>, <i>instalacja zęzowa</i>).</dd><dt>Rozbiór</dt><dd><b>zęz-</b> + <b>-a</b> (końcówka rodzaju żeńskiego); <b>zęz-</b> + <b>-owy</b> → <b>zęzowy</b> (twardy temat + <i>-owy</i>, jak <i>monopolowy</i> D59, <i>balastowy</i> D42). <b>Logika:</b> „zęza” to <i>miejsce</i> (najniższa część kadłuba nad dnem, gdzie zbiera się ciecz), a <i>zęzowy</i> to „dotyczący tego miejsca i tego, co się w nim zbiera”. Dlatego <b>woda zęzowa</b> = woda z zęzy.</dd><dt>Etymologia</dt><dd>Pochodzenie polskiego <b>zęza</b> <b>nie sprawdzone</b> — nie podaję etymologii, żeby jej nie wymyślać. Angielskie <i>bilge</i> jest wariantem <i>bulge</i> („wybrzuszenie”) — z pamięci, nie sprawdzone w słowniku. Słownik ling.pl podaje dla <i>bilge</i> m.in. <i>zęza, obło, dno statku</i> (sprawdzone 2026-10-11).</dd><dt>Wymowa</dt><dd>[ˈzɛ̃za] — <b>ę</b> przed <b>z</b> (spółgłoska szczelinowa) wymawia się jako samogłoska nosowa [ɛ̃] (czasem [ɛw̃]), <b>nie</b> [ɛn] jak przed <i>t/d</i>; akcent na przedostatnią: <b>ZĘ</b>-za. Zapis <i>zęzie</i> = [ˈzɛ̃ʑɛ] (zi = [ʑ]).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>sentina</i> = zęza (to samo znaczenie, inne źródło, <b>nie</b> spokrewnione). Obraz: zęza to „kałuża na dnie okrętu”, tam spływa wszystko, co wycieka.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">olej · olejowy · zaolejony</span><span class="e">oil (not crude) · oil-(adj.) · oily, oil-contaminated</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>olej</b> (m. nieżyw.): Dop. <b>oleju</b> (-u po j, jak <i>kraj → kraju</i>) · Cel. <b>olejowi</b> · Biern. = Mian. · Narz. <b>olejem</b> · Miejsc. <b>w oleju</b> · l.mn. <b>oleje</b> · Dop. l.mn. <b>olejów</b>. Przym. <b>olejowy</b>: <i>filtr olejowy</i>, <i>zbiornik olejowy</i>, <i>dziennik olejowy</i>. <b>zaolejony</b> (przym., imiesłów bierny D9 od <i>zaolejić</i>): zaolejona, zaolejone; <i>woda zaolejona</i>, w l.mn. <b>wody zaolejone</b>, Dop. l.mn. <b>wód zaolejonych</b>.</dd><dt>Rozbiór</dt><dd><b>za-</b> (tu: „pokryć, zabrudzić czymś”) + <b>olej</b> + <b>-ić</b> (czasownik od rzeczownika, „zrobić z czymś olejowo”) → <b>zaolejić</b> (dk) → imiesłów bierny <b>zaolej-on-y</b> (D9: <i>-ić</i> → <i>-ony</i>, j bez zmiany). <b>Logika zlania:</b> „coś, co zostało pokryte olejem” = „zaolejone”. Ten sam wzór co <i>zanieczyścić → zanieczyszczony</i> (D57) i <i>za-</i> w <i>zakurzony</i>.</dd><dt>Etymologia</dt><dd><b>olej</b> ← łac. <i>oleum</i> „oliwa, olej” ← gr. <i>élaion</i> „oliwa” ← <i>elaía</i> „oliwka” (słowo przedgreckie, z pamięci). Droga do polskiego (czeska? niemiecka?) <b>nie sprawdzona</b>. Uwaga: <b>ropa</b> (D12) to surowiec z ziemi, <b>olej</b> to ciecz użytkowa (smarowy, napędowy, roślinny). W MARPOL „oil” obejmuje je wszystkie — po polsku <i>olej</i> albo <i>ropa naftowa</i>, zależnie od kontekstu.</dd><dt>Wymowa</dt><dd>[ˈɔlɛj] — <b>ej</b> = [ɛj]; <b>olejowy</b> [ɔlɛˈjɔvɨ] (<i>w</i> = [v], <b>y</b> = [ɨ]); <b>zaolejony</b> [za.ɔ.lɛ.ˈjɔ.nɨ] — cztery sylaby po <i>za-</i>, <b>akcent na przedostatnią</b>: zaole-<b>JO</b>-ny. Nie ściągaj <i>ao</i> w jedną sylabę.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>óleo / aceite</i>, ang. <i>oil</i> — wszystkie z łac. <i>oleum</i>. <i>Woda zaolejona</i> = <i>agua aceitosa</i> / <i>aguas oleosas</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">maszynownia</span><span class="e">engine room</span><span class="tag">rodzaj żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>maszynownia</b> (f., temat miękki na <b>-nia</b>): Dop./Cel./Miejsc. <b>maszynowni</b> (jak <i>stocznia → stoczni</i>) · Biern. <b>maszynownię</b> · Narz. <b>maszynownią</b> · l.mn. <b>maszynownie</b> · Dop. l.mn. <b>maszynowni</b> (w wymowie ń). Użycie: <b>w maszynowni</b>, <b>do maszynowni</b>, <b>z maszynowni</b>. Bliskie słowo: <i>siłownia okrętowa</i> (cały zespół napędowy jako układ).</dd><dt>Rozbiór</dt><dd><b>maszyn-</b> (rdzeń z <i>maszyna</i> D31) + <b>-ownia</b> (przyrostek miejsca: <b>-ow-</b> + <b>-nia</b>, jak <i>wyrzutnia</i> D38; Tablica 7 D17). <b>Logika zlania:</b> „miejsce, gdzie są maszyny” — przyrostek <i>-ownia</i> mówi „pomieszczenie na X”: <i>kotłownia</i> (kotły), <i>pompownia</i> (pompy).</dd><dt>Etymologia</dt><dd><b>maszyna</b> ← niem. <i>Maschine</i> / fr. <i>machine</i> ← łac. <i>māchina</i> ← gr. dor. <i>mākhanā</i> (z pamięci; droga do polskiego — niemiecka lub francuska — <b>nie sprawdzona</b>). Przyrostek <b>-ownia</b> jest rodzimy (psł. -ьnja).</dd><dt>Wymowa</dt><dd>[maʂɨˈnɔvɲa] — <b>sz</b> = [ʂ]; <b>ow</b> = [ɔv]; <b>ni</b> = [ɲ]; akcent na przedostatnią: maszy-<b>NOW</b>-nia. Czterosylabowe słowo — nie przenoś akcentu na <i>-szy-</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>sala de máquinas</i> = <b>maszynownia</b> dosłownie („sala maszyn”). Jedno słowo w polskim zastępuje trzy hiszpańskie.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">separator</span><span class="e">separator (here: oily-water separator)</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>separator</b> (m. nieżyw., temat na <b>-r</b>): Dop. <b>separatora</b> (nieżywotne z końcówką -a, bo to „narzędzie/urządzenie”, jak <i>silnik → silnika</i> D1) · Cel. <b>separatorowi</b> · Biern. = Mian. · Narz. <b>separatorem</b> · Miejsc. <b>w separatorze</b> (r→rze, jak <i>kolektor → w kolektorze</i>) · l.mn. <b>separatory</b> · Dop. l.mn. <b>separatorów</b>. Frazy: <b>separator wód zaolejonych</b> (OWS, <i>oily water separator</i>), <b>separator oleju</b>.</dd><dt>Rozbiór</dt><dd><b>separ-</b> + <b>-ator</b> (przyrostek wykonawcy: „to, co robi X”; jak <i>generator, kolektor, radiator</i>). Rdzeń <b>separ-</b> ← łac. <i>separāre</i> „rozdzielać” = <b>sē-</b> („na bok”) + <b>parāre</b> („przygotować, ustawić”). <b>Logika:</b> „to, co ustawia osobno” — stąd „to, co rozdziela mieszaninę na składniki”.</dd><dt>Etymologia</dt><dd>łac. <i>separātor</i> ← <i>separāre</i> (z pamięci; w polskim od XIX w. przez niemiecki/francuski — <b>nie sprawdzone</b>). Zasada działania, którą pamiętasz z fizyki: <b>grawitacja + koalescencja + filtracja</b> (źródło: opis OWS na rivertrace.com) — olej jest lżejszy od wody (gęstość D58), więc się wynurza.</dd><dt>Wymowa</dt><dd>[sɛpaˈratɔr] — <b>akcent na przedostatnią</b>: sepa-<b>RA</b>-tor (nie na <i>-tor</i> jak w hiszpańskim <i>separadór</i>); <b>e</b> = [ɛ], <b>o</b> = [ɔ]. Końcowe <b>r</b> wibrowane, krótkie.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>separador</i> / <i>separar</i>. <i>Separador de aguas oleosas</i> to dosłownie ten sam termin techniczny.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">filtr · filtrować</span><span class="e">filter · to filter</span><span class="tag">rodzaj męski / ndk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>filtr</b> (m. nieżyw.): Dop. <b>filtru</b> (-u; rzeczowniki nieżywotne męskie biorą -u lub -a — dla rzeczy użytkowych jak <i>silnik, filtr</i> sprawdzaj w słowniku, D2) · Cel. <b>filtrowi</b> · Biern. = Mian. · Narz. <b>filtrem</b> · Miejsc. <b>w filtrze</b> (tr→trze) · l.mn. <b>filtry</b> · Dop. l.mn. <b>filtrów</b>. Czasownik <b>filtrować</b> (ndk, klasa <b>-ować</b> D2: filtruję, filtrujesz, filtruje, filtrujemy, filtrujecie, filtrują) ↔ <b>przefiltrować</b> (dk, <i>prze-</i> „przez”).</dd><dt>Rozbiór</dt><dd><b>filtr-</b> + <b>-ować</b> (czasownik od rzeczownika, jak <i>cumować ← cuma</i>: <i>filtrować ← filtr</i>). <b>prze-</b> + <b>filtrować</b>: „przepuścić <i>przez</i> filtr” — to samo <b>prze-</b> co w <i>przepompować</i> (D9): droga przez coś i do końca. <b>Logika aspektu:</b> prefiks <i>prze-</i> dodaje „do końca, całą partię”.</dd><dt>Etymologia</dt><dd>śr.-łac. <i>filtrum</i> „filc” (materiał pierwotnie używany do filtrowania; słowo pochodzenia germańskiego, por. ang. <i>felt</i>) → fr. <i>filtre</i> / niem. <i>Filter</i> → polskie <b>filtr</b> (z pamięci; dokładna droga <b>nie sprawdzona</b>). Wniosek praktyczny: europejskie słowo, zero tłumaczenia.</dd><dt>Wymowa</dt><dd>[filtr] — skupisko <b>ltr</b> bez samogłoski; końcowe <b>-tr</b>: <b>r</b> po bezdźwięcznym <b>t</b> jest w wymowie częściowo ogłuszone. Akcent: jedna sylaba — <b>FILTR</b>. Nie dodawaj <i>e</i> jak w hiszpańskim <i>filtro</i> / angielskim <i>filter</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>filtro</i>, ang. <i>filter</i>. Typowa pułapka: Polak mówi <i>filtr</i> jednosylabowo, a Hiszpan dopisuje <i>-o</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stężenie</span><span class="e">concentration</span><span class="tag">rodzaj nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>stężenie</b> (n., klasa <b>-enie</b> jak <i>ciśnienie, zanieczyszczenie</i> D57): Dop./Cel./Miejsc. <b>stężenia / stężeniu</b> · Narz. <b>stężeniem</b> · l.mn. <b>stężenia</b> · Dop. l.mn. <b>stężeń</b> (zero + miękkie ń). Użycie: <b>stężenie oleju w wodzie</b> (Dop. + <i>w</i> + Miejsc.), <b>stężenie wynosi 15 ppm</b>.</dd><dt>Rozbiór</dt><dd><b>stęż-</b> (temat czasownika <i>stężać / stężyć</i> „zagęszczać, czynić gęstszym”) + <b>-enie</b> (rzeczownik odsłowny D2: wynik/stan czynności). <b>Logika:</b> „stan, w którym coś jest <i>zagęszczone</i>” → „ile substancji przypada na jednostkę objętości”. Dopełniacz przedmiotowy (D24): <i>stężenie oleju</i> = „to, co jest stężone, to olej”.</dd><dt>Etymologia</dt><dd>Polskie <b>stężeć / stężyć</b> uważa się za pokrewne z <b>tężeć</b> i <b>tęgi</b> („mocny, zwarty”; psł. <i>*tǫgъ</i>) — z pamięci, <b>nie sprawdzone</b>. Znaczenie „concentration” (chem./fiz.) jest techniczną specjalizacją „zgęstnienia”; łączy się z <i>gęstość</i> (D58): gęstość to masa/objętość, stężenie to <i>ile czegoś w czymś</i>.</dd><dt>Wymowa</dt><dd>[stɛ̃ˈʐɛɲɛ] — <b>ę</b> przed <b>ż</b> (spółgłoska szczelinowa) = nosowe [ɛ̃]; <b>ż</b> = [ʐ] (jak <i>rz</i>); <b>nie</b> = [ɲɛ]; akcent na przedostatnią: stę-<b>ŻE</b>-nie. Zapis <i>stężenie</i> ≠ <i>steżenie</i> — bez ogonka brzmiałoby jak [stɛˈʐɛɲɛ].</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>concentración</i> (to samo, lecz łac. <i>concentrāre</i>). <b>Stężenie</b> nie jest <i>koncentracją</i> po polsku, choć <i>koncentracja</i> też istnieje (uwaga, skupienie).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zawartość</span><span class="e">content, amount contained</span><span class="tag">rodzaj żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zawartość</b> (f., klasa <b>-ość</b> D2: <i>prędkość, wytrzymałość</i>): Dop./Cel./Miejsc. <b>zawartości</b> · Biern. <b>zawartość</b> · Narz. <b>zawartością</b> · l.mn. <b>zawartości</b> · Dop. l.mn. <b>zawartości</b>. Frazy: <b>zawartość oleju w wodzie</b>, <b>zawartość zbiornika</b>.</dd><dt>Rozbiór</dt><dd><b>za-</b> + <b>wart-</b> (imiesłów bierny <b>zawarty</b> od <i>zawrzeć</i> „zawierać w sobie”) + <b>-ość</b> (rzeczownik cechy/stanu od przymiotnika). Czyli <b>zawart-y</b> → <b>zawart-ość</b>: dokładnie jak <i>wytrzymały → wytrzymałość</i>. <b>Logika zlania:</b> „to, co jest zawarte” → „to, co zawarte w czymś”. Czasownik niedokonany: <b>zawierać</b> (zawieram, zawierasz…, klasa <b>-ać</b>); dokonany: <b>zawrzeć</b> (nieregularny).</dd><dt>Etymologia</dt><dd>Rdzeń <i>-wierać / -wrzeć</i> ← psł. <i>*vьrěti</i> „zamykać” (z pamięci). Wyraz <i>wrzeć</i> „wrzeć, gotować się” (D58) wygląda tak samo w formach, ale to <b>osobny czasownik</b> — <b>pokrewieństwa nie twierdzę</b>. <i>Zawartość</i> i <i>stężenie</i> w tekstach technicznych często stoją obok siebie, ale to nie synonimy: zawartość = ile w sumie, stężenie = ile w jednostce objętości.</dd><dt>Wymowa</dt><dd>[zavarˈtɔɕt͡ɕ] — <b>-ość</b> = [ɔɕt͡ɕ] (D2: <i>-ość</i>), <b>w</b> = [v], <b>rt</b> bez wstawki; akcent na przedostatnią: za-<b>WAR</b>-tość (<i>-ość</i> liczy się jako jedna sylaba).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>contenido</i> (con-tener ← łac. <i>continēre</i>) — ta sama konstrukcja „mieć w sobie”: <b>za-</b> + <i>zawierać</i> = „zamknąć w środku”.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">milion · ppm</span><span class="e">million · parts per million</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>milion</b> (m. nieżyw. <b>rzeczownik</b>, nie przymiotnik): Dop. <b>miliona</b> · Cel. milionowi · Biern. = Mian. · Narz. <b>milionem</b> · Miejsc. <b>o milionie</b> · l.mn. <b>miliony</b> · Dop. l.mn. <b>milionów</b>. <b>Liczenie:</b> <i>jeden milion litrów</i> · <i>dwa miliony litrów</i> · <i>pięć milionów litrów</i> — po <i>milion</i> rzeczownik stoi zawsze w <b>Dop. l.mn.</b> (<i>milion statków</i>), bo <i>milion</i> to rzeczownik rządzący (jak <i>kilogram</i>, nie jak <i>pięć</i>). <b>ppm</b> = <i>części na milion</i> (Biern. + na + Biern.: <i>piętnaście części na milion</i>); skrót nieodmienny, czytany <i>pe-pe-em</i>.</dd><dt>Rozbiór</dt><dd><b>mil-</b> (←<i>mille</i> „tysiąc”) + <b>-ion</b> (końcówka powiększająca z wł. <i>-one</i>) → „wielki tysiąc”. <b>ppm</b> = <b>p</b>arts <b>p</b>er <b>m</b>illion (skrót angielski, w polskim niezmieniony; polska pełna forma <i>części na milion</i>). Przeliczenie, które musisz mieć w głowie: <b>15 ppm = 15 / 1 000 000 = 0,0015 %</b>; w litrach: <b>15 ml oleju na 1000 l wody</b> (źródło: rivertrace.com; liczby sprawdzone arytmetycznie).</dd><dt>Etymologia</dt><dd>wł. <i>milione</i> (zwiększ. od <i>mille</i> ← łac. <i>mīlle</i> „tysiąc”) → śr.-łac./niem. → pol. <b>milion</b> (z pamięci; droga <b>nie sprawdzona</b>). Łacina <i>mīlle</i> daje też <b>milę</b> (D52: <i>mila</i> ← <i>mīlle passuum</i> „tysiąc kroków”) — dwa słowa z jednej rodziny.</dd><dt>Wymowa</dt><dd>[ˈmilʲɔn] — <b>li</b> przed <b>o</b> daje miękkie [lʲ]; akcent na pierwszą sylabę: <b>MI</b>-lion (dwie sylaby w mowie, <i>io</i> to jedna). <b>ppm</b> literuj <i>pe-pe-em</i> [pɛ pɛ ɛm].</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>millón</i> / <i>partes por millón</i> (ppm). <b>Uwaga:</b> po <i>milion</i> zawsze Dop. l.mn.: <i>milion statków</i>, nie *milion statki*.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szlam · osad</span><span class="e">sludge · sediment, deposit</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>szlam</b> (m. nieżyw.): Dop. <b>szlamu</b> · Cel. szlamowi · Biern. = Mian. · Narz. <b>szlamem</b> · Miejsc. <b>o szlamie</b> (m→mie, jak <i>program → o programie</i>) · l.mn. <b>szlamy</b> · Dop. l.mn. <b>szlamów</b>. <b>osad</b> (m. nieżyw.): Dop. <b>osadu</b> · Narz. <b>osadem</b> · Miejsc. <b>w osadzie</b> (d→dz) · l.mn. <b>osady</b> · Dop. l.mn. <b>osadów</b>; przym. <b>osadowy</b>. Frazy: <b>szlam olejowy</b> (w MARPOL: „sludge”), <b>zbiornik szlamu</b>, <b>osad na dnie zbiornika</b>.</dd><dt>Rozbiór</dt><dd><b>szlam</b>: rdzeń prosty, pożyczka. <b>osad</b> = <b>o-</b> („dookoła, w dół”) + <b>sad-</b> (rdzeń czasownika <i>sadzić</i>, <i>siąść</i>) → „to, co osiadło”; zero-sufiks rzeczownik jak <i>pomiar</i> (D23: wynik czynności). <b>Logika:</b> „szlam” = gęsta masa z oleju, wody i brudu; „osad” = warstwa, która <i>opadła</i> na dno.</dd><dt>Etymologia</dt><dd><b>szlam</b> ← niem. <i>Schlamm</i> „muł, błoto” (standardowe objaśnienie; z pamięci, <b>nie sprawdzone</b> w słowniku; niem. <i>schl-</i> daje pol. <i>szl-</i>). <b>osad</b> — rdzeń psł. <i>*sadъ</i>/<i>*sěsti</i> (z pamięci, <b>nie sprawdzone</b>).</dd><dt>Wymowa</dt><dd>szlam [ʂlam] — <b>szl</b> = [ʂl], <b>a</b> krótkie, końcowe <b>m</b> pełne; akcent: <b>SZLAM</b> (jedna sylaba). osad [ˈɔsat] — końcowe <b>d</b> ogłusza się do [t]; akcent <b>O</b>-sad.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>lodo / fango</i> (szlam), <i>sedimento</i> (osad). Ang. <i>sludge</i> i niem. <i>Schlamm</i> to bliższe kuzynostwo niż hiszpańskie.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">oczyścić / oczyszczać</span><span class="e">to clean, to purify, to treat (water)</span><span class="tag">dk / ndk (czyścić = debt closed)</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>dk <b>oczyścić</b>: oczyszczę, oczyścisz, oczyści, oczyścimy, oczyścicie, <b>oczyszczą</b>; przeszły oczyścił, oczyściła. ndk <b>oczyszczać</b> (klasa <b>-ać</b>): oczyszczam, oczyszczasz, oczyszcza, oczyszczamy, oczyszczacie, oczyszczają. Imiesłowy bierne: <b>oczyszczony</b> (dk, wynik) · <b>oczyszczany</b> (ndk, proces). Rzeczownik: <b>oczyszczanie</b> (wody). Prosty czasownik: <b>czyścić</b> (ndk): czyszczę, czyścisz… (<b>dług zamknięty</b>: D57 <i>zanieczyścić</i> wprowadził go jako bazę, nigdy nie miał własnego hasła).</dd><dt>Rozbiór</dt><dd><b>o-</b> („dookoła, całkiem”) + <b>czyst-</b> (przymiotnik <i>czysty</i>) + <b>-ić</b> → <b>oczyścić</b>. <b>Logika zlania:</b> „zrobić czystym dookoła” = „całkiem oczyścić”. Para aspektowa: dk <b>-ścić</b> ↔ ndk <b>-szczać</b> (<b>ść → szcz</b> przed <i>-aj-</i>, ten sam mechanizm co <i>zanieczyścić / zanieczyszczać</i> D57 i <i>wybrzeże</i>; §3B). 1 os. l.poj. dk: <b>oczyszczę</b> (nie *oczyściję*) — <i>st + j → szcz</i> (§3B).</dd><dt>Etymologia</dt><dd><b>czysty</b> ← psł. <i>*čistъ</i> (z pamięci, <b>nie sprawdzone</b> poza tym). Rzeczownik <b>oczyszczalnia</b> (ścieków) = <i>oczyszcz-</i> + <i>-alnia</i> (przyrostek miejsca) — „miejsce, gdzie oczyszcza się ścieki”.</dd><dt>Wymowa</dt><dd>oczyścić [ɔˈtʂɨɕt͡ɕit͡ɕ] · oczyszczać [ɔˈtʂɨʂt͡ʂat͡ɕ] — <b>cz</b> = [tʂ], <b>ść</b> = [ɕt͡ɕ] (miękkie), <b>szcz</b> = [ʂt͡ʂ] (twarde); to <b>najtrudniejsza para dźwięków dnia</b>: wymów wolno <i>ść</i> (miękko, język wysoko) a potem <i>szcz</i> (twardo, język cofnięty). Akcent na przedostatnią: o-<b>CZYŚ</b>-cić, o-<b>CZYSZ</b>-czać.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>depurar / limpiar</i>. <i>Agua depurada</i> = <i>woda oczyszczona</i>. Zapamiętaj: dk <b>ść</b>, ndk <b>szcz</b>, 1 os. dk <b>szcz</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zrzucić / zrzucać · zrzut</span><span class="e">to discharge, dump, drop · discharge</span><span class="tag">dk / ndk · rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>dk <b>zrzucić</b>: zrzucę, zrzucisz, zrzuci, zrzucimy, zrzucicie, zrzucą; przeszły zrzucił, zrzuciła. ndk <b>zrzucać</b>: zrzucam, zrzucasz, zrzuca, zrzucamy, zrzucacie, zrzucają. Rekcja: <b>zrzucić co</b> (Biern.) <b>do czego / za co</b> — <i>zrzucić olej do morza</i>, <i>zrzucać wodę za burtę</i> (D22). Rzeczownik <b>zrzut</b> (m.): Dop. <b>zrzutu</b>, Narz. zrzutem, Miejsc. <b>o zrzucie</b> (t→c jak <i>kąt → w kącie</i>, Miejsc. na -ie), l.mn. <b>zrzuty</b>, Dop. l.mn. <b>zrzutów</b>. Frazy: <b>zrzut wody za burtę</b>, <b>zakaz zrzutu</b>.</dd><dt>Rozbiór</dt><dd><b>z-</b> („z góry w dół, z”) + <b>rzucić</b> (D22 <i>rzucać / rzucić</i>) → <b>zrzucić</b>; <b>zrzut</b> = <b>z-</b> + <b>rzut</b> (D37, wynik czynności bez przyrostka, jak <i>pomiar, odbiór</i>). <b>Logika:</b> „rzucić <i>z</i> pokładu” → „wyrzucić za burtę, pozbyć się”. Dk <b>zrzucić</b>: czasownik klasy <b>-ić</b>, 1 os. <i>-ę</i>, 3 os. l.mn. <i>-ą</i> (jak <i>zmierzyć → zmierzę, zmierzą</i>, D3), bez zmiany spółgłoski (<i>c</i> jest już miękkie wg funkcji). Ndk <b>-ać</b> przez <b>samogłoskę tematyczną</b> (nie sufiks <i>-wać</i>) — to <i>Sposób 1</i> Tablicy 9 w dolnej połowie: <i>rzucić → rzucać</i>.</dd><dt>Etymologia</dt><dd>Rdzeń <b>rzuc-</b> ← psł. czas. <i>*rutiti</i>? — <b>nie sprawdzone</b>, nie twierdzę. Pewne jest tylko tyle: w polszczyźnie jest to ten sam rdzeń, co w <i>rzut</i> i <i>wyrzutnia</i> (D37–D38).</dd><dt>Wymowa</dt><dd>zrzucić [zʐuˈt͡ɕit͡ɕ] — <b>zrz</b> = [zʐ] (<i>z</i> przed <i>rz</i> pozostaje dźwięczne, wymawiane razem jak [zʐ]), <b>ć</b> = [t͡ɕ]; zrzut [zʐut]; akcent na przedostatnią: <b>ZRZU</b>-cić (dwie sylaby: zrzu-cić).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>descargar / verter</i>; <i>vertido</i> (= zrzut) w <i>vertido de hidrocarburos</i>. <i>Zakaz zrzutu</i> = <i>prohibición de vertido</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dopuścić / dopuszczać · dopuszczalny</span><span class="e">to allow, permit, admit · permissible</span><span class="tag">dk / ndk · przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>dk <b>dopuścić</b>: dopuszczę, dopuścisz, dopuści, dopuścimy, dopuścicie, <b>dopuszczą</b>; przeszły dopuścił. ndk <b>dopuszczać</b>: dopuszczam… Rekcja: <b>dopuścić kogo do czego</b> (Dop.) <i>dopuścić do pracy</i>; <b>przepisy dopuszczają co</b> (Biern.) <i>przepisy dopuszczają zrzut</i>. Przym. <b>dopuszczalny</b>: dopuszczalna, dopuszczalne, <b>dopuszczalni</b> (męskoosobowe l.mn.); <b>dopuszczalne stężenie</b>, <b>dopuszczalna granica</b>. Antonim: <b>niedopuszczalny</b> (pisownia łączna, D16).</dd><dt>Rozbiór</dt><dd><b>do-</b> („do, aż do”) + <b>puścić</b> („zwolnić, pozwolić przejść”) → <b>dopuścić</b> = „pozwolić dojść do”. <b>dopuszcz-</b> (temat ndk) + <b>-alny</b> (przyrostek przymiotnikowy „możliwy do X-owania”; wzór <i>dopuszczać → dopuszczalny</i> jak <i>przepuszczać → przepuszczalny</i>, „permeable”). <b>Logika zlania:</b> „taki, który <i>można</i> dopuścić”. Alternacja <b>ść ~ szcz</b> działa tu jak w <i>oczyścić / oczyszczać</i> (§3B); w tym wyrazie ma zadanie dodatkowe: przymiotnik <i>-alny</i> jest tworzony od <b>tematu niedokonanego</b>, więc występuje <b>szcz</b>, nie <b>ść</b>.</dd><dt>Etymologia</dt><dd><b>puścić</b> ← psł. <i>*pustiti</i> „puścić, zwolnić” (z pamięci; <b>nie sprawdzone</b>). Pokrewieństwo z <b>puszcza</b> (D62, ← <i>*pustja</i>) <b>nie jest przeze mnie potwierdzone</b> — oba słowa pokazują tę samą alternację <b>st + j → szcz</b>, ale znaczenia („puścić” i „pustkowie/puszcza”) mogą mieć wspólny rdzeń <i>pust-</i> lub nie; <b>nie twierdzę</b>. Przyrostek <b>-alny</b> pochodzi z łac. <i>-ālis</i> (jak w <i>kolonialny</i> D59).</dd><dt>Wymowa</dt><dd>dopuścić [dɔˈpuɕt͡ɕit͡ɕ] · dopuszczać [dɔˈpuʂt͡ʂat͡ɕ] · dopuszczalny [dɔpuʂˈt͡ʂalnɨ] — <b>szcz</b> = [ʂt͡ʂ]; akcent na przedostatnią: do-pusz-<b>CZAL</b>-ny (cztery sylaby). Czasowniki: do-<b>PUŚ</b>-cić, do-<b>PUSZ</b>-czać.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>admisible / permisible</i>; <i>concentración admisible</i> = <b>dopuszczalne stężenie</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">poniżej · powyżej</span><span class="e">below · above</span><span class="tag">przysłówek / przyimek + Dop.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>poniżej</b> i <b>powyżej</b> — niezmienne; jako <b>przyimki rządzą dopełniaczem</b>: <b>poniżej piętnastu ppm</b> (liczebnik w Dop.: piętnaście → <i>piętnastu</i>), <b>powyżej czterystu GT</b>, <b>poniżej zera</b>. Jako przysłówki: <i>wyżej</i>, <i>niżej</i> (D58, stopień wyższy od <i>wysoko, nisko</i>). Cyfry: <b>poniżej 15 ppm</b> czyta się <i>poniżej piętnastu ppm</i>.</dd><dt>Rozbiór</dt><dd><b>po-</b> + <b>niżej</b> (st. wyższy od <i>nisko</i>) = <b>poniżej</b>; <b>po-</b> + <b>wyżej</b> (st. wyższy od <i>wysoko</i>) = <b>powyżej</b>. <b>Logika zlania:</b> przedrostek <i>po-</i> (tu: „po stronie, na obszarze”) zamienia przysłówek stopnia wyższego w przyimek: „po niższej stronie (czegoś)”. Dopełniacz bierze się stąd, że przyimek oznacza granicę, od której się <i>oddalamy</i> — jak <i>od, do, z, bez</i> (D1–D5).</dd><dt>Etymologia</dt><dd><b>nisko / niżej</b> ← psł. <i>*nizъkъ</i> „niski”; <b>wysoko / wyżej</b> ← psł. <i>*vysokъ</i> (z pamięci, <b>nie sprawdzone</b>); stopień wyższy <b>-ej</b> skrócił rdzeń (<i>wysok- → wyż-</i>, <i>nisk- → niż-</i>) — ta sama alternacja, którą znasz z D58 (<i>wysoki → wyższy</i>).</dd><dt>Wymowa</dt><dd>poniżej [pɔˈɲiʐɛj] · powyżej [pɔvɨˈʐɛj] — <b>ż</b> = [ʐ], <b>ej</b> = [ɛj]; akcent na przedostatnią: po-<b>NI</b>-żej, po-<b>WY</b>-żej (trzy sylaby każde).</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>por debajo de / por encima de</i> (plus Dop.). <b>poniżej 15 ppm</b> = <i>por debajo de 15 ppm</i> — „ostrze” granicy: <b>nie</b> równa 15.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wyciek · wyciekać / wyciec</span><span class="e">leak, leakage · to leak out</span><span class="tag">rodzaj męski / ndk-dk</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wyciek</b> (m. nieżyw.; <b>-e-</b> stałe, nie ruchome): Dop. <b>wycieku</b> (-u po k, jak <i>wyrzut → wyrzutu</i>) · Cel. wyciekowi · Biern. = Mian. · Narz. <b>wyciekiem</b> (-iem po k, D3) · Miejsc. <b>o wycieku</b> · l.mn. <b>wycieki</b> · Dop. l.mn. <b>wycieków</b>. Czasownik ndk <b>wyciekać</b> (klasa <b>-ać</b>: wyciekam…; w tekście głównie 3 os.: <b>wycieka</b>, <b>wyciekają</b>) ↔ dk <b>wyciec</b> (3 os. <b>wycieknie</b>, <b>wyciekną</b>; przeszły <b>wyciekł</b>, <b>wyciekła</b>, <b>wyciekło</b>, <b>wyciekły</b>). Podmiot to zwykle rzecz (olej, woda), rzadko osoba.</dd><dt>Rozbiór</dt><dd><b>wy-</b> („na zewnątrz”) + <b>ciec</b> (stary czasownik „płynąć strumieniem”; w polszczyźnie żyje w pochodnych) → <b>wyciec</b> „wypłynąć na zewnątrz”; <b>wyciek</b> = <b>wy-</b> + <b>ciek-</b> (zero-sufiks jak <i>zrzut, pomiar, odbiór</i>). Rodzina: <b>ciecz</b> (D9, „to, co cieknie”), <b>ciekły</b>, <b>cieknąć</b>. <b>Logika:</b> prefiks <i>wy-</i> daje kierunek „z wewnątrz na zewnątrz”, jak w <i>wypływać, wychodzić</i>.</dd><dt>Etymologia</dt><dd><b>ciec</b> ← psł. <i>*tekti</i> „biec, płynąć” (z pamięci; grupa <i>-kt-</i> w bezokoliczniku daje <i>c</i>, jak <i>piec, móc</i> — szczegółów <b>nie sprawdzałem</b>). Pewne jest: <i>ciecz</i> i <i>wyciek</i> to krewni, i obie nazwy chodzą razem w raportach awarii.</dd><dt>Wymowa</dt><dd>wyciek [ˈvɨt͡ɕɛk] — <b>wy-</b> = [vɨ], <b>cie</b> = [t͡ɕɛ] (ci przed e = ć), końcowe <b>k</b>; akcent na pierwszą: <b>WY</b>-ciek. Czasownik wyciekać [vɨˈt͡ɕɛkat͡ɕ] akcent na przedostatnią: wy-<b>CIE</b>-kać.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>fuga / derrame</i>: <i>wyciek oleju</i> = <i>fuga de aceite</i>. <b>Wyciek</b> (z urządzenia) odróżniaj od <b>zrzut</b> (świadomy), który jest zrobiony z zamiarem.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <p class="gloss">No new case, tense or Tablica (still eleven). §3A is a <b>limit-and-threshold</b> section: how Polish expresses &ldquo;up to, below, above, not more than&rdquo; &mdash; the grammar of a regulation. §3B reactivates the <b>perfective/imperfective pair, the passive participle and the <i>ść ~ szcz</i> alternation</b> (D9, D10, D57) on three words of today&rsquo;s vocabulary: <i>oczyścić, zrzucić, dopuścić</i>.</p>
+
+  <h3>§3A. Do / poniżej / powyżej / nie więcej niż &mdash; jak mówi się o granicy</h3>
+  <p>MARPOL does not say &ldquo;clean water&rdquo;. It says a <b>number</b> and a <b>direction</b>. In Polish the direction is carried by a small group of prepositions and conjunctions, and each one decides (a) <b>which case</b> the number takes and (b) <b>whether the limit itself is inside or outside</b>.</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Wyrażenie</th><th>Przypadek liczby</th><th>Czy 15 ppm wchodzi?</th><th>Przykład</th></tr>
+    <tr><td><b>do</b> 15 ppm</td><td><b>Dop.</b> (<i>piętnastu</i>)</td><td><b>tak</b> (do włącznie)</td><td>Stężenie <b>do piętnastu</b> ppm jest dopuszczalne.</td></tr>
+    <tr><td><b>poniżej</b> 15 ppm</td><td><b>Dop.</b></td><td><b>nie</b> (ściśle mniej)</td><td>Ostatni zrzut miał <b>poniżej piętnastu</b> ppm.</td></tr>
+    <tr><td><b>powyżej</b> 15 ppm</td><td><b>Dop.</b></td><td><b>nie</b> (ściśle więcej)</td><td><b>Powyżej piętnastu</b> ppm zawór zamyka zrzut.</td></tr>
+    <tr><td><b>nie więcej niż</b> 15 ppm</td><td>jak w zdaniu (<b>Mian./Biern.</b>: <i>piętnaście</i>)</td><td><b>tak</b></td><td>Stężenie nie może wynosić <b>więcej niż piętnaście</b> ppm.</td></tr>
+    <tr><td><b>mniej niż</b> 15 ppm</td><td>jak w zdaniu</td><td><b>nie</b></td><td>Wynik: <b>mniej niż piętnaście</b> ppm.</td></tr>
+    <tr><td><b>od</b> 5 <b>do</b> 15 ppm</td><td><b>Dop.</b> obu liczb</td><td>obie granice wchodzą</td><td>Od <b>pięciu</b> do <b>piętnastu</b> ppm.</td></tr>
+  </table></div>
+
+  <div class="rule"><b>Mechanizm 1 &mdash; dlaczego Dop. po <i>do / poniżej / powyżej</i>, a po <i>niż</i> nie.</b> <b>do</b> należy do D1&ndash;D5: przyimki, które opisują punkt, <i>od którego lub do którego</i> się oddalamy, rządzą dopełniaczem (<i>do portu, od brzegu, z kadłuba</i>). <b>poniżej</b> i <b>powyżej</b> (§2) są przyimkami utworzonymi z przysłówków stopnia wyższego (<i>niżej, wyżej</i>), więc dziedziczą ten sam schemat: &ldquo;po stronie niższej <i>od czego</i>?&rdquo; &rarr; Dop. Dlatego liczebnik <b>zmienia formę</b>: <i>piętnaście &rarr; piętnastu</i>, <i>dwanaście &rarr; dwunastu</i>, <i>czterysta &rarr; czterystu</i>, <i>zero &rarr; zera</i>. Natomiast <b>niż</b> (D58, porównanie) jest <b>spójnikiem</b>: nie rządzi niczym, więc liczba <b>zostaje w tym przypadku, w jakim stałaby bez niego</b> (<i>więcej niż piętnaście ppm</i>, nie *<i>niż piętnastu</i>). Test: czy przed liczbą stoi <i>przyimek</i> czy <i>niż</i>?</div>
+
+  <div class="rule"><b>Mechanizm 2 &mdash; granica wchodzi czy nie.</b> Polskie prawo i język techniczny rozróżniają to dokładnie: <b>do 15 ppm</b> i <b>nie więcej niż 15 ppm</b> znaczą &ldquo;<b>&le; 15</b>&rdquo; (zrzut wolno wykonać), <b>poniżej 15 ppm</b> znaczy &ldquo;&lt; 15&rdquo;, a <b>powyżej 15 ppm</b> znaczy &ldquo;&gt; 15&rdquo; (czujnik zamyka zrzut). Konwencja mówi, że stężenie <b>nie może przekraczać</b> 15 ppm &mdash; czyli ściśle: &le; 15. Dlatego w dzienniku olejowym wartość <i>15 ppm</i> jest jeszcze dopuszczalna, ale nie jest już &ldquo;<i>poniżej</i> piętnastu&rdquo;. Spanish: <i>hasta 15 ppm</i> = <b>do 15 ppm</b> (włącznie), <i>por debajo de 15 ppm</i> = <b>poniżej 15 ppm</b> (bez 15) &mdash; w tekście prawnym nie wolno ich zamieniać.</div>
+
+  <div class="rule"><b>Mechanizm 3 &mdash; szyk zdania.</b> Polski szyk jest rządzony strukturą informacji, nie dowolny: to, co jest <i>dane</i> (temat), stoi z przodu, to, co jest <i>nowe</i> (rema), na końcu. Porównaj: (a) <b>Poniżej piętnastu ppm wolno zrzucić wodę za burtę.</b> &mdash; ramą jest warunek, nowością &ldquo;wolno&rdquo;; (b) <b>Wodę wolno zrzucić za burtę poniżej piętnastu ppm.</b> &mdash; nowością jest sama granica (odpowiedź na pytanie &ldquo;kiedy?&rdquo;); (c) <b>Zrzucić wodę za burtę wolno poniżej piętnastu ppm.</b> &mdash; neutralne, dla przepisu. Zmiana szyku nie zmienia przypadków (Dop. po <i>poniżej</i> zostaje), tylko to, <b>co słuchacz uzna za najważniejsze</b>. Poprawna zasada: nowość na końcu, ramy i warunki na początku.</div>
+
+  <p><b>Zdania wzorcowe z dzisiejszego tekstu:</b> <i>Dopuszczalne stężenie oleju wynosi piętnaście ppm.</i> (<b>wynosić</b> + Biern.: &ldquo;amounts to&rdquo;) &middot; <i>Powyżej tej granicy czujnik włącza alarm.</i> (<b>powyżej</b> + Dop.: <i>tej granicy</i>, rzeczownik żeński w Dop.) &middot; <i>Statek o pojemności brutto powyżej 400.</i></p>
+
+  <h3>§3B. Oczyścić / zrzucić / dopuścić &mdash; para aspektowa, imiesłów bierny i <i>ść ~ szcz</i></h3>
+  <p>D57 pokazało na pięciu czasownikach ciepła, że <b>przedrostek tworzy dokonany</b>, a <b>niedokonany powstaje przez dodatkową samogłoskę lub zmianę tematu</b>. Dzisiaj trzy czasowniki o jednej wspólnej strukturze: dk <b>-ścić / -cić</b> &harr; ndk <b>-szczać / -cać</b>.</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>dokonany (dk) &mdash; wynik</th><th>niedokonany (ndk) &mdash; proces</th><th>1 os. dk</th><th>imiesłów bierny dk &mdash; stan</th><th>imiesłów bierny ndk &mdash; proces</th></tr>
+    <tr><td><b>oczyścić</b></td><td><b>oczyszczać</b></td><td>oczy<b>szcz</b>ę</td><td>oczy<b>szcz</b>ony</td><td>oczy<b>szcz</b>any</td></tr>
+    <tr><td><b>dopuścić</b></td><td><b>dopuszczać</b></td><td>dopu<b>szcz</b>ę</td><td>dopu<b>szcz</b>ony</td><td>dopu<b>szcz</b>any</td></tr>
+    <tr><td><b>zrzucić</b></td><td><b>zrzucać</b></td><td>zrzu<b>c</b>ę</td><td>zrzu<b>c</b>ony</td><td>zrzu<b>c</b>any</td></tr>
+  </table></div>
+
+  <div class="rule"><b>Mechanizm 1 &mdash; dlaczego <i>ść</i> w bezokoliczniku, ale <i>szcz</i> w 1 os.</b> W prasłowiańskim w tych czasownikach grupa <i>st</i> stała przed dwoma różnymi dźwiękami: przed <b>samogłoską przednią <i>i</i></b> (końcówka bezokolicznika <i>-iti</i>) i przed <b>półsamogłoską <i>j</i></b> (w 1 os. l.poj. <i>-jǫ</i>, w 3 os. l.mn., w imiesłowie biernym <i>-jen-</i>). Po zmianach <b>st + i &rarr; ść</b> (miękkie, jak w <i>oczyścić, oczyścił</i>), a <b>st + j &rarr; szcz</b> (jotacja: <i>oczyszczę, oczyszczą, oczyszczony</i>). To standardowe objaśnienie polskiej fonetyki historycznej (z pamięci, <b>szczegółów nie sprawdzałem</b>); wzorzec potwierdza D57 (<i>zanieczyścić / zanieczyszczać / zanieczyszczony</i>), D62 (<i>puszcza</i>) i <i>roszczenie</i> (D19). Spraw praktyczną: <b>przed końcówką z <i>j</i> wybierz szcz, przed <i>i</i> wybierz ść</b>.</div>
+
+  <div class="rule"><b>Mechanizm 2 &mdash; dlaczego <i>zrzucić</i> nie zmienia spółgłoski.</b> W <i>zrzucić</i> korzeń kończy się na <b>c</b>, które jest już spółgłoską miękką pod względem funkcji (jak <i>cz, sz, ż</i>); jotacja nie ma co zmieniać: <i>zrzu<b>c</b>ę</i>, <i>zrzu<b>c</b>ony</i>. Uwaga na wymowę: <b>z + rz</b> w <i>zrzucić</i> to [zʐ].</div>
+
+  <div class="rule"><b>Mechanizm 3 &mdash; stan, proces, zdarzenie (D10).</b> Imiesłów bierny daje trzy rzeczywistości: <b>woda jest oczyszczona</b> (stan po zakończeniu, imiesłów dk), <b>woda jest oczyszczana</b> (trwający proces, imiesłów ndk) i <b>woda zostaje oczyszczona</b> (zdarzenie, <i>zostać</i> + imiesłów dk, D10). W przepisach i dzienniku: <b>woda oczyszczona do 15 ppm</b> (wynik) &mdash; <b>zrzut</b> jest potem już tylko faktem. Obok imiesłowu tworzy się przymiotnik z <b>-alny</b> od tematu niedokonanego: <b>dopuszcz-alny</b> &ldquo;taki, który można dopuścić&rdquo;, jak <b>przepuszczalny</b> &ldquo;permeable&rdquo; (z <i>przepuszczać</i>). Dlatego mówimy <i>dopuszczalne stężenie</i>, a nie *<i>dopuszczone stężenie</i> (to znaczyłoby &ldquo;stężenie, które ktoś już dopuścił&rdquo;).</div>
+
+  <p><b>Zaolejony</b> to czwarty wzór: czasownik <i>zaolejić</i> (od <i>olej</i> + <i>-ić</i>, przedrostek <i>za-</i> = &ldquo;pokryć&rdquo;) &rarr; <b>zaolejony</b>. Brak alternacji, bo <i>j</i> jest już w rdzeniu.</p>
+
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Click a sentence for translation and note. <b>Sentences 5, 7, 8, 9 and 10 carry facts verified on 2026-10-11</b> (see §1); sentences 1&ndash;4 and 6 are general engineering description; the dialogue scene is invented.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Na dnie maszynowni, pod silnikiem i pompami, zbiera się zęza, czyli mieszanina wody, oleju i brudu.</div>
+      <div class="t">At the bottom of the engine room, under the engine and the pumps, the bilge collects &mdash; that is, a mixture of water, oil and dirt.</div>
+      <div class="n"><b>na dnie</b> (Miejsc., D22: <i>dno &rarr; na dnie</i>); <b>pod</b> + Narz. (<i>silnikiem, pompami</i>, pozycja bez ruchu); <b>zbiera się</b>: <i>zbierać się</i> &ldquo;gather&rdquo; (zwrotny, poznane mimochodem, nie liczone); <b>czyli</b> &ldquo;that is&rdquo; (D61); <b>mieszanina wody, oleju i brudu</b>: Dop. po rzeczowniku miary/zawartości (<i>mieszanina</i> met in passing; <i>brud</i> met in passing); podmiot <i>zęza</i> stoi <b>po</b> czasowniku (nowość na końcu, §3A Mech. 3).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Olej i woda wyciekają z uszczelek i rur, więc zęza zawsze zawiera trochę oleju.</div>
+      <div class="t">Oil and water leak out of gaskets and pipes, so the bilge always contains some oil.</div>
+      <div class="n"><b>wyciekają</b> (3 os. l.mn. ndk, §2); <b>z uszczelek, z rur</b> (<i>z</i> + Dop. l.mn.: <i>uszczelka &rarr; uszczelek</i> z ruchomym <i>-e-</i>, D21; <i>rura &rarr; rur</i>); <b>więc</b> &ldquo;so&rdquo;; <b>zawiera</b> (ndk, 3 os., §2 <i>zawartość</i>); <b>trochę oleju</b>: <i>trochę</i> + Dop. (partitive: &ldquo;a little of oil&rdquo;).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Pompa zęzowa przepompowuje zęzę do zbiornika, a stamtąd woda płynie do separatora.</div>
+      <div class="t">The bilge pump transfers the bilge into a tank, and from there the water flows to the separator.</div>
+      <div class="n"><b>pompa zęzowa</b>: klasyfikator po rzeczowniku (D56) &mdash; <i>zęzowy</i> jest przymiotnikiem rodzaju (typ pompy); <b>przepompowuje</b> (<i>przepompować/przepompowywać</i> D9; ndk w sensie czynności powtarzalnej); <b>zęzę</b> Biern. f. (<i>zęza</i>); <b>do zbiornika, do separatora</b> Dop. (cel); <b>stamtąd</b> = <i>skąd</i> z D54 (&ldquo;from there&rdquo;).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. W separatorze olej, który jest lżejszy od wody, zbiera się na górze, a filtr oczyszcza wodę jeszcze raz.</div>
+      <div class="t">In the separator the oil, which is lighter than water, collects at the top, and a filter cleans the water once more.</div>
+      <div class="n"><b>w separatorze</b> (Miejsc., r&rarr;rze); <b>który jest lżejszy od wody</b>: zdanie względne po przecinku (D11), <b>lżejszy</b> = stopień wyższy od <i>lekki</i> (D58) + <b>od</b> + Dop. (<i>od wody</i>); <b>na górze</b> (Miejsc.); <b>oczyszcza wodę</b> (§2, ndk 3 os.; Biern. <i>wodę</i>); <b>jeszcze raz</b> &ldquo;once more&rdquo;.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Dopuszczalne stężenie oleju w wodzie wynosi piętnaście ppm, czyli piętnaście części na milion; powyżej tej granicy czujnik włącza alarm, a zawór zamyka zrzut.</div>
+      <div class="t">The permissible oil concentration in the water is fifteen ppm, that is fifteen parts per million; above this limit the sensor switches on an alarm and the valve closes the discharge.</div>
+      <div class="n"><b>dopuszczalne stężenie</b> (§2; przym. Mian. n. z rzecz. n.); <b>stężenie oleju w wodzie</b>: Dop. przedmiotowy (D24) + <i>w</i> + Miejsc.; <b>wynosi piętnaście ppm</b> (<i>wynosić</i> + Biern.); <b>piętnaście części na milion</b> (Biern. l.mn. + <i>na</i> + Biern.); <b>powyżej tej granicy</b> (§3A: Dop. f., <i>tej</i>); <b>włącza</b> (<i>włączać</i>, ndk, poznane mimochodem); <b>zamyka zrzut</b> (<i>zamykać</i> D9 + zrzut §2). <b>Fakt zweryfikowany</b>: 15 ppm i automatyczne zamknięcie zrzutu (rivertrace.com).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Starszy mechanik powiedział inspektorowi, że separator pracuje i że stężenie oleju wynosi dwanaście ppm.</div>
+      <div class="t">The chief engineer told the inspector that the separator is working and that the oil concentration is twelve ppm.</div>
+      <div class="n"><b>powiedział inspektorowi</b> (Cel.: komu); <b>że separator pracuje</b> &mdash; <b>czas teraźniejszy bez zmiany</b> po <i>powiedział</i> (D18, ryzyko #5); drugie <b>że</b> powtórzone przed nowym podmiotem (<i>stężenie</i>); <b>dwanaście ppm</b> (liczebnik Mian./Biern. po <i>wynosi</i>); <b>starszy mechanik</b> = chief engineer (<i>starszy</i> met in passing).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Załącznik I do konwencji MARPOL, który wszedł w życie 2 października 1983 roku, zakazuje zrzucać olej do morza, jeśli stężenie przekracza dopuszczalną granicę.</div>
+      <div class="t">Annex I to the MARPOL convention, which entered into force on 2 October 1983, forbids discharging oil into the sea if the concentration exceeds the permissible limit.</div>
+      <div class="n"><b>konwencja</b> (D25); <b>wszedł w życie</b> (<i>wejść</i> D17; idiom <i>wejść w życie</i> = &ldquo;entrar en vigor&rdquo;); <b>2 października 1983 roku</b> data w Dop. (D13); <b>zakazuje zrzucać</b> (D60 rekcja <i>zakazać</i> + bezokolicznik, sens ogólny; <i>zrzucać</i> ndk = zakaz dotyczy czynności); <b>jeśli stężenie przekracza</b> (<i>przekraczać</i> + Biern., poznane mimochodem); <b>dopuszczalną granicę</b> Biern. f. <b>Fakt zweryfikowany</b>: Annex I enforced 2 Oct 1983 (Wikipedia). &ldquo;Przekracza granicę&rdquo; parafrazuje &ldquo;must not exceed&rdquo; (uproszczenie moje).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Przepisy dopuszczają zrzut takiej wody tylko wtedy, gdy statek o pojemności brutto powyżej 400 płynie, a separator pracuje.</div>
+      <div class="t">The rules permit the discharge of such water only when a ship of gross tonnage above 400 is under way and the separator is working.</div>
+      <div class="n"><b>przepisy dopuszczają</b> (<i>dopuścić</i> + Biern.: <i>zrzut</i>); <b>zrzut takiej wody</b> (Dop. przedmiotowy D24; <i>takiej</i> Dop. f.); <b>tylko wtedy, gdy</b> &ldquo;only when&rdquo;; <b>o pojemności brutto</b> (Miejsc. f. po <i>o</i>; <i>pojemność brutto</i> z pamięci, <b>termin niepotwierdzony</b>); <b>powyżej 400</b> (§3A, Dop. czterystu; w cyfrach bez końcówki); <b>płynie</b> = &ldquo;is en route&rdquo;. <b>Fakt zweryfikowany</b>: 400 GT, ship en route, 15 ppm, OWS (Wikipedia, marineinsight). Uproszczenie moje: pominięte warunki dla tankowców.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Morze Bałtyckie, po którym pływają polskie statki, jest jednym z dziesięciu obszarów specjalnych Załącznika I.</div>
+      <div class="t">The Baltic Sea, on which Polish ships sail, is one of the ten Special Areas of Annex I.</div>
+      <div class="n"><b>po którym pływają</b>: <i>po</i> + Miejsc. (&ldquo;po morzu&rdquo;: <i>po</i> + Miejsc. dla powierzchni, po której się porusza); zdanie względne w przecinkach; <b>jednym z dziesięciu</b> (Narz. po <i>być</i> + <i>z</i> + Dop.: <i>jeden z dziesięciu</i>, liczebnik w Dop.); <b>obszarów specjalnych</b> Dop. l.mn. (<i>obszar</i> D46; <i>specjalny</i> met in passing). <b>Fakt zweryfikowany</b>: ten special areas listed, Baltic among them (Wikipedia). Treść: &ldquo;polskie statki pływają po Bałtyku&rdquo; to ogólnik, nie zweryfikowany przypadek.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Oficer wpisuje każdy zrzut i każdy odbiór szlamu do dziennika olejowego, który statek przechowuje trzy lata od ostatniego wpisu.</div>
+      <div class="t">The officer enters every discharge and every reception of sludge in the oil record book, which the ship keeps for three years from the last entry.</div>
+      <div class="n"><b>wpisuje</b> (<i>wpisywać</i>, poznane mimochodem) + <b>do</b> + Dop.; <b>każdy zrzut, każdy odbiór szlamu</b> (Biern.; <i>odbiór</i> D24; <i>szlamu</i> Dop. §2); <b>dziennika olejowego</b> (<i>dziennik</i> met in passing; klasyfikator <i>olejowy</i>); <b>trzy lata</b> (Biern. czasu trwania, D18; <i>trzy lata</i> bo 2&ndash;4); <b>od ostatniego wpisu</b> Dop. <b>Fakt zweryfikowany</b>: ORB Part I, 3 years after last entry (marineinsight). &ldquo;Oficer&rdquo; jako zapisujący jest moim uproszczeniem.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p"><b>Dialog.</b><br>— Inspektor: Dzień dobry. Proszę pokazać dziennik olejowy.<br>— Starszy mechanik: Proszę bardzo. Ostatni zrzut zapisałem wczoraj; stężenie było poniżej piętnastu ppm.<br>— Inspektor: A co ze szlamem? Gdzie on jest?<br>— Starszy mechanik: Szlam jest w osobnym zbiorniku i jutro odbierze go terminal w porcie.</div>
+      <div class="t">— Inspector: Good morning. Please show me the oil record book.<br>— Chief engineer: Here you are. I entered the last discharge yesterday; the concentration was below fifteen ppm.<br>— Inspector: And what about the sludge? Where is it?<br>— Chief engineer: The sludge is in a separate tank and tomorrow the terminal in the port will take it.</div>
+      <div class="n"><b>Proszę pokazać</b> (grzeczny rozkaz, D22/D28); <b>zapisałem</b> (dk przeszły; <i>zapisać</i> met in passing); <b>poniżej piętnastu ppm</b> (§3A); <b>co ze szlamem</b> (<i>z</i> + Narz.: &ldquo;what about&rdquo;); <b>w osobnym zbiorniku</b> Miejsc. m.; <b>odbierze go terminal</b> (dk przyszły, D6; <i>go</i> = Biern. m. <i>szlam</i>; podmiot <i>terminal</i> po czasowniku &mdash; nowość na końcu). Scena wymyślona.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the answer before revealing it). Click to reveal.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Co dzieje się z zęzą w maszynowni po przepompowaniu do zbiornika?</div>
+    <div class="qh">Sentences 3&ndash;4.</div>
+    <div class="a"><span class="pl">Woda z zęzy płynie do separatora, gdzie olej, który jest lżejszy od wody, zbiera się na górze, a filtr oczyszcza wodę jeszcze raz.</span> Grammar: <b>do separatora</b> (Dop., cel); <b>który jest lżejszy od wody</b> (zdanie względne, st. wyższy + <i>od</i> + Dop., D58); <b>zbiera się na górze</b> (Miejsc.); <b>oczyszcza</b> (ndk, 3 os., §3B). Błąd do sprawdzenia: *<i>lżejszy niż wody</i> (po <i>niż</i> Mian., nie Dop.).</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz dwa zdania: jakie stężenie oleju jest <b>dopuszczalne</b> w wodzie za burtą i co robi czujnik <b>powyżej</b> tej granicy. Użyj słów <i>dopuszczalny</i> i <i>powyżej</i>.</div>
+    <div class="qh">Written. §3A (Dop. po <i>powyżej</i>), §3B (<i>dopuszczalny</i>).</div>
+    <div class="a"><span class="pl">Dopuszczalne stężenie oleju w wodzie wynosi piętnaście ppm. Powyżej piętnastu ppm czujnik włącza alarm, a zawór zamyka zrzut.</span> Grammar: <b>dopuszczalne stężenie</b> (zgodność n.); <b>wynosi piętnaście ppm</b> (Biern.); <b>powyżej piętnastu ppm</b> (<i>powyżej</i> + Dop.: <i>piętnaście &rarr; piętnastu</i>); akceptowalne: każde dwa poprawne zdania z obydwoma słowami. Błędy do sprawdzenia: *<i>powyżej piętnaście ppm</i> (Dop. wymagany), *<i>dopuszczone stężenie</i> (sens inny, §3B).</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Co starszy mechanik powiedział inspektorowi o separatorze i o stężeniu?</div>
+    <div class="qh">Sentence 6 &mdash; open risk #5.</div>
+    <div class="a"><span class="pl">Powiedział, że separator pracuje i że stężenie oleju wynosi dwanaście ppm.</span> Grammar: <b>powiedział, że … pracuje / wynosi</b> &mdash; czas teraźniejszy <b>bez cofania</b> (D18, ryzyko #5): odpowiedzią jest <i>powiedział</i>, ale treść wypowiedzi pozostaje w teraźniejszym; drugie <i>że</i> przed nowym podmiotem. Błąd do sprawdzenia: *<i>że separator pracował</i> (to byłaby inna informacja).</div></div>
+
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+
+  <div class="sum"><ul>
+    <li><b>Fourteen entries (about twenty-two words)</b>: <i>zęza/zęzowy, olej/olejowy/zaolejony, maszynownia, separator, filtr/filtrować, stężenie, zawartość, milion/ppm, szlam/osad, oczyścić/oczyszczać, zrzucić/zrzucać/zrzut, dopuścić/dopuszczać/dopuszczalny, poniżej/powyżej, wyciek/wyciekać/wyciec</i>.</li>
+    <li><b>One debt closed</b>: <i>czyścić</i> (D57, base verb of <i>zanieczyścić</i>). Reused, not re-introduced: <i>pompa, zbiornik, zawór, rura, balast, uszczelka, czujnik, zanieczyszczenie, odprowadzać, gęstość, zakaz, przepis, konwencja, burta, terminal</i>.</li>
+    <li><b>Grammar §3A</b>: limits and thresholds &mdash; <i>do</i> (&le;), <i>poniżej</i> (&lt;), <i>powyżej</i> (&gt;) take the <b>genitive</b> (numeral changes form: <i>piętnaście &rarr; piętnastu</i>); <i>nie więcej niż / mniej niż</i> are conjunctions, the number stays in its sentence case; the inside/outside of the boundary matters in law; word order is information-structured (frame first, new information last). <b>§3B</b>: dk/ndk pairs <i>oczyścić/oczyszczać, dopuścić/dopuszczać, zrzucić/zrzucać</i>; <b>ść</b> before <i>i</i>, <b>szcz</b> before <i>j</i> (1 os., 3 os. l.mn., imiesłów bierny, ndk); state/process/event with <i>jest oczyszczona / jest oczyszczana / zostaje oczyszczona</i>; <i>-alny</i> from the imperfective stem. No new Tablica (still eleven).</li>
+    <li><b>Facts (verified 2026-10-11):</b> MARPOL Annex I in force 2 Oct 1983; ten Special Areas incl. the Baltic; machinery-space discharge conditions (&ge;400 GT, en route, oil filtering equipment, &le;15 ppm undiluted); 15 ppm &asymp; 15 mL per 1000 L; OWS uses gravity, coalescence, filtration; 15 ppm alarm closes the discharge automatically; ORB Part I kept three years; sludge to port reception facilities. One source only: &gt;12 nautical miles from land outside Special Areas.</li>
+    <li><b>Not verified, not claimed:</b> the etymologies marked <i>z pamięci</i> (olej, maszyna, separator, filtr, stężenie, tęgi, zawierać, milion, szlam, osad, czysty, rzucać, puścić, niski/wysoki, ciec); the origin of <i>zęza</i> (none found); 1973/1978 dates; the term <i>pojemność brutto</i>; any link between <i>puścić</i> and <i>puszcza</i>.</li>
+    <li><b>Reported speech (open risk #5)</b> was exercised in the quiz (item 7), sentence 6 and Question 3. <b>Quiz included</b> (Days 61&ndash;62).</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro &mdash; Dzień 64.</b> Mechanical Engineering &mdash; slot 2: <b>Pompy odśrodkowe i kawitacja</b> (centrifugal pumps and cavitation &mdash; why a pump that works perfectly on the test bench can destroy its own impeller). You already know <i>pompa, zawór, ciśnienie, wirnik</i>; tomorrow adds the impeller&rsquo;s vocabulary and a grammar section on <b>numerals in technical use</b> (<i>trzy pompy, pięć pomp, dwoma wirnikami</i>), reusing today&rsquo;s <i>do / poniżej / powyżej</i>. Facts to verify by search tomorrow: how cavitation forms, NPSH, and typical damage. No quiz (next at session 66).</div>
+
+</section>
+
+<script type="application/json" id="lesson-meta">{"day": 63, "level": "A2", "domain": "naval", "topic": "Instalacja zęzowa i separator wód zaolejonych", "new_words": ["zęza", "zęzowy", "olej", "olejowy", "zaolejony", "maszynownia", "separator", "filtr", "filtrować", "stężenie", "zawartość", "milion", "ppm", "szlam", "osad", "oczyścić", "oczyszczać", "czyścić", "zrzucić", "zrzucać", "zrzut", "dopuścić", "dopuszczać", "dopuszczalny", "poniżej", "powyżej", "wyciek", "wyciekać", "wyciec"], "recycled_words": ["pompa", "zbiornik", "zawór", "rura", "balast", "uszczelka", "czujnik", "zanieczyszczenie", "odprowadzać", "gęstość", "zakaz", "przepis", "konwencja", "burta", "terminal", "odbiór", "dno", "silnik", "maszyna", "woda", "granica", "zrzucać"], "grammar_topics": ["prepositions", "aspect", "numerals", "reported"], "quiz": true}</script>
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

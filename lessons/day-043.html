@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 43 — Sprężarki i instalacja sprężonego powietrza</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 43 — Sprężarki i instalacja sprężonego powietrza <span class="en">/ Compressors and the compressed-air starting system</span></h1>
+  <div class="meta">Cykl: <b>Mechanical Engineering</b> · Sesja <b>43</b> · Gramatyka: <b>liczebnik w technice reaktywowany (D30) na specyfikacji ciśnieniowej</b> · <b>Ostatni dzień bloku D35–D43 — BRAK QUIZU</b></div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>D9 gave you pressure and the pump; D29 gave you the pump's own hydraulics in depth. Neither ever
+  explained how you get a diesel engine turning in the first place</b> — a marine main engine has no
+  starter motor in the automotive sense, and cannot simply be push-started. Today closes that loop from
+  the air side rather than the liquid side: the compressors that make the air, the bottles that store it,
+  and the valves that turn it, at the right moment, into the torque that gets a multi-tonne crankshaft
+  moving.</p>
+
+  <p>This is also the <b>last day of the D35–D43 block</b>. Nothing here repeats D9's pump-and-valve
+  vocabulary or D36's diesel-cycle terminology — today's own words describe the air side of the engine
+  room specifically: how it is compressed, cooled, dried, stored, reduced, and finally released.</p>
+
+  <div class="rule"><b>ONE DEBT CLOSED FROM D17, TWENTY-SIX SESSIONS OLD.</b> <b>sprężarka</b> — "a
+  compressor" — sat unglossed inside D17's own <i>naprężenie</i> entry the whole time, buried in a family
+  list (<i>sprężyna, sprężysty, sprężystość, sprężarka, odprężyć się, uprząż</i>) without a single form of
+  its own. The seventh consecutive content day with at least one such catch, after D33, D36, D37, D38,
+  D39, D40 and D42.</div>
+
+  <p class="gloss">Genuinely new roots today: <b>butla</b>, <b>chłodnica</b>, <b>nadciśnienie</b>,
+  <b>osuszacz</b>, <b>osuszać/osuszyć</b>, <b>redukować/zredukować</b>, <b>rozruch</b>,
+  <b>uruchamiać/uruchomić</b>, <b>wielostopniowy</b>. Two more, <b>tłokowy</b> and <b>śrubowy</b>, are
+  built entirely from roots the course already owns — D9's piston and D1/D35's screw — describing the
+  two rival architectures of the machine itself.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Twelve entries. Two of them, <b>rozruch</b> and <b>uruchamiać/uruchomić</b>, are built on
+  a root — <i>ruch</i>, "motion" — that the course has used four times unglossed (D18, D19, D23, D32) and
+  still does not have its own headword; that debt stays open, flagged rather than quietly closed.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sprężarka</span><span class="e">a compressor (met in passing, D17)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., VELAR: Mian. <b>sprężarka</b> · Dop. <b>sprężarki</b> ·
+        <b>CEL./MIEJSC. SPRĘŻARCE</b> (k→c) · Biern. <b>sprężarkę</b> · Narz. <b>sprężarką</b> ·
+        Mian./Biern. l.mn. <b>sprężarki</b> · Dop. l.mn. <b>sprężarek</b>.<br>
+        <b>sprężarka tłokowa / śrubowa / odśrodkowa</b> (poniżej), <b>sprężarka rozruchowa</b>,
+        <b>sprężarka dwustopniowa</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>sprężać</b> (D36, „to compress") + <b>-arka</b> (D19's Tablica 7, sufiks
+        maszyny, jak wciągarka D22). <b>ÓSMY człon rodziny *pręg-/*prąż-</b> po sprężyna D9, naprężenie D17,
+        sprzęgło D23, rozprężać się/sprzężony D31, wysokoprężny D35, sprężać/sprężyć D36. <b>Zapisana już w
+        D17's własnej liście rodzinnej pod naprężeniem, bez formy przez dwadzieścia sześć sesji</b> — dziś
+        dostaje ją po raz pierwszy.</dd>
+        <dt>Wymowa</dt><dd>[sprɛnˈʐarka] — sprz=[sprʐ], ę przed ż = [ɛn].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> sprężać + -arka = "the thing that compresses" — the same machine
+      suffix as wciągarka (a winch) and kruszarka (a crusher).</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tłokowy</span><span class="e">piston- (as in reciprocating compressor)</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Przym.: m. <b>tłokowy</b>, f. <b>tłokowa</b>, n. <b>tłokowe</b>.<br>
+        <b>sprężarka tłokowa</b> = reciprocating/piston compressor; <b>silnik tłokowy</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>tłok</b> (D9, "piston; a crowd") + <b>-owy</b>. Przeciwstawiony dziś's
+        <b>śrubowy</b> poniżej — dwie architektury tej samej maszyny, jedna zbudowana na D9's tłoku,
+        druga na D1/D35's śrubie.</dd>
+        <dt>Wymowa</dt><dd>[twɔˈkɔvɨ] — ł=[w].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a piston compressor works exactly like D9's <i>tłok</i> in a cylinder —
+      only pumping air, not fluid.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">śrubowy</span><span class="e">screw- (as in screw compressor)</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Przym.: m. <b>śrubowy</b>, f. <b>śrubowa</b>, n. <b>śrubowe</b>.<br>
+        <b>sprężarka śrubowa</b> = screw compressor; <b>pompa śrubowa</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>śruba</b> (D1) + <b>-owy</b>. <b>GRANICA WEWNĄTRZ JEDNEGO SŁOWA-MATKI:</b>
+        D35's <i>śruba napędowa</i> pcha wodę ŁOPATAMI (a blade, D35's own word); dzisiejsza sprężarka
+        śrubowa zagarnia powietrze parą wzajemnie zazębionych ŚRUB Z GWINTEM (D35's own <i>gwint</i>) —
+        jeden rzeczownik, dwa zupełnie różne mechanizmy, w dwóch różnych dniach kursu.</dd>
+        <dt>Wymowa</dt><dd>[ɕruˈbɔvɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> same word as the ship's own propeller (D35) — but here it means a
+      threaded rotor, not a bladed one.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wielostopniowy</span><span class="e">multi-stage</span><span class="tag">przymiotnik złożony</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Przym.: m. <b>wielostopniowy</b>, f. <b>wielostopniowa</b>, n.
+        <b>wielostopniowe</b>.<br>
+        <b>sprężarka wielostopniowa</b> = multi-stage compressor; dzisiejsza sprężarka jest konkretnie
+        <b>dwustopniowa</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>D35's Tablica 7 reaktywowana, WARIANT LICZEBNIKOWY</b> jak D35's własne
+        <i>dwuśrubowy</i>: <b>wielo-</b> (liczebnikowy człon łączący, zbiór jedno-/dwu-/trój-/trzy-/cztero-/
+        wielo-) + <b>stopień</b> (D27, już posiadane: „step, degree, stage") + <b>-owy</b>, <b>BEZ
+        INTERFIKSU -o-</b>, bo liczebnikowy człon nie łączy dwóch pełnych rzeczowników — dokładnie ta sama
+        granica, którą D35 przeprowadził między <i>dwuśrubowy</i> (bez łącznika) i <i>wysokoprężny</i>
+        (z łącznikiem).</dd>
+        <dt>Wymowa</dt><dd>[vjɛ.lɔ.stɔpˈɲɔ.vɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> wielo- + stopień (D27, "step/stage") + -owy — literally "many-staged",
+      built the same way as D35's "two-screwed".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">chłodnica</span><span class="e">a cooler (here: intercooler/aftercooler)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., HARD: Dop. <b>chłodnicy</b> · Cel./Miejsc. <b>chłodnicy</b> · Biern.
+        <b>chłodnicę</b> · Narz. <b>chłodnicą</b> · Mian./Biern. l.mn. <b>chłodnice</b> · Dop. l.mn.
+        <b>chłodnic</b>.<br>
+        <b>chłodnica międzystopniowa</b> = intercooler (between stages); <b>chłodnica końcowa</b> =
+        aftercooler (after the final stage).</dd>
+        <dt>Rozbiór</dt><dd><b>NOWY WIERSZ SUFIKSU -NICA</b> (D35's Tablica 7, obok <i>dławnica</i>) na
+        rdzeniu RODZIMYM zamiast zapożyczonym: <b>chłodny</b> „cool" + <b>-nica</b> (urządzenie/aparat).
+        ← psł. <b>*choldъ</b>, luźno łączone z germ. <b>*kaldaz</b> (ang. <i>cold</i>, niem. <i>kalt</i>)
+        przez wspólny, niepewny pie. rdzeń <b>*gel-</b> „zimno" — powiązanie prawdopodobne, lecz niepewne
+        w szczegółach, na tej samej zasadzie ostrożności co D7's <i>czas</i> i D8's <i>siła</i>.</dd>
+        <dt>Wymowa</dt><dd>[xwɔdˈɲitsa] — ch=[x], ł=[w].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> -nica is D35's device suffix on a native root this time — chłodnica
+      "cools", dławnica (D35) "chokes/seals".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">osuszacz</span><span class="e">a dryer (device)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. <b>osuszacza</b> · Narz. <b>osuszaczem</b> · Mian./Biern.
+        l.mn. <b>osuszacze</b> · Dop. l.mn. <b>osuszaczy</b>.<br>
+        <b>osuszacz powietrza</b> = air dryer, fitted after the aftercooler to catch the last moisture.</dd>
+        <dt>Rozbiór</dt><dd><b>SUFIKS -ACZ</b> (D19's Tablica 7, obok <i>spawacz, tłumacz, odkurzacz</i>)
+        na czasowniku poniżej: dosłownie „ten, co osusza".</dd>
+        <dt>Wymowa</dt><dd>[ɔˈsuʂatʂ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> -acz names the agent/device that does the verb — an odkurzacz removes
+      dust, an osuszacz removes moisture.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">osuszać / osuszyć</span><span class="e">to dry, to dehumidify</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>osuszać</b> (ndk., III: osuszam/osuszasz) / <b>osuszyć</b> (dk., II: osuszę/
+        osuszysz, -ysz po sz D3).<br>
+        RZĄD: <b>OSUSZYĆ COŚ + BIERNIK</b> — osuszyć powietrze, osuszyć bagno. Bierna: <b>powietrze zostaje
+        osuszone</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>o-</b> „dookoła, całkowicie" + <b>SUCHY</b> „dry" (← psł. <i>*suxъ</i>, bez
+        pewnego dalszego pie. rdzenia, kolejny człon zbioru „no free ride" D17) + <b>-yć</b>. <b>RDZEŃ
+        SUCHY BYŁ JUŻ RAZ UŻYTY W PRZELOCIE, BEZ FORMY: <i>suchy dok</i> D21</b> — dziś, dwadzieścia dwie
+        sesje później, dostaje pierwszą prawdziwą tabelę, choć wciąż nie jako goły przymiotnik, tylko jako
+        podstawa dzisiejszego czasownika.</dd>
+        <dt>Wymowa</dt><dd>osuszać [ɔˈsu.ʂatɕ], osuszyć [ɔˈsu.ʂɨtɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same <i>suchy</i> "dry" you already met in "dry dock" (D21) — now
+      turned into a verb.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nadciśnienie</span><span class="e">overpressure, gauge pressure (also: hypertension)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., klasa -enie (jak D9's <i>ciśnienie</i>): Dop. <b>nadciśnienia</b> ·
+        Cel./Miejsc. <b>nadciśnieniu</b> · Narz. <b>nadciśnieniem</b> · Mian./Biern. l.mn.
+        <b>nadciśnienia</b> · Dop. l.mn. <b>nadciśnień</b>.<br>
+        <b>nadciśnienie w butli</b>, <b>zawór nadciśnieniowy</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>nad-</b> „ponad" + <b>ciśnienie</b> (D9) — dosłownie „ponad-ciśnienie",
+        czyli ciśnienie mierzone POWYŻEJ atmosferycznego (manometryczne), a nie ciśnienie bezwzględne.
+        <b>UWAGA UBOCZNA:</b> to samo słowo znaczy po polsku „hypertension" — inżynier i lekarz mówią
+        o zupełnie innym nadciśnieniu, tym samym słowem.</dd>
+        <dt>Wymowa</dt><dd>[nattɕiɕˈɲɛɲɛ] — d ubezdźwięcznione do [t] przed bezdźwięcznym ć.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> nad- + ciśnienie = "over-pressure" — literal in both the tank and the
+      doctor's office.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">butla</span><span class="e">a (gas) bottle, cylinder</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., miękki temat (klasa <i>szabla</i>): Dop./Cel./Miejsc. <b>butli</b> · Biern.
+        <b>butlę</b> · Narz. <b>butlą</b> · Mian./Biern. l.mn. <b>butle</b> · Dop. l.mn. <b>butli</b>.<br>
+        <b>butla rozruchowa</b> = starting-air bottle, <b>butla ciśnieniowa</b>.</dd>
+        <dt>Rozbiór</dt><dd>← niem. <b>Buttel</b> ← fr. <b>bouteille</b> ← wł. <b>bottiglia</b> ←
+        późnołac. <b>butticula</b>, zdrobnienie od <b>buttis</b> „beczka, bukłak" — <b>TEN SAM łańcuch,
+        którym hiszpański doszedł do BOTELLA</b> — butla i botella to praktycznie jedno słowo, tylko inny
+        pociąg, dokładnie jak D42's <i>balast/lastre</i>.</dd>
+        <dt>Wymowa</dt><dd>[ˈbutla].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> butla = botella — the same Latin cask crossed into Polish through
+      German and French, and into Spanish more directly.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">redukować / zredukować</span><span class="e">to reduce</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>redukować</b> (ndk., D2's -ować: redukuję/redukujesz) / <b>zredukować</b>
+        (dk., pusty prefiks z-).<br>
+        RZĄD: <b>REDUKOWAĆ COŚ + BIERNIK</b> — redukować ciśnienie. Przym. <b>redukcyjny</b>: <b>zawór
+        redukcyjny</b> = a reducing (pressure-relief) valve.</dd>
+        <dt>Rozbiór</dt><dd>← łac. <b>redūcere</b> ← <b>re-</b> „z powrotem" + <b>dūcere</b> „prowadzić" ←
+        pie. <b>*deuk-</b> „prowadzić" — międzynarodowy internacjonalizm, wolny kognat hiszp. <i>reducir,
+        reducción</i>. <b>UWAGA, ŻEBY NIE POMYLIĆ RDZENI: TO NIE TEN SAM RDZEŃ CO D39/D42's -WÓD</b>
+        (dowód, korbowód, przewód, światłowód) — te idą od psł. <i>*vesti/*voditi</i> ← pie.
+        <b>*wedʰ-</b> „prowadzić", zupełnie innego prasłowa o tym samym znaczeniu. Łacina i słowiańszczyzna
+        miały DWA różne czasowniki na „prowadzić" i spotykają się dziś tylko w tłumaczeniu, nie w rdzeniu.</dd>
+        <dt>Wymowa</dt><dd>redukować [rɛdukɔˈvatɕ], zredukować [zrɛdukɔˈvatɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> reducir and redukować are cognates through Latin ducere — but Polish's
+      OWN "-wód/lead" words (dowód, korbowód) are a completely different, native verb for the same idea.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rozruch</span><span class="e">start-up, starting (of an engine)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. <b>rozruchu</b> · Cel. <b>rozruchowi</b> · Narz.
+        <b>rozruchem</b> · Miejsc. <b>rozruchu</b> (welarne -u) · Mian./Biern. l.mn. <b>rozruchy</b> ·
+        Dop. l.mn. <b>rozruchów</b>.<br>
+        <b>rozruch silnika</b> = engine starting; <b>rozruch na sprężone powietrze</b> = compressed-air
+        starting; <b>instalacja rozruchowa</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>RZECZOWNIK ODSŁOWNY BEZPRZYROSTKOWY, ÓSMY CZŁON</b> kategorii D23/D30/D31/D32
+        (<i>obrót/opór/otwór/przedział/wyścig/rozstaw/tor</i>), od <b>rozruszyć/rozruszać</b> „wprawić w
+        ruch". <b>roz-</b> „w ruch" + <b>RUCH</b> — a sam RUCH, choć użyty już trzy razy w przelocie (ruch
+        oporu D23, ruch pasażerski D18, ruch tranzytowy D19/D32), <b>WCIĄŻ NIE MA WŁASNEJ TABELI</b> —
+        dziś dostaje ją jego derywat, nie on sam; dług zostaje otwarty. ruch ← psł. <i>*ruxъ</i> ← bałtosł.
+        <i>*rauš-/*ruš-</i>, bez pewnego dalszego pie. rdzenia.</dd>
+        <dt>Wymowa</dt><dd>[ˈrɔz.rux].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> rozruch is "putting into motion" — but the bare word for "motion"
+      itself, ruch, still has no headword of its own after four sightings.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">uruchamiać / uruchomić</span><span class="e">to start up, to activate</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>uruchamiać</b> (ndk., III: uruchamiam/uruchamiasz) / <b>uruchomić</b> (dk.,
+        II: uruchomię/uruchomisz).<br>
+        RZĄD: <b>URUCHOMIĆ COŚ + BIERNIK</b> — uruchomić sprężarkę, uruchomić silnik za pomocą powietrza
+        rozruchowego.</dd>
+        <dt>Rozbiór</dt><dd><b>u-</b> (D-owned prefiks „uczynienia takim", jak w <i>utrwalić</i> D27) +
+        <b>RUCH</b> (patrz rozruch, powyżej) + <b>-amiać/-omić</b>. <b>ASPEKT SPOSOBEM 2</b>, jak
+        <i>naprawić/naprawiać</i> D21: dokonane <i>uruchomić</i> jest bazą, niedokonane <i>uruchamiać</i>
+        dorobione przez <i>-a-</i>.</dd>
+        <dt>Wymowa</dt><dd>uruchamiać [uru.ˈxa.mjatɕ], uruchomić [uru.ˈxɔ.mitɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> u- + ruch + -omić — literally "to bring into motion", the same prefix
+      pattern as utrwalić (D27) "to make firm".</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new case, tense, form or Tablica today — still eleven, unchanged since D24. D30's own material is
+  reactivated on a new domain, and the D35–D43 block closes with no new closed grammatical class beyond
+  D26's own standing exception, <i>powinien</i>, exactly as PLAN-D35-D43.md predicted for this block.</p>
+
+  <h3>§3 — Liczebnik w technice, reaktywowany (D30) na specyfikacji ciśnieniowej</h3>
+  <p>D30 gave you the mechanics of engineering numerals on a linear dimension — a bore, a shaft diameter,
+  a tolerance. Today applies the identical machinery to a <b>pressure specification</b> instead:</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Wzorzec (D30)</th><th>Dziś, na ciśnieniu</th></tr>
+    <tr><td><i>od…do</i> + dop.</td><td><b>od dwudziestu do trzydziestu barów</b> — "from 20 to 30 bar"</td></tr>
+    <tr><td><i>rzędu</i> + dop.</td><td><b>rzędu trzydziestu barów</b> — "on the order of 30 bar", a
+    zgramatykalizowany rzeczownik <i>rząd</i>, nieusuwalny bez zmiany rządu przypadka (D30's own point)</td></tr>
+    <tr><td><i>z dokładnością do</i> + dop.</td><td><b>z dokładnością do pół bara</b> — "accurate to within
+    half a bar"</td></tr>
+    <tr><td>przecinek dziesiętny</td><td><b>25,5 bara</b> = "dwadzieścia pięć przecinek pięć bara" — reading
+    convention unchanged</td></tr>
+  </table></div>
+
+  <div class="rule"><b>NA TYM SAMYM MATERIALE, JEDNA REAKTYWACJA WIĘCEJ:</b> D19's zasada „liczebnik 5+ rządzi
+  dopełniaczem liczby mnogiej" zastosowana do <b>liczby rozruchów</b> — SOLAS i klasyfikatorzy wymagają
+  zapasu powietrza na <b>dwanaście rozruchów</b> silnika nawracalnego albo <b>sześć rozruchów</b> silnika
+  nienawracalnego. <i>Dwanaście</i> i <i>sześć</i> to zwykłe liczebniki główne, rządzące dopełniaczem l.mn.
+  rzeczownika <i>rozruch</i> (dziś's własne słowo) — żadna nowa reguła, tylko nowy przykład.</div>
+
+  <p class="gloss">No new Tablica, no word-order instalment — the syllabus of new structure remains closed
+  since D16, exactly as PLAN-D35-D43.md predicted for this, its own final session. <b>The D35–D43 block is
+  now complete</b>: five genuinely new topics, zero new closed-class grammar beyond D26's standing
+  exception, and a met-in-passing catch on every content day since D33 except the two pure-review sessions.
+  Open risk #5 is serviced below, in the reading, ahead of PLAN-D44-D52.md's own first quiz at session 45.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for <b>tłokowy</b> against
+  <b>śrubowy</b> (sentences 1–2), the numeral pattern on pressure (sentences 5, 7), and one unshifted
+  present in reported speech (sentence 8, open risk #5).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Silnik wysokoprężny potrzebuje sprężonego powietrza do <span class="sp">rozruchu</span>, dlatego na statku stoi co najmniej jedna <span class="sp">sprężarka</span> <span class="sp">tłokowa</span> i jedna zapasowa.</div>
+      <div class="t">A diesel engine needs compressed air for starting, so a ship carries at least one piston compressor and one spare.</div>
+      <div class="n">D35's <i>wysokoprężny</i> reactivated as the reason the whole lesson exists; <i>do</i> + dop. of purpose, D-owned.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Nowoczesne sprężarki bywają też <span class="sp">śrubowe</span> — dwie zębate śruby wirują naprzeciw siebie i zagarniają powietrze zamiast tłoczyć je tłokiem.</div>
+      <div class="t">Modern compressors are also sometimes screw-type — two toothed screws rotate against each other and scoop up air instead of pressing it with a piston.</div>
+      <div class="n"><i>tłoczyć</i> D29 reactivated by name, deliberately, right beside its rival mechanism.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. <span class="sp">Wielostopniowa</span> sprężarka sprężą powietrze w dwóch etapach, a między nimi <span class="sp">chłodnica</span> międzystopniowa obniża jego temperaturę, zanim trafi do drugiego stopnia.</div>
+      <div class="t">A multi-stage compressor compresses air in two steps, and between them an intercooler lowers its temperature before it reaches the second stage.</div>
+      <div class="n">D27's own <i>stopień</i> reactivated inside today's compound adjective and inside "drugi stopień" in the same sentence.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Po drugim stopniu <span class="sp">chłodnica</span> końcowa i <span class="sp">osuszacz</span> usuwają resztę wilgoci, żeby w <span class="sp">butlach</span> nie skraplała się woda.</div>
+      <div class="t">After the second stage, the aftercooler and the dryer remove the remaining moisture, so that water does not condense inside the bottles.</div>
+      <div class="n"><i>żeby</i> + past (D-owned purpose clause); <i>butlach</i> miejsc. l.mn.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Ciśnienie w <span class="sp">butlach</span> rozruchowych wynosi zwykle od dwudziestu pięciu do trzydziestu barów, z dokładnością do pół bara.</div>
+      <div class="t">Pressure in the starting-air bottles is usually 25 to 30 bar, accurate to within half a bar.</div>
+      <div class="n"><b>§3 in production</b> — <i>od…do</i> + dop. and <i>z dokładnością do</i> + dop. in
+      one sentence, both from D30.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. <span class="sp">Zawór redukcyjny</span> zmniejsza to ciśnienie do wartości, jaką silnik naprawdę potrzebuje przy rozruchu.</div>
+      <div class="t">A reducing valve lowers that pressure to the value the engine actually needs at starting.</div>
+      <div class="n">D9's <i>zawór</i> reactivated with today's own adjective; <i>jaką</i> relative pronoun,
+      D-owned.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Zapas powietrza musi wystarczyć na <span class="sp">dwanaście rozruchów</span> silnika nawracalnego albo <span class="sp">sześć rozruchów</span> silnika nienawracalnego — tak wymaga klasa i konwencja SOLAS.</div>
+      <div class="t">The air supply must be enough for twelve starts of a reversible engine or six starts of a non-reversible one — that is what class and the SOLAS convention require.</div>
+      <div class="n">§3's own numeral rule, verified fact (search) attached directly to the grammar point.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Mechanik <span class="sp">powiedział</span>, że nadciśnienie w jednej z butli <span class="sp">jest</span> za niskie i że <span class="sp">trzeba</span> natychmiast <span class="sp">uruchomić</span> sprężarkę zapasową.</div>
+      <div class="t">The mechanic said that the overpressure in one of the bottles is too low and that the spare compressor needs to be started immediately.</div>
+      <div class="n"><b>OPEN RISK #5.</b> <i>powiedział</i> past, <b>jest / trzeba</b> unshifted present —
+      D18/D33/D40/D42's own rule, on today's own vocabulary.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Kiedy wszystkie wskaźniki pokazują właściwe wartości, oficer <span class="sp">uruchamia</span> silnik główny samym powietrzem, bez żadnego rozrusznika elektrycznego.</div>
+      <div class="t">When all the gauges show the right values, the officer starts the main engine with air alone, without any electric starter.</div>
+      <div class="n"><i>uruchamia</i> ndk. present, the everyday routine act against sentence 8's crisis.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Bez sprawnej instalacji sprężonego powietrza żaden duży silnik wysokoprężny nie może w ogóle wystartować.</div>
+      <div class="t">Without a working compressed-air installation, no large diesel engine can start at all.</div>
+      <div class="n">Closing sentence — the whole lesson's own logic in one line, D35's <i>wysokoprężny</i>
+      reactivated one last time to close the block.</div></div>
+
+    <h4>Dialog — mostek, sprężarkownia</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Dlaczego <span class="sp">sprężarka</span> numer jeden się nie <span class="sp">uruchamia</span>?</div>
+      <div class="t">— Why won't compressor number one start?</div>
+      <div class="n">Reflexive <i>uruchamia się</i>, D-owned pattern.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Bo <span class="sp">osuszacz</span> jest zapchany, a <span class="sp">chłodnica</span> nie obniża temperatury, więc sprężarka się zabezpiecza i wyłącza.</div>
+      <div class="t">— Because the dryer is clogged and the intercooler isn't lowering the temperature, so the compressor protects itself and shuts down.</div>
+      <div class="n">Two of today's own device nouns doing the diagnostic work in one line.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A czy możemy <span class="sp">zredukować</span> obciążenie i spróbować jeszcze raz?</div>
+      <div class="t">— And can we reduce the load and try again?</div>
+      <div class="n">Today's own perfective verb, in a question — production shape, not just recognition.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Proszę</span> najpierw <span class="sp">sprawdzić</span> poziom oleju, a potem <span class="sp">uruchomić</span> sprężarkę śrubową jako zapasową.</div>
+      <div class="t">— Please check the oil level first, then start the screw compressor as the spare.</div>
+      <div class="n"><i>proszę</i> + bezokolicznik, unflagged since D33; <i>najpierw…a potem</i>, D28's
+      sequencing adverbs, one last reactivation before the block closes.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three comprehension questions in Polish. Click to reveal the model answer.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Czym różni się sprężarka <b>tłokowa</b> od sprężarki <b>śrubowej</b>?</div>
+    <div class="qh">Sends you back to §2 (tłokowy, śrubowy) and §4 sentences 1–2.</div>
+    <div class="a"><span class="pl">Sprężarka tłokowa sprężarka powietrze TŁOKIEM poruszającym się w
+    cylindrze (D9); sprężarka śrubowa zagarnia powietrze parą wzajemnie zazębionych ŚRUB z gwintem
+    (D35).</span> Dwa różne mechanizmy, dwa przymiotniki na dwóch już posiadanych rzeczownikach.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Na ile <b>rozruchów</b> musi wystarczyć zapas sprężonego powietrza, według SOLAS, dla silnika NAWRACALNEGO i dla NIENAWRACALNEGO?</div>
+    <div class="qh">Sends you back to §3 and §4 sentence 7 — the verified numeral fact.</div>
+    <div class="a"><span class="pl">Dwanaście rozruchów dla silnika nawracalnego, sześć dla
+    nienawracalnego.</span> Oba liczebniki rządzą dopełniaczem liczby mnogiej rzeczownika <i>rozruch</i>
+    (D19's zasada 5+, reaktywowana w §3).</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Przetłumacz, bez cofania czasu: "The officer said that the pressure in the bottle is too low."</div>
+    <div class="qh">Written. Forces production of open risk #5 on a fresh sentence, not just recognition in §4.</div>
+    <div class="a"><span class="pl">Oficer powiedział, że ciśnienie w butli jest za niskie.</span>
+    <i>powiedział</i> przeszły, <b>jest</b> nieprzesunięte teraźniejsze — polski nie cofa czasu (D18/D33/
+    D40/D42/D43), niezależnie od tego, kiedy oficer to powiedział.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Twelve new headwords, one of them a twenty-six-session-old debt closed.</b> <i>sprężarka</i>
+    (D17) finally gets a real entry; <i>tłokowy</i> and <i>śrubowy</i> are built entirely from roots the
+    course already owns (D9's piston, D1/D35's screw), describing the machine's two rival architectures.</li>
+
+    <li><b>One debt deliberately left open.</b> The bare noun <i>ruch</i> ("motion") has now surfaced
+    unglossed four times (D18, D19, D23, D32) plus twice more inside today's own <i>rozruch</i> and
+    <i>uruchamiać/uruchomić</i> — neither of today's headwords IS <i>ruch</i>, so its own entry remains a
+    task for a future day, per PLAN-D44-D52.md's own structural note.</li>
+
+    <li><b>One grammar reactivation, on a new domain.</b> D30's <i>liczebnik w technice</i> applied to a
+    pressure specification instead of a linear dimension, plus D19's 5+ numeral rule on the SOLAS
+    starting-attempts count — no new form.</li>
+
+    <li><b>No new Tablica, case, tense or word-order instalment</b> — the D35–D43 block closes with no new
+    closed grammatical class beyond D26's own standing exception, <i>powinien</i>, exactly as
+    PLAN-D35-D43.md predicted.</li>
+
+    <li><b>Open risk #5 (backshifting) serviced in the reading (sentence 8) and retested in writing</b>
+    (Question 3), on fresh sentences built from today's own vocabulary.</li>
+
+    <li><b>The D35–D43 block is now complete.</b> A new plan, <b>PLAN-D44-D52.md</b>, was drafted today
+    per this course's standing practice and governs from tomorrow.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 44.</b> General Engineering — slot 3, opening the new D44–D52 block.
+  Topic per PLAN-D44-D52.md: <b>Klasyfikacja statków i nadzór klasowy</b> — classification societies (PRS,
+  DNV, Lloyd's Register), what a class certificate actually attests, and why an owner pays a private body
+  to inspect a ship the flag state already regulates. Grammar: consolidation only — D26's legal-prose
+  register applied to a private-certification context rather than state law; no new form expected.
+  <b>NO quiz</b> (44 is not a multiple of three; the next falls on session 45, DUE, covering Days 43–44,
+  and must retest open risk #5 directly).</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

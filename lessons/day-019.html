@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 19 — Arktyka i Północna Droga Morska</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 19 — Arktyka i Północna Droga Morska <span class="en">/ The Arctic and the Northern Sea Route</span></h1>
+  <div class="meta">Cykl: <b>Geopolityka morska</b> · Sesja <b>19</b> · Gramatyka: <b>ilość i miara + przyimek po</b> · <b>bez quizu</b> (następny w sesji 21, Dni 19–20)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Yesterday a Polish liner crossed the Atlantic in eight days and that was the fastest way from
+  Gdynia to New York that existed. Today the subject is the sea route that would make the Atlantic look
+  like a pond: <b>Północna Droga Morska</b>, the <b>Northern Sea Route</b>, which runs along the top of
+  Siberia from the Barents Sea to the Bering Strait and turns Rotterdam–Yokohama from about
+  <b>11 250</b> nautical miles into about <b>7 350</b>.</p>
+  <p>That is the whole commercial argument, and it is an argument made entirely of <b>numbers</b> —
+  distances, percentages, tonnages, ice thicknesses, months of the year, fees per mile. Which is why
+  today's grammar is <b>ilość i miara</b>, the language of quantity. Day 5 gave you the three numeral
+  brackets and Day 13 gave you dates and centuries, but you still cannot say "about eleven thousand",
+  "more than thirty per cent", "barely a fifth", "shorter by four thousand miles" or "one icebreaker
+  each" — and every one of those is needed to read a single paragraph about the Arctic. §3A closes that
+  gap and, more importantly, gives you the <b>one mechanism</b> that makes the whole set behave:
+  <i>około</i> is a preposition and the rest are transparent particles, and you can tell which is which
+  with a two-second test.</p>
+  <p>§3B then takes the preposition <b>po</b>, which has more jobs than any other word in Polish and
+  which you have been meeting unexplained since Day 1 (<i>po polsku</i>, <i>po wojnie</i>). Its most
+  useful and least guessable job is the <b>distributive</b>: <i>po jednym lodołamaczu</i> = "one
+  icebreaker each", where Spanish needs <i>cada uno</i> and English needs "apiece".</p>
+  <p>The geopolitics is worth stating plainly before the vocabulary, because the Polish sentences later
+  assume it. The route is genuinely shorter and genuinely dangerous. The Arctic has warmed
+  <b>nearly four times faster</b> than the global average since 1979 (Rantanen et al., <i>Communications
+  Earth &amp; Environment</i>, 2022), so the ice is thinning; but the sea is still frozen eight or nine
+  months a year, ships need reinforced hulls, and the whole corridor lies inside waters Russia
+  administers. Of roughly <b>37–38 million tonnes</b> carried on the route in 2024 and 2025, only about
+  <b>3 million</b> — under a tenth — was <b>transit</b>, traffic passing straight through; the rest was
+  Russian gas and oil going out from Yamal. And on <b>19 October 2025</b> a Chinese-operated container
+  ship, the <i>Istanbul Bridge</i>, berthed at Baltic Hub in <b>Gdańsk</b> after twenty days from
+  Ningbo — the first container ship ever to reach a Polish port by the Arctic — and the argument in
+  Poland about what that meant was immediate, loud, and is the reason this lesson exists.</p>
+  <div class="rule"><b>A note on what is recycled.</b> Four of today's fourteen words are ones you have
+  already met inside <i>other</i> words' family lists and have never been given properly:
+  <b>żegluga</b> (in <i>żagiel</i>'s family, and inside <i>Gdynia–Ameryka Linie Żeglugowe</i> yesterday),
+  <b>zgoda</b> (in <i>godzina</i>'s family), <b>przewaga</b> (in <i>waga</i>'s family, twice) and
+  <b>lodołamacz</b> (named in passing yesterday, in <i>transatlantyk</i>'s entry, as "the ship type
+  built differently again"). They are marked. Treat them as debts being paid, not as new load.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Fourteen entries. Three of them carry a genuinely new piece of sound history —
+  <b>skrót</b> and <b>roszczenie</b> both witness the <b>liquid metathesis</b>, the law that turned
+  <i>*gordъ</i> into <i>gród</i> and <i>*bergъ</i> into the <i>brzeg</i> under your <i>wybrzeże</i>;
+  and <b>zamarzać</b> is one of the six or seven words in the language where the letters <i>rz</i>
+  are <b>not</b> the digraph.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">lód</span><span class="e">ice</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>lód</b> · <b>Dop. sg. lodu</b> (ó → o, D2's alternation) · Cel. sg. <b>lodowi</b> · Narz. sg. <b>lodem</b> · <b>Miejsc. sg. lodzie</b> (d → dzi, D1) · Nom./Biern. pl. <b>lody</b> · Dop. pl. <b>lodów</b> · Miejsc. pl. <b>lodach</b></dd>
+        <dt>Uwaga</dt><dd>The plural <b>lody</b> means <b>ice cream</b>, and that is its ordinary everyday sense — <i>Poproszę lody</i> is an order in a café, not a request for a block of ice. Ice as a substance is a mass noun and stays singular: <i>morze pokryte lodem</i>.<br>Adjective <b>lodowy</b> (<i>góra lodowa</i> = an iceberg, literally "an ice mountain", exactly Ger. <i>Eisberg</i>) and <b>lodowaty</b> "icy, ice-cold", with the <b>-aty</b> suffix of D2's <i>zębaty</i>. The Arctic Ocean in Polish is <b>Ocean Lodowaty Północny</b> — "the icy northern ocean", using D14's <i>północ</i>. Also <b>lodowiec</b> "a glacier" (the <b>-owiec</b> of D18's <i>liniowiec</i>, applied to a thing rather than a ship), <b>oblodzenie</b> "icing", <b>pokrywa lodowa</b> "the ice cover", <b>kra</b> "an ice floe".</dd>
+        <dt>Etymologia</dt><dd>PSl <span class="mono">*ledъ</span>, with Baltic cognates (Lith. <i>lẽdas</i>, Latv. <i>ledus</i>) and <b>nothing at all outside Balto-Slavic</b>. Latin <i>glaciēs</i> → Sp. <b>hielo</b> comes from PIE <span class="mono">*gel-</span>, the root of English <i>cold</i> and <i>gelid</i>, and is completely unrelated. So <b>lód</b> joins the <b>"no free ride" set</b> named on Day 17 — <i>czas</i> (D7), <i>siła</i> (D8), <i>okres</i> and <i>grzbiet</i> (D15), <i>drgania</i> (D16), <i>żelazo</i> (D17), <i>skarb</i> (D18) — as its <b>eighth</b> member. Nothing in your Spanish will help. Learn it cold.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[lut]</span> — one syllable, and <b>two changes at once</b>: <b>ó</b> = [u] and the final <b>d devoices to [t]</b> (D1). Set that against the genitive <b>lodu</b> <span class="mono">[ˈlɔ.du]</span>, where the vowel is back to [ɔ] and the <i>d</i> is back to [d]. The nominative is the odd one out and the rest of the paradigm is regular — which is exactly what final devoicing plus a closed-syllable vowel does. Locative <b>lodzie</b> <span class="mono">[ˈlɔ.dʑɛ]</span>, with <i>dzi</i> = [dʑ], one soft sound.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>lód</i> → <b>Ocean Lodowaty</b>. And <i>lody</i> in the plural is ice cream — the one Polish word where getting the number wrong changes lunch.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">lodołamacz</span><span class="e">icebreaker <span class="gloss">· named D18</span></span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>lodołamacz</b> · <b>Dop. sg. lodołamacza</b> (the concrete <i>-a</i>, D2) · Cel. sg. <b>lodołamaczowi</b> · Narz. sg. <b>lodołamaczem</b> · Miejsc. sg. <b>lodołamaczu</b> (soft <i>cz</i> → <i>-u</i>) · Nom./Biern. pl. <b>lodołamacze</b> · Dop. pl. <b>lodołamaczy</b> · Narz. pl. <b>lodołamaczami</b></dd>
+        <dt>Morfologia</dt><dd>Three separate facts, and two of them are new.<br><b>(1) The interfix <i>-o-</i>.</b> <b>lod-</b> + <b>-o-</b> + <b>łam-</b> + <b>-acz</b>. Polish glues two roots together with a linking <b>-o-</b>, and once you see it you will see it everywhere: <i>wodospad</i> (a waterfall), <i>parowóz</i> (a steam locomotive), <i>listonosz</i> (a postman, "letter-carrier"), <i>drogowskaz</i> (a signpost), <i>ropociąg</i> — and <b>D12's <i>rurociąg</i></b>, which is <i>rur</i> + <i>-o-</i> + <i>ciąg</i> and which you have owned for seven days without knowing why the <i>o</i> was there.<br><b>(2) The suffix <i>-acz</i></b>, Tablica 7's <b>twenty-first</b> member and its first addition since Day 17. It builds a <b>doer or a doing-device</b> from a verb: <i>spawacz</i> (a welder), <i>tłumacz</i> (a translator), <i>słuchacz</i> (a listener), <i>odkurzacz</i> (a vacuum cleaner), <i>wyświetlacz</i> (a display), <i>rozdzielacz</i> (a manifold, a distributor). Put it beside its two neighbours: <b>-nik</b> (D16, <i>tłumik, wirnik</i>) leans towards a <b>part</b>, <b>-arka</b> (yesterday's quiz, <i>kruszarka</i>) towards a <b>machine</b>, <b>-acz</b> towards a <b>person or a simple device</b>. The tendency is real but not a law.<br><b>(3) The order of the parts.</b> Polish, German and English all put the <b>object first</b>: <i>lodo-łamacz</i>, <i>Eis-brecher</i>, <i>ice-breaker</i>. Spanish puts the <b>verb first</b>: <i>rompe-hielos</i>. Same machine, mirror-image morphology — and it is a reliable difference, not an accident (<i>sacacorchos</i>, <i>abrelatas</i>, <i>paraguas</i> all work the Spanish way).</dd>
+        <dt>Uwaga</dt><dd>The verb underneath is <b>łamać (impf., łamię / łamiesz) / złamać (pf.)</b>, "to break in two", with the noun <b>złamanie</b> (a fracture). Keep three D16–D17 verbs apart: <b>pękać</b> is to crack or split, <b>łamać</b> is to break through, <b>kruszyć</b> is to crumble — and D17's <i>kruchy</i> is the property that makes all three easy.<br>Frames: <b>atomowy lodołamacz</b> (a nuclear icebreaker — Russia is the only state that operates them), <b>asysta lodołamacza</b> "icebreaker escort", <b>iść za lodołamaczem</b> "to follow an icebreaker", with <i>za</i> + <b>narzędnik</b> — a <b>new job for <i>za</i></b>, the fifth, and this one is simply spatial "behind".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[lɔ.dɔˈwa.matʂ]</span> — four syllables, stress on <b>ŁA</b> as always. <b>ł</b> = [w], so the middle of the word sounds like English "wa"; <b>cz</b> = [tʂ], the hard one (D2), and it stays voiceless at the end. Try it slowly: <i>lo–do–ŁA–macz</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>rompehielos</i> read backwards. And the <b>-o-</b> in the middle is the same glue as in <i>rurociąg</i>, which you already had.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szlak</span><span class="e">route, trail</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>szlak</b> · <b>Dop./Miejsc. sg. szlaku</b> (velar → <i>-u</i> in both, D1/D2) · Cel. sg. <b>szlakowi</b> · Narz. sg. <b>szlakiem</b> (<i>-iem</i> after a velar, D3) · Nom./Biern. pl. <b>szlaki</b> · Dop. pl. <b>szlaków</b></dd>
+        <dt>Uwaga</dt><dd>A <i>szlak</i> is a <b>named, established way</b> — a route that exists as an idea, not a piece of ground. <b>szlak handlowy</b> (a trade route), <b>szlak żeglugowy</b> (a shipping route), <b>szlak turystyczny</b> (a waymarked path), <b>Jedwabny Szlak</b> (the Silk Road), and the phrase the Chinese use for exactly today's subject, <b>Polarny Jedwabny Szlak</b>.<br>Set it against three words you have or will meet: <b>droga</b> (D14) is any road or way; <b>trasa</b> is a specific routing, the line you actually follow (← Lat. <i>tractus</i>, cf. Sp. <i>traza, trazado</i>); <b>kurs</b> is a compass course. A ship on the Arctic <b>szlak</b> follows a <b>trasa</b> at a given <b>kurs</b>. Polish keeps all three apart and an engineer who uses <i>droga</i> for all of them sounds like a tourist.</dd>
+        <dt>Etymologia</dt><dd>German <b>Schlag</b> "a blow, a stroke" — and, in forestry, "a lane cut through a wood". A path is what you <b>beat</b> through something, which is also the metaphor in Spanish <i>abrir camino</i> and English <i>to blaze a trail</i>. Same German root as <i>schlagen</i>, and the same one that gave Polish <b>szlaban</b> ← <i>Schlagbaum</i>, "a barrier", literally "a beating-tree".<br><span class="gloss">The German count stood at twenty after Day 17 and wobbled on Day 18, where <i>rejs</i> could be German or Dutch. <i>Szlak</i> is unambiguous, so the count moves cleanly on. German loans in this course are now heavily concentrated in exactly two fields: <b>technical process</b> (<i>hartować, kształt, waga, gwałt</i>) and <b>routes and traffic</b> (<i>szlak, szlaban, rynek, handel</i>).</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ʂlak]</span> — <b>one syllable</b>. <b>sz</b> = [ʂ], the hard <i>sh</i> made with the tongue curled back, which Spanish does not have anywhere; the final <b>k</b> is voiceless and stays so. Do not soften it to [ɕ] (that is <i>ś</i>) — the difference between <i>szlak</i> and a hypothetical <i>ślak</i> is the difference between Polish and a foreign accent.</dd>
+      </dl><div class="hook"><b>Hook:</b> a <i>Schlag</i>, a blow — a route is beaten through. And <b>szlaban</b>, the barrier, is the same blow made into a tree across the road.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żegluga</span><span class="e">navigation, shipping <span class="gloss">· met D6, D18</span></span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>żegluga</b> · <b>Dop. sg. żeglugi</b> (<i>-i</i> after a velar, D3) · <b>Cel./Miejsc. sg. żegludze</b> (<b>g → dz</b>, the SECOND palatalisation — your sixth after <i>drodze, wadze, załodze, fladze, nodze</i>) · Biern. sg. <b>żeglugę</b> · Narz. sg. <b>żeglugą</b> · Nom./Biern. pl. <b>żeglugi</b> · Dop. pl. <b>żeglug</b> (zero ending, D5)</dd>
+        <dt>Uwaga</dt><dd><b>A debt.</b> You have seen this word twice: in the <i>żagiel</i> word-family on Day 6, and inside <b>Gdynia–Ameryka Linie <i>Żeglugowe</i></b> yesterday. It has never had an entry.<br><i>Żegluga</i> is navigation or shipping <b>as an activity or a sector</b>, never a single trip: <b>żegluga morska</b> (sea-going), <b>żegluga śródlądowa</b> (inland), <b>żegluga przybrzeżna</b> (coastal), <b>żegluga wielka</b> (deep-sea — hence D18's <i>kapitan żeglugi wielkiej</i>, a master mariner unlimited), <b>żegluga arktyczna</b>. Adjective <b>żeglugowy</b>; verb <b>żeglować</b> (D2's <i>-ować</i> class); agent <b>żeglarz</b> (a sailor, and in modern Polish specifically a yachtsman).<br>So the family now reads: <i>żagiel</i> (the sail) → <i>żeglować</i> (to sail) → <b>żegluga</b> (the sailing) and <i>żeglarz</i> (the sailor) and <i>żaglowiec</i> (the sailing ship, D18's <b>-owiec</b>).</dd>
+        <dt>Morfologia</dt><dd><b>żegl-</b> + the suffix <b>-uga</b>, which is rare and mildly archaic (<i>posługa, przysługa, wysługa</i> are the other members you will meet). Note the vowel: <b>żagiel</b> has <i>a</i>, <b>żegl-</b> has <i>e</i>. That is <b>D4's przegłos seen from the other side</b> — the Lechitic law that turned <i>e</i> into <i>a</i> before a hard dental, which is why <i>las</i> stands beside <i>leśny</i> and <i>miasto</i> beside <i>mieście</i>. Wherever a paradigm shows <i>a ~ e</i> across a hard/soft boundary, this is the law you are looking at.</dd>
+        <dt>Etymologia</dt><dd><b>żagiel</b> is itself an old Germanic loan — Ger. <b>Segel</b>, Eng. <i>sail</i> — so <b>żegluga</b> is a fully native Slavic derivational apparatus built on an <b>imported root</b>. That is the same shape as today's <b>przewaga</b> below, built on the German <i>Waage</i>. Two of today's fourteen are Polish morphology wrapped around a German core, which is a fair picture of the technical language as a whole.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ʐɛˈɡlu.ɡa]</span> — <b>ż</b> = [ʐ] (the voiced partner of <i>sz</i>), stress on <b>GLU</b>. The locative <b>żegludze</b> is <span class="mono">[ʐɛˈɡlu.dzɛ]</span>: <b>dz</b> here is <b>one sound</b> [dz], the voiced partner of <i>c</i> — not <i>d</i> followed by <i>z</i>. Hold that thought; today's <b>zamarzać</b> is the case where a two-letter sequence really is two sounds.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>żagiel → żegluga</i>: sail → sailing. And <i>żegludze</i> is your sixth <b>g→dz</b>, standing beside D18's <i>załodze</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tranzyt</span><span class="e">transit</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>tranzyt</b> · <b>Dop. sg. tranzytu</b> (abstract <i>-u</i>, D2) · Cel. sg. <b>tranzytowi</b> · Narz. sg. <b>tranzytem</b> · <b>Miejsc. sg. tranzycie</b> (t → ci, D1) · Nom./Biern. pl. <b>tranzyty</b> (rare) · Dop. pl. <b>tranzytów</b></dd>
+        <dt>Uwaga</dt><dd>Adjective <b>tranzytowy</b>; frames <b>ruch tranzytowy</b> (transit traffic), <b>kraj tranzytowy</b> (a transit country — which is what Poland is for half of Europe's freight), <b>tranzyt przez</b> + biernik.<br><b>Why the word carries the whole lesson.</b> In Arctic shipping statistics <i>tranzyt</i> means a voyage that goes <b>through</b> — in at one end, out at the other. It is opposed to <b>żegluga docelowa</b>, destination traffic, which starts or finishes inside the route. Of the roughly 37 million tonnes moved on the Northern Sea Route, only about 3 million is <i>tranzyt</i>; the rest is Russian gas and oil leaving Yamal. Everything anyone argues about — whether this is a world trade route or a national export pipeline — is contained in the gap between those two numbers, and you now have both words for it.</dd>
+        <dt>Etymologia</dt><dd>Latin <b>trānsitus</b> ← <b>trāns</b> "across" + <b>īre</b> "to go", so literally "a going-across". Spanish <i>tránsito</i>, free.<br>But there is a better fact underneath. Latin <b>īre</b> continues PIE <span class="mono">*h₁ei-</span> "to go" — and <b>that is the same root as Polish <i>iść</i></b> (PSl <span class="mono">*iti</span>, D17's whole prefixed-motion family). So <b>tranzyt</b> and <b>iść</b> are one verb met twice: once inherited straight down the Slavic line and once borrowed back through Latin. The same root sits inside Spanish <i>ir</i>, <i>ida</i>, <i>éxito</i> and <i>inicio</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈtran.zɨt]</span> — two syllables, stress on <b>TRAN</b> (penultimate, as always). <b>y</b> = [ɨ], the sound Spanish lacks. And note the <b>z</b>: it is voiced [z], where Spanish <i>tránsito</i> has [s]. The final <b>t</b> is voiceless anyway, so nothing devoices.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>tránsito</i> free — and the <i>-it-</i> in it is <b>iść</b>. Latin borrowed it back to you.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">skrót</span><span class="e">shortcut; abbreviation</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>skrót</b> · <b>Dop. sg. skrótu</b> · Cel. sg. <b>skrótowi</b> · Narz. sg. <b>skrótem</b> · <b>Miejsc. sg. skrócie</b> (t → ci) · Nom./Biern. pl. <b>skróty</b> · Dop. pl. <b>skrótów</b><br><b>The ó does NOT alternate.</b> Compare D2's <i>obrót / obrotu</i> and <i>wzór / wzoru</i>, where it does. There is no rule that predicts which; it is a fact about the paradigm, exactly as Day 18 said of <i>podróż</i> keeping its <i>ó</i> while its parent <i>droga / dróg</i> alternates. Learn it per word, and stop looking for the rule — there isn't one.</dd>
+        <dt>Uwaga</dt><dd>Two senses, both live. <b>(1) A shortcut:</b> <i>iść na skróty</i> "to take shortcuts" — plural, idiomatic, and morally loaded in exactly the way English and Spanish load it. <b>(2) An abbreviation:</b> <i>skrót NSR</i>, <i>w skrócie</i> "in short, to summarise", <i>skrót myślowy</i> "a mental shortcut, an elision".<br>Aspect pair: <b>skracać (impf., conj. III) / skrócić (pf., conj. II)</b> "to shorten". Note the vowel in the pair — <i>skróc-</i> against <i>skrac-</i>. That is the <b>secondary imperfective</b> lengthening D17 named: the imperfective is built from the perfective by stretching the root, and the stretch shows up as a vowel change.</dd>
+        <dt>Morfologia</dt><dd><b>s-</b> (D3's prefix, "off, down, together") + <b>krót-</b> ← <b>krótki</b> "short".<br><b>And here is a new sound law.</b> <i>Krótki</i> comes from PSl <span class="mono">*kortъkъ</span> — with the <i>-or-</i> the wrong way round. Polish systematically reordered the sequence <b>consonant + o/e + r/l + consonant</b> into <b>consonant + r/l + vowel + consonant</b>. This is <b>metateza płynna</b>, the <b>liquid metathesis</b>, and it is one of the defining events of the language:
+        <table class="g tight"><tr><th>Prasłowiański</th><th>Polski</th><th>You already own</th></tr>
+        <tr><td>*gordъ</td><td><b>gród</b></td><td>the <i>-gród</i> of <i>Nowogród, Starogard</i></td></tr>
+        <tr><td>*bergъ</td><td><b>brzeg</b></td><td>D5's <i>wybrzeże</i>, D18's <i>nabrzeże</i></td></tr>
+        <tr><td>*golva</td><td><b>głowa</b></td><td>a head</td></tr>
+        <tr><td>*melko</td><td><b>mleko</b></td><td>milk</td></tr>
+        <tr><td>*kortъkъ</td><td><b>krótki</b></td><td>today's <i>skrót</i></td></tr></table>
+        Russian did the same job differently (<i>город, берег, голова, молоко</i>, with the vowel doubled instead of moved), which is why Polish and Russian words for the same thing so often look scrambled relative to each other. Today's <b>roszczenie</b> witnesses the same law in its word-initial form.</dd>
+        <dt>Etymologia</dt><dd>Beyond Slavic: PIE <span class="mono">*(s)ker-</span> "to cut". Latin <b>curtus</b> → Sp. <b>corto</b>, <i>cortar</i>; English <i>short</i>, <i>shear</i>, <i>score</i>. So <b>krótki</b> and <b>corto</b> are genuinely the same word, and after eight days of roots with no Romance handhold, here is one that is free.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[skrut]</span> — one syllable, <b>ó</b> = [u], final <b>t</b> voiceless. The initial <b>skr-</b> cluster is easy for a Spanish speaker only if you resist adding an <i>e</i> in front: it is <i>skrót</i>, never <i>*eskrót</i>. Locative <b>skrócie</b> <span class="mono">[ˈskru.tɕɛ]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>corto → krótki → skrót</i>, and the Arctic route is exactly that: a <b>skrót</b>. The scrambled look of <i>krótki</i> against <i>corto</i> is the liquid metathesis, and you will now see it in <i>brzeg</i> and <i>głowa</i> too.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odległość</span><span class="e">distance</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>The <b>-ość</b> class (D2), so almost everything is one form: <b>Dop./Cel./Miejsc./Woł. sg. and Nom./Biern./Dop. pl. all = odległości</b> · Nom./Biern. sg. <b>odległość</b> · Narz. sg. <b>odległością</b> · Cel. pl. <b>odległościom</b> · Narz. pl. <b>odległościami</b> · Miejsc. pl. <b>odległościach</b>. Seven cells, one form. This class is the cheapest in the language and it is where most of your technical vocabulary lives.</dd>
+        <dt>Morfologia</dt><dd><b>od-</b> "away from" + <b>-leg-</b> ← <b>leżeć / -legać</b> "to lie" + <b>-ł-</b> + <b>-ość</b>. Literally "the state of lying away from".<br>And the root <b>leg- / łoż- / łóg-</b> is now a family of <b>six</b> that you have been assembling since Day 2 without being told they were one word:
+        <table class="g tight"><tr><th>Słowo</th><th>Dzień</th><th>Dosłownie</th></tr>
+        <tr><td>łożysko</td><td>D2</td><td>what a shaft <b>lies</b> in — a bearing</td></tr>
+        <tr><td>złoże</td><td>D12</td><td>what <b>lies</b> together underground — a deposit</td></tr>
+        <tr><td>zależeć od</td><td>D12</td><td>to <b>lie</b> upon — to depend on</td></tr>
+        <tr><td>załoga</td><td>D18</td><td>what is <b>laid</b> in place — a crew</td></tr>
+        <tr><td>podłoga</td><td>—</td><td>what <b>lies</b> underneath — a floor</td></tr>
+        <tr><td><b>odległość</b></td><td><b>D19</b></td><td>how far something <b>lies</b> off</td></tr></table>
+        One PSl root <span class="mono">*leg- / *log-</span> with the <b>e/o ablaut</b> Day 11 named, and the <b>g → ż</b> of the first palatalisation (D18's <i>podróż</i>) doing the rest.</dd>
+        <dt>Uwaga</dt><dd>Frames worth memorising whole: <b>odległość między</b> + narzędnik ("between"), <b>w odległości</b> + dopełniacz + <b>od</b> + dopełniacz — <i>w odległości stu mil od brzegu</i>, "at a distance of a hundred miles from the shore", which is the standard official way to place anything at sea; <b>na odległość</b> "at a distance, remotely".<br>Adjective <b>odległy</b> "distant, remote". Its comparative <i>odleglejszy</i> exists but nobody says it: use D8's <b>analytic</b> form, <b>bardziej odległy</b>. That is the rule Day 8 gave for exactly this case — when the synthetic form is a mouthful, Polish reaches for <i>bardziej</i>.</dd>
+        <dt>Etymologia</dt><dd>Entirely native, and the comparison is the point. <b>Polish measures distance by LYING</b> (<i>od-leg-łość</i>). <b>Latin measures it by STANDING</b>: <i>distantia</i> ← <i>dis-</i> + <i>stāre</i>, whence Sp. <i>distancia</i>. <b>German measures it by FARNESS</b>: <i>Entfernung</i> ← <i>fern</i>. Three languages, one concept, three postures — and, as it happens, today's <b>koszt</b> is built on that same Latin <i>stāre</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ɔˈdlɛ.ɡwɔɕtɕ]</span> — three syllables, <i>o–dle–głość</i>, stress on <b>DLE</b>. <b>ł</b> = [w] inside the cluster <i>-głość</i>, so the ending sounds like "gwoshch"; <b>-ość</b> = [ɔɕtɕ], D2's ending. The <b>d</b> before <i>l</i> stays voiced.</dd>
+      </dl><div class="hook"><b>Hook:</b> distance is <b>how far it lies</b>. Spanish stands apart, German is far away, Polish lies off — and the same root is already inside your <i>łożysko</i>, <i>złoże</i> and <i>załoga</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zgoda</span><span class="e">consent, permission <span class="gloss">· met in family</span></span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>zgoda</b> · <b>Dop. sg. zgody</b> · <b>Cel./Miejsc. sg. zgodzie</b> (d → dzi, D1) · Biern. sg. <b>zgodę</b> · <b>Narz. sg. zgodą</b> · Woł. <b>zgodo</b> · plural almost unused in the "consent" sense</dd>
+        <dt>Uwaga</dt><dd><b>A debt</b> — named twice inside <i>godzina</i>'s word-family and never given an entry. Three uses:<br><b>(1) Consent, permission.</b> <i>zgoda na przejście</i> (<i>na</i> + biernik for what is permitted), <b>za zgodą</b> + <b>NARZĘDNIK</b> = "with the consent of", <i>za zgodą Moskwy</i>. That is a <b>sixth job for <i>za</i></b> and the one this whole lesson turns on. <b>bez zgody</b> + dopełniacz is its negation and is the phrase in every article about the Arctic.<br><b>(2) Agreement, accord.</b> <i>dojść do zgody</i> "to reach an agreement"; <i>w zgodzie z</i> + narzędnik.<br><b>(3) As a one-word answer:</b> <b>Zgoda!</b> = "Agreed! / Done!" — a complete sentence, like Sp. <i>¡De acuerdo!</i><br>Verb <b>zgadzać się (impf.) / zgodzić się (pf.)</b> + <b>z</b> + narzędnik, "to agree with someone". And the workhorse of official and technical Polish: <b>zgodnie z</b> + narzędnik = "in accordance with" — <i>zgodnie z normą</i>, <i>zgodnie z przepisami</i>, <i>zgodnie z konwencją</i>. You will read that phrase in every standard, every regulation and every classification rule you ever open.</dd>
+        <dt>Morfologia</dt><dd><b>z-</b> + <b>god-</b> ← PSl <span class="mono">*godъ</span> "the fitting moment, the right time" — the root already under <b>godzina</b>, and under <i>pogoda</i> ("the weather" = the good time), <i>wygoda</i> (comfort), <i>dogodny</i> (convenient), <i>godny</i> (worthy), <i>niezgoda</i> (discord), <i>uzgodnić</i> (to agree on, to coordinate). PIE <span class="mono">*gʰedʰ-</span> "to join, to suit" — <b>the same root as English <i>good</i> and <i>gather</i></b>. A permission, in Polish, is literally a <b>fitting-together</b>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈzɡɔ.da]</span> — stress on <b>ZGO</b>. The initial <b>zg</b> cluster is fully voiced; do not let the <i>z</i> go to [s] (Polish assimilates <i>towards</i> the following consonant, and <i>g</i> is voiced, so the whole cluster is voiced — the same rule that made D3's <i>gładki</i> come out [ˈɡwatkʲi]). Locative <b>zgodzie</b> <span class="mono">[ˈzɡɔ.dʑɛ]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> the same root as <i>godzina</i>, <i>pogoda</i> and English <b>good</b> — consent is things fitting together. And learn <b>za zgodą</b> + narzędnik as a single block; you will need it in the third reading sentence.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">roszczenie</span><span class="e">claim (of right)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>roszczenie</b> · <b>Dop. sg. roszczenia</b> · Cel./Miejsc. sg. <b>roszczeniu</b> · Narz. sg. <b>roszczeniem</b> · Nom./Biern. pl. <b>roszczenia</b> · <b>Dop. pl. roszczeń</b> (zero ending + the palatal <i>ń</i> it leaves behind, D5) · Cel. pl. <b>roszczeniom</b> · Narz. pl. <b>roszczeniami</b> · Miejsc. pl. <b>roszczeniach</b></dd>
+        <dt>Morfologia</dt><dd>A <b>verbal noun</b> in D2's <b>-nie</b>, from the verb <b>rościć</b> (<i>rościć sobie prawo do</i> + dop. = "to claim a right to").<br><b>The consonant change is the lesson here.</b> <i>rościć</i> → <i>roszczenie</i> is <b>ść → szcz</b>, and it is completely regular for this class: <i>czyścić → czyszczenie</i>, <i>puścić → puszczać</i>, <i>gościć → goszczenie</i>, <i>mścić → zemsta / mszczenie</i>. Put it in the series you already have — Day 4 gave you <b>st → ść</b> (<i>miasto / mieście</i>). Now you have the second step: <b>ść → szcz</b>. One consonant group, two palatalisations, and it is the softer of the two that a verbal noun triggers.</dd>
+        <dt>Etymologia</dt><dd><b>rościć</b> ← PSl <span class="mono">*orstiti</span>, which is the <b>causative</b> of <span class="mono">*orsti</span> "to grow" — the verb that gives modern <b>rosnąć</b> "to grow" and <b>wzrost</b> "growth, increase" (which you will need in about five minutes for percentages). So <i>rościć</i> originally meant "to <b>make</b> something grow", then "to raise, to stir up", and only from the seventeenth century "to assert a claim". <b>A claim is something you make grow.</b> The old sense survives in a technical corner: <i>roszczenie zboża</i> still means germinating grain.<br>And <span class="mono">*orsti → rosnąć</span> is the <b>liquid metathesis again</b>, in its word-initial form: an initial <i>or-</i> flips to <i>ro-</i>. The other witnesses are <span class="mono">*orbota → <b>robota</b></span> (work) and <span class="mono">*olkъtь → <b>łokieć</b></span> (an elbow — and a unit of length, which is why the Spanish <i>codo</i> and the English <i>cubit</i> are the same idea). <b>Two of today's fourteen words are evidence for one sound law</b>, which is the point of teaching it once rather than fourteen times.</dd>
+        <dt>Uwaga</dt><dd>Legal and diplomatic register: <b>roszczenie terytorialne</b> (a territorial claim), <b>wysunąć roszczenia</b> (to advance claims), <b>zrzec się roszczeń</b> (to renounce them — <i>zrzec się</i> + dopełniacz), <b>bezpodstawne roszczenie</b> (a groundless claim).<br><b>English "claim" splits in two in Polish</b>, and getting it wrong is an error of substance, not style: <b>roszczenie</b> is a <b>demand of right</b> — what a state asserts over a strait. <b>twierdzenie</b> is an <b>assertion of fact</b> — what a person says is true, and it is D17's <i>twardy</i> family (<i>twierdzić</i>, to make firm; <i>twierdza</i>, a fortress; <i>twierdzenie</i>, also a theorem). Russia <i>twierdzi</i> that the straits are internal waters; that assertion supports a <i>roszczenie</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[rɔʂˈtʂɛ.ɲɛ]</span> — four syllables, stress on <b>CZE</b>. <b>szcz</b> = [ʂtʂ], and it is genuinely <b>two consonants</b>, not one: say <i>sz</i>, then <i>cz</i>, then run them together. It is the cluster in <i>szczęście</i> (happiness) and <i>Szczecin</i>, and Poles enjoy watching foreigners meet it. The final <b>-nie</b> is [ɲɛ], with [ɲ] = Spanish <b>ñ</b>.</dd>
+      </dl><div class="hook"><b>Hook:</b> a claim is a thing you make <b>grow</b> — <i>rościć</i> is the causative of <i>rosnąć</i>. And keep <b>roszczenie</b> (a right demanded) apart from <b>twierdzenie</b> (a fact asserted).</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">topnieć / stopnieć</span><span class="e">to melt (intransitive)</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>Niedokonany <i>topnieć</i>, present:</b> <b>topnieję · topniejesz · topnieje · topniejemy · topniejecie · topnieją</b> — the <b>-eć / -eję</b> class, which is the <b>fifth</b> conjugation pattern this course has named after D2's <i>-ę/-isz</i> and <i>-ować/-uję</i>, D2's conj. III <i>-am/-asz</i> and D7's <i>-em/-esz</i>.<br><b>Past:</b> <b>topniał · topniała · topniało · topnieli · topniały</b>. Look at the vowel — <b>-e-</b> in the present, <b>-a-</b> in the masculine and feminine past. That is <b>D4's przegłos</b> once more: <i>e</i> becomes <i>a</i> before a hard dental (the <i>ł</i> of the past participle is hard), and it stays <i>e</i> before the soft <i>-li</i> of the virile plural. Exactly the <i>miasto / mieście</i> alternation, met in a verb instead of a noun.<br><b>Dokonany: stopnieć</b> (D3's <i>s-</i>) — also <b>roztopić się</b> for a full thaw.</dd>
+        <dt>Uwaga</dt><dd><b>Polish has two verbs where English and Spanish have one.</b>
+        <table class="g tight"><tr><th>Verb</th><th>Type</th><th>Example</th></tr>
+        <tr><td>topić / stopić</td><td><b>transitive</b> — to melt <i>something</i></td><td><i>stopić żelazo</i> (D17)</td></tr>
+        <tr><td><b>topnieć</b> / stopnieć</td><td><b>intransitive</b> — to <i>be</i> melting</td><td><i>lód topnieje</i></td></tr></table>
+        The suffix <b>-nieć</b> is precisely what turns a root into an <b>inchoative intransitive</b>, "to become X": <i>ciemnieć</i> (to darken), <i>jaśnieć</i> (to brighten), <i>mocnieć</i> (to strengthen), <i>tanieć</i> (to get cheaper), <i>drożeć</i> (to get dearer). If you know an adjective, you can usually build the verb.<br>Figurative and very common: <b>przewaga topnieje</b>, an advantage melting away — the same image Spanish uses in <i>se derrite</i> and English in "melts away". Also <i>lodowce topnieją</i>, <i>pokrywa lodowa topnieje</i>.</dd>
+        <dt>Etymologia</dt><dd>PSl <span class="mono">*topiti</span> "to melt; to drown", and both senses are original — to the language, melting metal and drowning a man are one event, something dissolved into a liquid. Day 17 already showed you the consequence: <b>stop</b> "an alloy" is the zero-suffix noun of <i>stopić</i>, and D11's <b>potop</b> "the Flood" is the same verb with <i>po-</i>. Nothing in Latin corresponds; Sp. <i>derretir</i> ← <i>dēterere</i> "to wear away" is a different picture altogether. Another root with no handhold.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈtɔp.ɲɛtɕ]</span> — two syllables, stress on <b>TOP</b>. The <b>ni</b> is <b>[ɲ]</b>, one palatal sound = Spanish <b>ñ</b>, not <i>n</i> + <i>i</i>. The infinitive ending <b>-eć</b> is [ɛtɕ], soft. Present <b>topnieje</b> <span class="mono">[tɔpˈɲɛ.jɛ]</span>; past <b>topniał</b> <span class="mono">[ˈtɔp.ɲaw]</span>, ending in [w] because <b>ł</b> = [w].</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>topnieć</i> is the intransitive twin of <i>stopić</i>, whose noun is D17's <b>stop</b>. Melting metal gives you an alloy; melting ice gives you a <b>szlak</b>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zamarzać / zamarznąć</span><span class="e">to freeze over</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>Niedokonany <i>zamarzać</i></b>, conj. III (D2): <b>zamarzam · zamarzasz · zamarza · zamarzamy · zamarzacie · zamarzają</b>.<br><b>Dokonany <i>zamarznąć</i></b>, conj. I, the <b>-nąć</b> class of D16's <i>pęknąć</i>: <b>zamarznę · zamarzniesz · zamarznie · zamarzniemy · zamarzniecie · zamarzną</b> — and remember that a perfective's present-shaped forms are a <b>future</b> (D2).<br><b>Past (pf.): zamarzł · zamarzła · zamarzło · zamarzli · zamarzły.</b> Note that the <b>-ną-</b> disappears in the past — <i>zamarzł</i>, not <i>*zamarznął</i> — exactly as D16's <i>pękł</i> stands beside <i>pęknął</i>. This is normal for <i>-nąć</i> verbs whose root ends in a consonant cluster.<br><b>Imiesłów bierny: zamarznięty</b> (D9's <i>-ty</i>) — <i>zamarznięte morze</i>, a frozen-over sea.</dd>
+        <dt>Rodzina</dt><dd><b>mróz</b> "frost" (dop. <b>mrozu</b>, ó/o), <b>mrozić / zamrozić</b> "to freeze <i>something</i>" — so this root has the same transitive/intransitive split as today's <i>topić / topnieć</i>, and in the same direction. <b>zamrażarka</b> "a freezer", with yesterday's quiz suffix <b>-arka</b>. <b>zmarzlina</b> and <b>wieczna zmarzlina</b> = <b>permafrost</b>, literally "eternal frozen-ground", the thing under every Siberian port on this route. <b>odmrożenie</b> "frostbite". <b>mroźny</b> "frosty".</dd>
+        <dt>Wymowa</dt><dd><b>This entry exists for its pronunciation.</b> In <i>zamarzać, zamarznąć, marznąć, zmarzlina</i> the letters <b>rz are NOT the digraph [ʐ]</b>. They are <b>r + z</b>, two separate sounds:
+        <table class="g tight"><tr><th>Pisownia</th><th>Wymowa</th><th>Dlaczego</th></tr>
+        <tr><td><b>marzec</b> "March"</td><td><span class="mono">[ˈma.ʐɛts]</span></td><td>real digraph: old soft <i>r'</i></td></tr>
+        <tr><td><b>marznąć</b> "to freeze"</td><td><span class="mono">[ˈmar.znɔɲtɕ]</span></td><td><i>r</i> ends the root <b>mar-</b>, <i>z</i> starts <b>-znąć</b></td></tr></table>
+        Four identical letters, two different words, and <b>only the etymology tells them apart</b>. The reason: the digraph <i>rz</i> is the modern descendant of an old <b>soft r'</b> (that is why <i>morze</i> ← <span class="mono">*morje</span>, <i>rzeka</i>, <i>przez</i> all have it), whereas here the <i>r</i> belongs to the root <b>mar- / mróz-</b> and simply happens to be followed by a <i>z</i> across a morpheme boundary. Say <b>za-MAR-znąć</b>, with an audible rolled <i>r</i>.<br>The complete exception list is short and worth owning: <b>marznąć, zamarznąć, zmarzlina, mierzić, obmierzły, tarzać się</b> (whence, genuinely, the name <i>Tarzan</i>), and anything with the prefixes <i>super-, hiper-, cyber-</i> (<i>superzespół</i>). Everywhere else, <i>rz</i> = [ʐ].<br><span class="gloss">Compare today's <b>przewaga</b> <span class="mono">[pʂɛˈva.ɡa]</span>, where the <i>rz</i> IS the digraph — devoiced to [ʂ] after the voiceless <i>p</i>. Two words in one lesson, same three letters, different histories.</span></dd>
+        <dt>Etymologia</dt><dd>PSl <span class="mono">*mьrznǫti</span>, beside <span class="mono">*morzъ</span> "frost" → <b>mróz</b>. Latin <i>gelāre</i> → Sp. <b>helar</b>, <i>hielo</i>, from the <span class="mono">*gel-</span> root that also failed to help you with <i>lód</i> this morning. Two words for the same weather, and neither of them is free.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>marzec</b> [ˈmaʐɛts] against <b>marznąć</b> [ˈmarznɔɲtɕ]. If you can hear that difference you have understood the entire history of the letter <i>rz</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przewaga</span><span class="e">advantage, superiority <span class="gloss">· met in family ×2</span></span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>przewaga</b> · <b>Dop. sg. przewagi</b> (<i>-i</i> after a velar) · <b>Cel./Miejsc. sg. przewadze</b> (g → dz — your <b>seventh</b>, and the second in today's lesson after <i>żegludze</i>) · Biern. sg. <b>przewagę</b> · Narz. sg. <b>przewagą</b> · Nom./Biern. pl. <b>przewagi</b> · Dop. pl. <b>przewag</b></dd>
+        <dt>Uwaga</dt><dd><b>A debt</b> — listed twice in <i>waga</i>'s family (with <i>równowaga</i> on Day 3, and again on Day 16) and never given an entry.<br>Frames: <b>przewaga nad</b> + <b>narzędnik</b> ("an advantage over" — <i>nad</i> + narz., D3), <b>przewaga liczebna</b> (numerical superiority), <b>mieć / zdobyć / utracić przewagę</b>, <b>zdecydowana przewaga</b> (a decisive advantage).<br>Also the verb <b>przeważać</b> "to predominate, to outweigh" and — very useful — the adverb <b>przeważnie</b> "mostly, for the most part", which you will meet constantly and which is now transparent: "in a way that outweighs".</dd>
+        <dt>Morfologia</dt><dd><b>prze-</b> "over, across, through" (D3's prefix list) + <b>waga</b> "a scale, a weight" ← MHG <i>wāge</i> / Ger. <b>Waage</b>, which the log calls the <b>ninth German loan and the most productive of them all</b>. Its Polish derivatives now number ten: <i>uwaga</i> (attention), <i>odwaga</i> (courage), <b>przewaga</b>, <i>powaga</i> (gravity), <i>rozwaga</i> (prudence), <i>zniewaga</i> (an insult), <i>ważny</i> (important, D14), <i>ważyć</i> (to weigh, D16), <i>równowaga</i> (balance, D3), <i>wyważenie</i> (balancing, D16).<br><b>An advantage, in Polish, is a weight on one side of the scale.</b> Spanish took a different picture: <i>ventaja</i> ← OFr <i>avantage</i> ← <i>avant</i> "in front", so a Spanish advantage is a position ahead. Polish weighs; Spanish stands in front. Neither is more logical, and remembering which one you are speaking is half of sounding native.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[pʂɛˈva.ɡa]</span> — three syllables, stress on <b>WA</b>. The <b>prze-</b> is [pʂɛ]: the <i>rz</i> is the <b>genuine digraph</b> [ʐ], <b>devoiced to [ʂ]</b> because it follows a voiceless <i>p</i> (D3's cluster rule — the last consonant of a cluster decides, and here the <i>p</i> is doing the deciding backwards). Locative <b>przewadze</b> <span class="mono">[pʂɛˈva.dzɛ]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>przewaga</i> = the weight that tips the scale. And put it beside <b>zamarzać</b>: one <i>rz</i> real, one accidental, in the same lesson.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">koszt</span><span class="e">cost</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>koszt</b> · <b>Dop. sg. kosztu</b> (abstract <i>-u</i>) · Cel. sg. <b>kosztowi</b> · <b>Narz. sg. kosztem</b> · Miejsc. sg. <b>koszcie</b> (rare) · <b>Nom./Biern. pl. koszty</b> · <b>Dop. pl. kosztów</b> · Cel. pl. <b>kosztom</b> · Narz. pl. <b>kosztami</b> · Miejsc. pl. <b>kosztach</b><br><b>The word lives in the plural.</b> Polish talks about <i>koszty</i> exactly as English talks about "costs" and Spanish about <i>costes</i>; the singular <i>koszt</i> is used for one identified charge (<i>koszt paliwa</i>) or in the frozen phrase below.</dd>
+        <dt>Uwaga</dt><dd><b>kosztem</b> + <b>DOPEŁNIACZ</b> = "at the cost of" — <i>kosztem czasu</i>, <i>kosztem bezpieczeństwa</i>. That is a <b>bare instrumental</b> (D3) doing on its own what Spanish needs three words for (<i>a costa de</i>) and English needs three for as well. Learn it as a block.<br>Technical frames: <b>koszty stałe / zmienne</b> (fixed / variable), <b>koszt jednostkowy</b> (unit cost), <b>ponieść koszty</b> "to bear the costs" (<i>ponieść</i> is D17's prefixed <i>nieść</i>), <b>obniżyć koszty</b> (to cut costs).<br>Verb <b>kosztować</b> (D2's <i>-ować</i>): <i>Ile to kosztuje?</i></dd>
+        <dt>Etymologia</dt><dd>German <b>Kost / kosten</b> ← Latin <b>cōnstāre</b> "to stand together, to be settled at a price" ← <i>con-</i> + <b>stāre</b>. Spanish <b>costar, coste, costo</b> — free.<br><b>And a genuine curiosity.</b> German has <i>two</i> verbs <i>kosten</i>: one "to cost" (← <i>cōnstāre</i>) and one "to taste" (← Lat. <i>gustāre</i>, via OHG <i>kostōn</i>). Polish borrowed <b>both</b>, and they fell together: <b>kosztować</b> means "to cost" (<i>To kosztuje sto złotych</i>) <b>and</b> "to taste" (<i>kosztować zupy</i>, with the <b>dopełniacz</b> of the partitive — you taste <i>some of</i> the soup). Two Latin verbs, one German shape, one Polish word.<br><span class="gloss">Note the internal echo: <i>stāre</i> "to stand" is also the root of Latin <i>distantia</i> — so today's <b>koszt</b> and the Latin word behind <b>odległość</b> come from the same verb.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[kɔʂt]</span> — <b>one syllable</b>. The <b>szt</b> cluster is both voiceless and needs no help; Spanish speakers find it easy, English speakers try to add a vowel. Plural <b>koszty</b> <span class="mono">[ˈkɔʂ.tɨ]</span>, with <b>y</b> = [ɨ].</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>coste → Kost → koszt</i>, Latin through German into Polish. And <b>kosztem</b>, one word with no preposition, is "at the cost of".</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">opłata</span><span class="e">fee, charge</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>opłata</b> · <b>Dop. sg. opłaty</b> · <b>Cel./Miejsc. sg. opłacie</b> (t → ci, D1) · Biern. sg. <b>opłatę</b> · Narz. sg. <b>opłatą</b> · Nom./Biern. pl. <b>opłaty</b> · <b>Dop. pl. opłat</b> (zero ending, D5) · Cel. pl. <b>opłatom</b> · Narz. pl. <b>opłatami</b></dd>
+        <dt>Morfologia</dt><dd><b>o-</b> (D3's prefix, here in its completive job) + <b>-płat-</b> ← <b>płacić</b> (D5) + the feminine <b>-a</b>. This is a <b>zero-suffix deverbal noun</b> of the type Day 17 named for <i>stop</i> and Day 3 for <i>pomiar</i>: take the verb root, hang a bare ending on it, done.<br><b>And then run the prefix machine.</b> Day 17 showed you one root of motion generating forty verbs. Here is the same engine on money:
+        <table class="g tight"><tr><th>Słowo</th><th>Prefiks</th><th>Znaczenie</th></tr>
+        <tr><td><b>opłata</b></td><td>o-</td><td>a fee, a charge</td></tr>
+        <tr><td>zapłata</td><td>za-</td><td>payment (the act, the sum)</td></tr>
+        <tr><td>wypłata</td><td>wy-</td><td>a disbursement; payday</td></tr>
+        <tr><td>spłata</td><td>s-</td><td>a repayment <span class="gloss">(the verb <i>spłacono</i> was in yesterday's sentence 2)</span></td></tr>
+        <tr><td>dopłata</td><td>do-</td><td>a surcharge, a top-up</td></tr>
+        <tr><td>przedpłata</td><td>przed-</td><td>a prepayment</td></tr></table>
+        Six nouns, one root, six prefixes you already own. This is why Polish vocabulary stops growing linearly after about Day 15 — you are no longer learning words, you are learning combinations.</dd>
+        <dt>Uwaga</dt><dd><b>opłata za</b> + biernik (D5's <i>za</i> of exchange): <i>opłata za przejście</i>, <i>opłata za tonę</i>. Standing collocations: <b>opłata portowa</b> (port dues), <b>opłata celna</b> (a customs charge — on D12's <i>cło</i>), <b>opłata lodołamaczowa</b> (icebreaker dues), <b>opłata drogowa</b> (a toll).<br>Two derivatives worth having: <b>opłacalny</b> "worth it, profitable" — with the <b>-alny</b> suffix from yesterday's quiz word <i>obciążalność</i> — and its noun <b>opłacalność</b>, "viability". That word decides whether a shipping route exists, and you can now take it apart into <b>o + płat + al + n + ość</b>, five morphemes, every one of them already yours.</dd>
+        <dt>Etymologia</dt><dd><b>płacić</b> ← PSl <span class="mono">*platiti</span> ← <span class="mono">*platъ</span> <b>"a piece of cloth"</b> — because cloth <i>was</i> money, in bolts, before coin reached the Slavic world. The same root gives <b>płótno</b> (linen) and <b>płat</b> (a sheet, a patch, a lobe — as in <i>płat skrzydła</i>, an aerofoil section). So <b>opłata</b> and <b>płótno</b> are the same word, and Polish keeps a barter economy folded inside its word for a fee. Latin <i>pretium</i> → Sp. <i>precio</i> is unrelated and no help.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ɔˈpwa.ta]</span> — three syllables, stress on <b>PŁA</b>. <b>ł</b> = [w], so the middle syllable is "pwa", never "pla". This is the single most common Spanish-speaker error in Polish, because <i>pl</i> is a perfectly good Spanish cluster and <i>pw</i> is not. Locative <b>opłacie</b> <span class="mono">[ɔˈpwa.tɕɛ]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>opłacalność</b> — "is it worth it?" — is the whole Arctic question in one word, and it is five morphemes you already own. And a fee is a piece of <i>cloth</i>: <i>opłata</i> and <i>płótno</i> are one root.</div></div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — Ilość i miara / Saying how much</h3>
+  <p>Day 5 gave you the three numeral brackets and Day 13 gave you dates. What you still cannot do is
+  <b>modify</b> a number — and almost nothing in a technical or political text is a bare number. It is
+  "about eleven thousand", "more than thirty per cent", "barely a tenth", "shorter by four thousand
+  miles", "at a rate of two per convoy". This section is a closed list of about a dozen words plus
+  <b>one mechanism</b> that tells you what each of them does to the case.</p>
+
+  <div class="rule"><b>The mechanism, stated once.</b> The Polish words for "about / more than / nearly /
+  at least / barely" fall into <b>two classes that behave completely differently</b>:<br><br>
+  <b>(1) PREPOSITIONS.</b> They govern the <b>DOPEŁNIACZ</b> themselves, so the numeral goes into the
+  genitive too. There are only three you need: <b>około</b>, <b>poniżej</b>, <b>powyżej</b> (plus
+  <i>do</i> "up to").<br><br>
+  <b>(2) TRANSPARENT PARTICLES.</b> They add meaning and <b>change nothing</b>. The numeral keeps
+  exactly the government it had on Day 5. This is the larger group: <b>ponad, prawie, blisko, niemal,
+  co najmniej, co najwyżej, zaledwie, aż, tylko, mniej więcej</b>.<br><br>
+  <b>The two-second test: delete the word.</b> If the sentence still stands, it was transparent.
+  <i>ponad sto statków</i> → <i>sto statków</i> ✔ (transparent). <i>około stu statków</i> →
+  <i>*stu statków</i> ✘ — the genitive <i>stu</i> is now floating with nothing to license it, so
+  <i>około</i> was a preposition.</div>
+
+  <div class="scroll"><table class="g">
+    <tr><th>Słowo</th><th>Znaczenie</th><th>Klasa</th><th>Przykład</th></tr>
+    <tr><td>około</td><td>about, around</td><td><b>przyimek + dop.</b></td><td>około <b>stu</b> mil</td></tr>
+    <tr><td>poniżej / powyżej</td><td>below / above</td><td><b>przyimek + dop.</b></td><td>poniżej <b>dziesięciu</b> procent</td></tr>
+    <tr><td>do</td><td>up to</td><td><b>przyimek + dop.</b></td><td>do <b>trzydziestu</b> jednostek</td></tr>
+    <tr><td>ponad</td><td>more than, over</td><td>partykuła</td><td>ponad <b>sto</b> mil</td></tr>
+    <tr><td>prawie / niemal</td><td>almost</td><td>partykuła</td><td>prawie <b>dwa</b> tygodnie</td></tr>
+    <tr><td>blisko</td><td>nearly, close to</td><td>partykuła</td><td>blisko <b>cztery</b> tysiące</td></tr>
+    <tr><td>co najmniej / co najwyżej</td><td>at least / at most</td><td>partykuła</td><td>co najmniej <b>pięć</b> statków</td></tr>
+    <tr><td>zaledwie</td><td>barely, only (disappointingly)</td><td>partykuła</td><td>zaledwie <b>osiem</b> procent</td></tr>
+    <tr><td>aż</td><td>as much as (surprisingly)</td><td>partykuła</td><td>aż <b>sześćdziesiąt</b> milionów <span class="gloss">(D18, sentence 2)</span></td></tr>
+    <tr><td>tylko</td><td>only (neutrally)</td><td>partykuła</td><td>tylko <b>trzy</b> miliony ton</td></tr>
+    <tr><td>mniej więcej</td><td>more or less</td><td>partykuła</td><td>mniej więcej <b>dwa</b> tygodnie</td></tr>
+  </table></div>
+
+  <p><b>A footnote on <i>ponad</i>.</b> It <i>is</i> also a genuine preposition in its spatial life —
+  <i>ponad chmurami</i> "above the clouds", + narzędnik. But in front of a number it is a particle and
+  governs nothing. Same word, two jobs, and the number tells you which.</p>
+
+  <p><b>And a warning about <i>zaledwie</i> and <i>aż</i>.</b> Neither is neutral. <i>Zaledwie</i> means
+  the number is <b>smaller than you expected</b>; <i>aż</i> means it is <b>larger</b>. They are how a
+  Polish writer editorialises without adding a clause, and if you use them for a plain "only" and "as
+  much as" you will accidentally take sides. <i>Tylko</i> is the neutral "only".</p>
+
+  <h4>The agreement rule, generalised</h4>
+  <div class="rule"><b>Anything that forces the DOPEŁNIACZ forces the NEUTER SINGULAR verb.</b><br>
+  Day 5 gave you this for numerals from five up. It is not a fact about numerals. It is a fact about
+  <b>genitive subjects</b>, and it covers every quantifier in the language at once:<br>
+  <i>Pięć statków <b>przypłynęło</b></i> · <i>Około stu statków <b>przypłynęło</b></i> ·
+  <i>Dużo statków <b>przypłynęło</b></i> · <i>Wiele statków <b>przypłynęło</b></i> ·
+  <i>Kilka statków <b>przypłynęło</b></i> · <i>Mało statków <b>przypłynęło</b></i>.<br>
+  One rule, said once, retires six separate things you would otherwise memorise.</div>
+
+  <div class="scroll"><table class="g">
+    <tr><th>Podmiot</th><th>Przypadek</th><th>Czasownik</th><th>Przykład</th></tr>
+    <tr><td>jeden</td><td>mianownik sg.</td><td>sg., zgodny w rodzaju</td><td>Jeden statek <b>przypłynął</b>.</td></tr>
+    <tr><td>dwa · trzy · cztery</td><td>mianownik pl.</td><td><b>liczba mnoga</b></td><td>Trzy statki <b>przypłynęły</b>.</td></tr>
+    <tr><td>pięć i więcej</td><td><b>dopełniacz</b></td><td><b>nijaki, sg.</b></td><td>Pięć statków <b>przypłynęło</b>.</td></tr>
+    <tr><td>około / ponad / dużo / wiele…</td><td><b>dopełniacz</b></td><td><b>nijaki, sg.</b></td><td>Ponad sto statków <b>przypłynęło</b>.</td></tr>
+    <tr><td><b>rzeczowniki ilości</b><br>(większość, połowa, część)</td><td>they are <b>nouns</b></td><td>agrees with the <b>noun</b></td><td><b>Większość</b> statków <b>przypłynęła</b>. (f. sg.)</td></tr>
+  </table></div>
+  <p class="gloss">That last row is the one that trips people. <i>Większość, połowa, część, grupa</i> are
+  ordinary feminine nouns that happen to mean quantities, so the verb agrees with <b>them</b>, not with
+  what they count. You will also hear <i>Większość statków przypłynęło</i> in speech, by attraction to
+  the genitive — it is common and it is not standard.</p>
+
+  <h4>Procenty</h4>
+  <p><b>procent</b> is a masculine noun, and it has one irregularity you must simply take: after every
+  numeral from two upwards the form is <b>procent</b>, the genitive plural, identical to the nominative
+  singular. <i>Dwa <b>procent</b>, pięć <b>procent</b>, trzydzieści <b>procent</b></i> — never
+  <i>*dwa procenty</i>. (The plural <i>procenty</i> exists, but it means <b>interest</b> on a loan.)</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Konstrukcja</th><th>Przypadek</th><th>Przykład</th><th>Po hiszpańsku</th></tr>
+    <tr><td>a share of a whole</td><td>dop. of the whole</td><td>osiem procent <b>ładunku</b></td><td>el ocho por ciento de la carga</td></tr>
+    <tr><td>change <b>BY</b> an amount</td><td><b>o</b> + <b>BIERNIK</b></td><td>wzrósł <b>o</b> dwadzieścia procent</td><td>subió <b>un</b> 20 %</td></tr>
+    <tr><td>change <b>TO</b> a level</td><td><b>do</b> + dopełniacz</td><td>wzrósł <b>do</b> trzydziestu ośmiu milionów</td><td>subió <b>a</b> 38 millones</td></tr>
+    <tr><td>a multiple</td><td>adverb in <b>-krotnie</b></td><td><b>dwukrotnie</b> większy</td><td>el doble de grande</td></tr>
+    <tr><td>a multiple, colloquially</td><td><b>razy</b> + comparative</td><td><b>dwa razy</b> szybciej</td><td>dos veces más rápido</td></tr>
+  </table></div>
+  <p>The verbs of movement in figures are <b>wzrosnąć / rosnąć</b> (to rise — and note that this is
+  today's <b>roszczenie</b> root), <b>spaść / spadać</b> (to fall), <b>wynieść / wynosić</b> (to amount
+  to), <b>stanowić</b> (to constitute, to make up). <i>Tranzyt <b>stanowi</b> osiem procent ładunku</i>
+  = "transit constitutes 8% of the cargo", and <i>stanowić</i> takes an ordinary <b>biernik</b>.</p>
+
+  <h4>Ułamki / Fractions</h4>
+  <p>Fractions are feminine because the noun <b>część</b> "part" is understood inside them:
+  <b>jedna trzecia</b> (⅓), <b>dwie trzecie</b> (⅔), <b>trzy czwarte</b> (¾), <b>połowa</b> (½),
+  <b>ćwierć</b> (¼). They take the <b>dopełniacz</b> of what they divide, and the verb follows the
+  <b>numerator</b> under Day 5's brackets: <i>Jedna trzecia trasy <b>była</b> zamarznięta</i> (f. sg.)
+  · <i>Dwie trzecie ładunku <b>stanowiły</b> gaz i ropa</i> (pl.) · <i>Pięć szóstych roku
+  <b>było</b> pod lodem</i> (n. sg.).</p>
+  <p>Two irregulars carry most of the traffic: <b>pół</b> + dopełniacz (<i>pół roku</i>, <i>pół
+  miliona</i>) and <b>półtora</b> + <b>dopełniacz liczby pojedynczej</b> (<i>półtora roku</i> = a year
+  and a half; feminine <i>półtorej</i>: <i>półtorej godziny</i>). <i>Półtora</i> is literally
+  <b>pół + wtóra</b>, "half of the second" — you count the first whole and take half of the next, which
+  is exactly the Latin logic in <i>sesqui-</i>.</p>
+
+  <h4>Wymiary: three ways to state a measurement</h4>
+  <div class="scroll"><table class="g">
+    <tr><th>Konstrukcja</th><th>Przypadek</th><th>Przykład</th><th>Rejestr</th></tr>
+    <tr><td><b>mieć</b> + biernik + dop.</td><td>acc. of extent, gen. of the dimension</td><td>Statek <b>ma</b> dwieście metrów <b>długości</b>.</td><td>ordinary</td></tr>
+    <tr><td><b>wynosić</b> + biernik</td><td>biernik</td><td>Odległość <b>wynosi</b> siedem tysięcy mil.</td><td>official, technical</td></tr>
+    <tr><td><b>o</b> + <b>MIEJSCOWNIK</b></td><td>miejscownik</td><td>statek <b>o długości</b> dwustu metrów</td><td>specification, catalogue</td></tr>
+  </table></div>
+  <p>That third one is a <b>new job for <i>o</i></b>. Until today <i>o</i> + miejscownik meant "about,
+  concerning" (<i>myśleć o rezonansie</i>, D16). It also means <b>"having as a characteristic"</b>, and
+  in that job it is how every specification sheet in Polish is written: <i>silnik o mocy stu kilowatów</i>,
+  <i>rura o średnicy pięćdziesięciu milimetrów</i>, <i>stal o wytrzymałości …</i>. Learn the frame
+  <b>o + [property in miejscownik] + [figure in dopełniaczu]</b> and you can read a datasheet.</p>
+
+  <div class="rule"><b>The payoff: one preposition, two cases, two jobs.</b><br>
+  <b><i>o</i> + MIEJSCOWNIK</b> = a <b>characteristic</b>. <i>statek <b>o długości</b> dwustu metrów</i>
+  — "a ship <b>of</b> 200 m length".<br>
+  <b><i>o</i> + BIERNIK</b> = a <b>difference</b>. <i>trasa krótsza <b>o cztery tysiące</b> mil</i> —
+  "a route shorter <b>by</b> 4 000 miles".<br>
+  Nothing but the case distinguishes them. <i>o długości</i> (miejsc.) against <i>o długość</i>
+  (biern.) are two different statements, and this is the cleanest example the course has produced of
+  why the endings are not decoration.</div>
+
+  <p>The <b>o + biernik of difference</b> is the direct extension of Day 8's comparative, and it comes
+  with its own question word:</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Pytanie</th><th>Odpowiedź</th><th>Przykład</th></tr>
+    <tr><td><b>O ile?</b> — by how much?</td><td><b>o</b> + biernik</td><td>Krótsza <b>o cztery tysiące mil</b>, <b>o czterdzieści procent</b>.</td></tr>
+    <tr><td><b>Ile razy?</b> — how many times?</td><td><b>razy</b> / <b>-krotnie</b></td><td><b>Dwa razy</b> krótsza. <b>Dwukrotnie</b> krótsza.</td></tr>
+    <tr><td><b>Od kogo/czego?</b> — than what?</td><td><b>od</b> + dopełniacz (D8)</td><td>Krótsza <b>od trasy przez Kanał Sueski</b>.</td></tr>
+  </table></div>
+
+  <h4>Szyk wyrazów, odcinek dziewiętnasty: approximation by word order</h4>
+  <p>Eighteen instalments have said that Polish word order is free because the endings carry the
+  grammar. Here is a place where the order carries <b>meaning</b> that nothing else carries.</p>
+  <div class="rule"><b>Reverse the numeral and the noun, and you have said "roughly".</b><br>
+  <i>dwadzieścia lat</i> = <b>twenty years</b>. <i><b>lat dwadzieścia</b></i> = <b>some twenty years</b>,
+  twenty-odd.<br>
+  <i>sto mil</i> = a hundred miles. <i><b>mil sto</b></i> = a hundred miles or so.<br>
+  There is a colloquial partner: <b>z(e)</b> + biernik — <i><b>ze sto</b> mil</i>, "about a hundred
+  miles" — which is <i>z</i>'s fifth job and is spoken rather than written.<br>
+  <b>Why this works.</b> The numeral is one of the very few elements in a Polish noun phrase whose
+  position <i>is</i> fixed (like Day 2's genitive modifier, which must follow its head). Because the
+  slot is normally fixed, moving it is <b>marked</b> — and Polish spends the markedness on
+  approximation. Where the order is free it means nothing; where it is fixed, breaking it means
+  something. That is the whole theory of Polish word order in two sentences.</div>
+
+  <h3>§3B — Przyimek <i>po</i> / The preposition <i>po</i></h3>
+  <p>You have been using <i>po</i> since Day 1 without being told what it is: <i>po polsku</i>,
+  <i>po wojnie</i>, <i>potem</i>. It is the busiest preposition in the language, it takes two cases, and
+  the case is the only thing that separates its jobs. Here is the whole thing on one sheet.</p>
+
+  <div class="scroll"><table class="g">
+    <tr><th>Zadanie</th><th>Przypadek</th><th>Przykład</th><th>Po hiszpańsku</th></tr>
+    <tr><td><b>1. after</b> (time)</td><td><b>miejscownik</b></td><td><b>po</b> wojnie · <b>po</b> dwudziestu dniach</td><td>después de</td></tr>
+    <tr><td><b>2. over, around</b> (motion on a surface, no goal)</td><td><b>miejscownik</b></td><td>pływać <b>po</b> morzu · chodzić <b>po</b> pokładzie</td><td>por</td></tr>
+    <tr><td><b>3. by, from</b> (a sign or a source)</td><td><b>miejscownik</b></td><td>poznać <b>po</b> głosie · dziedziczyć <b>po</b> ojcu</td><td>por / de</td></tr>
+    <tr><td><b>4. DISTRIBUTIVE: each, apiece</b></td><td><b>miejscownik</b> (with <i>jeden</i> / a bare singular)</td><td><b>po</b> jednym lodołamaczu · <b>po</b> kilogramie</td><td>uno cada uno</td></tr>
+    <tr><td><b>4b. DISTRIBUTIVE with 2+</b></td><td><b>biernik</b></td><td><b>po</b> dwa statki · <b>po</b> pięć ton</td><td>de dos en dos</td></tr>
+    <tr><td><b>5. (to go) for, to fetch</b></td><td><b>biernik</b></td><td>iść <b>po</b> wodę · wrócić <b>po</b> dokumenty</td><td>ir a por</td></tr>
+    <tr><td><b>6. up to</b> (a limit reached)</td><td><b>biernik</b></td><td>woda <b>po</b> kolana · <b>po</b> dziś dzień</td><td>hasta</td></tr>
+  </table></div>
+
+  <p><b>Job 2 is worth stopping on</b>, because it is the missing partner of something you learned on
+  Day 4. <i>Po</i> + miejscownik is <b>motion over a surface with no destination</b>, and that is
+  exactly what the <b>indeterminate</b> motion verbs are for: <i>pływać <b>po</b> morzu</i> "to sail
+  about the sea", <i>chodzić <b>po</b> mieście</i> "to walk around town", <i>podróżować <b>po</b>
+  świecie</i>. Compare <b>na morzu</b> (miejsc., static — you are simply there) and <b>do portu</b>
+  (dop., a goal). Three prepositions, three relations to a place, and the verb you choose has to match.</p>
+
+  <div class="rule"><b>THE DISTRIBUTIVE, which is the point of §3B.</b><br>
+  Polish has a dedicated grammatical construction for "one each / two apiece / at a rate of", where
+  Spanish must say <i>cada uno</i> or <i>a razón de</i> and English must say "each" or "apiece". It is
+  <b>po</b>, and it splits by the size of the number:<br><br>
+  <b>po + MIEJSCOWNIK</b> — with <i>jeden</i> and with a bare singular noun:<br>
+  <i>Konwój dostał <b>po jednym lodołamaczu</b>.</i> Each convoy got one icebreaker.<br>
+  <i>Weszli <b>po jednym</b>.</i> They went in one at a time.<br>
+  <i>Zapłacili <b>po tysiącu</b> dolarów.</i> They paid a thousand dollars each.<br><br>
+  <b>po + BIERNIK</b> — with two and upwards (the biernik of these numerals looks like the nominative,
+  so the form is simply the bare numeral):<br>
+  <i>Statki szły <b>po dwa</b>.</i> The ships went in twos.<br>
+  <i>Zapłacili <b>po dwa tysiące</b> dolarów.</i> They paid two thousand dollars <b>each</b>.<br>
+  <i>Dostali <b>po pięć ton</b> paliwa.</i><br><br>
+  <b>Price uses it too:</b> <i><b>Po ile</b> są bilety?</i> "How much are the tickets (apiece)?" —
+  <i>po dwa złote za sztukę</i>.<br>
+  <b>And three fossils to learn whole:</b> <b>po kolei</b> "one after another, in turn" ·
+  <b>po trochu</b> "little by little" · <b>po jednemu / po jednym</b> "one at a time".</div>
+
+  <p><b>Why you cannot skip this.</b> Without <i>po</i>, <i>Zapłacili dwa tysiące dolarów</i> means they
+  paid two thousand <b>between them</b>. With it, <i>Zapłacili <b>po</b> dwa tysiące dolarów</i> means
+  two thousand <b>each</b>. One syllable, and the invoice differs by however many of them there were.
+  Spanish and English need a whole extra word and often leave it out; Polish puts it in the grammar and
+  the ambiguity does not arise.</p>
+
+  <p class="gloss">And the last <i>po</i> is the one you met first: <b>po polsku, po angielsku, po
+  hiszpańsku</b> — an old frozen form (neither of the two cases above, but a fossilised adverbial) that
+  survives only in this frame and in a few phrases like <i>po ludzku</i> "humanly", <i>po cichu</i>
+  "quietly". Say <i>mówić po polsku</i>, never <i>*mówić polski</i>.</p>
+</section>
+
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Eight sentences and a four-line dialogue, running from the geography to the invoice.
+  Every sentence carries at least one quantity expression from §3A; three carry <i>po</i>; and two carry
+  an <b>unshifted present inside a <i>że</i>-clause</b>, which is yesterday's most dangerous rule and
+  will now appear in every reading passage from here on. Click any line for the translation and the
+  note.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Północna Droga Morska to <span class="sp">szlak</span> żeglugowy, który biegnie wzdłuż północnych brzegów Syberii — od Morza Barentsa aż do Cieśniny Beringa.</div>
+      <div class="t">The Northern Sea Route is a shipping route that runs along the northern shores of Siberia, from the Barents Sea all the way to the Bering Strait.</div>
+      <div class="n"><b>to</b> is the equative "is" of a definition (D17, Q3) — no <i>być</i>, no instrumental, just <i>X to Y</i>. <b>szlak żeglugowy</b> is today's noun with today's adjective, and the adjective <b>follows</b> because it classifies (D2). <b>który biegnie</b> — D11's relative pronoun, masculine from <i>szlak</i>, nominative from its own clause; <b>biec / biegnąć</b> is a <b>determinate</b> motion verb (D4's system), the partner of <i>biegać</i>, and Polish uses it of roads and routes exactly as Spanish uses <i>correr</i> in <i>la carretera corre…</i> <span class="gloss">Met in passing, not counted as new: <b>wzdłuż</b> + dopełniacz, "along" — and it is transparent, being <i>wz-</i> + <i>dłuż</i> ← <i>długi</i>, the root of D3's <i>długość</i>. <b>aż do</b> intensifies the endpoint: "all the way to".</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Z Rotterdamu do Jokohamy przez Kanał Sueski jest <span class="sp">około</span> jedenastu tysięcy dwustu pięćdziesięciu mil morskich, a przez Arktykę tylko siedem tysięcy trzysta pięćdziesiąt — trasa jest <span class="sp">krótsza o</span> blisko cztery tysiące mil, czyli o czterdzieści procent.</div>
+      <div class="t">From Rotterdam to Yokohama by the Suez Canal it is about 11,250 nautical miles, and by the Arctic only 7,350 — the route is shorter by nearly four thousand miles, that is, by forty per cent.</div>
+      <div class="n"><b>The sentence of the lesson.</b> Look at what each quantity word does. <b>około</b> is a <b>preposition</b>, so everything behind it goes into the <b>dopełniacz</b>: <i>jedenast<b>u</b> tysięc<b>y</b> dwust<b>u</b> pięćdziesięci<b>u</b> mil</i> — every element of the numeral declines. <b>tylko</b> and <b>blisko</b> are <b>transparent</b>, so <i>siedem tysięcy trzysta pięćdziesiąt</i> and <i>cztery tysiące</i> stay in the form they would have had anyway. Delete them and nothing breaks; delete <i>około</i> and the sentence collapses. <b>krótsza o</b> + <b>BIERNIK</b> is the <b>difference</b> frame — <i>o cztery tysiące mil</i>, <i>o czterdzieści procent</i> — and it hangs off D8's comparative. <b>czyli</b> = "that is, i.e.", the connector that reformulates.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Rosja twierdzi, że cieśniny tej drogi <span class="sp">są</span> jej wodami wewnętrznymi, i wymaga <span class="sp">zgody</span> na przejście; Stany Zjednoczone odpowiadają, że jest to szlak międzynarodowy.</div>
+      <div class="t">Russia asserts that the straits of this route are her internal waters, and requires consent for passage; the United States replies that it is an international route.</div>
+      <div class="n"><b>twierdzi, że … są</b> — the present tense stands (D18 §3A). English must write "are" here too, but Spanish would reach for <i>fueran / eran</i> in some framings and you must not. <b>twierdzić</b> is D17's <i>twardy</i> family: to assert is to make firm, and its noun <b>twierdzenie</b> is the one you must not confuse with today's <b>roszczenie</b>. <b>wymaga zgody</b> — <i>wymagać</i> + <b>dopełniacz</b> (D-verb-government), with today's noun; and <b>zgoda na</b> + biernik for what is permitted. <b>Stany Zjednoczone odpowiadają</b> — a plural country name takes a plural verb. <b>jest to</b> is the inverted equative, a shade more formal than <i>to jest</i>, common in official prose. <span class="gloss"><i>są … wodami wewnętrznymi</i> is <i>być</i> + a noun predicate in the narzędnik. That rule was rehearsed twenty-two times and generalised yesterday; it is now yours, and this is the last time this course will point it out in a reading passage.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. <span class="sp">Zaledwie</span> osiem procent ładunku stanowi <span class="sp">tranzyt</span>: <span class="sp">ponad</span> trzydzieści milionów ton to rosyjski gaz i ropa, które płyną z Jamału na wschód i na zachód.</div>
+      <div class="t">Barely eight per cent of the cargo is transit: more than thirty million tonnes is Russian gas and oil, going out from Yamal to the east and to the west.</div>
+      <div class="n">The whole geopolitical argument in one line. <b>osiem procent</b> — the noun stays <b>procent</b> (genitive plural, identical to the nominative singular) after any numeral from two up. <b>ładunku</b> is the <b>dopełniacz of the whole</b> that a percentage divides. <b>stanowi</b> is 3rd sg. because <i>osiem procent</i> is a five-and-up quantity — Day 5's neuter-singular agreement, in the present. <b>zaledwie</b> and <b>ponad</b> are both transparent particles, and both are loaded: <i>zaledwie</i> says the figure is smaller than you would expect, <i>ponad</i> that the other one is large. Polish editorialises with particles rather than adjectives. <b>ropa</b> (D12) and <b>gaz</b> (D12) recycled. <span class="gloss">Met in passing, not counted as new: <b>ładunek</b> "cargo, load" — and you can build it: <i>ładować</i> "to load" + D10's German-derived suffix <b>-unek</b>, the same one in <i>rysunek, kierunek, ratunek, rachunek</i>.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Przez osiem albo dziewięć miesięcy w roku morze jest <span class="sp">zamarznięte</span>, więc statki potrzebują wzmocnień lodowych, a najsłabsze jednostki mogą iść tylko <span class="sp">po jednym</span>, za <span class="sp">lodołamaczem</span>.</div>
+      <div class="t">For eight or nine months of the year the sea is frozen over, so ships need ice strengthening, and the weakest vessels can go only one at a time, behind an icebreaker.</div>
+      <div class="n"><b>przez</b> + biernik of <b>duration</b> — yesterday's third job for <i>przez</i>, recycled deliberately. <b>jest zamarznięte</b> is D9's passive participle in <i>-ty</i> used as a <b>state</b>, not an action — D10 warned that <i>być</i> + participle is a state and that Poles avoid the true passive; this is the state. <b>po jednym</b> is §3B's <b>distributive</b>: <i>po</i> + <b>miejscownik</b> with <i>jeden</i>, "one at a time". <b>za lodołamaczem</b> — <i>za</i> + <b>narzędnik</b>, spatially "behind", the fifth job of <i>za</i> in this course. <span class="gloss">Met in passing: <b>potrzebować</b> + <b>dopełniacz</b> (another genitive-governing verb, beside <i>wymagać</i> and D7's <i>uczyć się</i>); <b>wzmocnienie</b> ← <i>wzmocnić</i> ← D2's <i>moc</i>, gen. pl. <b>wzmocnień</b>; <b>jednostka</b> "a unit", and in shipping "a vessel"; <b>najsłabszy</b> is D8's superlative of <i>słaby</i>.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Polski Rejestr Statków nadaje takim statkom znaki L1A, L1, L2 i L3: L1A oznacza <span class="sp">żeglugę</span> w ciężkich warunkach lodowych bez asysty <span class="sp">lodołamacza</span>, a L3 — tylko w lekkich.</div>
+      <div class="t">The Polish Register of Shipping assigns such ships the marks L1A, L1, L2 and L3: L1A means navigation in heavy ice conditions without icebreaker assistance, and L3 only in light ones.</div>
+      <div class="n">Real notation from a real classification society, and it is Polish. <b>nadaje takim statkom znaki</b> — a textbook three-argument clause: subject in the <b>mianownik</b>, indirect object in the <b>CELOWNIK</b> (<i>takim statkom</i>, D6), direct object in the <b>biernik</b> (<i>znaki</i>). Three cases, no ambiguity, and you could reorder all three without losing anything. <b>żeglugę</b> is today's noun in the biernik. <b>bez asysty lodołamacza</b> — <i>bez</i> + dopełniacz, and then a <b>second genitive nested inside it</b> (<i>asysty <b>lodołamacza</b></i>), which is D2's rule that a genitive modifier follows its head and can stack. <span class="gloss">Met in passing: <b>warunek</b> "a condition", another <b>-unek</b>; <b>oznaczać</b> ← <i>o-</i> + D14's <i>znak</i>; <b>asysta</b>, an internationalism.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Dziewiętnastego października dwa tysiące dwudziestego piątego roku chiński kontenerowiec „Istanbul Bridge" wszedł do Gdańska <span class="sp">po dwudziestu dniach</span> drogi z Chin — dwa razy szybciej niż przez Kanał Sueski.</div>
+      <div class="t">On 19 October 2025 the Chinese container ship <i>Istanbul Bridge</i> entered Gdańsk after twenty days out of China — twice as fast as by the Suez Canal.</div>
+      <div class="n">A Day 13 date at full length, entirely in the <b>dopełniacz</b> with no preposition, and note that in a year only the <b>last elements</b> become ordinals: <i>dwa tysiące</i> stays a frozen cardinal, <i>dwudziestego piątego</i> declines. <b>wszedł do</b> — D17's rule that the prefix and the preposition must agree (<i>w-</i> goes with <i>do</i>), on the suppletive <i>szedł</i> stem. <b>po dwudziestu dniach</b> is <i>po</i> + <b>miejscownik</b> in its <b>temporal</b> job, §3B row 1 — and the numeral is in the locative too (<i>dwudziest<b>u</b> dni<b>ach</b></i>). <b>dwa razy szybciej</b> is §3A's multiple frame on D8's comparative adverb. <b>kontenerowiec</b> uses D18's ship suffix <b>-owiec</b>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. <span class="sp">Przewaga</span> Arktyki to <span class="sp">odległość</span> i czas, ale <span class="sp">koszty</span> są inne: <span class="sp">opłata</span> za przejście, ubezpieczenie, sezon krótszy niż pół roku i <span class="sp">zgoda</span>, którą wydaje tylko jedno państwo.</div>
+      <div class="t">The Arctic's advantage is distance and time, but the costs are different: a fee for passage, insurance, a season shorter than half a year, and a permission that only one state issues.</div>
+      <div class="n">Six of today's fourteen words in one sentence, which is why it comes last. <b>Przewaga Arktyki</b> — D2's genitive modifier following its head. <b>to</b> equative again, and note that a single <i>to</i> happily takes a <b>compound</b> predicate (<i>odległość i czas</i>). <b>koszty</b> in the plural, as the word normally lives. <b>opłata za</b> + biernik (D5's <i>za</i> of exchange). <b>krótszy niż pół roku</b> — D8's comparison frame with <i>niż</i>, and <b>pół</b> + <b>dopełniacz</b> from §3A. <b>którą wydaje</b> — D11's relative pronoun in the <b>biernik</b> (feminine, from <i>zgoda</i>), and the clause is <b>OVS</b>: object first, verb, then subject <i>jedno państwo</i>. Nothing is ambiguous because <i>którą</i> is unmistakably accusative and <i>państwo</i> unmistakably nominative — this is the freedom the endings buy, used to put the new information last. <span class="gloss">Met in passing: <b>ubezpieczenie</b>, which you can build from D-vocabulary's <i>bezpieczeństwo</i>; <b>wydawać</b> "to issue, to publish, to spend".</span></div></div>
+
+  </div>
+
+  <h4>Dialog — armator i inżynier</h4>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">O ile</span> krótsza jest ta trasa?</div>
+      <div class="t">— By how much is this route shorter?</div>
+      <div class="n"><b>O ile?</b> is the question word that §3A introduced, and it demands an answer in <b>o</b> + <b>biernik</b>. Note that it is <i>o ile</i> for a difference and <i>ile razy</i> for a multiple — two different questions with two different answer shapes.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Krótsza <span class="sp">o blisko</span> cztery tysiące mil, czyli <span class="sp">mniej więcej</span> o dwa tygodnie. Ale armator mówi, że koszt ubezpieczenia <span class="sp">rośnie o</span> trzydzieści procent.</div>
+      <div class="t">— Shorter by nearly four thousand miles, that is, by roughly two weeks. But the shipowner says the cost of the insurance rises by thirty per cent.</div>
+      <div class="n">Three quantity devices in one turn: <b>blisko</b> and <b>mniej więcej</b> transparent, <b>o</b> + biernik twice for the difference, and <b>rosnąć o</b> + biernik for a change <i>by</i> an amount (against <i>rosnąć do</i> + dop. for a level reached). <b>mówi, że … rośnie</b> — the <b>present stays present</b> in reported speech, and here English agrees; the trap is elsewhere. <b>koszt ubezpieczenia</b> — genitive modifier, D2. <b>armator</b> is yesterday's word.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A lodołamacze?</div>
+      <div class="t">— And the icebreakers?</div>
+      <div class="n">A one-word question. <b>a</b> at the start of a clause is not "and" but the <b>contrastive</b> "and what about…", "whereas" — Polish keeps <i>i</i> (simple addition) and <i>a</i> (contrast) rigidly apart, where Spanish uses <i>y</i> for both. Getting this wrong is the most audible small error a Spanish speaker makes.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Po jednym</span> na konwój. Kapitan powiedział mi wczoraj, że bez zgody Moskwy nikt tam <span class="sp">nie płynie</span>.</div>
+      <div class="t">— One each per convoy. The captain told me yesterday that without Moscow's consent nobody sails there.</div>
+      <div class="n">The pay-off line. <b>Po jednym</b> — the distributive with <i>po</i> + miejscownik, and <b>na konwój</b> + biernik for the rate ("per convoy"), which is <i>na</i>'s distributive job and pairs with <i>po</i> constantly (<i>po dwa na statek</i>, <i>po pięć na tonę</i>). <b>powiedział mi</b> — <i>powiedzieć</i> + <b>CELOWNIK</b> of the person, D18 §3B's informing group. <b>że … nie płynie</b> — <b>an unshifted present in reported speech, and this is the one that will catch you</b>: Spanish requires <i>que nadie navegaba</i> and English "that nobody sailed", but Polish leaves the present standing because it was true when he spoke. Write <i>*że nikt nie płynął</i> and you have said nobody <i>had been</i> sailing, which is a different and wrong claim. <b>nikt … nie płynie</b> — D16's obligatory double negative, with <b>bez zgody</b> + dopełniacz built on top.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <p class="gloss">Three questions: one on the <i>o</i> + biernik of difference, one on percentage agreement,
+  and one that asks you to <b>produce</b> both halves of the distributive. Answer aloud in full sentences
+  before revealing anything — and for question 3, write it down first.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. O ile krótsza jest droga przez Arktykę niż przez Kanał Sueski?</div>
+    <div class="qh">The question word fixes the shape of the answer. Give the figure two ways: in miles and in per cent.</div>
+    <div class="a"><span class="pl">Droga przez Arktykę jest krótsza o blisko cztery tysiące mil morskich, czyli o około czterdzieści procent.</span><br>
+    <b>O ile?</b> can only be answered with <b>o</b> + <b>BIERNIK</b>. <i>o cztery tysiące mil</i>,
+    <i>o czterdzieści procent</i> — the numerals are in their bare nominative-shaped accusative and the
+    nouns take the government the numeral gives them (<i>tysiące</i> takes <i>mil</i> in the genitive
+    plural; <i>procent</i> is invariable after a numeral).<br>
+    <b>Now the contrast that makes the case matter.</b> Put the two <i>o</i>-phrases side by side:<br>
+    <i>trasa krótsza <b>o cztery tysiące mil</b></i> — <b>biernik</b>, a difference: "shorter <b>by</b>
+    4 000 miles".<br>
+    <i>trasa <b>o długości</b> siedmiu tysięcy mil</i> — <b>miejscownik</b>, a characteristic: "a route
+    <b>of</b> 7 000 miles' length".<br>
+    One preposition, two cases, two unrelated meanings, and no other signal. If you are ever unsure which
+    you want, ask whether you are describing the thing or comparing it.<br>
+    <span class="gloss">One honest complication. Inside an <i>o</i>-phrase, <b>o około</b> + the bare
+    accusative (<i>o około czterdzieści procent</i>) is what people actually write and say, because the
+    <i>o</i> has already assigned the case and <i>około</i> is left modifying loosely. Purists prefer
+    <i>o około czterdziestu procent</i>. Both are met; if you would rather not choose, <b>mniej więcej</b>
+    is transparent in every position and is never wrong.</span></div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Ile procent ładunku na Północnej Drodze Morskiej stanowi tranzyt, a co stanowi resztę?</div>
+    <div class="qh">Two clauses. Watch the verb ending in the first one — it is the whole of Day 5's agreement rule in a single syllable.</div>
+    <div class="a"><span class="pl">Tranzyt stanowi zaledwie osiem procent ładunku; resztę stanowi rosyjski gaz i ropa, które płyną z Jamału.</span><br>
+    <b>Three things to check in your own answer.</b><br>
+    <b>(1) The form of <i>procent</i>.</b> After <i>osiem</i> it is <b>procent</b>, never
+    <i>*procenty</i>. That form belongs to a bank.<br>
+    <b>(2) The verb.</b> If you had put the quantity first — <i>Osiem procent ładunku <b>stanowi</b>
+    tranzyt</i> — the verb is <b>3rd person singular</b>, and in the past it would be the
+    <b>neuter singular</b> <i>stanowiło</i>, because a five-and-up quantity is a genitive subject. Say
+    <i>*Osiem procent stanowią</i> and you have applied the 2–4 bracket by mistake.<br>
+    <b>(3) The word order is doing work.</b> Both <i>Tranzyt stanowi osiem procent</i> and
+    <i>Osiem procent stanowi tranzyt</i> are correct and mean the same thing, because <i>stanowić</i>
+    takes a biernik that here looks like its nominative. Which you choose depends on what is
+    <b>known</b> and what is <b>new</b> — D1's rule, still the only rule of Polish word order that
+    matters. If the topic is the route, start with <i>osiem procent</i>. If the topic is transit, start
+    with <i>tranzyt</i>.<br>
+    <span class="gloss">And <i>reszta</i> "the rest" behaves like <i>większość</i>: it is an ordinary
+    feminine noun, so <i>Resztę stanowi…</i> puts it in the biernik and the verb agrees with what
+    follows.</span></div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Przetłumacz na polski: „The ships went in one at a time, and each of them paid two thousand dollars."</div>
+    <div class="qh">Write it before you look. This needs <b>both</b> halves of the distributive — and English hides the construction, so you have to notice it twice.</div>
+    <div class="a"><span class="pl">Statki wchodziły po jednym, a każdy z nich zapłacił po dwa tysiące dolarów.</span><br>
+    <b>Two distributives, two different cases.</b><br>
+    <b>po jednym</b> — <i>po</i> + <b>MIEJSCOWNIK</b>, because the number is <i>jeden</i>. "One at a
+    time."<br>
+    <b>po dwa tysiące</b> — <i>po</i> + <b>BIERNIK</b>, because the number is two or more. And the
+    biernik of <i>dwa tysiące</i> looks exactly like the nominative, so the visible form is just the bare
+    numeral. That is why this is easy to <i>read</i> and easy to <i>forget to write</i>.<br>
+    <b>What happens if you drop the second <i>po</i>.</b> <i>Zapłacił dwa tysiące dolarów</i> = he paid
+    two thousand, once. <i>Zapłacił <b>po</b> dwa tysiące dolarów</i> = two thousand <b>each</b>. One
+    syllable, and the sum differs by however many ships there were. Spanish must add <i>cada uno</i> and
+    English "each"; both languages routinely leave it out and rely on context. Polish puts it in the
+    grammar, so the ambiguity cannot arise — and so <b>you cannot leave it out</b>.<br>
+    <b>Two more things in the model answer.</b> <b>wchodziły</b> is <b>imperfective past</b>, because
+    going in one at a time is a repeated, extended process — Spanish <i>entraban</i>, not
+    <i>entraron</i> (D4). And <b>a</b>, not <i>i</i>, joins the clauses, because the second one contrasts
+    with the first.<br>
+    <span class="gloss">Alternatives that are also right: <i>Statki wchodziły <b>pojedynczo</b></i>
+    (an adverb) or <i>… <b>po kolei</b></i> ("in turn", the fossil from §3B). But the exercise was the
+    construction, so use it.</span></div></div>
+</section>
+
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Quantity words split in two, and one test tells you which is which.</b> <b>około, poniżej,
+    powyżej, do</b> are <b>prepositions</b> and force the <b>dopełniacz</b>. <b>ponad, prawie, blisko,
+    niemal, co najmniej, co najwyżej, zaledwie, aż, tylko, mniej więcej</b> are <b>transparent
+    particles</b> and change nothing. Delete the word: if the sentence survives, it was transparent.</li>
+    <li><b>One agreement rule replaces six.</b> Anything that puts the subject in the <b>dopełniacz</b>
+    puts the verb in the <b>neuter singular</b> — five-and-up numerals, <i>około</i>, <i>dużo</i>,
+    <i>wiele</i>, <i>kilka</i>, <i>mało</i>. The exception is the <b>quantity nouns</b>
+    (<i>większość, połowa, część, reszta</i>), which are ordinary feminines and agree with themselves.</li>
+    <li><b><i>procent</i> never changes after a numeral.</b> <i>Dwa procent, pięć procent, trzydzieści
+    procent</i>. The plural <i>procenty</i> exists and means <b>interest on a loan</b>. Change is
+    <b>o</b> + biernik (by how much) against <b>do</b> + dopełniacz (to what level).</li>
+    <li><b>The single most valuable thing in §3A: <i>o</i> takes two cases and they mean opposite
+    things.</b> <b>o + MIEJSCOWNIK</b> = a characteristic — <i>statek o długości dwustu metrów</i>, the
+    frame every Polish datasheet is written in. <b>o + BIERNIK</b> = a difference — <i>krótsza o cztery
+    tysiące mil</i>. Nothing but the ending distinguishes them, which is the clearest demonstration this
+    course has produced that the cases are load-bearing.</li>
+    <li><b>Word order, nineteen: Polish spends its one fixed slot on approximation.</b> The numeral
+    normally precedes its noun, so reversing them is marked — and the markedness means "roughly":
+    <i>dwadzieścia lat</i> "twenty years" against <i>lat dwadzieścia</i> "twenty-odd years". Where the
+    order is free it carries nothing; where it is fixed, breaking it carries meaning.</li>
+    <li><b><i>po</i> is the busiest preposition in Polish and the case sorts its jobs.</b> With the
+    <b>miejscownik</b>: after (<i>po wojnie</i>), around a surface (<i>pływać po morzu</i>), by a sign
+    (<i>poznać po głosie</i>). With the <b>biernik</b>: to fetch (<i>iść po wodę</i>), up to a limit
+    (<i>woda po kolana</i>).</li>
+    <li><b>The distributive is the reason §3B exists.</b> <b>po + miejscownik</b> with <i>jeden</i> or a
+    bare singular — <i>po jednym lodołamaczu</i>, <i>po tysiącu dolarów</i>. <b>po + biernik</b> with two
+    and up — <i>po dwa statki</i>, <i>po pięć ton</i>. Without it, <i>Zapłacili dwa tysiące</i> means
+    between them; with it, <i>Zapłacili po dwa tysiące</i> means each. Spanish and English make this
+    optional and often drop it; Polish makes it grammar, so you cannot.</li>
+    <li><b>Two words in one lesson are evidence for one sound law.</b> <b>skrót</b> (← <i>krótki</i> ←
+    <span class="mono">*kortъkъ</span>) and <b>roszczenie</b> (← <i>rosnąć</i> ←
+    <span class="mono">*orsti</span>) both witness the <b>liquid metathesis</b> — the reordering that
+    turned <span class="mono">*gordъ</span> into <i>gród</i>, <span class="mono">*bergъ</span> into the
+    <b>brzeg</b> inside your <i>wybrzeże</i> and <i>nabrzeże</i>, <span class="mono">*golva</span> into
+    <i>głowa</i>. It is also why Polish and Russian versions of the same word look scrambled relative to
+    each other (<i>gród / город</i>, <i>brzeg / берег</i>).</li>
+    <li><b>And one letter that isn't what it looks like.</b> In <b>marznąć, zamarzać, zmarzlina</b> the
+    <i>rz</i> is <b>r + z</b>, two sounds, because the <i>r</i> ends the root <i>mar-</i> and the
+    <i>z</i> begins the next morpheme. Compare <b>marzec</b> [ˈmaʐɛts], where it is the real digraph.
+    Today's <b>przewaga</b> [pʂɛˈvaɡa] is the real digraph too, devoiced after <i>p</i>. Two words, six
+    identical letters, two different histories — and only etymology tells them apart.</li>
+    <li><b>The vocabulary is mostly recombination now.</b> <i>lodołamacz</i> = the interfix <b>-o-</b>
+    (which was already inside D12's <i>rurociąg</i>) plus the new suffix <b>-acz</b>, Tablica 7's
+    twenty-first. <i>odległość</i> joins <i>łożysko, złoże, zależeć, załoga, podłoga</i> as the sixth
+    member of one root. <i>opłata</i> is <i>płacić</i> under a prefix, and five more prefixes give you
+    <i>zapłata, wypłata, spłata, dopłata, przedpłata</i> for free. You are no longer learning words.</li>
+    <li><b>The facts, so you can use them.</b> Rotterdam–Yokohama is about <b>11 250</b> nautical miles
+    by Suez and about <b>7 350</b> by the Arctic, roughly <b>40 %</b> shorter. The route carried about
+    <b>37–38 million tonnes</b> in 2024 and 2025, but only about <b>3 million</b> of that was transit —
+    the rest is Russian gas and oil out of Yamal. The sea is frozen <b>eight or nine months</b> a year.
+    <b>Polski Rejestr Statków</b> grades ice strengthening <b>L1A, L1, L2, L3</b>. Russia treats the
+    straits as internal waters and requires prior consent; the United States calls them straits used for
+    international navigation — the same argument Canada and the United States have about the Northwest
+    Passage, and both rest on <b>Article 234</b> of the 1982 Law of the Sea Convention, the "ice-covered
+    areas" clause. The Arctic has warmed <b>nearly four times faster</b> than the global average since
+    1979. On <b>19 October 2025</b> the <i>Istanbul Bridge</i> reached Baltic Hub in <b>Gdańsk</b> from
+    Ningbo in about twenty days — the first container ship to reach a Polish port by the Arctic — and
+    Poland has been arguing about what that meant ever since. Poland is not a bystander in the region
+    either: the <b>Polska Stacja Polarna Hornsund</b> on Spitsbergen has run since <b>1957</b> and
+    year-round since 1978, under the Institute of Geophysics of the Polish Academy of Sciences.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 20:</b> slot 6, <b>Historia Polski</b>, and after a sea
+  that is opening we go to a waterway that closed — the <b>Kanał Augustowski</b>, surveyed and built
+  between 1823 and 1839 under <b>Ignacy Prądzyński</b> to carry Congress Poland's trade to the Baltic
+  around the Prussian tariff wall, and finished just as the reason for it disappeared. Locks, the summit
+  level, the pound of water that has to be found at the top of every canal, and an engineering triumph
+  that was commercially obsolete on the day it opened. Grammar takes <b>przyimki złożone</b> — the
+  compound prepositions <i>w ciągu, w celu, na skutek, za pomocą, ze względu na, w związku z, w razie,
+  pod względem</i>. They are the connective tissue of official and technical Polish: every one of them is
+  two words you already know, every one governs a case you already have, and until you own them you
+  cannot read a regulation, a specification or a contract. <b>No quiz today</b> — the next falls on
+  session 21 and will cover Days 19 and 20.
+  <span class="gloss">Tonight: take five figures from your own work — a length, a power, a price, a
+  percentage and a duration — and say each one three ways: with <i>mieć</i>, with <i>wynosić</i>, and
+  with <i>o</i> + miejscownik. Then say each one <b>approximately</b>, once with <i>około</i> and once
+  with a transparent particle, and check that you changed the case in exactly one of the two.</span></div>
+</section>
+
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

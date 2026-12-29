@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 17 — Materiały i naprężenie</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 17 — Materiały i naprężenie <span class="en">/ Materials and stress</span></h1>
+  <div class="meta">Cykl: <b>Technika ogólna</b> · Sesja <b>17</b> · Gramatyka: <b>Tablica 7 + czasowniki ruchu z przedrostkami</b> · <b>Bez quizu</b> (następny: sesja 18)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Day 2 gave you <i>wytrzymałość</i> and never explained what it was resisting. Day 9 gave you
+  <i>sprężyna</i> and mentioned, in one line, that its root <i>prężyć</i> produces the most important
+  word in mechanics. Day 16 gave you <i>zmęczenie</i>, <i>obciążenie</i> and <i>pękać</i> without the
+  vocabulary to say why a thing fails. Today closes all three: <b>naprężenie</b> and
+  <b>odkształcenie</b> — stress and strain — and the handful of words that describe how a material
+  behaves between the two.</p>
+  <p>This is also the first lesson of a new kind. <b>The syllabus of new structure is finished.</b>
+  Sixteen days took you through all seven cases, three tenses, two aspects, three moods, four
+  participles, four voices, the numerals, the pronouns and the negation system. There is no major
+  closed class left to teach. From today the grammar sections do something different: they
+  <b>consolidate</b>, they show you how Polish <b>builds</b> words rather than how it inflects them,
+  and they raise the volume of connected reading.</p>
+  <p>So <b>§3A</b> is <b>Tablica 7</b>, continuing the numbering of Day 7 and Day 14: <b>the whole
+  derivational suffix inventory of the course on one sheet</b>. Every suffix you have met — <i>-ość,
+  -nie, -cie, -nik, -arz, -ca, -ec, -nia, -isko, -arka, -ek, -unek, -stwo, -owiec, -iwo</i> — with its
+  meaning and its members. The point is not to memorise it. The point is that from tomorrow you should
+  be able to meet an unknown Polish word and <b>take it apart</b> instead of looking it up.</p>
+  <p><b>§3B</b> is the highest-return section left in the syllabus. Day 4 taught you determinate
+  <i>płynąć</i> against indeterminate <i>pływać</i>; Day 14 taught you <i>iść / chodzić</i>. Today you
+  learn the rule that combines them with Day 3's prefixes, and it produces — from a handful of verbs
+  you already own — roughly <b>forty aspect pairs</b>: <i>przyjść, wyjść, odejść, dojść, przejść,
+  wejść, zejść, obejść</i> and the same again for going by vehicle, carrying and conveying. One rule,
+  a page of verbs.</p>
+  <p class="gloss">No quiz today. The next falls on session 18 and covers Days 16 and 17 — so the
+  negation system, the suffix table and the motion verbs will all be on it.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Thirteen entries, fifteen words. Three are debts being paid: <b>naprężenie</b> was named in Day 9's
+  entry for <i>sprężyna</i> as "the word you actually need"; <b>wytrzymać</b> is the verb under Day 2's
+  <i>wytrzymałość</i>; and <b>sprężystość</b> you could build yourself from Day 9's <i>sprężysty</i>
+  plus Day 2's <b>-ość</b>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">naprężenie</span><span class="e">stress (mechanical)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>naprężenie</b> · Dop. sg. <b>naprężenia</b> · Cel./Miejsc. sg. <b>naprężeniu</b> · Narz. sg. <b>naprężeniem</b> · Nom./Biern. pl. <b>naprężenia</b> · <b>Dop. pl. naprężeń</b> · Verbs <b>naprężać / naprężyć</b> · Adj. <b>naprężony</b></dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Day 9 promised you this word inside the entry for <i>sprężyna</i>: "if you read one Polish engineering text this month, <i>naprężenie</i> will be in it." Here it is.</span><br>A verbal noun in <b>-enie</b>, declining exactly like <i>ciśnienie</i> (D9), <i>zanurzenie</i> (D8) and <i>powstanie</i> (D13). The grammar is free; the terminology is the content.<br><b>Keep <i>naprężenie</i> and <i>ciśnienie</i> apart.</b> Both are force per unit area and both are in pascals, but <b>ciśnienie</b> is what a fluid exerts on a surface from outside, and <b>naprężenie</b> is what a solid carries <i>inside itself</i>. A pipe has <i>ciśnienie</i> in it and <i>naprężenie</i> in its wall. English says "pressure" and "stress"; Spanish says <i>presión</i> and <i>tensión</i>; Polish keeps the distinction as sharply as any of them.<br>Types: <span class="pl">naprężenie rozciągające</span> "tensile stress" · <span class="pl">naprężenie ściskające</span> "compressive stress" — both active participles from Day 9, both following their noun as classifiers · <span class="pl">naprężenie dopuszczalne</span> "allowable stress" · <span class="pl">koncentracja naprężeń</span> "stress concentration", genitive plural.</dd>
+        <dt>Morfologia</dt><dd><b>na-</b> + <b>pręż-</b> + <b>-enie</b>. The root is <b>prężyć</b> "to tense, to flex", Proto-Slavic <span class="mono">*pręgti</span> "to strain, to harness" — the root Day 9 gave you under <i>sprężyna</i>.<br>The family is now large enough to be a system: <b>sprężyna</b> a spring · <b>sprężysty</b> elastic · <b>sprężystość</b> elasticity (below) · <b>sprężarka</b> a compressor · <b>odprężyć się</b> to relax, literally "to un-tense" · <b>uprząż</b> a harness · <b>prężny</b> vigorous. Six technical words and one everyday one from a verb that barely exists on its own.<br>Note the <b>ę</b> stays throughout — never in a closed final syllable — but the genitive plural <b>naprężeń</b> ends on the bare soft <b>ń</b>, the same shape as <i>żądań</i>, <i>pytań</i>, <i>powstań</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[na.prɛ̃ˈʐɛ.ɲɛ]</span> — na-pren-ZHE-nye, four syllables. The <b>ę</b> before <i>ż</i> keeps full nasality; <b>ż</b> = [ʐ]; the ending <b>-enie</b> = [ɛɲɛ]. Compare it aloud with <i>ciśnienie</i> [tɕiɕˈɲɛɲɛ], which is entirely soft — the two words you must not confuse also sound nothing alike, which helps.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>ciśnienie</b> is what a fluid pushes with; <b>naprężenie</b> is what a solid carries inside. And the root <i>prężyć</i> already gave you <i>sprężyna</i>, <i>sprężarka</i> and <i>odprężyć się</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odkształcenie</span><span class="e">strain, deformation</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>odkształcenie</b> · Dop. sg. <b>odkształcenia</b> · Cel./Miejsc. sg. <b>odkształceniu</b> · Nom. pl. <b>odkształcenia</b> · Dop. pl. <b>odkształceń</b> · Verbs <b>odkształcać / odkształcić</b> · Noun <b>kształt</b> "shape"</dd>
+        <dt>Uwaga</dt><dd><b>The pair to hold in mind all day:</b> <i>naprężenie</i> is the cause, <i>odkształcenie</i> is the effect. Stress is what you apply; strain is what the material does about it. The graph relating them is the <span class="pl">wykres rozciągania</span>, and its initial straight portion is Hooke's law — <span class="pl">prawo Hooke'a</span>.<br>Types: <span class="pl">odkształcenie sprężyste</span> "elastic strain" — it comes back · <span class="pl">odkształcenie plastyczne</span> "plastic strain" — it does not. That distinction is the whole of §2 today, and the boundary between them is the <i>granica plastyczności</i> below.</dd>
+        <dt>Morfologia</dt><dd><b>od-</b> "away from" + <b>kształt</b> "shape" + <b>-enie</b>. So a strain is literally <b>"a shaping-away"</b> — a departure from the shape a thing should have. Compare Latin <i>dēfōrmātiō</i> = <i>dē-</i> "away" + <i>fōrma</i>, which is the same word built out of Latin parts, and Spanish <b>deformación</b>. Two languages, one metaphor, made independently.<br><b>And <i>kształt</i> is a German loan</b> — from <b>Gestalt</b>, which in German means only "shape, figure". It shows a rule worth having: <b>German <i>ge-</i> regularly becomes Polish <i>k-</i> or <i>g-</i></b>. You have already seen the other half of it: Day 15's <b>gwałt</b> is German <i>Gewalt</i>. Same rule, two words, and now you can spot it.<br>This is the <b>nineteenth German loan</b> of the course.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ɔt.kʂtawˈtsɛ.ɲɛ]</span> — five syllables, and the second one is a genuine ordeal: <b>kszt</b> = [kʂt], three consonants, with the <i>d</i> of <i>od-</i> devoicing to [t] in front of them. Say <i>od-kształ-ce-nie</i> in pieces. The bare noun <b>kształt</b> = <span class="mono">[kʂtawt]</span> is one syllable with five consonant sounds and is a fair test of everything you know.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>kształt</i> ← German <b>Gestalt</b> — and German <i>ge-</i> becomes Polish <i>k-/g-</i>, which is also why D15's <b>gwałt</b> is <i>Gewalt</i>. Strain is "a shaping-away" = <b>deformación</b>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sprężystość</span><span class="e">elasticity</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>sprężystość</b> · Dop./Cel./Miejsc. sg. <b>sprężystości</b> · Narz. sg. <b>sprężystością</b> · Adj. <b>sprężysty</b> · Adv. <b>sprężyście</b></dd>
+        <dt>Uwaga</dt><dd>Your eleventh <b>-ość</b> noun, and one you should have built yourself: Day 9 gave you <i>sprężysty</i> in the <i>sprężyna</i> family, and Day 2 gave you the suffix. By now, meeting an adjective and producing its abstract noun should be automatic.<br><b>The term you need is <span class="pl">moduł sprężystości</span></b> — Young's modulus, also called <i>moduł Younga</i>. It is the slope of the elastic part of the stress–strain graph: stress divided by strain, in pascals. For steel it is about 200 GPa, for aluminium about 70, which is why an aluminium hull of the same scantlings flexes roughly three times as much.<br>Note the suffix chain: <i>prężyć</i> → <i>sprężyć</i> → <i>sprężysty</i> → <i>sprężystość</i>. Verb, verb, adjective, noun — four steps, each by one affix, and this is what Tablica 7 is about.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[sprɛ̃ˈʐɨs.tɔɕtɕ]</span> — spren-ZHYS-toshch. The opening <b>spr-</b> is a cluster Spanish forbids word-initially; the ending <b>-ość</b> = [ɔɕtɕ]. Four syllables and three separate difficulties.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>prężyć → sprężyć → sprężysty → sprężystość</i>. Four steps, four affixes, one root — and the last is Young's modulus.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">plastyczność</span><span class="e">plasticity; ductility</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>plastyczność</b> · Dop./Cel./Miejsc. sg. <b>plastyczności</b> · Narz. sg. <b>plastycznością</b> · Adj. <b>plastyczny</b></dd>
+        <dt>Uwaga</dt><dd><b>The phrase this entry exists for is <span class="pl">granica plastyczności</span></b> — the <b>yield point</b>, the stress above which deformation stops being recoverable. Note the construction: <i>granica</i> (Day 5, the border in the Baltic lesson) plus a frozen genitive modifier, exactly like <i>środek ciężkości</i> (D8). Only the head noun declines: <i>granicy plastyczności</i>, <i>granicą plastyczności</i>.<br>Its neighbour is <span class="pl">wytrzymałość na rozciąganie</span>, "tensile strength" — Day 2's noun, plus <i>na</i> + <b>biernik</b>, which is the standard frame for "resistance to": <i>odporność na korozję</i>, <i>wytrzymałość na ściskanie</i>.<br><span class="gloss">A false friend to note: Polish <b>plastyk</b> (or <i>plastyczka</i>) is a <b>visual artist</b>, and <i>sztuki plastyczne</i> are the fine arts — from the same Greek root, "capable of being shaped". The material is <b>plastik</b> or <b>tworzywo sztuczne</b>.</span></dd>
+        <dt>Etymologia</dt><dd>Greek <b>plastikós</b> "fit for moulding" ← <i>plássein</i> "to form, to mould", through Latin. Spanish <b>plástico</b>, <i>plasticidad</i>, and also <i>plasma</i>, <i>emplasto</i>, <i>protoplasma</i> — all the same root. So an artist, a polymer and a yield point are named by one Greek verb for shaping, which sits rather neatly beside <i>odkształcenie</i> above.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[plas.tɨtʂˈnɔɕtɕ]</span> — plas-tych-NOSHCH. Note <b>y</b> = [ɨ] and the hard <b>cz</b> = [tʂ].</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>granica plastyczności</b> = the yield point — Day 5's <i>granica</i> with a frozen genitive, like <i>środek ciężkości</i>. And a Polish <i>plastyk</i> is a painter, not a polymer.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rozciąganie · ściskanie</span><span class="e">tension · compression</span><span class="tag n">dwa rzeczowniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Both are verbal nouns in <b>-anie</b>: Dop. <b>rozciągania</b>, <b>ściskania</b> · Miejsc. <b>rozciąganiu</b>, <b>ściskaniu</b> · Narz. <b>rozciąganiem</b><br>Verbs: <b>rozciągać / rozciągnąć</b> · <b>ściskać / ścisnąć</b> · Participles <b>rozciągający</b>, <b>ściskający</b></dd>
+        <dt>Uwaga</dt><dd><b>Both roots are already yours, and both come from earlier lessons.</b><br><b>rozciągać</b> = <i>roz-</i> "apart" + <b>ciągnąć</b> "to pull" — the verb inside Day 12's <b>rurociąg</b> and its family <i>gazociąg, ropociąg, wodociąg</i>. To put something in tension is to pull it apart.<br><b>ściskać</b> = <i>ś-</i> (= <i>z-</i>) "together" + <b>cisnąć</b> "to press" — the verb inside Day 9's <b>ciśnienie</b>, and therefore inside Day 5's <b>cieśnina</b> and <i>ciasny</i>. To compress is to press together.<br>So the two opposite loadings are named by two verbs you met in two different lessons about entirely different subjects, and the prefixes <i>roz-</i> and <i>ś-/z-</i> — Day 3's "apart" and "together" — do all the work. <span class="gloss">Also <b>ściskać</b> in everyday use means "to squeeze, to hug"; <i>ściskam</i> at the end of a letter is roughly "hugs".</span><br>Phrases: <span class="pl">próba rozciągania</span> "a tensile test" · <span class="pl">pręt pracuje na rozciąganie</span> "the bar works in tension" — <i>na</i> + <b>biernik</b>, the same frame as <i>wytrzymałość na rozciąganie</i>.</dd>
+        <dt>Wymowa</dt><dd><b>rozciąganie</b> <span class="mono">[rɔs.tɕɔŋˈɡa.ɲɛ]</span> — note the <b>z</b> of <i>roz-</i> devoices to [s] before the voiceless <i>c</i>, and the <b>ą</b> before <i>g</i> is [ɔŋ]. <b>ściskanie</b> <span class="mono">[ɕtɕisˈka.ɲɛ]</span> — opens with two soft consonants in a row, [ɕtɕ], which is the same cluster that ends <i>ość</i>, only at the front of the word.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>roz-</i> + <b>ciągnąć</b> (from <i>rurociąg</i>) = pull apart = tension. <i>ś-</i> + <b>cisnąć</b> (from <i>ciśnienie</i>) = press together = compression. Two prefixes, two roots you already had.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">próba · próbka</span><span class="e">test, trial · specimen, sample</span><span class="tag f">dwa rzeczowniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>próba</b>: Dop. <b>próby</b> · Cel./Miejsc. <b>próbie</b> <span class="gloss">(b → bi)</span> · Biern. <b>próbę</b> · Narz. <b>próbą</b> · Nom. pl. <b>próby</b><br><b>próbka</b>: Dop. <b>próbki</b> · Cel./Miejsc. <b>próbce</b> <span class="gloss">(k → c)</span> · Biern. <b>próbkę</b> · <b>Dop. pl. próbek</b> <span class="gloss">(wstawione -e-)</span><br>Verb <b>próbować / spróbować</b> "to try"</dd>
+        <dt>Uwaga</dt><dd>The <b>-ka</b> diminutive turning an abstract into a concrete object: a <i>próba</i> is <b>the test</b>, a <i>próbka</i> is <b>the piece of metal you test</b>. The same suffix did this in <i>miara → miarka</i>, <i>rura → rurka</i>, <i>pompa → pompka</i> and Day 10's <i>dział → podziałka</i>.<br>Note the <b>ó</b> does not alternate — it belongs to the root — and that <b>próbek</b> takes the inserted <i>-e-</i> repair in the genitive plural, exactly like <i>podziałek</i> and <i>bitew</i>.<br>Phrases: <span class="pl">próba rozciągania</span> · <span class="pl">próbka do badań</span> "a test specimen" · <span class="pl">metodą prób i błędów</span> "by trial and error", with Day 3's <i>błąd</i> in the genitive plural and a bare instrumental of means.</dd>
+        <dt>Etymologia</dt><dd>Latin <b>proba</b> "a test" ← <b>probāre</b> "to test, to prove" ← <i>probus</i> "good, upright". Spanish <b>prueba</b>, <i>probar</i>, <i>aprobar</i>, <i>comprobar</i>, <i>probable</i> are the same word — so this entry is very nearly free.<br><b>And Day 3 already told you the other half.</b> The entry for <i>sprawdzać</i> noted that Polish <i>prawda</i> "truth" and Latin <i>probus</i> both rest on PIE <span class="mono">*pro-</span> "forward, in front". So <b>sprawdzać</b> and <b>próbować</b> — the native word for checking and the borrowed word for testing — are distant relatives that met again in a Polish laboratory.</dd>
+        <dt>Wymowa</dt><dd><b>próba</b> <span class="mono">[ˈpru.ba]</span> — PROO-ba, with <b>ó</b> = [u]. Locative <b>próbie</b> = <span class="mono">[ˈpru.bʲɛ]</span> with the palatalised <i>b</i>. <b>próbka</b> = <span class="mono">[ˈprup.ka]</span> — and note the <b>b devoices to [p]</b> before the voiceless <i>k</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>prueba</b> / <b>probar</b>, unchanged. And Day 3's <i>sprawdzać</i> ← <i>prawda</i> shares a PIE root with Latin <i>probus</i> — checking and testing were always the same idea.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żelazo</span><span class="e">iron</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>żelazo</b> · Dop. sg. <b>żelaza</b> · Cel. sg. <b>żelazu</b> · Narz. sg. <b>żelazem</b> · <b>Miejsc. sg. żelazie</b> <span class="gloss">(z → zi)</span> · Adj. <b>żelazny</b> · Dim. <b>żelazko</b> "a clothes iron"</dd>
+        <dt>Uwaga</dt><dd>The locative <b>żelazie</b> gives <b>z → zi</b>, which Day 12 introduced with <i>gaz / gazie</i>. Second data point.<br><b>Vocabulary of the metals</b>, most of which you can now guess: <i>stal</i> steel (D1), <i>żeliwo</i> cast iron (below), <i>miedź</i> copper, <i>aluminium</i>, <i>cynk</i> zinc, <i>ołów</i> lead, <i>mosiądz</i> brass. Note <b>ruda żelaza</b> "iron ore" and <b>huta żelaza</b> "ironworks", on Day 13's <i>huta</i>.<br>Figuratively <i>żelazny</i> means "iron-clad, absolute": <i>żelazna zasada</i> "a hard-and-fast rule", <i>żelazna kurtyna</i> "the Iron Curtain".</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*želězo</span>, present in every Slavic language, with clear <b>Baltic</b> cognates: Lithuanian <i>geležis</i>, Old Prussian <i>gelzo</i>. Beyond Balto-Slavic the trail goes cold, and the word may well be a borrowing from a lost language of the region — which is common with metal names, since the metal and its name usually travel together.<br><b>There is no Latin cognate.</b> Latin <i>ferrum</i> (→ Spanish <b>hierro</b>, <i>férreo</i>, <i>ferrocarril</i>) is an unrelated word of equally obscure origin. So <i>żelazo</i> joins <i>czas</i>, <i>siła</i>, <i>węgiel</i> and <i>myśleć</i> on the short list of words in this course that offer a Spanish speaker no handhold at all. <span class="gloss">Learn these five as a set: they are the ones you will have to memorise rather than derive.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ʐɛˈla.zɔ]</span> — zhe-LA-zo, with <b>ż</b> = [ʐ] and a clear front <b>l</b>. Locative <b>żelazie</b> = <span class="mono">[ʐɛˈla.ʑɛ]</span>, where the <i>z</i> softens to [ʑ].</dd>
+      </dl><div class="hook"><b>Hook:</b> a Balto-Slavic word with no Latin relative — <i>ferrum</i> and <i>żelazo</i> are unconnected. The fifth member of the "no free ride" set, with <i>czas, siła, węgiel, myśleć</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żeliwo</span><span class="e">cast iron</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>żeliwo</b> · Dop. sg. <b>żeliwa</b> · Narz. sg. <b>żeliwem</b> · Miejsc. sg. <b>żeliwie</b> <span class="gloss">(w → wi)</span> · Adj. <b>żeliwny</b></dd>
+        <dt>Uwaga</dt><dd><b>The morphology is the reason this word is here, and it introduces a suffix.</b> <i>Żeliwo</i> is a contraction of older <b>żelaziwo</b> — <i>żelaz-</i> + <b>-iwo</b>, a suffix forming <b>collective and material nouns</b>. Its other members are worth learning as a set, because you will meet all of them:<br><b>paliwo</b> "fuel" (from <i>palić</i> "to burn") · <b>pieczywo</b> "baked goods" (from <i>piec</i>, the root of Day 12's <i>bezpieczeństwo</i>) · <b>mięsiwo</b> "meats" · <b>tworzywo</b> "a material" — and <i>tworzywo sztuczne</i> is the proper Polish for "plastic".<br>So <b>-iwo</b> joins Tablica 7 as the suffix that names <i>stuff</i>, as against <b>-ość</b> which names a <i>property</i> and <b>-nia</b> which names a <i>place</i>.<br><b>Metallurgically:</b> <i>żeliwo</i> is iron with more than about 2% carbon — cheap, excellent in compression, brittle in tension, and therefore historically the material of engine blocks, pipes and bollards but never of anything that had to bend. <i>Żeliwo sferoidalne</i> is ductile iron.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ʐɛˈli.vɔ]</span> — zhe-LEE-vo. Hold it against <b>żelazo</b> [ʐɛˈlazɔ]: the two words differ by one vowel and one consonant, and they name two materials that behave completely differently. Worth drilling as a pair.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>-iwo</b> names stuff: <i>paliwo</i> (fuel), <i>pieczywo</i> (bread), <i>tworzywo</i> (material), <b>żeliwo</b> (cast iron ← <i>żelaziwo</i>). A new suffix for Tablica 7.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stop</span><span class="e">alloy</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>stop</b> · Dop. sg. <b>stopu</b> · Narz. sg. <b>stopem</b> · Miejsc. sg. <b>stopie</b> <span class="gloss">(p → pi)</span> · Nom. pl. <b>stopy</b> · Dop. pl. <b>stopów</b> · Verbs <b>stapiać / stopić</b></dd>
+        <dt>Uwaga</dt><dd>A <b>zero-suffix deverbal noun</b> — Day 3's device, and by now perhaps its twelfth appearance after <i>pomiar, wymiar, obrót, dźwig, podpis, przewóz, wypór, zawór, przechył, układ, wzór, przekrój</i>. From <b>stopić</b> "to melt together" = <i>s-</i> "together" + <b>topić</b> "to melt".<br><b>And <i>topić</i> is Day 11's verb.</b> There it meant "to drown, to sink" — <i>zatonąć</i>, <i>potop</i>. It is the same verb: to melt and to drown are both making a thing go into a liquid. So the Polish for an alloy and the Polish for the Deluge share a root.<br><span class="gloss">Two homographs to be aware of. <i>Stop!</i> is also the English traffic word, borrowed whole; and <b>stopa</b> (feminine) is "a foot", an unrelated word. <i>Stop metali</i> is an alloy; <i>stopa procentowa</i> is an interest rate.</span><br>Phrases: <span class="pl">stop aluminium</span> · <span class="pl">stopy lekkie</span> "light alloys" · <span class="pl">stal to stop żelaza i węgla</span> — "steel is an alloy of iron and carbon", a sentence in which every word is now yours.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[stɔp]</span> — one syllable. Locative <b>stopie</b> = <span class="mono">[ˈstɔ.pʲɛ]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>s-</i> + <b>topić</b> = melt together = an alloy. And <i>topić</i> is the verb behind Day 11's <b>potop</b>, the Deluge — melting and drowning are one idea.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">twardy</span><span class="e">hard</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. <b>twardy</b> · Ż. <b>twarda</b> · N. <b>twarde</b> · Mn. mos. <b>twardzi</b> <span class="gloss">(d → dzi)</span> · Stopniowanie <b>twardszy · najtwardszy</b> · Adv. <b>twardo</b> · Noun <b>twardość</b> "hardness"</dd>
+        <dt>Uwaga</dt><dd>The comparative <b>twardszy</b> is a plain <i>-szy</i> with no mutation, exactly like <i>grubszy</i> (D10). The virile plural <b>twardzi</b> shows <b>d → dzi</b>.<br><b>Terminology:</b> <i>twardość</i> is hardness — resistance to indentation — and is measured on the <i>skala Brinella</i> or <i>Rockwella</i>. Do not confuse it with <b>wytrzymałość</b> (strength, D2), <b>sztywność</b> (stiffness, from D16's <i>sztywny</i>) or <b>kruchość</b> (brittleness, below). Four different properties, four different words, and a material can have any combination: glass is hard, stiff, strong in compression and extremely brittle.<br><b>The word family is unexpectedly large:</b> <b>twierdza</b> "a fortress" · <b>twierdzić</b> "to assert, to maintain" · <b>twierdzenie</b> "a theorem; an assertion" — so <i>twierdzenie Pitagorasa</i> is the Pythagorean theorem · <b>potwierdzić</b> "to confirm" · <b>utwardzić</b> "to harden". To assert something is to make it firm, which is precisely what Latin <i>affirmāre</i> means (<i>firmus</i> "solid") → Spanish <b>afirmar</b>, <i>firme</i>, <i>firmar</i>. Same metaphor, built twice.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*tvrьdъ</span>, from PIE <span class="mono">*twerH-</span> "to grasp, to enclose". Cognates are thin outside Balto-Slavic (Lithuanian <i>tvirtas</i> "firm"), so this is another word with no easy Latin handhold — though the semantic parallel with <i>firmus</i> is exact.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈtfar.dɨ]</span> — and note the trap: <b>tw</b> is said <b>[tf]</b>, because the voiceless <i>t</i> devoices the <i>w</i> (Day 3's cluster rule). So it is "TFAR-dy", not "tvar-dy". Same effect as in <i>bitwa</i> [ˈbitfa] on Day 11.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>twardy</i> → <b>twierdza</b> (a fortress) → <b>twierdzić</b> (to assert) → <b>twierdzenie</b> (a theorem). To assert is to make firm — exactly Latin <i>affirmāre</i> ← <i>firmus</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kruchy</span><span class="e">brittle; fragile</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. <b>kruchy</b> · Ż. <b>krucha</b> · N. <b>kruche</b> · <b>Stopniowanie kruchszy · najkruchszy</b> · Noun <b>kruchość</b> "brittleness" · Verb <b>kruszyć</b> "to crumble"</dd>
+        <dt>Uwaga</dt><dd><b>The most important adjective in failure analysis</b>, and the one that explains Day 16's <i>pękać</i>. A brittle material breaks with little or no plastic deformation and therefore <b>without warning</b> — which is why <i>żeliwo</i> is used for engine blocks and never for anchor chain, and why <i>pęknięcie kruche</i> "brittle fracture" is the failure mode that sinks ships. Its opposite is <b>ciągliwy</b> "ductile", built on the <i>ciągnąć</i> of <i>rozciąganie</i> above — a ductile material can be <i>pulled</i>.<br><span class="gloss">Historical footnote worth having: brittle fracture in cold-water steel is the phenomenon behind the wartime Liberty ship hull failures, and it is why modern hull steel is specified with a minimum impact toughness at a stated low temperature.</span><br>In cooking, <i>kruchy</i> means "short, crumbly" — <i>kruche ciasto</i> is shortcrust pastry — which is the same property in a friendlier setting.<br>Family: <b>kruszyć</b> "to crumble" · <b>okruch</b> "a crumb" · <b>kruszywo</b> "aggregate" — and note that last one is another <b>-iwo</b> noun, joining <i>paliwo</i> and <i>żeliwo</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈkru.xɨ]</span> — KROO-hy, with <b>ch</b> = [x], the Spanish <i>jota</i>. Comparative <b>kruchszy</b> = <span class="mono">[ˈkrux.ʂɨ]</span> — a [x] and a [ʂ] back to back, which is genuinely awkward and worth practising slowly.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>kruchy</b> breaks without warning; <b>ciągliwy</b> stretches first. And <i>kruszywo</i> "aggregate" is a third <b>-iwo</b> noun, with <i>paliwo</i> and <i>żeliwo</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wytrzymywać / wytrzymać</span><span class="e">to withstand, to endure</span><span class="tag v">para aspektowa</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>wytrzymywać</b> (ndk., -uję): wytrzymuję · wytrzymujesz · <b>wytrzymują</b><br><b>wytrzymać</b> (dk., III): wytrzymam · wytrzymasz · <b>wytrzymają</b> → rozkaz. <b>wytrzymaj!</b><br>Imiesłów bierny <b>wytrzymany</b> · Noun <b>wytrzymałość</b> <span class="gloss">(D2)</span></dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Day 2 gave you <i>wytrzymałość</i> "strength" on the second day of the course and never named the verb under it. Here it is, fifteen days later.</span><br><b>wy-</b> "out, through" + <b>trzymać</b> "to hold". So to withstand is <b>"to hold out"</b> — which is exactly the English phrasal verb, and exactly Spanish <i>resistir</i> ← <i>re-</i> + <i>sistere</i> "to stand". Three languages, three ways of saying the same physical posture.<br>Note the <b>-ywa-</b> secondary imperfective, Day 6's third pair-forming device (as in <i>podpisać → podpisywać</i>), which is why the imperfective has the <i>-uję</i> present.<br><b>Government:</b> plain <b>biernik</b> — <i>stal wytrzymuje duże naprężenia</i>. And with a person as subject it means "to bear, to stand it": <i>nie wytrzymam</i> "I can't take it".<br>The base verb <b>trzymać</b> "to hold" is worth having on its own, with <b>trzymać się</b> "to hold on", <b>utrzymać</b> "to maintain", <b>zatrzymać</b> "to stop (something)", <b>powstrzymać</b> "to restrain".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[vɨ.tʂɨˈma.tɕ]</span> — vy-tshy-MACH. The <b>trz</b> = [tʂ] and both <b>y</b>s are [ɨ]; the word is three syllables of sounds Spanish does not have, and is a good final drill.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>wy-</i> + <b>trzymać</b> = to hold out = <b>wytrzymałość</b>, Day 2's word. Spanish <i>resistir</i> is "to stand back"; Polish holds, Latin stands.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">hartować</span><span class="e">to harden, to temper (heat treatment)</span><span class="tag v">czasownik ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd>Czas teraź.: <b>hartuję · hartujesz · hartuje · hartujemy · hartujecie · hartują</b><br>Perfective <b>zahartować</b> · Imiesłów bierny <b>hartowany</b> · Noun <b>hartowanie</b>, <b>hart</b> "temper"</dd>
+        <dt>Uwaga</dt><dd>Another <b>-ować</b> verb built on a German loan, exactly like <i>strajkować</i> (D6) and <i>szlifować</i>. From German <b>härten</b> "to harden" ← <i>hart</i> "hard" — cognate with English <i>hard</i> and, through PIE <span class="mono">*kret-</span>, with Greek <i>krátos</i> "strength", which gives Spanish <i>demócrata</i>, <i>aristocracia</i>. This is the <b>twentieth German loan</b> of the course.<br><b>Technically</b> <i>hartowanie</i> is quench hardening — heating and rapidly cooling steel to raise its hardness at the cost of toughness — and it is normally followed by <b>odpuszczanie</b> "tempering", which gives some of the toughness back. <i>Szkło hartowane</i> is toughened glass.<br><b>Figuratively</b> it means to toughen a person: <i>hartować charakter</i>, and <i>hart ducha</i> is "strength of spirit". Ostrovsky's novel <i>How the Steel Was Tempered</i> is <i>Jak hartowała się stal</i> in Polish, which was required reading for a generation and made the phrase proverbial.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[xarˈtɔ.vatɕ]</span> — har-TO-vach, and the <b>h</b> is <b>[x]</b>, the Spanish <i>jota</i>, exactly as in Day 13's <i>huta</i>. Polish has no silent <i>h</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> German <b>härten</b> ← <i>hart</i> = English <b>hard</b>. And <i>hart ducha</i>, "strength of spirit", is the same word — steel and character are tempered alike.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — Tablica 7: przyrostki / The suffix inventory</h3>
+  <p>Day 7 gave you Tablice 1–3, Day 14 gave you 4–6. This is the seventh, and it is a different kind
+  of map: not how Polish <b>inflects</b> a word, but how it <b>builds</b> one.</p>
+  <p>Every suffix below has appeared in this course, most of them several times. The purpose of putting
+  them on one sheet is not memorisation — it is that from tomorrow, when you meet an unknown Polish
+  word, your first move should be to <b>take it apart</b> rather than look it up. Roughly two thirds of
+  the technical vocabulary you will ever need is transparent to someone who knows this table.</p>
+
+  <div class="scroll">
+  <table class="g tight">
+    <tr><th>Przyrostek</th><th>Znaczenie</th><th>Rodzaj</th><th>Przykłady z kursu</th></tr>
+    <tr><td><b>-ość</b></td><td>cecha <span class="gloss">(z przymiotnika)</span></td><td>ż.</td><td>wytrzymałość · długość · dokładność · wolność · stateczność · wyporność · grubość · zależność · wysokość · sprężystość</td></tr>
+    <tr><td><b>-nie / -enie</b></td><td>czynność <span class="gloss">(z czasownika)</span></td><td>n.</td><td>pytanie · żądanie · zanurzenie · ciśnienie · powstanie · <b>naprężenie</b> · odkształcenie</td></tr>
+    <tr><td><b>-cie</b></td><td>czynność <span class="gloss">(wariant)</span></td><td>n.</td><td>tarcie · wydobycie · życie · ujście · zdjęcie</td></tr>
+    <tr><td><b>-nik / -ik</b></td><td>wykonawca <i>lub</i> narzędzie</td><td>m.</td><td>silnik · robotnik · sternik · zbiornik · licznik · przewodnik · górnik · hutnik · tłumik · wirnik</td></tr>
+    <tr><td><b>-arz / -erz</b></td><td>wykonawca <span class="gloss">(← łac. -ārius)</span></td><td>m. osob.</td><td>żołnierz · lekarz · malarz · pisarz · kolejarz · piekarz</td></tr>
+    <tr><td><b>-ca</b></td><td>wykonawca</td><td>m. osob.</td><td>dowódca · kierowca · dostawca · zwycięzca</td></tr>
+    <tr><td><b>-ec</b></td><td>ten, który jest X</td><td>m.</td><td>kupiec · surowiec · powstaniec · chłopiec</td></tr>
+    <tr><td><b>-owiec</b></td><td>statek <i>lub</i> człowiek danego typu</td><td>m.</td><td>żaglowiec · sterowiec · zbiornikowiec · przemysłowiec</td></tr>
+    <tr><td><b>-nia</b></td><td>MIEJSCE</td><td>ż.</td><td>stocznia · pochylnia · tłocznia · powierzchnia · kopalnia · pralnia · kuchnia</td></tr>
+    <tr><td><b>-isko / -ysko</b></td><td>miejsce <span class="gloss">(wariant)</span></td><td>n.</td><td>łożysko · boisko · lotnisko</td></tr>
+    <tr><td><b>-arka</b></td><td>MASZYNA</td><td>ż.</td><td>tokarka · sprężarka · węglarka · suwmiarka</td></tr>
+    <tr><td><b>-iwo</b></td><td>MATERIAŁ, tworzywo</td><td>n.</td><td><b>żeliwo</b> · paliwo · pieczywo · tworzywo · kruszywo</td></tr>
+    <tr><td><b>-ka</b></td><td>zdrobnienie; przedmiot z abstraktu</td><td>ż.</td><td>miarka · rurka · pompka · podziałka · <b>próbka</b></td></tr>
+    <tr><td><b>-ek</b></td><td>zdrobnienie / wynik <span class="gloss">(ruchome -e-)</span></td><td>m.</td><td>statek · związek · środek · rynek · domek</td></tr>
+    <tr><td><b>-unek</b></td><td>wynik <span class="gloss">(← niem. -ung)</span></td><td>m.</td><td>rysunek · kierunek · ratunek · rachunek</td></tr>
+    <tr><td><b>-stwo / -eństwo</b></td><td>stan; zbiorowość</td><td>n.</td><td>państwo · towarzystwo · bogactwo · bezpieczeństwo · zwycięstwo · hutnictwo · górnictwo</td></tr>
+    <tr><td><b>-ina</b></td><td>OBSZAR o danej cesze</td><td>ż.</td><td>cieśnina · równina · głębina</td></tr>
+    <tr><td><b>-aty / -asty</b></td><td>mający X</td><td>przym.</td><td>zębaty · garbaty</td></tr>
+    <tr><td><b>Ø</b> <span class="gloss">(bez przyrostka)</span></td><td>czynność lub jej wynik</td><td>m.</td><td>pomiar · wymiar · obrót · dźwig · podpis · przewóz · wypór · zawór · przechył · układ · wzór · przekrój · <b>stop</b></td></tr>
+    <tr><td><b>-o-</b> <span class="gloss">(złożenia)</span></td><td>spójka w wyrazach złożonych</td><td>—</td><td>równowaga · rurociąg · gazociąg · językoznawstwo · krajobraz</td></tr>
+  </table>
+  </div>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>How to use this table in practice.</b> Meet an unknown word. Strip any
+    prefix (Day 3's ten). Strip any suffix from this list. What is left should be a root you know.</p>
+    <p style="margin:6px 0"><b>Worked example:</b> <i>niewyważenie</i>, from Day 16.
+    <b>nie-</b> (negation) + <b>wy-</b> (out) + <b>waż-</b> (Day 8's <i>waga</i>, a German loan) +
+    <b>-enie</b> (action noun). "The not-weighing-out" — an imbalance. You could have read that without
+    ever having been taught the word.</p>
+    <p style="margin:6px 0"><b>Second:</b> <i>odkształcenie</i>, from today.
+    <b>od-</b> (away) + <b>kształt</b> (shape, ← German <i>Gestalt</i>) + <b>-enie</b>. "A
+    shaping-away." Strain.</p>
+  </div>
+
+  <h3>§3B — Czasowniki ruchu z przedrostkami / Prefixed motion verbs</h3>
+  <p>This is the highest-return section left in the course. Day 4 gave you determinate <b>płynąć</b>
+  against indeterminate <b>pływać</b>; Day 14 gave you <b>iść</b> against <b>chodzić</b>. Combine those
+  pairs with Day 3's prefixes and one rule generates about <b>forty verbs</b>.</p>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>The rule:</b><br>
+    prefix + <b>DETERMINATE</b> verb (<i>iść, jechać, nieść, wieźć</i>) → <b>PERFECTIVE</b><br>
+    prefix + <b>INDETERMINATE</b> verb (<i>chodzić, jeździć, nosić, wozić</i>) → <b>IMPERFECTIVE</b></p>
+    <p style="margin:8px 0 4px">And the moment a prefix is attached, the determinate/indeterminate
+    distinction <b>disappears</b>. <i>Przyjść</i> and <i>przychodzić</i> are not a directed/habitual
+    pair; they are an ordinary <b>aspect</b> pair, exactly like <i>zrobić / robić</i>. The old
+    opposition survives only in the two bare verbs.</p>
+  </div>
+
+  <div class="scroll">
+  <table class="g tight">
+    <tr><th>Przedrostek</th><th>Dokonany</th><th>Niedokonany</th><th>Znaczenie</th><th>Rekcja</th></tr>
+    <tr><td><b>przy-</b> do</td><td><b>przyjść</b></td><td>przychodzić</td><td>to arrive, come</td><td>do + dop.</td></tr>
+    <tr><td><b>wy-</b> out</td><td><b>wyjść</b></td><td>wychodzić</td><td>to go out, leave</td><td>z + dop.</td></tr>
+    <tr><td><b>w-</b> in</td><td><b>wejść</b></td><td>wchodzić</td><td>to enter</td><td>do + dop. / na + biern.</td></tr>
+    <tr><td><b>od-</b> away</td><td><b>odejść</b></td><td>odchodzić</td><td>to depart, walk off</td><td>od + dop.</td></tr>
+    <tr><td><b>do-</b> as far as</td><td><b>dojść</b></td><td>dochodzić</td><td>to reach</td><td>do + dop.</td></tr>
+    <tr><td><b>prze-</b> across</td><td><b>przejść</b></td><td>przechodzić</td><td>to cross, pass</td><td>przez + biern.</td></tr>
+    <tr><td><b>z-/s-</b> down</td><td><b>zejść</b></td><td>schodzić</td><td>to go down</td><td>z + dop.</td></tr>
+    <tr><td><b>pod-</b> up to</td><td><b>podejść</b></td><td>podchodzić</td><td>to approach</td><td>do + dop.</td></tr>
+    <tr><td><b>ob-</b> around</td><td><b>obejść</b></td><td>obchodzić</td><td>to go round; to celebrate</td><td>+ biern.</td></tr>
+    <tr><td><b>roz- … się</b></td><td><b>rozejść się</b></td><td>rozchodzić się</td><td>to disperse, propagate</td><td>—</td></tr>
+  </table>
+  </div>
+
+  <p><b>The same ten prefixes, on three more roots.</b> Learn the pattern once and the rest is
+  arithmetic:</p>
+  <table class="g tight">
+    <tr><th>Rdzeń</th><th>„przy-" (arrive)</th><th>„wy-" (out)</th><th>„prze-" (across)</th></tr>
+    <tr><td><b>iść / chodzić</b> on foot</td><td>przyjść / przychodzić</td><td>wyjść / wychodzić</td><td>przejść / przechodzić</td></tr>
+    <tr><td><b>jechać / jeździć</b> by vehicle</td><td>przyjechać / <b>przyjeżdżać</b></td><td>wyjechać / wyjeżdżać</td><td>przejechać / przejeżdżać</td></tr>
+    <tr><td><b>nieść / nosić</b> carrying</td><td>przynieść / przynosić</td><td>wynieść / <b>wynosić</b></td><td>przenieść / przenosić</td></tr>
+    <tr><td><b>wieźć / wozić</b> conveying</td><td>przywieźć / <b>przywozić</b></td><td>wywieźć / wywozić</td><td>przewieźć / przewozić <span class="gloss">(D5)</span></td></tr>
+  </table>
+  <p class="gloss">Note <i>jeździć → -jeżdżać</i>, with <b>źdź → żdż</b> — an ugly-looking but perfectly
+  regular alternation you already read on Day 13 in <i>przejeżdżać przez Niemcy</i>. And note that
+  <b>wynosić</b> has a second life meaning "to amount to": <i>naprężenie wynosi 200 MPa</i>, "the stress
+  amounts to 200 MPa", which is the standard way a Polish technical text states a value.</p>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>The payoff, and it closes two loops from Day 5.</b> These verbs throw
+    off nouns by the zero-suffix and <i>-cie</i> devices of Tablica 7:</p>
+    <p style="margin:6px 0"><b>wejście</b> "an entrance" · <b>wyjście</b> "an exit" — the two words on
+    every door in Poland, and now derivable · <b>przejście</b> "a crossing, a passage" ·
+    <b>dojście</b> "access" · <b>obchód</b> "a round, an anniversary".</p>
+    <p style="margin:6px 0">And: <b>wschód</b> "east" is from <i>wschodzić</i>, "to rise" — the sun's
+    going-up. <b>zachód</b> "west" is from <i>zachodzić</i>, "to set". Day 5 gave you both compass
+    points and said only that they came "from the sun's rising and setting". They are these verbs.
+    Latin did the identical thing: <i>oriente</i> ← <i>orīrī</i> "to rise", <i>occidente</i> ←
+    <i>occidere</i> "to fall". <b>Two languages named the same four directions by the same two verbs.</b></p>
+  </div>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">Word order, instalment seventeen</h4>
+  <p>Prefixed motion verbs are where Polish and Spanish diverge most visibly in <i>where</i> the
+  information sits. Spanish puts direction in a <b>preposition or an adverb</b> and keeps the verb
+  general: <i>salir</i>, <i>entrar</i>, <i>subir</i>, or <i>ir hacia fuera</i>. Polish fuses direction
+  into the <b>verb</b> and then repeats it in the preposition: <i><b>wy</b>jść <b>z</b> domu</i>,
+  <i><b>w</b>ejść <b>do</b> domu</i>, <i><b>przy</b>jść <b>do</b> pracy</i>. The prefix and the
+  preposition agree, and the agreement is not optional — <i>*wyjść do domu</i> means something else
+  entirely. When you learn one of these verbs, <b>learn its preposition in the same breath</b>.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Eight sentences from here on, not six — the reading grows because you can now carry
+  it. A tensile test from start to finish, then four lines in the laboratory. Every sentence contains a
+  derived word you can take apart, and most contain a prefixed motion verb.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Kiedy siła działa na pręt, w materiale powstaje naprężenie, a pręt się odkształca.</div>
+      <div class="t">When a force acts on a bar, stress arises in the material and the bar deforms.</div>
+      <div class="n">The cause-and-effect sentence of the whole lesson. <b>działa na pręt</b> — Day 9's frame, <i>na</i> + <b>biernik</b>. <b>powstaje</b> is Day 13's <i>powstanie</i> as a verb: <i>po-</i> + <i>wstać</i>, so stress literally "stands up" in the material. <b>się odkształca</b> — Day 2's intransitivising <i>się</i>, and the clitic has drifted forward off the verb, which is normal. Note that the <i>bar</i> is doing the deforming to itself; <i>odkształcić pręt</i> without <i>się</i> would mean somebody bent it.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Dopóki naprężenie nie przekroczy granicy plastyczności, odkształcenie jest sprężyste i znika.</div>
+      <div class="t">As long as the stress does not exceed the yield point, the strain is elastic and disappears.</div>
+      <div class="n"><b>Dopóki … nie</b> — the "until/as long as" idiom that requires a redundant-looking <i>nie</i>, exactly as Spanish says <i>hasta que no</i>. Day 14's reading introduced it. <b>przekroczy</b> is a perfective present-shaped form, therefore future, and it is itself <i>prze-</i> + <i>krok</i> "a step" — "to step across". <b>granicy plastyczności</b> — the head noun in the <b>dopełniacz</b> after the verb, and the modifier frozen in the genitive behind it, exactly like <i>środek ciężkości</i>. <b>jest sprężyste</b> — the guardrail, nineteenth outing: an adjectival predicate stands in the <b>mianownik</b>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Powyżej tej granicy materiał odkształca się plastycznie i nie wraca do pierwotnego kształtu.</div>
+      <div class="t">Above that limit the material deforms plastically and does not return to its original shape.</div>
+      <div class="n"><b>Powyżej</b> + <b>dopełniacz</b> — a complex preposition built on Day 8's comparative adverb <i>wyżej</i>, and tomorrow's grammar is full of these. <b>plastycznie</b> is the <b>adverb</b>, not the adjective — the trap Day 15's questions warned about. <b>nie wraca do … kształtu</b> — Day 8's <i>wracać do</i> + genitive, negated, and <i>kształtu</i> is genitive because <i>do</i> demands it, not because of the negation. <span class="gloss">A useful check: negation converts <b>accusatives</b> only. A genitive governed by a preposition was already genitive and has nothing to do.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Żeliwo jest twarde, ale bardzo kruche, więc pęka, zanim zdąży się odkształcić.</div>
+      <div class="t">Cast iron is hard but very brittle, so it cracks before it has time to deform.</div>
+      <div class="n">The sentence that explains why brittle materials are dangerous. <b>jest twarde … kruche</b> — two adjectival predicates, both neuter nominative agreeing with <i>żeliwo</i>. <b>pęka</b> is Day 16's verb. <b>zanim</b> "before" is Day 11's conjunction, with its comma. <b>zdąży się odkształcić</b> — <i>zdążyć</i> "to have time to, to manage to" plus an infinitive, and note the <i>się</i> has climbed out of the infinitive and attached itself in second position of its own clause, which is the clitic behaviour of Day 14 in its trickiest form.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Dlatego stal, która jest ciągliwa, wytrzymuje większe obciążenia niż żeliwo.</div>
+      <div class="t">That is why steel, which is ductile, withstands greater loads than cast iron.</div>
+      <div class="n"><b>która jest ciągliwa</b> — Day 11's relative pronoun: feminine from <i>stal</i>, nominative from its own clause, comma in front. <b>wytrzymuje</b> — today's verb, taking a plain <b>biernik</b>. <b>większe obciążenia</b> is a neuter plural accusative, identical to the nominative. <b>niż żeliwo</b> — Day 8's comparison frame, with the compared noun in the <b>mianownik</b>; <i>od żeliwa</i> with the genitive would be equally correct.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Inżynier wszedł do laboratorium, przyniósł próbkę i włożył ją do maszyny wytrzymałościowej.</div>
+      <div class="t">The engineer entered the laboratory, brought a specimen and put it into the testing machine.</div>
+      <div class="n">Three prefixed motion verbs in one line, all perfective, all from §3B. <b>wszedł</b> — the past of <i>wejść</i>, built on the <i>szedł</i> stem of Day 14, with <i>do</i> + genitive. <b>przyniósł</b> — <i>przy-</i> + <i>nieść</i>, and note the <b>ó</b> in the masculine past against <i>przyniosła</i> in the feminine, the same alternation as <i>rósł / rosła</i> on Day 15. <b>włożył</b> — <i>w-</i> + <i>łożyć</i>, from the <i>łoże</i> family of Day 2 and Day 12. <b>ją</b> is the feminine short accusative pronoun from Day 14, referring back to <i>próbkę</i>. And <b>maszyny wytrzymałościowej</b> is a genitive noun with a relational adjective built on Day 2's <i>wytrzymałość</i> — four suffixes deep and entirely readable.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Podczas próby naprężenie rosło, aż próbka pękła — wytrzymałość na rozciąganie wyniosła 420 MPa.</div>
+      <div class="t">During the test the stress rose until the specimen broke — the tensile strength came to 420 MPa.</div>
+      <div class="n"><b>Podczas</b> + <b>dopełniacz</b> "during" — another complex preposition, and it is <i>pod</i> + <i>czas</i>, Day 7's word. <b>rosło</b> — Day 15's verb, neuter past. <b>aż</b> "until" is Day 11's conjunction. <b>pękła</b> is a <i>-nąć</i> past without the <i>-ną-</i>, like <i>rosła</i>. <b>wyniosła</b> is the second life of <i>wynieść</i> flagged in §3B: "amounted to", the standard verb for stating a measured value. <b>420 MPa</b> is read <i>czterysta dwadzieścia megapaskali</i> — the 5-and-up bracket, genitive plural, and note the whole numeral phrase takes a <b>feminine singular</b> verb here because it agrees with <i>wytrzymałość</i>, not with the number.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Gdyby próbkę zahartowano, byłaby twardsza, ale też bardziej krucha.</div>
+      <div class="t">If the specimen had been quench-hardened, it would be harder but also more brittle.</div>
+      <div class="n">Day 12's unreal conditional meeting Day 10's impersonal. <b>Gdyby … zahartowano</b> — the <i>-no/-to</i> form <b>inside</b> a conditional, which is possible because <i>gdyby</i> carries the <i>by</i> and the impersonal supplies no subject to conflict with it; <b>próbkę</b> stays an accusative object. <b>byłaby twardsza</b> — feminine, agreeing with <i>próbka</i>, and <i>twardsza</i> is the synthetic comparative. <b>bardziej krucha</b> — the <b>analytic</b> comparative, because <i>*kruchsza</i> is awkward and Polish prefers <i>bardziej</i> for this adjective. One sentence with both comparative strategies side by side, which is Day 8's §3B in miniature.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p" style="margin-top:16px"><span class="sp">W laboratorium / In the laboratory</span></div>
+      <div class="t">&nbsp;</div><div class="n">&nbsp;</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Panie inżynierze, niech pan podejdzie. Próbka pękła przy mniejszym naprężeniu niż wczoraj.</div>
+      <div class="t">— Engineer, come over here. The specimen broke at a lower stress than yesterday.</div>
+      <div class="n"><b>niech pan podejdzie</b> — Day 8's polite imperative on a prefixed motion verb: <i>pod-</i> + <i>iść</i>, "to come up to". <b>przy mniejszym naprężeniu</b> — <i>przy</i> + <b>miejscownik</b>, the standard frame for "at (a value)", with the comparative adjective agreeing in the locative. <b>niż wczoraj</b> — <i>niż</i> and not <i>od</i>, because an adverb follows and adverbs have no genitive to give.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— To niedobrze. Czy ta próbka wyszła z tego samego wytopu?</div>
+      <div class="t">— That's not good. Did this specimen come from the same melt?</div>
+      <div class="n"><b>niedobrze</b> — Day 16's spelling rule: <i>nie</i> joins an adverb. <b>Czy</b> opens a yes/no question, Day 7. <b>wyszła z</b> — <i>wy-</i> + <i>iść</i> with its obligatory <i>z</i> + genitive, the prefix and preposition agreeing as §3B insists. <b>tego samego wytopu</b> — <i>ten sam</i> "the same" declining as an adjective pair in the genitive, and <i>wytop</i> is <i>wy-</i> + <i>top-</i>, from the <i>topić</i> of today's <i>stop</i>: a melt is "a melting-out".</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Nie wiem. Nikt nie zapisał numeru, więc nie da się tego sprawdzić.</div>
+      <div class="t">— I don't know. Nobody wrote the number down, so there's no way to check it.</div>
+      <div class="n">Day 16's negation system at full stretch. <b>Nikt nie zapisał</b> — obligatory double negation; <i>nikt</i> cannot stand without <i>nie</i>. <b>numeru</b> — genitive, because negation converted the accusative. <b>nie da się</b> "it cannot be done" is an impersonal <i>się</i> construction with no subject, and <b>tego</b> after it is again a genitive of negation. Three negatives, three different mechanisms, one sentence.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Więc zróbmy nową próbę. Przyniosę drugą próbkę i wrócimy tu za godzinę.</div>
+      <div class="t">— Then let's do a new test. I'll bring a second specimen and we'll come back here in an hour.</div>
+      <div class="n"><b>zróbmy</b> — Day 8's first-person-plural imperative, perfective. <b>Przyniosę</b> and <b>wrócimy</b> are both perfective present-shaped forms and therefore <b>futures</b> — Day 2's rule, seventeen days on, still generating tense without an auxiliary. <b>za godzinę</b> is Day 7's fourth <i>za</i>: accusative of a time-span, "after an interval". And <i>przynieść</i> is the <i>przy-</i> + <i>nieść</i> of §3B.</div></div>
+
+  </div>
+  <p class="gloss">Click any sentence to reveal its translation and grammar note.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <p class="gloss">Three questions: one on word-building, one on the prefixed verbs and their
+  prepositions, one on the stress/strain distinction. Answer aloud in full sentences first.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Rozłóż na części: <i>niewytrzymałość</i> · <i>odkształcenie</i> · <i>zbiornikowiec</i>.</div>
+    <div class="qh">Break these into their parts.</div>
+    <div class="a"><span class="pl">nie-wy-trzyma-ł-ość</span> — <i>nie-</i> negation + <i>wy-</i> "out" + <b>trzymać</b> "to hold" + <i>-ość</i> abstract = "the not-holding-out-ness", i.e. lack of strength.<br><span class="pl">od-kształt-enie</span> — <i>od-</i> "away" + <b>kształt</b> "shape" (← German <i>Gestalt</i>) + <i>-enie</i> action noun = "a shaping-away" = strain.<br><span class="pl">zbior-nik-owiec</span> — <b>zbierać</b> "to gather" + <i>-nik</i> instrument + <i>-owiec</i> ship-type = "the gathering-thing ship" = a tanker.<br><b>This is the skill Tablica 7 exists for.</b> None of the three needs a dictionary once you can see the joints — and the third is four morphemes deep, built on a root you met on Day 9.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Wstaw czasownik i przyimek: Inżynier ___ (enter) ___ laboratorium, a potem ___ (leave) ___ laboratorium.</div>
+    <div class="qh">Fill in the verb and its preposition.</div>
+    <div class="a"><span class="pl">Inżynier <b>wszedł do</b> laboratorium, a potem <b>wyszedł z</b> laboratorium.</span> — The point is that <b>the prefix and the preposition must agree</b>. <i>w-</i> takes <b>do</b> + dopełniacz; <i>wy-</i> takes <b>z</b> + dopełniacz. You cannot mix them: <i>*wyjść do laboratorium</i> is not a stylistic slip, it means something else — going out <i>towards</i> the lab.<br>Note both are <b>perfective</b>, because each is one completed movement, and both build their past on the <i>szedł</i> stem: <i>wszedł / weszła</i>, <i>wyszedł / wyszła</i>. <span class="gloss">Spanish encodes the direction in the verb root alone (<i>entrar</i>, <i>salir</i>) and the preposition is free; Polish encodes it twice and the two must match. Learn every one of these verbs together with its preposition.</span></div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Jaka jest różnica między naprężeniem a odkształceniem?</div>
+    <div class="qh">What is the difference between stress and strain?</div>
+    <div class="a"><span class="pl">Naprężenie to siła w materiale, a odkształcenie to zmiana kształtu. Naprężenie jest przyczyną, a odkształcenie skutkiem.</span><br>Two grammar points hide in the question itself. <b>między … a …</b> is the fixed frame for "between X and Y" — it takes the <b>narzędnik</b> and the second element is joined by <b>a</b>, not <i>i</i>. So <i>między naprężeniem a odkształceniem</i>, both instrumental.<br>And the answer uses <b>to</b> twice as the equative copula (Day 4's <i>Wisła to rzeka</i>), which takes the <b>mianownik</b> on both sides — <i>naprężenie to siła</i>, not <i>*to siłą</i>. Had you used <i>jest</i> with a noun predicate it would be the instrumental: <i>naprężenie jest siłą</i>. Both are correct; they are not interchangeable in form. <span class="gloss">Twentieth rehearsal of the guardrail, and the first time it has been set against the <i>to</i> construction in a definition, which is where an engineer will actually meet it.</span></div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The syllabus of new structure is finished.</b> Sixteen days closed every case, tense, aspect,
+    mood, participle, voice, numeral class, pronoun set and the negation system. From today the grammar
+    consolidates, derives and reads. Nothing structural remains to be handed to you.</li>
+    <li><b>Tablica 7 is a tool, not a list.</b> Twenty suffixes with their meanings and members. The
+    test of whether it worked is not recall — it is whether you can now meet <i>niewyważenie</i> or
+    <i>zbiornikowiec</i> and take it apart instead of looking it up.</li>
+    <li><b>One rule makes forty verbs.</b> Prefix + determinate = perfective; prefix + indeterminate =
+    imperfective. <i>przyjść/przychodzić, wyjść/wychodzić, wejść/wchodzić, odejść/odchodzić</i> — and
+    the same ten prefixes again on <i>jechać, nieść, wieźć</i>. Once prefixed, the
+    determinate/indeterminate distinction vanishes and they behave as ordinary aspect pairs.</li>
+    <li><b>Learn each motion verb with its preposition.</b> The prefix and the preposition must agree:
+    <i>wejść <b>do</b></i>, <i>wyjść <b>z</b></i>, <i>dojść <b>do</b></i>, <i>przejść <b>przez</b></i>.
+    Spanish puts the direction in one place; Polish puts it in two and insists they match.</li>
+    <li><b>And the compass finally makes sense.</b> <b>wschód</b> "east" is <i>wschodzić</i>, the sun
+    going up; <b>zachód</b> "west" is <i>zachodzić</i>, the sun going down. Day 5 gave you both and
+    could not explain them. Latin did exactly the same with <i>oriente</i> and <i>occidente</i>.</li>
+    <li><b>Stress is the cause, strain is the effect.</b> <b>naprężenie</b> is what a solid carries
+    inside itself; <b>ciśnienie</b> (D9) is what a fluid pushes with. A pipe has pressure in it and
+    stress in its wall.</li>
+    <li><b>The two loadings are two old roots with new prefixes.</b> <i>roz-</i> + <b>ciągnąć</b> (the
+    verb inside Day 12's <i>rurociąg</i>) = tension. <i>ś-</i> + <b>cisnąć</b> (the verb inside Day 9's
+    <i>ciśnienie</i> and Day 5's <i>cieśnina</i>) = compression. Nothing new but the prefixes.</li>
+    <li><b>Three debts paid.</b> <i>Naprężenie</i>, promised in Day 9's <i>sprężyna</i> entry.
+    <i>Wytrzymać</i>, the verb under Day 2's <i>wytrzymałość</i> — "to hold out", where Spanish
+    <i>resistir</i> is "to stand back". And <i>sprężystość</i>, which you could have built yourself.</li>
+    <li><b>A new suffix and a new sound rule.</b> <b>-iwo</b> names <i>material</i>: <i>żeliwo</i>
+    (← <i>żelaziwo</i>), <i>paliwo</i>, <i>pieczywo</i>, <i>tworzywo</i>, <i>kruszywo</i>. And German
+    <b>ge-</b> becomes Polish <b>k-/g-</b>, which explains both <i>kształt</i> ← <i>Gestalt</i> and Day
+    15's <i>gwałt</i> ← <i>Gewalt</i>.</li>
+    <li><b>Five words in this course give a Spanish speaker nothing.</b> <i>czas</i>, <i>siła</i>,
+    <i>węgiel</i>, <i>myśleć</i> and today's <b>żelazo</b> — Balto-Slavic, with Latin <i>ferrum</i>
+    entirely unrelated. Learn those five as a set; everything else has a handhold somewhere.</li>
+    <li><b>And one family repaid a whole lesson.</b> <i>twardy</i> gives <b>twierdza</b> a fortress,
+    <b>twierdzić</b> to assert, <b>twierdzenie</b> a theorem — to assert is to make firm, which is
+    exactly Latin <i>affirmāre</i> ← <i>firmus</i>. Two languages, one metaphor, built independently.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 18:</b> slot 4, <b>Maritime History</b>, and the subject
+  is the two ships that carried Poland's name across the Atlantic — <b>transatlantyki MS Piłsudski i
+  MS Batory</b>, built in Italy in the 1930s under a coal-for-ships barter, run by Gdynia–America Line
+  out of the port Day 5 built and the railway Day 13 laid. It is the last chapter of the interwar
+  maritime story this course has been telling in pieces since Day 4. <b>A review quiz is due</b> —
+  session 18 is the sixth multiple of three — covering Days 16 and 17: the negation system including
+  <b>one purely orthographic item</b> on <i>nie</i> joined or separate, the suffix table, the motion
+  verbs with their prepositions, and the <i>być</i> + instrumental guardrail as a production task.
+  Grammar then takes <b>mowa zależna</b>, reported speech — where Polish is dramatically easier than
+  Spanish or English, because it <b>does not shift tenses</b>: <i>Powiedział, że <b>jest</b>
+  inżynierem</i>, "he said he <b>was</b> an engineer", with the present left standing.
+  <span class="gloss">Tonight: take the ten prefixes of Day 3 and run them all the way through
+  <i>iść / chodzić</i>, writing the preposition next to each. Then do the same for <i>jechać /
+  jeździć</i>. Twenty pairs, forty forms, and you will have earned most of a dictionary page.</span></div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

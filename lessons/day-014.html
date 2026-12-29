@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 14 — Drugi cykl: mapy</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 14 — Drugi cykl: mapy <span class="en">/ Second cycle: the maps</span></h1>
+  <div class="meta">Cykl: <b>Powtórka / mieszane</b> · Sesja <b>14</b> · Gramatyka: <b>trzy tablice + zaimki osobowe</b> · <b>Bez quizu</b> (następny: sesja 15)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Two weeks. Day 7 closed the first cycle by putting the case system, the tense system and the sound
+  changes on three sheets of paper. Today closes the second the same way, and there is just as much to
+  map, because Days 8 to 13 added an entire second storey to the language: two moods, three participle
+  types, four voices, and three sets of numerals.</p>
+  <p>So <b>§3A</b> gives you <b>Tablice 4, 5 and 6</b> — the participles, the voices, the moods — as
+  continuations of Day 7's numbering, because they belong on the same shelf. Nothing in them is new.
+  Everything in them has been taught in pieces, and the point of a review day is that pieces taught
+  separately are not the same thing as a system seen whole.</p>
+  <p><b>§3B</b> is the one genuinely new item, and it is overdue. You have met Polish personal pronouns
+  four times without explanation — <i>zamknęła <b>go</b> sprężyna</i> on Day 10, <i>na <b>nim</b></i>
+  in the same lesson, <i>od <b>nikogo</b></i> on Day 12, <i>dzięki <b>niej</b></i> yesterday. Today you
+  get all of them, in all seven cases, including the rule that explains why <i>jego</i> becomes
+  <i>niego</i> after a preposition. It is the last major closed class in the language.</p>
+  <p>The vocabulary is deliberately not technical. Twelve everyday words — hand, eye, house, road,
+  place, life, to see, to say, to go, to think — most of which have been standing in the background of
+  other lessons for two weeks. Several were named in passing and never taught, and today they are
+  taught. After thirteen days of rudders, valves and plebiscites you should be able to say that you
+  saw someone, that you went home, and that you thought about it.</p>
+  <p class="gloss">No quiz today; the next falls on session 15 and covers Days 13 and 14. In its place,
+  cover the right-hand columns of the three tables and produce the forms before you look — the same
+  instruction Day 7 gave, and it worked then.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Twelve items, all everyday, and <b>six of them have been on the page already</b>:
+  <i>człowiek</i>, <i>ręka</i> and <i>oko</i> appeared on Day 5 inside the note about dual fossils;
+  <i>miejsce</i> was named on Day 4 in the etymology of <i>miasto</i>; <i>mówić</i> on Day 6 inside
+  <i>umowa</i>; <i>iść</i> on Day 5 among the motion verbs. The effective new load is nearer six.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">człowiek</span><span class="e">person, human being, man</span><span class="tag">m. osobowy</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>człowiek</b> · Dop./Biern. sg. <b>człowieka</b> · Cel. sg. <b>człowiekowi</b> · Narz. sg. <b>człowiekiem</b> · Miejsc. sg. <b>człowieku</b> · <b>Woł. sg. człowiecze!</b> · <b>Nom. pl. LUDZIE</b> · <b>Dop./Biern. pl. ludzi</b> · Cel. pl. <b>ludziom</b> · Narz. pl. <b>ludźmi</b> · Miejsc. pl. <b>ludziach</b></dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Honest bookkeeping: named on Day 5 as the course's specimen of suppletion, and used in Day 13's reading. Here it is properly.</span><br><b>Total suppletion:</b> the singular and plural are unrelated words. <i>Człowiek</i> is Proto-Slavic <span class="mono">*čelověkъ</span>; <i>ludzie</i> is <span class="mono">*ljudьje</span> — cognate with German <b>Leute</b> and, at a distance, with Latin <i>līber</i> and Greek <i>eleútheros</i> "free". So the Polish word for "people" is related to the Latin word for "free", which is a pleasing accident given the history in this course.<br>Note two irregular plural cells: <b>ludźmi</b> (instrumental, not <i>*ludziami</i>) and the whole <i>ludzi-</i> stem. And the vocative <b>człowiecze!</b> is Day 7's first-palatalisation relic, <i>k → cz</i>, alongside <i>Boże</i> and <i>ojcze</i>.<br>Phrases: <span class="pl">młody człowiek</span> · <span class="pl">dużo ludzi</span> (genitive after a quantity word) · <span class="pl">pięciu ludzi</span> (yesterday's virile numeral) · <span class="pl">ludzie mówią</span> "people say", the standard impersonal dodge.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈtʂwɔ.vjɛk]</span> — CHWO-vyek. Three traps at once: <b>cz</b> = [tʂ], <b>ł</b> = [w], and the cluster <i>czł-</i>, which Spanish cannot form at all. Plural <b>ludzie</b> = <span class="mono">[ˈlu.dʑɛ]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>ludzie</b> = German <i>Leute</i>, and a distant relative of Latin <i>līber</i>, "free". The plural of "person" is a different word entirely.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ręka</span><span class="e">hand; arm</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>ręka</b> · Dop. sg. <b>ręki</b> · <b>Cel./Miejsc. sg. ręce</b> <span class="gloss">(k → c)</span> · Biern. sg. <b>rękę</b> · Narz. sg. <b>ręką</b> · <b>Nom./Biern. pl. RĘCE</b> · <b>Dop. pl. rąk</b> <span class="gloss">(ę → ą!)</span> · Cel. pl. <b>rękom</b> · <b>Narz. pl. rękami / rękoma</b> · Miejsc. pl. <b>rękach</b></dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Named on Day 5 among the dual fossils. Here properly.</span><br><b>Three irregularities in one small word, and each is a fossil.</b><br><b>1.</b> The plural <b>ręce</b> is an <b>old dual</b> — the number Polish lost by the sixteenth century, surviving in three body-part nouns: <i>ręce</i>, <i>oczy</i>, <i>uszy</i>. The regular plural <i>ręki</i> exists but only in non-body senses.<br><b>2.</b> The genitive plural <b>rąk</b> shows <b>ę → ą</b>, which is the <b>reverse</b> of the direction you are used to: normally <i>ą</i> sits in the closed final syllable and <i>ę</i> elsewhere (<i>ząb / zęby</i>), and here the zero ending closes the syllable, so <i>ą</i> appears. The rule is not about which vowel is "basic"; it is about syllable shape, and this is the cleanest proof of that you will get.<br><b>3.</b> The instrumental plural has two forms, <b>rękami</b> and the archaic dual <b>rękoma</b>, and both are current — <i>oburącz</i>, "with both hands", preserves a third.<br>Also: <i>ręka</i> covers <b>hand and arm together</b>, exactly as Spanish sometimes lets <i>brazo</i> and <i>mano</i> blur; the specific word for the arm is <i>ramię</i>. Phrases: <span class="pl">w ręce</span> · <span class="pl">ręką</span> "by hand" (bare instrumental) · <span class="pl">rękodzieło</span> "handicraft".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈrɛŋ.ka]</span> — RENG-ka, with <b>ę</b> before <i>k</i> realised [ɛŋ]. Genitive plural <b>rąk</b> = <span class="mono">[rɔŋk]</span>, one syllable.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>ręce</b> is a surviving <b>dual</b> — the lost number. And <i>ręka → rąk</i> runs the ą/ę rule backwards, which proves the rule is about syllables, not about vowels.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">oko</span><span class="e">eye</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>oko</b> · Dop. sg. <b>oka</b> · Cel. sg. <b>oku</b> · Narz. sg. <b>okiem</b> · Miejsc. sg. <b>oku</b> · <b>Nom./Biern. pl. OCZY</b> · <b>Dop. pl. oczu</b> · Cel. pl. <b>oczom</b> · <b>Narz. pl. oczami / oczyma</b> · Miejsc. pl. <b>oczach</b></dd>
+        <dt>Uwaga</dt><dd>The second dual fossil, and the same double instrumental (<i>oczami / oczyma</i>). The regular neuter plural <i>oka</i> survives in technical senses — <i>oka sieci</i> "the meshes of a net", <i>oka na wodzie</i> "eyes of grease on soup" — so the language keeps both and assigns them by meaning.<br>PIE <span class="mono">*h₃ekʷ-</span> "eye", one of the most stable roots in the family: Latin <b>oculus</b> → Spanish <b>ojo</b>, <i>ocular</i>, <i>anteojos</i>; Greek <i>ophthalmós</i>; English <i>eye</i>; and Latin <i>oculus</i> also gives <i>inocular</i> and <i>binóculo</i>. So <b>oko</b> and <b>ojo</b> are the same word with four thousand years between them.<br>Phrases: <span class="pl">na oko</span> "by eye, roughly" · <span class="pl">na własne oczy</span> "with my own eyes" · <span class="pl">okiem</span> — bare instrumental again.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈɔ.kɔ]</span>. Plural <b>oczy</b> = <span class="mono">[ˈɔ.tʂɨ]</span>, with the hard <b>cz</b> — the <b>first palatalisation</b> <i>k → cz</i>, which is why the plural looks so unlike the singular. Day 7's distinction, still explaining forms.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>oko</b> = <b>ojo</b> = <i>oculus</i> = <i>eye</i>. And the plural <i>oczy</i> is another surviving dual, with <i>k → cz</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dom</span><span class="e">house, home</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>dom</b> · Dop. sg. <b>domu</b> · Cel. sg. <b>domowi</b> · Narz. sg. <b>domem</b> · Miejsc. sg. <b>domu</b> · Nom. pl. <b>domy</b> · Dop. pl. <b>domów</b> · Adj. <b>domowy</b> · Dim. <b>domek</b></dd>
+        <dt>Uwaga</dt><dd><b>Three phrases you will use every day, and each takes a different case:</b><br><span class="pl">w domu</span> "at home" — <b>miejscownik</b>, static, Day 1 · <span class="pl">do domu</span> "home(wards)" — <b>dopełniacz</b>, motion toward, Day 2 · <span class="pl">z domu</span> "from home" — <b>dopełniacz</b>, motion from.<br>Note that Polish uses no article and no possessive: <i>idę do domu</i> is "I'm going home", not "to the house". Spanish does the same with <i>a casa</i>, so the instinct transfers.<br>The genitive is <b>-u</b>, one of Day 2's unlearnable masculines, and it is identical to the locative — so <i>do domu</i> and <i>w domu</i> look the same and are different cases. Only the preposition tells you.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*domъ</span> ← PIE <span class="mono">*dem-</span> "house, household" — an old <i>u</i>-stem, which is precisely why its genitive is <b>-u</b>: Day 2 told you that the <i>-a/-u</i> split descends from the merger of two Proto-Slavic declensions, and <i>dom</i> is one of the original <i>u</i>-stem members. The ending is not arbitrary here; it is four thousand years old.<br>Cognates: Latin <b>domus</b> → Spanish <i>domicilio</i>, <i>doméstico</i>, <i>domar</i>; Greek <i>dómos</i>; Sanskrit <i>dama-</i>. And the same root gives Latin <i>dominus</i> "the master of the house" → Spanish <b>dueño</b> and <i>don</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[dɔm]</span> — one syllable, open [ɔ]. Identical in shape to Spanish <i>don</i> minus the <i>n</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>dom</b> = <i>domus</i> = <i>doméstico</i> = <i>dueño</i>. And its genitive <b>-u</b> is not arbitrary — <i>dom</i> is one of the original <i>u</i>-stems Day 2 told you about.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">droga</span><span class="e">road, way</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>droga</b> · Dop. sg. <b>drogi</b> · <b>Cel./Miejsc. sg. drodze</b> <span class="gloss">(g → dz)</span> · Biern. sg. <b>drogę</b> · Narz. sg. <b>drogą</b> · Nom. pl. <b>drogi</b> · Dop. pl. <b>dróg</b> <span class="gloss">(o → ó)</span> · Adj. <b>drogowy</b></dd>
+        <dt>Uwaga</dt><dd><b>A homograph worth knowing about.</b> <i>Droga</i> the noun means "road"; <i>droga</i> is also the feminine of <b>drogi</b> "expensive, dear" — which Day 8 used as the specimen of the first palatalisation in <i>droższy</i>. So <i>droga droga</i> is "an expensive road", and Poles find this no more remarkable than Spanish speakers find <i>vino</i>.<br>The dative and locative <b>drodze</b> is your fourth <b>g → dz</b>, after <i>koledze</i>, <i>równowadze</i> and <i>fladze</i>. Set it against <i>droższy</i> with <b>g → ż</b> and you have the two palatalisations in one word family, exactly as Day 8 showed with <i>równowaga / równoważyć</i>.<br>The genitive plural <b>dróg</b> shows <b>o → ó</b>, its fourteenth sighting.<br>Phrases: <span class="pl">w drodze</span> "on the way" · <span class="pl">drogą morską</span> "by sea" — bare instrumental of route, joining <i>Wisłą</i>, <i>koleją</i>, <i>rurociągiem</i>, <i>wagonami</i> · <span class="pl">Droga Mleczna</span> "the Milky Way".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈdrɔ.ɡa]</span> — DRO-ga. Locative <b>drodze</b> = <span class="mono">[ˈdrɔ.dzɛ]</span>. Genitive plural <b>dróg</b> = <span class="mono">[druk]</span> — one syllable, and both the ó/o rule and final devoicing fire at once.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>droga</i> is a road <b>and</b> "expensive". And <i>drodze</i> (g→dz) against <i>droższy</i> (g→ż) puts both palatalisations in one family.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">miejsce</span><span class="e">place; a seat; room</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>miejsce</b> · Dop. sg. <b>miejsca</b> · Cel. sg. <b>miejscu</b> · Narz. sg. <b>miejscem</b> · Miejsc. sg. <b>miejscu</b> · Nom./Biern. pl. <b>miejsca</b> · <b>Dop. pl. miejsc</b> · Adj. <b>miejscowy</b> "local"</dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Named on Day 4 in the etymology of <i>miasto</i>: Proto-Slavic <span class="mono">*město</span> meant "place", and Polish promoted it to "town" as a calque of German <i>Stadt</i>, leaving <i>miejsce</i> — a diminutive of the same word — behind with the original sense.</span><br>So <b>miasto</b> and <b>miejsce</b> are one word, and the case name <b>miejscownik</b> "the locative" is built on the second of them — <i>miejsce</i> + <i>-ownik</i>, "the place-word", coined by Kopczyński in the 1780s alongside <i>narzędnik</i> and <i>celownik</i>. You have been reading it in every lesson since Day 1.<br>The genitive plural <b>miejsc</b> is a zero ending on a four-consonant cluster <i>-jsc</i>, which needs no repair because Polish is entirely happy with it — compare <i>zwycięstw</i> from Day 11.<br>Phrases: <span class="pl">nie ma miejsca</span> "there's no room" · <span class="pl">w tym miejscu</span> · <span class="pl">miejsce pracy</span> "workplace" · <span class="pl">mieć miejsce</span> "to take place".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈmjɛjs.tsɛ]</span> — MYEY-stse, and the middle is a real cluster: <b>jsc</b> = [jsts]. Take it slowly. Genitive plural <b>miejsc</b> = <span class="mono">[mjɛjsts]</span>, one syllable with five consonant sounds.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>miejsce</b> and <b>miasto</b> are one word — and <b>miejscownik</b>, the locative, is named after the first of them. You have read it every day since Day 1.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">życie</span><span class="e">life</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>życie</b> · Dop. sg. <b>życia</b> · Cel./Miejsc. sg. <b>życiu</b> · Narz. sg. <b>życiem</b> · Verb <b>żyć</b> (żyję, żyjesz) · Adj. <b>żywy</b> "alive" · <b>żywność</b> "food"</dd>
+        <dt>Uwaga</dt><dd>A verbal noun in <b>-cie</b>, like <i>tarcie</i> (D2) and <i>wydobycie</i> (D13).<br>The verb <b>żyć</b> is conjugation I with a <i>j</i>: <i>żyję, żyjesz, żyje, żyją</i> — and note the imperative would therefore be <i>żyj!</i>.<br><b>Keep two verbs apart:</b> <i>żyć</i> is "to be alive"; <i>mieszkać</i> is "to live somewhere, to reside". Spanish uses <i>vivir</i> for both and Polish will not. <i>Mieszkam w Gdańsku</i>, not <i>*żyję w Gdańsku</i>.<br>Phrases: <span class="pl">przez całe życie</span> "all one's life" · <span class="pl">w życiu</span> · <span class="pl">poziom życia</span> "standard of living".</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*žiti</span> ← PIE <span class="mono">*gʷeih₃-</span> "to live" — and the cognate set is superb. Latin <b>vīvere</b> → Spanish <b>vivir</b>, <i>vida</i>, <i>víveres</i>, <i>convivir</i>; Latin <i>vīta</i>; Greek <i>bíos</i> → <i>biología</i>; English <i>quick</i> (in its old sense of "alive", as in "the quick and the dead"). So <b>życie</b>, <b>vida</b> and <b>biología</b> are one root.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈʐɨ.tɕɛ]</span> — ZHY-che, with <b>ż</b> = [ʐ] and <b>y</b> = [ɨ]. Do not soften the <i>ż</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>życie</b> = <i>vida</i> = <i>bíos</i>, PIE <span class="mono">*gʷeih₃-</span>. But <i>żyć</i> is "to be alive" — to live <i>in</i> a city is <b>mieszkać</b>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">widzieć / zobaczyć</span><span class="e">to see</span><span class="tag v">para supletywna</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>widzieć</b> (ndk., II): <b>widzę</b> · widzisz · widzi · widzimy · widzicie · <b>widzą</b><br><b>zobaczyć</b> (dk., II): zobaczę · zobaczysz · <b>zobaczą</b> → rozkaz. <b>zobacz!</b><br>Przeszły: <b>widział / widziała / widzieli</b> <span class="gloss">(przegłos!)</span> · Imiesłów bierny <b>widziany</b> · Noun <b>widzenie</b></dd>
+        <dt>Uwaga</dt><dd><b>A suppletive aspect pair</b> — two unrelated roots doing one job, like <i>dobry / lepszy</i> among the adjectives. There is a regular perfective <i>ujrzeć</i>, but it is literary; the everyday pair is <i>widzieć / zobaczyć</i>, and you simply learn both.<br>The past shows <b>przegłos</b>: <i>widział / widziała</i> but <i>widzieli</i> — the same reversal Day 7 explained in <i>rozumiał / rozumieli</i> and Day 4 in <i>miał / mieli</i>. Third data point.<br><b>And the root is Day 6's.</b> <i>Widzieć</i> "to see" and <b>wiedzieć</b> "to know" are the same PIE root, <span class="mono">*weyd-</span> — knowledge as having-seen. Hence Latin <b>vidēre</b> → Spanish <b>ver</b>, <i>vista</i>, <i>evidente</i>, <i>prever</i>; Greek <i>eîdon</i>, <i>idéa</i>; English <i>wit</i>, <i>wise</i>. And Day 7's <i>do widzenia</i> — "until seeing" — is this verb's verbal noun in the genitive, which makes it <i>hasta la vista</i> morpheme for morpheme.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈvi.dʑɛtɕ]</span> — VEE-dzhech. First person <b>widzę</b> = <span class="mono">[ˈvi.dzɛ]</span>, with the soft [dʑ] hardening to [dz] — the ordinary conjugation II alternation.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>widzieć</b> and Day 6's <b>wiedzieć</b> are one root — PIE <span class="mono">*weyd-</span> = <i>ver</i> = <i>idea</i> = <i>wise</i>. To know is to have seen. And <i>do widzenia</i> is <i>hasta la vista</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">mówić / powiedzieć</span><span class="e">to speak / to say</span><span class="tag v">para supletywna</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>mówić</b> (ndk., II): mówię · mówisz · mówi · mówimy · mówicie · <b>mówią</b> → rozkaz. <b>mów!</b><br><b>powiedzieć</b> (dk., ATEMATYCZNY): <b>powiem</b> · powiesz · powie · powiemy · powiecie · <b>powiedzą</b> → rozkaz. <b>powiedz!</b><br>Przeszły: <b>mówił</b> · <b>powiedział / powiedziała / powiedzieli</b></dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Honest bookkeeping: <i>mówić</i> was named on Day 6 inside the etymology of <i>umowa</i>, "talk brought to a conclusion".</span><br><b>A second suppletive pair, and the perfective is athematic.</b> Look at <i>powiem, powiesz, powiedzą</i> — that is Day 6's athematic class, the one with the <b>-dzą</b> third plural, whose other members are <i>dać (dadzą)</i>, <i>jeść (jedzą)</i> and <i>wiedzieć (wiedzą)</i>. And that is no accident: <i>powiedzieć</i> is <i>po-</i> + <i>wiedzieć</i>, so "to say" is literally <b>"to make known"</b>. The verb for speaking is built on the verb for knowing, which is built on the verb for seeing.<br><b>Government:</b> <i>mówić po polsku</i> "to speak Polish" (Day 7's adverbial <i>po</i> + adverb, <b>not</b> a case) · <i>mówić o</i> + <b>miejscownik</b> "to talk about" · <i>powiedzieć komuś coś</i> — dative plus accusative, the <i>dać</i> frame.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈmu.vitɕ]</span> — MOO-vich, with <b>ó</b> = [u]. <b>powiedz</b> = <span class="mono">[ˈpɔ.vjɛts]</span> — the final <b>dz devoices to [ts]</b>, so the imperative sounds like "-vyets".</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>powiedzieć</b> = <i>po-</i> + <b>wiedzieć</b> — "to say" is "to make known". Which is why it conjugates like <i>wiedzieć</i>: <i>powiem, powiedzą</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">iść / chodzić</span><span class="e">to go (on foot)</span><span class="tag v">określony / nieokreślony</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>iść</b> (ndk. OKREŚLONY): <b>idę</b> · idziesz · idzie · idziemy · idziecie · <b>idą</b> → rozkaz. <b>idź!</b><br><b>Przeszły: szedł / szła / szło · szli / szły</b> <span class="gloss">(inny temat!)</span><br><b>chodzić</b> (ndk. NIEOKREŚLONY, II): chodzę · chodzisz · <b>chodzą</b> → rozkaz. <b>chodź!</b><br>Perfective of a single trip: <b>pójść</b> (pójdę, pójdziesz; past <b>poszedł / poszła</b>)</dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Named on Day 5 among the motion-verb pairs, alongside <i>wieźć/wozić</i> and <i>nieść/nosić</i>. Here properly, because it is the commonest verb of the set.</span><br><b>The distinction is Day 4's:</b> <i>iść</i> is one directed trip in progress (<i>idę do domu</i> "I'm going home, now"); <i>chodzić</i> is habitual, repeated or multidirectional (<i>chodzę do pracy</i> "I go to work, as a rule"). Exactly as <i>płynąć</i> against <i>pływać</i>. Spanish has nothing comparable and must use adverbs.<br><b>The past tense is a different stem entirely:</b> <i>iść</i> but <i>szedł</i>. This is suppletion inside a paradigm, and the same thing happens in Spanish <i>ir / fui</i> and English <i>go / went</i> — all three languages patched their commonest motion verb out of two roots.<br>Note <b>szedł / szła</b>: the masculine has an <i>-e-</i> that the feminine loses, which is another fleeting vowel.<br><b>chodź!</b> "come on!" is one of the most-heard words in spoken Polish, and it is simply the imperative of the indeterminate verb.</dd>
+        <dt>Etymologia</dt><dd><i>Iść</i> ← Proto-Slavic <span class="mono">*jьti</span> ← PIE <span class="mono">*h₁ey-</span> "to go" — the root of Latin <b>īre</b> → Spanish <i>ir</i>, <i>iré</i>, <i>ida</i>, <i>tránsito</i>, <i>éxito</i> (< <i>exitus</i>, "a going out"), and of <i>iniciar</i> (< <i>inīre</i>). The past stem <i>szed-</i> is from a different root, <span class="mono">*xod-</span>, which is also what <i>chodzić</i> is built on — so <b>chodzić</b> supplies the past of <b>iść</b>, and the two verbs are not merely a pair but a single suppletive system.</dd>
+        <dt>Wymowa</dt><dd><b>iść</b> <span class="mono">[iɕtɕ]</span> — one syllable, two soft consonants. <b>idę</b> <span class="mono">[ˈi.dɛ]</span>. <b>szedł</b> <span class="mono">[ʂɛt]</span> — the <i>dł</i> collapses: the <b>ł</b> is silent after <i>d</i> in this word and the <b>d devoices</b>, so it is simply "shet". <b>szła</b> <span class="mono">[ʂwa]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>iść</b> = Latin <i>īre</i> = <i>ir</i> — but its past is <b>szedł</b>, from a different root, exactly as Spanish patches <i>ir</i> with <i>fui</i> and English patches <i>go</i> with <i>went</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">myśleć / pomyśleć</span><span class="e">to think</span><span class="tag v">para aspektowa</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>myśleć</b> (ndk., II): <b>myślę</b> · myślisz · myśli · myślimy · myślicie · <b>myślą</b> → rozkaz. <b>myśl!</b><br><b>pomyśleć</b> (dk.): pomyślę · pomyślisz · <b>pomyślą</b><br>Przeszły: <b>myślał / myślała / myśleli</b> <span class="gloss">(przegłos)</span> · Noun <b>myśl</b> "a thought"</dd>
+        <dt>Rekcja</dt><dd><b>myśleć O + MIEJSCOWNIK</b> "to think about". <i>Myślę o pracy.</i><br>This is the same <i>o</i> + locative as Day 1's <i>o kim, o czym</i>, and it stands in deliberate contrast to Day 7's <b>pytać o + BIERNIK</b>. Two verbs, one preposition, two cases, and nothing but the verb decides — which is exactly what Day 7 meant by government being a lexical property.<br>With a clause: <i>myśleć, że…</i> for an opinion.</dd>
+        <dt>Uwaga</dt><dd>Yesterday's <b>przemysł</b> is built on this verb — <i>prze-</i> + <i>myśl</i>, "thinking-through" — and so are <b>pomysł</b> "an idea", <b>wymysł</b> "a fabrication", <b>zamysł</b> "an intention" and <b>namysł</b> "deliberation". Five nouns, five prefixes, one verb: Day 3's derivational engine at full power, and you can now read all of them.<br>The root is Proto-Slavic <span class="mono">*mysliti</span>, whose deeper origin is disputed; a connection to PIE <span class="mono">*mewdʰ-</span> "to care for, to be eager" is often proposed but is not secure, so hold it loosely. <span class="gloss">There is no Latin cognate to lean on here — another of the small set including <i>czas</i>, <i>siła</i> and <i>węgiel</i>.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈmɨ.ɕlɛtɕ]</span> — MY-shlech. The <b>y</b> is [ɨ] and the <b>śl</b> is [ɕl], a soft fricative before <i>l</i> — the same cluster as in yesterday's <i>przemyśle</i> and in <i>Śląsk</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>myśl</i> = a thought. Add five prefixes and you get <b>przemysł</b> (industry), <b>pomysł</b> (an idea), <b>wymysł</b>, <b>zamysł</b>, <b>namysł</b>. And it takes <i>o</i> + <b>locative</b>, against <i>pytać o</i> + accusative.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ważny</span><span class="e">important; valid</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. <b>ważny</b> · Ż. <b>ważna</b> · N. <b>ważne</b> · Mn. mos. <b>ważni</b> · Mn. nmos. <b>ważne</b> · Stopniowanie <b>ważniejszy · najważniejszy</b> · Adv. <b>ważnie</b>; noun <b>ważność</b></dd>
+        <dt>Uwaga</dt><dd>Here to close a loop. Day 8 told you that <b>waga</b> "a pair of scales" is a German loan (<i>Waage</i>) that fathered an entire family of native-looking Polish abstractions — <i>uwaga</i> "attention", <i>odwaga</i> "courage", <i>przewaga</i> "advantage", <i>powaga</i> "gravity", <i>rozwaga</i> "prudence". <b>ważny</b> is the adjective of that family: something important is something that <b>weighs</b>.<br>Spanish does exactly the same thing twice over — <i>importante</i> is from <i>importāre</i> "to carry in", and <i>de peso</i> means "weighty" in the figurative sense; and English "weighty", "grave", "of moment" all say it too. Day 9's <i>moment</i> is in fact the same metaphor: the twitch of a balance pointer.<br>The comparative <b>ważniejszy</b> takes <b>-ejszy</b> because the stem ends in the cluster <i>żn</i>, with <b>n → ń</b> — and you have already read it, in Day 12's sentence 6.<br><b>Second sense:</b> <i>ważny</i> means <b>valid</b> of a document — <i>bilet jest ważny</i> "the ticket is valid", <i>ważny do…</i> "valid until…". You will meet this on every ticket and permit in Poland.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈvaʐ.nɨ]</span> — VAZH-ny. Comparative <b>ważniejszy</b> = <span class="mono">[vaʐˈɲɛj.ʂɨ]</span>, and note the <i>ż</i> stays hard [ʐ] while the <i>n</i> softens to [ɲ] right next to it — a hard and a soft consonant adjacent, which is the difficulty of the word.</dd>
+      </dl><div class="hook"><b>Hook:</b> important = <b>weighty</b>. <i>Ważny</i> belongs to Day 8's <i>waga</i> family — a German loan that produced <i>uwaga</i>, <i>odwaga</i>, <i>przewaga</i> and now this.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — Trzy tablice / Three more maps</h3>
+  <p>Day 7 gave you Tablice 1, 2 and 3: the noun, the verb, the sound system. These are 4, 5 and 6, and
+  they belong on the same shelf. Nothing here is new. Copy them out by hand.</p>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">Tablica 4 — System imiesłowów</h4>
+  <p class="gloss">Three types, two of which you have and one of which arrives tomorrow. Specimen verbs:
+  <i>budować / zbudować</i>.</p>
+  <div class="scroll">
+  <table class="g tight">
+    <tr><th>Imiesłów</th><th>Sufiks</th><th>Temat</th><th>Aspekt</th><th>Przykład</th><th>Odmiana</th></tr>
+    <tr><td><b>Przymiotnikowy czynny</b> <span class="gloss">D9</span></td><td><span class="mono">-ący</span></td><td>3. os. l. mn. <b>teraź.</b></td><td>tylko ndk.</td><td><b>budujący</b> "that is building"</td><td>jak przymiotnik</td></tr>
+    <tr><td><b>Przymiotnikowy bierny</b> <span class="gloss">D9</span></td><td><span class="mono">-ny/-ony/-ty</span></td><td><b>bezokolicznika</b></td><td>oba, tylko przechodnie</td><td><b>zbudowany</b> "built"</td><td>jak przymiotnik</td></tr>
+    <tr><td><b>Przysłówkowy współczesny</b> <span class="gloss">D15</span></td><td><span class="mono">-ąc</span></td><td>3. os. l. mn. teraź.</td><td>tylko ndk.</td><td><b>budując</b> "while building"</td><td><b>nieodmienny</b></td></tr>
+    <tr><td><b>Przysłówkowy uprzedni</b> <span class="gloss">D15</span></td><td><span class="mono">-wszy/-łszy</span></td><td>bezokolicznika</td><td>tylko dk.</td><td><b>zbudowawszy</b> "having built"</td><td><b>nieodmienny</b></td></tr>
+  </table>
+  </div>
+  <div class="rule">
+    <p style="margin:4px 0"><b>The logic of the table in three lines.</b> The two <b>adjectival</b>
+    participles describe a <i>thing</i>, so they decline like adjectives. The two <b>adverbial</b> ones
+    describe an <i>action</i>, so they do not decline at all. And in both pairs, the
+    <b>imperfective</b> member is built on the <b>present</b> stem and the <b>perfective</b> member on
+    the <b>infinitive</b> stem — which is Day 4's two-stem principle governing the entire system.</p>
+  </div>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">Tablica 5 — System strony</h4>
+  <p class="gloss">Four ways to say that a ship got built, ranked by how much of the agent survives.</p>
+  <div class="scroll">
+  <table class="g tight">
+    <tr><th>Strona</th><th>Zdanie</th><th>Podmiot</th><th>Dopełnienie</th><th>Po hiszpańsku</th></tr>
+    <tr><td><b>Czynna</b></td><td>Robotnicy zbudowali statek.</td><td>robotnicy <span class="gloss">(mian.)</span></td><td>statek <span class="gloss">(biern.)</span></td><td>Los obreros construyeron…</td></tr>
+    <tr><td><b>Czynna, szyk przestawny</b></td><td><b>Statek</b> zbudowali robotnicy.</td><td>robotnicy</td><td>statek <span class="gloss">(biern.)</span></td><td>—</td></tr>
+    <tr><td><b>Bierna z <i>zostać</i></b></td><td>Statek <b>został zbudowany</b> przez robotników.</td><td><b>statek</b> <span class="gloss">(mian.)</span></td><td>— <span class="gloss">sprawca: przez + biern.</span></td><td><b>fue construido</b></td></tr>
+    <tr><td><b>Bierna z <i>być</i></b></td><td>Statek <b>jest zbudowany</b>.</td><td>statek <span class="gloss">(mian.)</span></td><td>—</td><td><b>está construido</b></td></tr>
+    <tr><td><b>Bezosobowa <span class="mono">-no/-to</span></b></td><td><b>Zbudowano</b> statek.</td><td><b>BRAK</b></td><td>statek <span class="gloss">(BIERNIK!)</span></td><td>se construyó <span class="gloss">(ale uzgadnia się)</span></td></tr>
+  </table>
+  </div>
+  <p><b>Read the last two rows against each other.</b> The passive promotes the patient to subject and
+  puts it in the nominative. The impersonal deletes the agent entirely and <b>leaves the patient as an
+  accusative object</b>. That is the difference, and it is why negation behaves differently in each:
+  <i>projekt nie został przyjęty</i> (subject, untouched) against <i>nie zbudowano statku</i> (object,
+  converted to the genitive).</p>
+  <p class="gloss">Frequency, which matters as much as form: a Pole writing technical or historical
+  prose reaches for row 5 first, row 2 second, and rows 3–4 considerably less often than an English
+  speaker would expect. Building a correct passive is easy; knowing it was the wrong choice is the
+  harder half.</p>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">Tablica 6 — System trybów</h4>
+  <div class="scroll">
+  <table class="g tight">
+    <tr><th>Tryb</th><th>Budowa</th><th>Przykład</th><th>Kiedy</th></tr>
+    <tr><td><b>Oznajmujący</b> <span class="gloss">D1–D6</span></td><td>zwykłe formy</td><td>zrobię · zrobiłem · robię</td><td>stwierdzenie faktu</td></tr>
+    <tr><td><b>Rozkazujący</b> <span class="gloss">D8</span></td><td>3. os. l. mn. − <i>-ą</i></td><td><b>zrób!</b> · zróbmy! · zróbcie!</td><td>rozkaz, prośba</td></tr>
+    <tr><td rowspan="2"><b>Przypuszczający</b> <span class="gloss">D12</span></td><td>forma przeszła + <b>by</b> + końcówka</td><td><b>zrobiłbym</b></td><td>warunek, uprzejmość</td></tr>
+    <tr><td>spójnik + <b>by</b></td><td><b>gdyby</b> · <b>żeby</b> · <b>aby</b></td><td>warunek, cel</td></tr>
+    <tr><td><b>Niech</b> + oznajmujący</td><td>cząstka + czas teraź.</td><td><b>niech pan zrobi</b></td><td>3. osoba, grzeczność</td></tr>
+  </table>
+  </div>
+  <p><b>The mood system is now closed.</b> There are three, you have all three, and the only things
+  built on top of them are the participles in Tablica 4 and the periphrastic constructions
+  (<i>trzeba</i>, <i>można</i>, <i>wolno</i>, <i>warto</i>) that behave like moods but are really
+  subjectless predicates.</p>
+
+  <h3>§3B — Zaimki osobowe / Personal pronouns</h3>
+  <p>The last major closed class. You have met these four times in passing — <i>zamknęła <b>go</b>
+  sprężyna</i>, <i>nie ma na <b>nim</b> znaku</i>, <i>nie zależy od <b>nikogo</b></i>, <i>dzięki
+  <b>niej</b></i> — and never been given the table.</p>
+
+  <div class="scroll">
+  <table class="g tight">
+    <tr><th>Przypadek</th><th>ja</th><th>ty</th><th>on / ono</th><th>ona</th><th>my</th><th>wy</th><th>oni</th><th>one</th></tr>
+    <tr><td>Mianownik</td><td>ja</td><td>ty</td><td>on · ono</td><td>ona</td><td>my</td><td>wy</td><td>oni</td><td>one</td></tr>
+    <tr><td>Dopełniacz</td><td><b>mnie</b></td><td><b>ciebie · cię</b></td><td><b>jego · go</b></td><td>jej</td><td>nas</td><td>was</td><td>ich</td><td>ich</td></tr>
+    <tr><td>Celownik</td><td><b>mnie · mi</b></td><td><b>tobie · ci</b></td><td><b>jemu · mu</b></td><td>jej</td><td>nam</td><td>wam</td><td>im</td><td>im</td></tr>
+    <tr><td>Biernik</td><td><b>mnie</b></td><td><b>ciebie · cię</b></td><td><b>jego · go</b> · je</td><td><b>ją</b></td><td>nas</td><td>was</td><td>ich</td><td>je</td></tr>
+    <tr><td>Narzędnik</td><td>mną</td><td>tobą</td><td>nim</td><td>nią</td><td>nami</td><td>wami</td><td>nimi</td><td>nimi</td></tr>
+    <tr><td>Miejscownik</td><td>mnie</td><td>tobie</td><td>nim</td><td>niej</td><td>nas</td><td>was</td><td>nich</td><td>nich</td></tr>
+    <tr><td><b>Po przyimku</b></td><td>mnie</td><td>ciebie</td><td><b>niego</b></td><td><b>niej · nią</b></td><td>nas</td><td>was</td><td><b>nich</b></td><td><b>nich</b></td></tr>
+  </table>
+  </div>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>Rule 1 — the <span class="mono">n-</span> rule.</b> After a
+    <b>preposition</b>, every third-person pronoun begins with <b>n-</b>:<br>
+    <i>jego</i> → <b>do niego</b> · <i>jemu</i> → <b>ku niemu</b> · <i>jej</i> → <b>o niej</b> ·
+    <i>ją</i> → <b>na nią</b> · <i>ich</i> → <b>dla nich</b> · <i>im</i> → <b>dzięki nim</b>.</p>
+    <p style="margin:6px 0"><b>Why:</b> three Proto-Slavic prepositions ended in a nasal —
+    <span class="mono">*vъn</span>, <span class="mono">*sъn</span>, <span class="mono">*kъn</span>
+    (modern <i>w</i>, <i>z</i>, <i>ku</i>). When they stood in front of a pronoun, that final
+    <i>n</i> was reanalysed as belonging to the pronoun, and the pattern then spread to every other
+    preposition by analogy. The <i>n</i> was a preposition's ending; it now looks like a pronoun's
+    beginning. This is one of the tidiest sound-change stories in the language.</p>
+  </div>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>Rule 2 — long and short forms.</b> Six pronouns have two shapes:
+    <i>mnie/mi</i>, <i>ciebie/cię</i>, <i>tobie/ci</i>, <i>jego/go</i>, <i>jemu/mu</i>. The short ones
+    are <b>clitics</b> and obey everything Day 6 taught about <i>mi</i>: they cannot begin a clause,
+    cannot stand alone, cannot follow a preposition, and hunt for second position.</p>
+    <p style="margin:6px 0"><b>Use the long form</b> for emphasis, at the start of a clause, alone in
+    an answer, and always after a preposition. <i>— Komu dałeś? — <b>Jemu.</b></i> Never <i>*Mu.</i><br>
+    <b>Use the short form</b> everywhere else, which is most of the time: <i>Dałem <b>mu</b>
+    rysunek.</i></p>
+    <p style="margin:6px 0">This is precisely Spanish <i>me / a mí</i> and <i>le / a él</i>. If you
+    know why <i>a mí me gusta</i> doubles up, you know why Polish has two sets.</p>
+  </div>
+
+  <p><b>Rule 3 — drop the subject pronoun.</b> Polish, like Spanish, marks person on the verb, so
+  <i>ja</i>, <i>ty</i>, <i>my</i>, <i>wy</i> are normally <b>omitted</b>. <i>Idę do domu</i>, not
+  <i>*Ja idę do domu</i> — the second is not wrong but means "<i>I'm</i> going home (as opposed to
+  you)". Overusing subject pronouns is one of the loudest markers of a foreign speaker, and a Spanish
+  speaker has exactly the right instinct here already.</p>
+
+  <p><b>Rule 4 — <i>oni</i> against <i>one</i>.</b> The virile/non-virile split reaches the pronouns
+  too: <b>oni</b> for a group containing at least one male human, <b>one</b> for everything else. Six
+  women are <i>one</i>; six women and one man are <i>oni</i>; six ships are <i>one</i>. Same rule as the
+  verbs and adjectives since Day 4.</p>
+
+  <p class="gloss">Two neighbours you now have for free: the reflexive <b>się / siebie / sobie / sobą</b>
+  declines like <i>ty</i> minus a nominative, and covers all persons — <i>myję się</i>, <i>myje się</i>,
+  <i>myjemy się</i>. And the possessives <b>mój, twój, nasz, wasz, swój</b> decline like adjectives,
+  while <b>jego, jej, ich</b> are indeclinable genitives that never change: <i>jego dom, jego domu,
+  jego domem</i>.</p>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">Word order, instalment fourteen</h4>
+  <p>You now have <b>five clitics</b>, and they all obey one principle: the past-tense endings
+  <i>-em/-eś/-śmy</i> (D4), the reflexive <i>się</i> (D2), the dative pronouns <i>mi/ci/mu</i> (D6),
+  the conditional <i>by</i> (D12), and the short accusative and genitive pronouns <i>go/cię</i>
+  (today). All five are unstressed, all five refuse to begin a clause, all five drift toward second
+  position, and when several occur together they queue in a fixed order. <i>Dałbym mu go</i> — a
+  conditional particle, a dative clitic and an accusative clitic, in that order, and no other order is
+  possible. <b>Fourteen instalments of word-order notes come down to this:</b> the case endings hold
+  the grammar rigid, which frees the full words to move for emphasis, while the clitics stay pinned
+  near the front and mark where the sentence's topic ends.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">A connected paragraph of eight sentences walking back through Days 8–13 — the
+  rudder, the pump, the drawing, the battle, the pipeline, the coalfield — followed by a four-line
+  dialogue built entirely out of pronouns. Every sentence uses at least one item from §3.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Uczę się polskiego już dwa tygodnie i widzę, że drugi tydzień był trudniejszy niż pierwszy.</div>
+      <div class="t">I have been learning Polish for two weeks now, and I can see that the second week was harder than the first.</div>
+      <div class="n"><b>Uczę się polskiego</b> — Day 7's genitive government, and the present tense for an ongoing duration where Spanish says <i>llevo dos semanas</i>. <b>dwa tygodnie</b> is the 2–4 bracket. <b>widzę, że</b> — today's verb plus Day 11's conjunction, with the obligatory comma. <b>trudniejszy niż pierwszy</b> — Day 8's comparative with the <i>niż</i> frame, and <i>pierwszy</i> stands alone as a pronoun with the noun understood.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Ósmego dnia poznałem ster i stateczność: statek przechyla się, ale zawsze wraca.</div>
+      <div class="t">On the eighth day I met the rudder and stability: a ship heels, but it always comes back.</div>
+      <div class="n"><b>Ósmego dnia</b> — Day 7's genitive of time, now readable as part of yesterday's full date system. <b>przechyla się … wraca</b> — Day 8's two verbs in the imperfective present, describing what happens as a rule. And the sentence is Day 8's definition of stability in six words.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Potem zobaczyłem, jak działa pompa, którą zbudowano w hucie na Śląsku.</div>
+      <div class="t">Then I saw how a pump works, one that was built at a steelworks in Silesia.</div>
+      <div class="n">Four days of grammar in one line. <b>zobaczyłem</b> — today's perfective, a single completed act. <b>jak działa</b> — an embedded question. <b>którą</b> — Day 11's relative pronoun: feminine from <i>pompa</i>, <b>biernik</b> from its own clause, because it is the object of <i>zbudowano</i>. <b>zbudowano</b> — Day 10's impersonal, with no subject at all. So a relative pronoun in the accusative serving a subjectless verb, which is the exact combination Day 11's sentence 2 introduced. <b>w hucie</b> — locative with <i>t → ci</i>; <b>na Śląsku</b> — the region takes <i>na</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Na rysunku przedstawiono przekrój, którego nie rozumiałem, dopóki nie obliczyłem powierzchni.</div>
+      <div class="t">The drawing showed a section which I did not understand until I calculated the area.</div>
+      <div class="n"><b>przedstawiono</b> — the impersonal again, with <i>przekrój</i> as its accusative. <b>którego</b> — masculine from <i>przekrój</i>, and <b>dopełniacz</b> because <i>nie rozumiałem</i> is negated and negation converts the accusative. That is the rule reaching <i>inside</i> a relative clause to change the pronoun, which is worth noticing. <b>dopóki nie</b> "until" is an idiom that requires a redundant-looking <i>nie</i> — Polish says "until not", as Spanish says <i>hasta que no</i>. <b>powierzchni</b> — genitive, negation again, and the four-way syncretic form from Day 10.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Jedenastego dnia czytałem o bitwie pod Oliwą, w której dziesięć okrętów zwyciężyło Szwedów.</div>
+      <div class="t">On the eleventh day I read about the battle of Oliwa, in which ten ships defeated the Swedes.</div>
+      <div class="n"><b>o bitwie</b> — <i>o</i> + miejscownik after a verb of reading, the same frame as today's <i>myśleć o</i>. <b>pod Oliwą</b> — the battle-naming instrumental. <b>w której</b> — preposition <b>in front of</b> the relative pronoun, which is compulsory, and the pronoun in the locative because <i>w</i> demands it. <b>dziesięć okrętów zwyciężyło</b> — the 5-and-up bracket: genitive plural noun, <b>neuter singular</b> verb, even though the ships are plural. <b>Szwedów</b> is a virile accusative borrowed from the genitive.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Gdyby Polska nie zbudowała portu w Gdyni, węgiel nie mógłby jechać koleją do morza.</div>
+      <div class="t">If Poland had not built the port at Gdynia, coal could not have travelled by rail to the sea.</div>
+      <div class="n">Day 12's unreal conditional, with <b>by in both clauses</b> — fused into <i>Gdyby</i> and attached in <i>mógłby</i>. Note that Polish uses one form for "had not built" and "did not build"; only the context makes it counterfactual. <b>portu</b> — genitive under negation. <b>koleją</b> — the bare instrumental of route, and by now your sixth instance: <i>Wisłą, statkiem, rurociągiem, wagonami, drogą, koleją</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Dwunastu inżynierów pracowało nad projektem, żeby gaz mógł przypływać do terminalu.</div>
+      <div class="t">Twelve engineers worked on the design so that gas could arrive at the terminal.</div>
+      <div class="n"><b>Dwunastu inżynierów pracowało</b> — yesterday's virile numeral: genitive plural noun, <b>neuter singular</b> verb. <b>nad projektem</b> — <i>nad</i> + narzędnik, Day 3's static position, used figuratively for working on something, exactly as English says "over" and Spanish says <i>en</i>. <b>żeby gaz mógł</b> — Day 12's purpose clause with a <b>changed subject</b>, therefore the past-form <i>mógł</i> carrying no past meaning.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Myślę, że najtrudniejsze były liczebniki, ale teraz mogę powiedzieć każdą datę.</div>
+      <div class="t">I think the numerals were the hardest part, but now I can say any date.</div>
+      <div class="n"><b>Myślę, że</b> — today's verb with its clause. <b>najtrudniejsze</b> — Day 8's superlative, non-virile plural agreeing with <i>liczebniki</i>, and standing as a predicate in the <b>mianownik</b>: the guardrail's eighteenth outing. <b>mogę powiedzieć</b> — a modal plus infinitive, with the perfective because saying a date is a completed act. <b>każdą datę</b> — <i>każdy</i> declines like an adjective, feminine accusative <b>-ą</b> on it and <b>-ę</b> on the noun, which is Day 4's minimal pair one more time.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p" style="margin-top:16px"><span class="sp">Rozmowa / Dialogue</span></div>
+      <div class="t">&nbsp;</div><div class="n">&nbsp;</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Widziałeś ten rysunek? Dałem go inżynierowi wczoraj.</div>
+      <div class="t">— Did you see that drawing? I gave it to the engineer yesterday.</div>
+      <div class="n"><b>Widziałeś</b> — no subject pronoun, because the ending carries it; <i>ty widziałeś</i> would mean "<i>you</i> saw it". <b>go</b> is the <b>short accusative</b> of <i>on</i>, referring back to <i>rysunek</i> — masculine inanimate, so <i>go</i> and not <i>je</i>. It is a clitic, so it sits right after the verb and could not begin the clause. <b>inżynierowi</b> is a dative, because <i>dać</i> takes <i>komuś coś</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Nie, nie widziałem. Co na nim było?</div>
+      <div class="t">— No, I didn't. What was on it?</div>
+      <div class="n"><b>na nim</b> — the <b>n- rule</b>. Outside a preposition the locative would be… there is no bare locative of <i>on</i>; the locative <i>only</i> occurs after a preposition, so it is always <i>nim</i>. But compare <i>go</i> (no preposition) with <i>do niego</i> (preposition) and the rule is visible. <b>Nie widziałem</b> — the object is simply dropped, which Polish does freely when it is recoverable.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Przekrój rury. Powiedziałem mu, żeby go sprawdził, ale on nie miał czasu.</div>
+      <div class="t">— A cross-section of the pipe. I told him to check it, but he didn't have time.</div>
+      <div class="n">Three pronouns, three cases, one sentence. <b>mu</b> — short dative, clitic. <b>go</b> — short accusative, clitic, inside the subordinate clause. <b>on</b> — the <b>long nominative</b>, and it is there precisely <i>because</i> it is emphatic: "but <i>he</i> didn't have time". Dropping it would be neutral; keeping it contrasts him with the speaker. <b>żeby go sprawdził</b> — Day 12's <i>żeby</i> with a changed subject, hence the past-form. <b>nie miał czasu</b> — genitive of negation on Day 7's <i>czas</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— To ja go sprawdzę. Daj mi go, proszę.</div>
+      <div class="t">— Then I'll check it. Give it to me, please.</div>
+      <div class="n"><b>To ja</b> — the emphatic long nominative again, answering the contrast: "<i>I'll</i> do it, then". <b>sprawdzę</b> is a perfective present-shaped form and therefore a <b>future</b>, Day 2's rule fourteen days on. <b>Daj mi go</b> — the imperative of an athematic verb, followed by <b>two clitics in fixed order</b>: dative before accusative, always. <i>*Daj go mi</i> is not an alternative. That queue is the last thing §3B mentioned and the sentence exists to show it.</div></div>
+
+  </div>
+  <p class="gloss">Click any sentence to reveal its translation and grammar note.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <p class="gloss">Three questions, each forcing pronouns in a different case, with the long/short
+  choice doing real work.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Komu dał rysunek? Odpowiedz krótko, potem pełnym zdaniem.</div>
+    <div class="qh">Who did he give the drawing to? Answer briefly, then in a full sentence.</div>
+    <div class="a"><span class="pl">Jemu.</span> <span class="gloss">— alone, so the LONG form; <i>*Mu.</i> is impossible</span><br><span class="pl">Dał mu rysunek.</span> <span class="gloss">— inside a clause, so the SHORT form</span><br>This is the whole of Rule 2 in two lines. A clitic cannot stand alone and cannot be the answer to a question, exactly as Spanish cannot answer <i>¿A quién?</i> with <i>le</i> — it must be <i>a él</i>. The choice is not stylistic; one of the two is ungrammatical in each position.<br><span class="gloss">And note <i>komu</i> in the question: the interrogative carries the case of the answer, which Day 3 established with <i>czym?</i> and Day 6 completed with <i>komu/czemu?</i>.</span></div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Co było na rysunku? Użyj zaimka.</div>
+    <div class="qh">What was on the drawing? Use a pronoun.</div>
+    <div class="a"><span class="pl">Na nim był przekrój rury.</span> — <b>na nim</b>, with the <b>n-</b>, because a preposition precedes. Without one you would have <i>go</i> or <i>jego</i>; with one you must have <i>niego</i>, <i>niemu</i>, <i>nim</i>, <i>nią</i>, <i>nich</i>.<br>Remember why: three Proto-Slavic prepositions ended in <i>-n</i>, the <i>n</i> was reanalysed as part of the following pronoun, and the pattern spread to all the others. <span class="gloss">It is worth testing yourself on the whole set: <i>do niego, od niej, dla nich, z nimi, o nim, ku niemu, przez nią</i>. Seven prepositions, seven <i>n-</i> forms, no exceptions.</span><br><b>rury</b> is a genitive modifier following its head, Day 2's branching rule.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Dlaczego inżynier nie sprawdził rysunku?</div>
+    <div class="qh">Why didn't the engineer check the drawing?</div>
+    <div class="a"><span class="pl">Nie sprawdził go, bo nie miał czasu.</span> — Two negations, and both convert an accusative to the <b>dopełniacz</b>: <b>go</b> is the genitive-accusative of <i>on</i> (they are identical for masculine), and <b>czasu</b> is the genitive of <i>czas</i>. Note the question itself already shows it — <i>nie sprawdził <b>rysunku</b></i>, not <i>rysunek</i>.<br><b>bo</b> rather than <i>ponieważ</i>, because this is speech; <i>ponieważ</i> would be correct but stiff, and only <i>ponieważ</i> could have opened the sentence.<br><span class="gloss">If you wanted to name him emphatically you would add the long form: <i>On go nie sprawdził</i> — "<i>he</i> didn't check it", implying somebody else did. Leaving the pronoun out is the neutral choice and the one to default to.</span></div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Two weeks in, the structural inventory is complete.</b> Seven cases, three tenses, two
+    aspects, two numbers, three moods, four participles, four voices, three sets of numerals, and every
+    major closed class. What is left is vocabulary, idiom, and the two smaller things Days 15 and 16
+    will add.</li>
+    <li><b>Tablica 4 has one logic:</b> adjectival participles describe a thing and therefore decline;
+    adverbial participles describe an action and therefore do not. And within each pair the
+    imperfective is built on the <b>present</b> stem, the perfective on the <b>infinitive</b> stem —
+    Day 4's two-stem principle governing the whole system.</li>
+    <li><b>Tablica 5's real content is the difference between the passive and the impersonal.</b> The
+    passive promotes the patient to <b>subject</b> (nominative, untouched by negation); the impersonal
+    deletes the agent and leaves the patient as an <b>object</b> (accusative, converted by negation).
+    That single difference explains every behaviour of both.</li>
+    <li><b>The <span class="mono">n-</span> rule is a preposition's ending that migrated.</b>
+    Proto-Slavic <i>*vъn</i>, <i>*sъn</i>, <i>*kъn</i> ended in a nasal; the <i>n</i> was reanalysed as
+    the pronoun's first letter and spread by analogy. So <i>jego</i> but <b>do niego</b>, <i>jej</i>
+    but <b>o niej</b>, <i>ich</i> but <b>dla nich</b> — with no exceptions at all.</li>
+    <li><b>Long forms for emphasis, alone, and after prepositions; short forms everywhere else.</b>
+    <i>— Komu? — Jemu.</i> but <i>Dałem mu.</i> This is exactly Spanish <i>a él</i> against <i>le</i>,
+    and one of the two is ungrammatical in each position rather than merely worse.</li>
+    <li><b>Drop your subject pronouns.</b> <i>Idę do domu</i>, not <i>*ja idę</i>. Your Spanish
+    instinct here is already correct; trust it.</li>
+    <li><b>Five clitics, one queue.</b> The past endings, <i>się</i>, the dative pronouns, <i>by</i>,
+    and the short object pronouns all refuse to begin a clause and all drift to second position. When
+    several meet, the order is fixed: <i>Dałbym mu go</i>, and nothing else is possible.</li>
+    <li><b>The vocabulary closed a great many loops.</b> <i>Widzieć</i> and Day 6's <i>wiedzieć</i> are
+    one root — to know is to have seen — and so <i>do widzenia</i> really is <i>hasta la vista</i>.
+    <i>Powiedzieć</i> is <i>po-</i> + <i>wiedzieć</i>, which is why it conjugates athematically.
+    <i>Miejsce</i> and <i>miasto</i> are one word, and <b>miejscownik</b> is named after the first.
+    <i>Ważny</i> belongs to Day 8's German <i>waga</i>. And <i>przemysł, pomysł, wymysł, zamysł,
+    namysł</i> are five prefixes on today's <i>myśleć</i>.</li>
+    <li><b>Three fossils in three small words.</b> <i>Ręce</i> and <i>oczy</i> are surviving
+    <b>duals</b>, the number Polish lost in the sixteenth century. <i>Ręka → rąk</i> runs the ą/ę rule
+    <b>backwards</b>, which proves it is about syllable shape and not about which vowel is basic. And
+    <i>iść</i> takes its past from a different verb entirely — <i>szedł</i> — exactly as Spanish patches
+    <i>ir</i> with <i>fui</i> and English patches <i>go</i> with <i>went</i>.</li>
+    <li><b>Cognates worth keeping:</b> <i>oko</i> = <b>ojo</b> = <i>oculus</i> · <i>dom</i> =
+    <b>domus</b> = <i>doméstico</i>, and its genitive <b>-u</b> is a four-thousand-year-old <i>u</i>-stem
+    ending rather than an arbitrary choice · <i>życie</i> = <b>vida</b> = <i>bíos</i> · <i>ludzie</i> =
+    German <i>Leute</i>, and a distant relative of <i>līber</i>.</li>
+    <li><b>The three tables are the deliverable.</b> Everything else today can be re-read; Tablice 4, 5
+    and 6 should be copied out by hand and filed with Day 7's. Six sheets now cover the whole grammar
+    of the language.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 15:</b> the third cycle opens at slot 1,
+  <b>Marine / Ocean Engineering</b>, with the sea itself rather than the ship: <b>fala i okres</b>,
+  waves and period — height, length, frequency, the tides you already have in <i>przypływ</i> and
+  <i>odpływ</i>, and why a following sea is more dangerous than a head sea. <b>A review quiz is due</b>
+  — session 15 is the fifth multiple of three — covering Days 13 and 14: virile and collective
+  numerals, a full spoken date, the <i>n-</i> rule, and the long/short pronoun choice. Grammar then
+  completes Tablica 4 with the <b>imiesłowy przysłówkowe</b>, the adverbial participles in
+  <span class="mono">-ąc</span> and <span class="mono">-wszy</span> — the last participle type, the
+  last piece of the verb system, and the construction that lets Polish say "sailing into the bay, they
+  saw the Swedish fleet" in one clause. <span class="gloss">Tonight: cover the right-hand columns of
+  Tablice 4, 5 and 6 and produce them from memory. Then take one sentence — <i>Robotnicy zbudowali
+  statek</i> — and write it in all five rows of Tablica 5.</span></div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

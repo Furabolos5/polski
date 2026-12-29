@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 1 — Statek i kadłub</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 1 — Statek i kadłub <span class="en">/ The Ship and the Hull</span></h1>
+  <div class="meta">Cykl: <b>Marine &amp; Ocean Engineering</b> · Sesja <b>1</b> · Quiz powtórkowy w sesji 3</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Today we build the absolute foundation: how Polish assigns <b>gender</b> to every noun, and
+  how a noun <i>changes its shape</i> when you say where something is. We do it with the vocabulary
+  of a ship in port — <span class="pl">statek</span>, <span class="pl">kadłub</span>,
+  <span class="pl">silnik</span>, <span class="pl">śruba</span>.</p>
+  <p>Polish is an inflecting language: a noun has seven cases, and the ending tells you the noun's
+  job in the sentence. English does this with word order and prepositions; Polish does it with
+  endings, which is exactly why its word order can be so free. You will meet two cases today —
+  the dictionary case (<b>mianownik</b>) and the "where?" case (<b>miejscownik</b>).</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab" id="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">statek</span><span class="e">ship, vessel</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>statek</b> · Gen. sg. <b>statku</b> · Loc. sg. <b>statku</b> · Nom. pl. <b>statki</b></dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*statъkъ</span> "that which stands, possession, property", from <span class="mono">*stati</span> "to stand". Same root as <span class="pl">stać</span> (to stand), <span class="pl">stan</span> (state), <span class="pl">stały</span> (constant). A ship was originally simply "a piece of standing property" — a possession that holds together.</dd>
+        <dt>Uwaga</dt><dd>The <b>-e-</b> in <i>stat<u>e</u>k</i> is a <b>fleeting vowel</b> (<i>e ruchome</i>): it disappears in every form except the nominative singular → <i>statek</i> but <i>stat<b>k</b>u</i>, <i>stat<b>k</b>i</i>. This is a ghost of a Proto-Slavic short vowel (the <i>jer</i>) that survived only in the last syllable.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">['sta.tɛk]</span> — stress on the first syllable, as in ~96% of Polish words (penultimate rule). Polish <b>e</b> is always open, like English "bet", never a schwa.</dd>
+      </dl><div class="hook"><b>Hook:</b> a ship <i>stands</i> in the water — <b>stat</b>ek shares its root with English "stand", "static", "state" (all from PIE *steh₂-).</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kadłub</span><span class="e">hull (also: torso, fuselage)</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>kadłub</b> · Gen. sg. <b>kadłuba</b> · Loc. sg. <b>kadłubie</b> · Nom. pl. <b>kadłuby</b></dd>
+        <dt>Morfologia</dt><dd>Compound: <span class="mono">kad-</span> (cf. <span class="pl">kadź</span> "vat, tub") + <span class="mono">-łub</span> (cf. <span class="pl">łub</span> "bast, bark strip"). Literally "a tub made of bark" — a hollowed vessel. The logic of the fusion: container-shape + material-shell. Polish then generalised it to <i>any</i> hollow body: an aircraft fuselage is also <span class="pl">kadłub</span>, and a human torso is <span class="pl">kadłub</span> in anatomy.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">['kad.wup]</span> — two traps. <b>ł</b> is <i>not</i> an L: it is English <b>w</b>. And final <b>-b</b> devoices to <b>[p]</b> (word-final devoicing, obligatory in Polish). So: KAD-woop.</dd>
+        <dt>Uwaga</dt><dd>Locative <i>kadłubie</i> shows <b>b → bi</b> softening — you will see why in §3.</dd>
+      </dl><div class="hook"><b>Hook:</b> hull = the <i>tub</i> part of the ship. <b>kad</b>łub ≈ "cauldron-shell".</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">silnik</span><span class="e">engine, motor</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>silnik</b> · Gen. sg. <b>silnika</b> · Loc. sg. <b>silniku</b> · Nom. pl. <b>silniki</b></dd>
+        <dt>Morfologia</dt><dd><span class="mono">sił-</span> (<span class="pl">siła</span> = force, strength) → adjective <span class="pl">silny</span> "strong" → + <b>-nik</b>, the instrument/agent suffix. So an engine is literally <b>"the strong-thing"</b>, the thing that supplies force. Note the vowel alternation <b>ł/l</b> and <b>i/e</b>: siła → silny → silnik.</dd>
+        <dt>Suffix -nik</dt><dd>Extremely productive and worth memorising now: it forms doers and devices. <span class="pl">czajnik</span> (kettle), <span class="pl">licznik</span> (counter/meter), <span class="pl">pracownik</span> (worker), <span class="pl">zbiornik</span> (tank). Nearly all are masculine inanimate.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">['ɕil.ɲik]</span> — the <b>si-</b> is <i>not</i> "see": <b>s</b> before <b>i</b> palatalises to <b>ś</b> [ɕ], a hissy sound between English "s" and "sh". Likewise <b>ni</b> = [ɲ], Spanish ñ.</dd>
+      </dl><div class="hook"><b>Hook:</b> siła → silnik. Force → force-maker. English borrowed nothing here, but the logic matches Latin <i>motor</i> = "mover".</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">śruba</span><span class="e">screw; propeller (śruba okrętowa)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>śruba</b> · Gen. sg. <b>śruby</b> · Loc. sg. <b>śrubie</b> · Nom. pl. <b>śruby</b></dd>
+        <dt>Etymologia</dt><dd>Borrowed from Middle High German <span class="mono">schrūbe</span> (modern German <i>Schraube</i>). One of hundreds of German technical loans that entered Polish through medieval town craft guilds — <span class="pl">warsztat</span> (workshop, from <i>Werkstatt</i>), <span class="pl">szlif</span>, <span class="pl">druk</span>. Marine and mining vocabulary in Polish is disproportionately Germanic for this reason.</dd>
+        <dt>Termin</dt><dd><span class="pl">śruba okrętowa</span> = ship's propeller. <span class="pl">okrętowa</span> is the feminine adjective from <span class="pl">okręt</span> (a naval ship) — and it must be feminine because <i>śruba</i> is feminine. Adjectives always agree.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">['ʂru.ba]</span> — <b>ś</b> here is followed by <b>r</b>, which hardens it in practice to a retroflex [ʂ] ("shr"). Say SHROO-ba.</dd>
+      </dl><div class="hook"><b>Hook:</b> śruba = <i>Schraube</i> = screw. A propeller is a screw that bites water instead of wood.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">woda</span><span class="e">water</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>woda</b> · Gen. sg. <b>wody</b> · Loc. sg. <b>wodzie</b> · Nom. pl. <b>wody</b></dd>
+        <dt>Etymologia</dt><dd>PIE <span class="mono">*wódr̥</span> — cognate with English <i>water</i>, German <i>Wasser</i>, Greek <i>hydōr</i>, Latin <i>unda</i> (wave). One of the oldest words you will ever learn in any Indo-European language.</dd>
+        <dt>Uwaga</dt><dd>Locative <b>wodzie</b> is the key example of the mutation <b>d → dz(i)</b>. Memorise this pair; it recurs constantly.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">['vɔ.da]</span> — Polish <b>w</b> = English <b>v</b>. Never [w].</dd>
+      </dl><div class="hook"><b>Hook:</b> w-o-d-a ↔ w-a-t-er. Same word, 6000 years apart.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">morze</span><span class="e">sea</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>morze</b> · Gen. sg. <b>morza</b> · Loc. sg. <b>morzu</b> · Nom. pl. <b>morza</b></dd>
+        <dt>Etymologia</dt><dd>PIE <span class="mono">*móri</span> — Latin <i>mare</i>, German <i>Meer</i>, Irish <i>muir</i>. Originally "a body of standing water, marsh"; the Slavs applied it to the sea on reaching the Baltic.</dd>
+        <dt>Uwaga</dt><dd>The stem already ends in a <b>soft</b> consonant (<b>rz</b>), so the locative simply takes <b>-u</b> with no further change: <span class="pl">na morzu</span>. Soft stems don't need softening — that is the whole rule in one word.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">['mɔ.ʐɛ]</span> — <b>rz</b> = the sound in "mea<u>s</u>ure" [ʐ], identical to <b>ż</b>. MO-zheh. Historically it was a trilled-r + zh, which is why it is written &lt;rz&gt;.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>morze</i> ↔ <i>mare</i> ↔ <i>marine</i> ↔ <i>maritime</i>. Your entire professional vocabulary in English comes from this root.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">port</span><span class="e">port, harbour</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>port</b> · Gen. sg. <b>portu</b> · Loc. sg. <b>porcie</b> · Nom. pl. <b>porty</b></dd>
+        <dt>Etymologia</dt><dd>Latin <span class="mono">portus</span> "harbour, gateway", from PIE *per- "to cross over". Related to <i>porta</i> (gate) → Polish <span class="pl">portal</span>, and to English <i>ford</i> and German <i>Furt</i>.</dd>
+        <dt>Uwaga</dt><dd>Locative <b>porcie</b> — the mutation <b>t → ci</b> [tɕ]. Do not say "por-tie"; say <span class="mono">['pɔr.tɕɛ]</span>, POR-cheh. This is the single most common Polish mutation and you will meet it in <i>brat → bracie</i>, <i>student → studencie</i>.</dd>
+        <dt>Kolokacje</dt><dd><span class="pl">port morski</span> — seaport · <span class="pl">port lotniczy</span> — airport (lit. "air port")</dd>
+      </dl><div class="hook"><b>Hook:</b> port is port. Free word — spend your effort on <i>porcie</i> instead.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stal</span><span class="e">steel</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>stal</b> · Gen. sg. <b>stali</b> · Loc. sg. <b>stali</b> · (plural rare — mass noun)</dd>
+        <dt>Uwaga</dt><dd>A feminine noun ending in a <b>consonant</b>, not <b>-a</b>. This is the exception class: nouns ending in a <i>soft</i> consonant (here <b>l</b>, historically soft) are very often feminine — <span class="pl">sól</span> (salt), <span class="pl">noc</span> (night), <span class="pl">rzecz</span> (thing), <span class="pl">część</span> (part). You must learn these individually.</dd>
+        <dt>Etymologia</dt><dd>From German <span class="mono">Stahl</span>, ultimately "that which stands firm" — again the *steh₂- root behind <i>statek</i>.</dd>
+        <dt>Fraza</dt><dd><span class="pl">ze stali</span> = "(made) out of steel" — preposition <i>z/ze</i> + genitive. Learn it as a block for now; the genitive gets full treatment on Day 2.</dd>
+      </dl><div class="hook"><b>Hook:</b> stal / Stahl / steel — and <i>statek</i> stands on it.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ciężki</span><span class="e">heavy</span><span class="tag v">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>ciężki</b> · f. <b>ciężka</b> · n. <b>ciężkie</b> — the three nominative singular genders.</dd>
+        <dt>Morfologia</dt><dd>From <span class="pl">ciężar</span> "weight, burden" (Proto-Slavic *tęgъ, "to pull, strain" — cf. <span class="pl">ciągnąć</span> "to pull", and English <i>tight</i>, <i>tow</i>). A heavy thing is a thing that <i>pulls</i> on you.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">['tɕɛ̃ʂ.ki]</span> — <b>ci</b> = [tɕ] (cheh), and <b>ę</b> is a nasal vowel: "eN" as in French <i>vin</i>, not "eng". CHENSH-kee.</dd>
+        <dt>Uwaga</dt><dd>Masculine <b>-ki</b>, not <b>-ky</b>: after <b>k</b> and <b>g</b>, Polish never writes <i>y</i>. Spelling rule, absolute.</dd>
+      </dl><div class="hook"><b>Hook:</b> ciężar → ciężki. Burden → burdensome. Cargo weight is <span class="pl">ciężar ładunku</span>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">spokojny</span><span class="e">calm, quiet</span><span class="tag v">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>spokojny</b> · f. <b>spokojna</b> · n. <b>spokojne</b></dd>
+        <dt>Morfologia</dt><dd><span class="mono">s-</span> (with, together) + <span class="mono">pokój</span> (peace; also "room") + <span class="mono">-ny</span> (adjective suffix). Literally "in a state of peace". <span class="pl">Pokój</span> meaning both <i>peace</i> and <i>room</i> is not a coincidence: a room is a place of rest.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[spɔ'kɔj.nɨ]</span> — the final <b>y</b> is [ɨ], a tight central vowel; think of the vowel in English "roses", said further back.</dd>
+        <dt>Użycie</dt><dd><span class="pl">spokojne morze</span> — a calm sea (neuter, agreeing with <i>morze</i>). <span class="pl">Spokojnie!</span> — "Take it easy!"</dd>
+      </dl><div class="hook"><b>Hook:</b> s + pokój = "with peace". A calm sea is a sea at peace.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pływać</span><span class="e">to swim, to float, to sail (habitually)</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>Niedokonany</b> (imperfective), and specifically <b>indeterminate</b>: repeated, habitual or multi-directional motion. Its determinate partner is <span class="pl">płynąć</span> (to be sailing, right now, in one direction). Polish motion verbs come in these pairs — <i>chodzić/iść</i>, <i>jeździć/jechać</i>, <i>pływać/płynąć</i>. This distinction does not exist in English or Spanish and is worth real attention.</dd>
+        <dt>Odmiana</dt><dd>Conjugation III (-am/-asz): ja <b>pływam</b> · ty <b>pływasz</b> · on/ona/ono <b>pływa</b> · my <b>pływamy</b> · wy <b>pływacie</b> · oni <b>pływają</b>. This is the easiest and most regular Polish class — the whole stem stays <i>pływ-</i>.</dd>
+        <dt>Uwaga</dt><dd>Only <b>things that move by themselves or float</b> take <i>pływać</i>. A ship <i>pływa</i>. So does a person swimming, and so does an oil slick.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">['pwɨ.vatɕ]</span> — PWI-vach. Again <b>ł</b> = w, and infinitive <b>-ć</b> = [tɕ].</dd>
+      </dl><div class="hook"><b>Hook:</b> pływać ↔ <i>flow</i>, <i>fleet</i>, Greek <i>plein</i> "to sail" — all from PIE *pleu- "to flow".</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">bo · więc · dobrze</span><span class="e">because · so, therefore · well</span><span class="tag v">łączniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>bo</dt><dd>"because" — the everyday one. Introduces a clause, never starts a sentence in careful writing. Formal alternative: <span class="pl">ponieważ</span>.</dd>
+        <dt>więc</dt><dd>"so, therefore". <span class="mono">['vjɛnts]</span> — <b>ę</b> nasal + <b>c</b> = [ts]. Not "vench".</dd>
+        <dt>dobrze</dt><dd>"well" — adverb from <span class="pl">dobry</span> (good). Adverbs are formed with <b>-e</b> or <b>-o</b>: dobry → dobrze (with r → rz softening), <i>ciężki → ciężko</i>. <span class="mono">['dɔ.bʐɛ]</span> DOB-zheh.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>dobrze</i> is the single most-used word in spoken Polish after <i>tak</i>. It also means "OK / fine / right".</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>A. Rodzaj gramatyczny i mianownik — Gender and the Nominative</h3>
+  <p>Every Polish noun carries one of three genders. Gender is not about meaning; it is about the
+  <b>ending of the word in its dictionary form</b>. That dictionary form is the <b>mianownik</b>
+  (nominative) — the case of the <i>subject</i> of a sentence, and the case of anything after
+  <span class="pl">to jest</span> ("this is").</p>
+
+  <table class="g">
+    <tr><th>Rodzaj</th><th>Typical ending</th><th>Today's words</th><th>Adjective ending</th></tr>
+    <tr><td>męski (m.)</td><td>consonant</td><td>statek, kadłub, silnik, port</td><td><b>-y / -i</b> — ciężk<b>i</b></td></tr>
+    <tr><td>żeński (f.)</td><td><b>-a</b> (and some soft consonants)</td><td>śruba, woda, <i>stal</i></td><td><b>-a</b> — ciężk<b>a</b></td></tr>
+    <tr><td>nijaki (n.)</td><td><b>-o, -e, -ę, -um</b></td><td>morze</td><td><b>-e</b> — ciężk<b>ie</b></td></tr>
+  </table>
+
+  <div class="rule"><b>Rule of agreement.</b> An adjective copies the gender, number and case of its
+  noun. There is no exception. <span class="pl">ciężki kadłub</span> (m.) ·
+  <span class="pl">ciężka śruba</span> (f.) · <span class="pl">ciężkie morze</span> (n.).
+  If you get the noun's gender wrong, every adjective and past-tense verb around it goes wrong too —
+  which is why gender is learned <i>with</i> the word, never after it.</div>
+
+  <p><b>Why <span class="pl">stal</span> is feminine.</b> It ends in a consonant, so it looks
+  masculine. But <b>l</b> was historically a soft consonant, and Proto-Slavic soft-stem nouns
+  overwhelmingly went feminine. This is a closed, learnable list — treat <i>stal, sól, noc, rzecz,
+  część, mysz</i> as flashcards.</p>
+
+  <div class="rule"><b>No articles.</b> Polish has no <i>a</i> and no <i>the</i>.
+  <span class="pl">Statek jest w porcie</span> = "A ship is in a port" <i>or</i> "The ship is in the
+  port". Definiteness comes from context and from word order: what is <b>known</b> tends to come
+  first, what is <b>new</b> comes last. That is the real function of Polish's "free" word order —
+  it is not free, it is information-structured.</div>
+
+  <h3>B. Miejscownik — the Locative case, after <span class="pl">w</span> and <span class="pl">na</span></h3>
+  <p>To say <i>where</i> something is, Polish uses the preposition <span class="pl">w</span> (in) or
+  <span class="pl">na</span> (on / at an open surface) and puts the noun into the
+  <b>miejscownik</b>. The preposition is the trigger: <b>w</b> and <b>na</b> in a static, "where?"
+  sense <i>demand</i> this case. It never appears without a preposition — it is the only Polish case
+  of which that is true.</p>
+
+  <table class="g">
+    <tr><th>Mianownik</th><th></th><th>Miejscownik</th><th>What changed</th></tr>
+    <tr><td>port</td><td class="arrow">→</td><td>w <b>porcie</b></td><td>t → <b>ci</b> [tɕ]</td></tr>
+    <tr><td>woda</td><td class="arrow">→</td><td>w <b>wodzie</b></td><td>d → <b>dzi</b> [dʑ]</td></tr>
+    <tr><td>śruba</td><td class="arrow">→</td><td>na <b>śrubie</b></td><td>b → <b>bi</b> [bʲ]</td></tr>
+    <tr><td>kadłub</td><td class="arrow">→</td><td>w <b>kadłubie</b></td><td>b → <b>bi</b> [bʲ]</td></tr>
+    <tr><td>morze</td><td class="arrow">→</td><td>na <b>morzu</b></td><td>stem already soft → <b>-u</b></td></tr>
+    <tr><td>statek</td><td class="arrow">→</td><td>na <b>statku</b></td><td>k is velar → <b>-u</b>; -e- drops</td></tr>
+    <tr><td>silnik</td><td class="arrow">→</td><td>w <b>silniku</b></td><td>k is velar → <b>-u</b></td></tr>
+  </table>
+
+  <div class="rule"><b>The mechanism.</b> The locative ending was historically <b>-ě</b>, a front
+  vowel. Front vowels <i>palatalise</i> the consonant in front of them — the tongue moves toward the
+  hard palate in anticipation. Hard consonants therefore soften: <b>t→ć, d→dź, s→ś, z→ź, r→rz,
+  ł→l, n→ń, b→bi, p→pi, m→mi, w→wi</b>. But <b>k, g, ch</b> are velars, made too far back to
+  soften this way, so they took a different ending, <b>-u</b>, instead. Soft stems (like
+  <i>morz-</i>) had nothing left to soften, so they also take <b>-u</b>.</div>
+
+  <p><b>Practical summary for A1:</b></p>
+  <table class="g">
+    <tr><th>Stem ends in…</th><th>Locative ending</th><th>Example</th></tr>
+    <tr><td>hard consonant (t, d, b, p, s, z, r, ł, n, m, w)</td><td><b>-e</b> + softening</td><td>port → w porcie</td></tr>
+    <tr><td>k, g, ch, or a soft/hardened consonant (rz, ż, sz, cz, c, dz, l, j)</td><td><b>-u</b></td><td>statek → na statku</td></tr>
+    <tr><td>feminine soft/hardened (stal, noc)</td><td><b>-i / -y</b></td><td>stal → w stali</td></tr>
+  </table>
+
+  <div class="rule"><b>w or na?</b> <span class="pl">w</span> = inside a bounded space
+  (<i>w porcie, w wodzie, w silniku</i>). <span class="pl">na</span> = on a surface or in an open
+  expanse (<i>na morzu, na statku, na pokładzie</i> "on deck"). A ship is <b>na morzu</b>, never
+  <i>w morzu</i> — you are on the sea's surface. But a fish is <b>w wodzie</b>. This
+  surface-vs-interior logic will carry you a long way.</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. To jest statek.</div>
+      <div class="t">This is a ship.</div>
+      <div class="n">to jest = "this is" — <i>to</i> is invariable here; the noun after it stays nominative.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Statek jest w porcie.</div>
+      <div class="t">The ship is in the port.</div>
+      <div class="n">w + locative → port becomes <b>porcie</b>. <i>jest</i> = 3rd person sg. of <i>być</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Kadłub jest ze stali i jest bardzo ciężki.</div>
+      <div class="t">The hull is (made) of steel and is very heavy.</div>
+      <div class="n"><i>ciężki</i> is masculine because <i>kadłub</i> is masculine. <i>bardzo</i> = very.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Silnik i śruba są w wodzie.</div>
+      <div class="t">The engine and the propeller are in the water.</div>
+      <div class="n">Two subjects → plural verb <b>są</b>. woda → <b>wodzie</b> after <i>w</i>.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Morze jest spokojne, więc statek pływa dobrze.</div>
+      <div class="t">The sea is calm, so the ship sails well.</div>
+      <div class="n"><i>spokojne</i> takes the neuter <b>-e</b> to agree with <i>morze</i>. <i>pływa</i> = 3sg, conjugation III.</div></div>
+  </div>
+  <p class="gloss">Click any sentence to reveal its translation and grammar note.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Gdzie jest statek?</div>
+    <div class="qh">Where is the ship?</div>
+    <div class="a"><span class="pl">Statek jest w porcie.</span> — note the locative <i>porcie</i>, triggered by <i>w</i>.</div></div>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Dlaczego kadłub jest ciężki?</div>
+    <div class="qh">Why is the hull heavy?</div>
+    <div class="a"><span class="pl">Kadłub jest ciężki, bo jest ze stali.</span> — <i>bo</i> introduces the reason.</div></div>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Co jest w wodzie?</div>
+    <div class="qh">What is in the water?</div>
+    <div class="a"><span class="pl">Silnik i śruba są w wodzie.</span> — two subjects, so the verb is plural <i>są</i>.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Gender is read off the ending</b> — consonant → m., <i>-a</i> → f., <i>-o/-e</i> → n. Learn every noun together with its gender.</li>
+    <li><b>Adjectives always agree</b>: ciężki / ciężka / ciężkie.</li>
+    <li><b>w</b> and <b>na</b> meaning "where" force the <b>locative</b>. Hard stems soften and take <b>-e</b>; velars (k, g, ch) and soft stems take <b>-u</b>.</li>
+    <li><b>Palatalisation is the engine of Polish morphology</b> — t→ć, d→dź, b→bi. It is not decoration; it is what the endings do to the stem.</li>
+    <li>Pronunciation traps met today: <b>ł</b>=w, <b>w</b>=v, <b>rz/ż</b>=[ʐ], <b>ci/ć</b>=[tɕ], <b>ę</b>=nasal, final consonants devoice.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 2:</b> Mechanical Engineering.
+  We take the <b>genitive</b> apart properly (<i>ze stali</i>, <i>nie ma</i>, "of"), and meet
+  verb aspect through <span class="pl">robić / zrobić</span>. Your Day-1 vocabulary returns as
+  the raw material, so review <i>porcie · wodzie · kadłubie</i> before then.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

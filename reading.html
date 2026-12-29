@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Czytanie — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Praktyka · Czytanie</div>
+    <h1>Czytaj prawdziwy polski</h1>
+    <p class="lead">Napisy, menu, ogłoszenia, e-maile, instrukcje i artykuły — od A1 do B1. Na niższych poziomach masz tłumaczenie i słowniczek; na B1 coraz mniej pomocy. Odpowiadasz po polsku.</p>
+  </header>
+  <div id="view"></div>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E, R;
+  function list() {
+    var I = E.col("items"), lv = E.level("reading");
+    $("#view").innerHTML = ["A1", "A2", "A2+", "B1"].map(function (L) {
+      var ts = R.texts.filter(function (t) { return t.level === L; });
+      return '<div class="section-title" style="margin-top:22px"><h2 style="font-size:19px">' + L + (L === lv ? ' <span class="badge red">Twój poziom</span>' : "") + '</h2></div><div class="list">' + ts.map(function (t) {
+        var r = I["rd:" + t.id];
+        return '<button class="li" type="button" data-t="' + t.id + '" id="' + t.id + '"><span class="main-col"><span class="t">' + esc(t.title) + '</span><span class="s">' + esc(t.type) + " · " + esc(t.en) + "</span></span>" +
+          (r ? '<span class="badge ' + (r.history.slice(-1) === "1" ? "green" : "ochre") + '">' + (r.history.slice(-1) === "1" ? "✓" : "powtórz") + "</span>" : "") + PDI.icon("arrow") + "</button>";
+      }).join("") + "</div>";
+    }).join("") + '<p class="small muted" style="margin-top:20px">Więcej tekstów: czytanki w każdej <a href="lessons.html">lekcji</a> i moduły <a href="history.html">historii</a>.</p>';
+  }
+  function run(t) {
+    var scaffold = t.level !== "B1";
+    $("#view").innerHTML = '<a href="#" class="small" id="back">← teksty</a><article class="card" style="margin-top:10px"><div class="row between"><div class="row"><span class="badge ochre">' + esc(t.type) + '</span><span class="badge outline">' + t.level + "</span></div>" +
+      '<div class="row">' + PDI.sayButton(t.text.map(function (x) { return x[0]; }).join(" "), "Przeczytaj na głos") + "</div></div>" +
+      '<h2 style="margin:12px 0 4px">' + esc(t.title) + '</h2><p class="small muted">' + esc(t.en) + "</p>" +
+      '<div class="reading" style="margin-top:12px">' + t.text.map(function (x) { return '<span class="s" tabindex="0" role="button" data-en="' + esc(x[1]) + '">' + esc(x[0]) + "</span> "; }).join(t.type === "Znaki" || t.type === "Menu" ? "<br>" : "") + "</div>" +
+      '<p class="small muted" style="margin-top:6px">' + (scaffold ? "Kliknij zdanie, aby zobaczyć tłumaczenie." : "Poziom B1: tłumaczenia są ukryte — spróbuj najpierw bez nich.") + "</p>" +
+      (t.glossary ? '<details class="more small" ' + (t.level === "A1" ? "open" : "") + '><summary>Słowniczek</summary><div class="kv" style="margin-top:8px">' + t.glossary.map(function (g) { return '<dt class="serif">' + esc(g[0]) + "</dt><dd>" + esc(g[1]) + "</dd>"; }).join("") + "</div></details>" : "") +
+      "</article>" +
+      '<section class="section"><h3>Pytania — odpowiadaj po polsku</h3>' + t.questions.map(function (q, i) {
+        return '<div class="card flat" style="margin:12px 0" data-q="' + i + '"><div class="serif" style="font-size:18px">' + (i + 1) + ". " + esc(q.q) + '</div><textarea class="input" rows="2" style="margin-top:8px" aria-label="Odpowiedź"></textarea><div data-fb></div></div>';
+      }).join("") + PDI.plKeyboard() + '<div class="ex-actions"><button class="btn primary" type="button" id="chk">Sprawdź</button></div></section>';
+    $("#back").onclick = function (e) { e.preventDefault(); list(); };
+    var unlocked = scaffold;
+    PDI.$$(".reading .s").forEach(function (s) {
+      var toggle = function () { if (unlocked) s.classList.toggle("show"); else PDI.toast("Na B1 tłumaczenia odblokują się po sprawdzeniu odpowiedzi."); };
+      s.onclick = toggle; s.onkeydown = function (e) { if (e.key === "Enter") toggle(); };
+    });
+    var last = null;
+    PDI.$$("textarea").forEach(function (ta) { ta.addEventListener("focus", function () { last = ta; }); });
+    var kb = document.querySelector(".kbd-pl");
+    kb.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    kb.onclick = function (e) { var l = e.target.getAttribute("data-l"); if (l && last) { last.value += l; last.focus(); } };
+    $("#chk").onclick = function () {
+      var good = 0;
+      t.questions.forEach(function (q, i) {
+        var box = document.querySelector('[data-q="' + i + '"]'), text = box.querySelector("textarea").value.trim();
+        var kw = PDI.eval.keywords(text, q.keywords), ok = text && kw.ratio >= 0.99;
+        if (ok) good++;
+        box.querySelector("[data-fb]").innerHTML = '<div class="feedback ' + (ok ? "ok" : kw.ratio >= 0.5 ? "near" : "bad") + '" style="margin-top:10px"><div class="verdict">' + (ok ? "Dobrze" : kw.ratio >= 0.5 ? "Częściowo" : "Jeszcze nie") + "</div>" +
+          (kw.miss.length ? '<div class="small">Brakuje informacji: ' + kw.miss.map(esc).join(", ") + "</div>" : "") + '<div class="small" style="margin-top:4px">Przykładowa odpowiedź: <span class="serif">' + esc(q.model) + "</span></div></div>";
+        E.record({ skill: "reading", mode: "sentence", level: t.level, ref: i === 0 ? "rd:" + t.id : null, prompt: t.title + ": " + q.q, promptText: q.q, explain: "Wzór: " + q.model },
+          { ok: !!ok, quality: ok ? 2 : kw.ratio >= 0.5 ? 1 : 0, verdict: ok ? "exact" : "incomplete", user: text, expected: q.model });
+      });
+      unlocked = true;
+      PDI.toast(good + " / " + t.questions.length + " dobrze");
+    };
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    Promise.all([PDI.boot(), PDI.load("reading")]).then(function (r) {
+      E = r[0]; R = r[1].reading; list();
+      $("#view").onclick = function (e) { var b = e.target.closest("[data-t]"); if (b) run(R.texts.filter(function (t) { return t.id === b.getAttribute("data-t"); })[0]); };
+      if (location.hash) { var t = R.texts.filter(function (x) { return "#" + x.id === location.hash; })[0]; if (t) run(t); }
+    }).catch(function (e) { $("#view").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

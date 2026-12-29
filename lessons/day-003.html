@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 3 — Pomiar i tolerancja</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 3 — Pomiar i tolerancja <span class="en">/ Measurement and Tolerance</span></h1>
+  <div class="meta">Cykl: <b>General Engineering</b> · Sesja <b>3</b> · Otwarcie: <b>quiz powtórkowy, Dni 1–2</b></div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz powtórkowy / Review Quiz — Dni 1–2</h2>
+  <p>Eight items over Days 1 and 2. Say each answer out loud <i>before</i> you click. This is
+  production, not recognition — recognition is worthless for cases. If more than three go wrong,
+  read §3A today for the mechanism only and re-drill Day 2's genitive table tonight instead of
+  memorising today's new endings.</p>
+  <div class="toolbar"><button onclick="toggleAll('.qz','show')">Pokaż wszystkie odpowiedzi</button></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">1. Woda jest w ______ . <span class="gloss">(port)</span></div>
+    <div class="qh">Locative. Also give the locative of <i>kadłub</i> and <i>morze</i>.</div>
+    <div class="a"><span class="pl">w porcie</span> · <span class="pl">w kadłubie</span> · <span class="pl">na morzu</span>.
+    Hard stem + <b>-e</b> forces palatalisation: <b>t → ci</b> [tɕ], <b>b → bi</b> [bj]. <i>Morze</i> already ends in a soft consonant, so it takes <b>-u</b> — and it takes <b>na</b>, not <b>w</b>, because the sea is an open expanse, not a bounded interior.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">2. Silnik jest w ______ , a łożysko jest w ______ . <span class="gloss">(statek · silnik)</span></div>
+    <div class="qh">Locative with a velar stem, and a fleeting vowel.</div>
+    <div class="a"><span class="pl">w statku</span> · <span class="pl">w silniku</span>. Both stems end in <b>k</b>, a velar, so the ending is <b>-u</b> and nothing softens. Note <i>stat<u>e</u>k → statku</i>: the fleeting <b>-e-</b> disappears the moment any ending is added.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">3. Translate: <i>the power of the engine of the ship</i>.</div>
+    <div class="qh">Genitive, job 1 — and mind the order.</div>
+    <div class="a"><span class="pl">moc silnika statku</span>. Head noun first, each genitive modifier following the noun it modifies, nesting rightwards. <i>*silnika moc</i> is impossible. Contrast adjectives, which precede: <i>ciężki kadłub</i>.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">4. Give the genitive singular: <i>smar · obrót · ząb · koło · część · stal</i>.</div>
+    <div class="qh">Six genitives, four ending types, two vowel alternations.</div>
+    <div class="a"><span class="pl">smaru · obrotu · zęba · koła · części · stali</span>.
+    <i>smar</i> and <i>obrót</i> take <b>-u</b> (material, abstraction); <i>ząb</i> takes <b>-a</b> (concrete object). <b>obr<u>ó</u>t → obr<u>o</u>tu</b> and <b>z<u>ą</u>b → z<u>ę</u>ba</b>: both alternations are the same phenomenon — vowel length lost in the closed final syllable.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">5. Turn into the negative: <i>Jest śruba.</i> → ______ . And: <i>Jest smar.</i> → ______ .</div>
+    <div class="qh">The case that swallows the object.</div>
+    <div class="a"><span class="pl">Nie ma śruby.</span> · <span class="pl">Nie ma smaru.</span>
+    <i>Nie ma</i> is historically "it does not have" — an impersonal construction with a hidden object — so what looks like an English subject is grammatically a Polish object, and objects of negated verbs are genitive. No exceptions.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">6. Say it in Polish: <i>Without grease there is a lot of friction.</i></div>
+    <div class="qh">Two genitive triggers in one clause. Then: why is <i>bez</i> pronounced [bɛs] here?</div>
+    <div class="a"><span class="pl">Bez smaru jest dużo tarcia.</span>
+    <b>bez</b> + gen. and <b>dużo</b> + gen. Pronunciation: <i>bez smaru</i> = [bɛs ˈsmaru], because Polish prepositions assimilate <i>backwards</i> to the following sound and <b>s</b> is voiceless. In <i>bez wody</i> it stays [bɛz], because <b>w</b> is voiced.</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">7. Translate both: <i>We are making a new bearing.</i> / <i>Tomorrow we will make a new shaft.</i></div>
+    <div class="qh">Aspect. Why can the second one have no separate future auxiliary?</div>
+    <div class="a"><span class="pl">Robimy nowe łożysko.</span> · <span class="pl">Jutro zrobimy nowy wał.</span>
+    Both are conjugation II, identical endings. But <i>zrobić</i> is perfective, and a perfective verb has <b>no present tense</b> at all — a completed action cannot be in progress — so its present-shaped form was rechannelled into the future. <i>zrobimy</i> can only mean "we will make (and finish)".</div></div>
+
+  <div class="q qz" onclick="tog(this,'show')"><div class="qt">8. What does <i>łożysko</i> literally mean, and what is the gender of <i>moc</i>?</div>
+    <div class="qh">Morphology and the awkward gender class.</div>
+    <div class="a"><span class="pl">łożysko</span> = <i>łoże</i> "bed" + the place-suffix <b>-ysko</b> = "the place where something lies" — the seat in which the shaft lies while it turns.
+    <span class="pl">moc</span> is <b>feminine</b>, despite ending in a consonant: it belongs to the closed class with <i>stal, sól, noc, rzecz, część</i>. Gen. = loc. = <b>mocy</b>.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Day 1 gave you a ship standing in a port. Day 2 set the shaft turning inside its bearing. But
+  nothing in Day 2 can be built, because nobody has yet said <i>how big</i>. Today is metrology:
+  <span class="pl">pomiar</span>, <span class="pl">wymiar</span>,
+  <span class="pl">dokładność</span>, <span class="pl">tolerancja</span>,
+  <span class="pl">błąd</span> — and the tool you measure with,
+  <span class="pl">suwmiarka</span>.</p>
+  <p>The grammar follows from the vocabulary rather than being bolted onto it. Day 2's genitive
+  answered "of what?". Today's case answers <b>"with what?"</b>: the
+  <b>narzędnik</b> (instrumental). Its Polish name is not a Latin borrowing — it is built from
+  <span class="pl">narzędzie</span>, "tool". This is literally the tool case, and this is literally
+  the tool lesson.</p>
+  <p>The second half of §3 is not a case at all but the machine that generated half of today's
+  vocabulary: <b>prefixation</b>. One root, <span class="mono">mierz-/miar-</span> "measure", plus
+  the prefix inventory, gives you <i>pomiar, wymiar, zmierzyć, odmierzyć, nadmiar, miernik</i>. You
+  met the first fragment of this on Day 2 (the "empty" prefixes <i>z-</i> and <i>na-</i>, and
+  <i>ob-</i> in <i>obracać</i>). Today it becomes a system, and it is the single highest-leverage
+  thing an engineer can know about Polish word formation.</p>
+  <p class="gloss">Recycled without comment today: silnik, statek, stal, śruba, wał, łożysko, tarcie,
+  smar, koło, część, moc, woda, port, ciężki, bez, nie ma, dużo, więc, bo, jest. Supporting words
+  used but not drilled: <b>inżynier</b> (engineer), <b>dobry</b> (good), <b>mały</b> (small),
+  <b>tylko</b> (only), <b>zawsze</b> (always), <b>i</b> (and — non-contrastive, unlike <i>a</i>).</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab" id="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">mierzyć / zmierzyć</span><span class="e">to measure</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>mierzyć</b> = niedokonany · <b>zmierzyć</b> = dokonany. The pair is built with the "empty" prefix <b>z-</b> — exactly the <i>robić / zrobić</i> pattern from Day 2, and the third pair-type you now own. <span class="pl">Mierzę wał</span> = I am measuring the shaft (in progress). <span class="pl">Zmierzę wał</span> = I will measure the shaft (and be done) — remember, no present tense exists for a perfective.</dd>
+        <dt>Odmiana</dt><dd>Conjugation <b>II</b>, but spelled <b>-ę / -ysz</b>: <i>mierzę · mierzysz · mierzy · mierzymy · mierzycie · mierzą</i>. Why <b>-ysz</b> and not <i>-isz</i> as in <i>robisz</i>? Because the stem ends in <b>rz</b>, one of the "historically soft, now functionally hard" consonants (<b>c, cz, dz, rz, sz, ż</b>). Polish orthography forbids <b>i</b> after these — you write <b>y</b>. Same endings, different spelling; the rule is purely graphic. <i>zmierzyć</i> inflects identically.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*měriti</span>, from the noun <span class="mono">*měra</span> "measure" ← PIE <span class="mono">*meh₁-</span> "to measure". This root is one of the great ones: Latin <b>mētīrī</b> → <i>mēnsūra</i> → Spanish <b>medir, medida, mensura, inmenso</b>; English <i>measure, meter, immense</i>; and, through <span class="mono">*meh₁ns-</span> "the measurer (of time)", also <i>moon</i> and <i>month</i>.</dd>
+        <dt>Rodzina</dt><dd><span class="pl">miara</span> = a measure · <span class="pl">miarka</span> = a small gauge (diminutive <b>-ka</b>) · <span class="pl">miernik</span> = a meter, gauge — note the suffix <b>-nik</b>, the same instrument-forming suffix that gave you <span class="pl">silnik</span> from <i>siła</i> on Day 1 · plus <i>pomiar</i> and <i>wymiar</i> below.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈmjɛ.ʐɨtɕ]</span> — MYE-zhich. <b>mie</b> = [mjɛ], a glide, not two syllables; <b>rz</b> = [ʐ] (the sound in <i>morze</i>); <b>y</b> = [ɨ], the central vowel Spanish does not have — aim between <i>i</i> and <i>u</i> with a relaxed tongue.</dd>
+      </dl><div class="hook"><b>Hook:</b> mierzyć = <b>medir</b>. Strip the Polish suffix and the Latin suffix and you are left with the same PIE syllable: <i>mier-</i> ~ <i>med-</i> ~ <i>me-</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pomiar</span><span class="e">measurement (the act, the reading)</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>pomiar</b> · Gen. sg. <b>pomiaru</b> · <b>Narz. sg. pomiarem</b> · Loc. sg. <b>pomiarze</b> · Nom. pl. <b>pomiary</b> · Gen. pl. <b>pomiarów</b></dd>
+        <dt>Morfologia</dt><dd><span class="mono">po-</span> + <span class="mono">miar</span> + <b>zero suffix</b>: the bare prefixed stem becomes a noun. This is the same derivation as <span class="pl">obrót</span> from <i>obrócić</i> on Day 2, and it is how technical Polish habitually names processes. The prefix <b>po-</b> contributes "a single instance, one pass over the thing" — so a <i>pomiar</i> is one act of measuring.</dd>
+        <dt>Uwaga</dt><dd>Genitive <b>-u</b>, as Day 2's tendency predicts: this is an abstraction, not a graspable object. Locative <b>pomiarze</b> shows <b>r → rz</b>, precisely the mutation you saw in <i>smar → smarze</i>.</dd>
+        <dt>Termin</dt><dd><span class="pl">przyrząd pomiarowy</span> = measuring instrument · <span class="pl">pomiar bezpośredni / pośredni</span> = direct / indirect measurement · <span class="pl">błąd pomiaru</span> = measurement error (genitive, job 1).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈpɔ.mjar]</span> — PO-myar, two syllables. <b>-mia-</b> is [mja], not [mi.a].</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>po-</i> + <i>miar</i> = "one measure taken". Compare Spanish <i>una medición</i> — both languages nominalise the act, Polish with a prefix and nothing else.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wymiar</span><span class="e">dimension (the size itself)</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>wymiar</b> · Gen. sg. <b>wymiaru</b> · <b>Narz. sg. wymiarem</b> · Loc. sg. <b>wymiarze</b> · Nom. pl. <b>wymiary</b> · Gen. pl. <b>wymiarów</b></dd>
+        <dt>Morfologia</dt><dd><span class="mono">wy-</span> "out, to the end" + <span class="mono">miar</span>, again with zero suffix. <b>pomiar</b> and <b>wymiar</b> differ in <i>nothing but the prefix</i>, and they are not synonyms: the <i>pomiar</i> is what you do, the <i>wymiar</i> is what the object has. Keep them apart from the first day — Polish engineers do.</dd>
+        <dt>Fakt</dt><dd>Latin built its word the same way: <i>dīmēnsiō</i> = <b>dis-</b> "apart" + <i>mētīrī</i> "to measure". Prefix plus measure, in both languages, arrived at independently. Polish also uses <span class="pl">wymiar sprawiedliwości</span> — literally "the measuring-out of justice" — as the standard term for the justice system, the same metaphor as English <i>to mete out justice</i>.</dd>
+        <dt>Termin</dt><dd><span class="pl">wymiar nominalny</span> = nominal dimension · <span class="pl">wymiar rzeczywisty</span> = actual dimension · <span class="pl">trójwymiarowy</span> = three-dimensional (<i>trój-</i> + <i>wymiar</i> + <i>-owy</i>) · <span class="pl">wymiary</span> in the plural = "the dimensions, the size".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈvɨ.mjar]</span> — VI-myar. Two of Day 1's traps in the first syllable: <b>w</b> = [v] and <b>y</b> = [ɨ].</dd>
+      </dl><div class="hook"><b>Hook:</b> the minimal pair <b>po</b>miar / <b>wy</b>miar is your proof that Polish prefixes carry meaning. Learn the two together; each guards the other.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">narzędzie</span><span class="e">tool, instrument</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>narzędzie</b> · Gen. sg. <b>narzędzia</b> · <b>Narz. sg. narzędziem</b> · Loc. sg. <b>narzędziu</b> · Nom. pl. <b>narzędzia</b> · Gen. pl. <b>narzędzi</b> · Narz. pl. <b>narzędziami</b></dd>
+        <dt>Morfologia</dt><dd><span class="mono">na-</span> + <span class="mono">rząd</span> + <span class="mono">-ie</span>. The root is Proto-Slavic <span class="mono">*rędъ</span> "row, rank, order" — Polish <span class="pl">rząd</span> (a row; also "government"). <i>Narzędzie</i> began as a <b>collective</b>: "the set of things laid out in order for a job" — a tool <i>kit</i> before a tool. Note the ą/ę alternation inside the root: <i>rz<u>ą</u>d</i> but <i>na-rz<u>ę</u>dzie</i>, the same mechanism as <i>ząb/zęby</i>.</dd>
+        <dt>Rodzina</dt><dd>The <span class="mono">*rędъ</span> family is enormous and worth ten minutes: <span class="pl">porządek</span> = order · <span class="pl">rządzić</span> = to rule · <span class="pl">urządzenie</span> = device, appliance · <span class="pl">przyrząd</span> = instrument · <span class="pl">narząd</span> = a bodily organ · <span class="pl">rzędy</span> = rows. In a workshop you will meet <i>narzędzie, przyrząd</i> and <i>urządzenie</i> constantly: roughly hand tool / measuring instrument / powered device.</dd>
+        <dt>Fakt</dt><dd>The instrumental case is called <b>narzędnik</b> in Polish — coined directly from <i>narzędzie</i>. All seven Polish case names are native calques of the Latin ones rather than borrowings, and the set was largely fixed by the grammarian <b>Onufry Kopczyński</b> in the 1780s. See the box in §3A.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[naˈʐɛɲ.dʑɛ]</span> — na-ZHEN-dzhe. <b>rz</b> = [ʐ]; the nasal <b>ę</b> before a following soft consonant surfaces as [ɛɲ], exactly as it did inside <i>część</i>; <b>dzi</b> = [dʑ], a soft voiced affricate — the voiced twin of <b>ć</b>.</dd>
+      </dl><div class="hook"><b>Hook:</b> narzędzie → narzędnik. If you remember that the tool names the case, you will never forget what the case is for.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">suwmiarka</span><span class="e">vernier caliper</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>suwmiarka</b> · Gen. sg. <b>suwmiarki</b> · <b>Narz. sg. suwmiarką</b> · Loc. sg. <b>suwmiarce</b> · Nom. pl. <b>suwmiarki</b> · Gen. pl. <b>suwmiarek</b></dd>
+        <dt>Morfologia</dt><dd>A true compound: <span class="mono">suw-</span> (<i>suwać</i> "to slide, to shift") + <span class="mono">miar-</span> ("measure") + <span class="mono">-ka</span>. Literally <b>"slide-gauge"</b> — which is precisely what German calls it, <i>Schiebemaß</i>. Note that the two roots are welded together with <b>no linking vowel</b>; Polish compounds usually insert <b>-o-</b> (<i>par<u>o</u>wóz</i> steam locomotive, <i>wod<u>o</u>spad</i> waterfall), so <i>suwmiarka</i> is a tight, shipyard-style formation. Family: <span class="pl">suwak</span> = slider, zip · <span class="pl">suwnica</span> = overhead travelling crane · <span class="pl">przesuwać</span> = to shift along.</dd>
+        <dt>Uwaga</dt><dd>Two feminine forms to notice. Genitive <b>suwmiarki</b> with <b>-i</b>, not <i>-y</i>, because <b>k</b> cannot be followed by <b>y</b> — the same phonotactic ban you met in <i>ciężki</i>. And locative <b>suwmiarce</b>: before the ending <b>-e</b>, <b>k → c</b>. That is the second velar palatalisation, a sound change over a thousand years old, still fully alive in the paradigm. Compare <i>ręka → w ręce</i>, <i>Polska → w Polsce</i>.</dd>
+        <dt>Fakt</dt><dd>The fine sliding scale is called <b>noniusz</b> in Polish (as <i>Nonius</i> in German), after the Portuguese mathematician <b>Pedro Nunes</b> — Latin <i>Petrus Nonius</i>, 1502–1578 — who devised a fine-reading system for the astrolabe in 1542. English instead says <i>vernier</i>, after <b>Pierre Vernier</b>, who published the sliding-scale caliper in 1631. Two language families, two men credited, one instrument.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[suvˈmjar.ka]</span> — soov-MYAR-ka. <b>w</b> = [v] and stays voiced here because <b>m</b> is voiced. Stress penultimate: <b>-miar-</b>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>suw</i> + <i>miarka</i> = slide + gauge. If you can see the two halves you can spell it, and you have also learned <i>suwak</i> (the zip on your jacket) for free.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">średnica</span><span class="e">diameter</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>średnica</b> · Gen. sg. <b>średnicy</b> · Acc. sg. <b>średnicę</b> · <b>Narz. sg. średnicą</b> · Loc. sg. <b>średnicy</b> · Nom. pl. <b>średnice</b></dd>
+        <dt>Morfologia</dt><dd><span class="mono">średni</span> "middle, average" + <span class="mono">-ica</span>, a suffix that names lines, boundaries and objects: <span class="pl">granica</span> = border · <span class="pl">ulica</span> = street · <span class="pl">rękawica</span> = glove. So <i>średnica</i> is "the middle line".</dd>
+        <dt>Etymologia</dt><dd><i>Średni</i> ← <span class="pl">środek</span> "middle, centre" ← Proto-Slavic <span class="mono">*serd-</span> ← PIE <span class="mono">*ḱerd-</span> "heart". So it is the same root as <span class="pl">serce</span> "heart", Latin <i>cor / cordis</i> → Spanish <b>corazón, cordial, acordar</b>, and English <i>heart</i>. The diameter, in Polish, is the line through the <i>heart</i> of the circle.</dd>
+        <dt>Fakt</dt><dd>Greek chose the other metaphor: <i>diámetros</i> = "measuring across" — which is what English, Spanish and Latin all inherited. Polish declined the loan and built the word from "middle". Related terms: <span class="pl">promień</span> = radius (literally "a ray") · <span class="pl">obwód</span> = circumference (<i>ob-</i> "around" + <i>wód</i> "leading") · <span class="pl">średnica wewnętrzna / zewnętrzna</span> = inner / outer diameter, the two things a suwmiarka measures with its two sets of jaws.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ɕrɛdˈɲi.tsa]</span> — shred-NYEE-tsa. <b>śr</b> is a cluster of soft [ɕ] plus a trilled [r]; take it slowly. <b>ni</b> = [ɲ] (Spanish <i>ñ</i> — you already own this sound). <b>c</b> = [ts]. Stress penultimate: <b>-ni-</b>.</dd>
+      </dl><div class="hook"><b>Hook:</b> średnica ↔ <b>corazón</b>. Both from PIE *ḱerd-. The diameter runs heart to heart.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">długość</span><span class="e">length (also: longitude)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>długość</b> · Gen. sg. <b>długości</b> · <b>Narz. sg. długością</b> · Loc. sg. <b>długości</b> · (plural rare)</dd>
+        <dt>Morfologia</dt><dd><span class="mono">długi</span> "long" + <span class="mono">-ość</span> — the abstract-noun suffix from Day 2's <i>wytrzymałość</i>. This is the third time you have met it, so treat it now as a machine rather than a fact: any adjective + <b>-ość</b> = a feminine noun, genitive <b>-ości</b>. Today's set of measurable quantities is built entirely from it: <span class="pl">długość</span> length, <span class="pl">szerokość</span> width, <span class="pl">wysokość</span> height, <span class="pl">grubość</span> thickness, <span class="pl">gładkość</span> smoothness, <span class="pl">prędkość</span> speed, <span class="pl">gęstość</span> density.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*dьlgъ</span> ← PIE <span class="mono">*dlh₁gʰós</span> "long". Relatives: Latin <b>longus</b> (with an irregular loss of the <i>d</i>) → Spanish <b>largo, luengo, longitud</b>; English <i>long</i>; Greek <i>dolichós</i>.</dd>
+        <dt>Uwaga</dt><dd><i>Długość</i> is also geographic <b>longitude</b>, and <i>szerokość</i> is <b>latitude</b> — same doubling as in Spanish <i>longitud / latitud</i>. Useful when you get to charts.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈdwu.gɔɕtɕ]</span> — DWOO-goshch. <b>ł</b> = [w], so the word starts with the consonant cluster [dw], as in English <i>dwell</i>. The ending <b>-ość</b> = [ɔɕtɕ], two soft sounds in a row.</dd>
+      </dl><div class="hook"><b>Hook:</b> długi ~ <b>largo</b> ~ long. And <i>-ość</i> = <i>-idad</i> = <i>-ness</i>: długość / longitud / length.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dokładność</span><span class="e">accuracy, precision</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>dokładność</b> · Gen. sg. <b>dokładności</b> · <b>Narz. sg. dokładnością</b> · Loc. sg. <b>dokładności</b></dd>
+        <dt>Morfologia</dt><dd>Four morphemes, read them backwards: <span class="mono">do-</span> + <span class="mono">kład-</span> + <span class="mono">-n-</span> + <span class="mono">-ość</span>. The root is <span class="pl">kłaść / kładę</span> "to lay, to put" (Proto-Slavic <span class="mono">*klasti</span>). <i>Dokładać</i> = "to lay up against, to add on" → <i>dokładny</i> = "laid exactly against, exact" → <i>dokładność</i> = the quality of being exact. The image is a gauge block laid flush against a surface.</dd>
+        <dt>Rodzina</dt><dd>The <span class="mono">kład-</span> family is one of the most productive in the language, and you have already met a member: <span class="pl">przekładnia</span> = gearbox (Day 2). Also <span class="pl">skład</span> = composition; warehouse · <span class="pl">wykład</span> = lecture ("a laying-out") · <span class="pl">układ</span> = system, arrangement · <span class="pl">nakład</span> = print run, outlay · <span class="pl">zakład</span> = works, plant. Note how each prefix bends the same physical act into a different abstraction — this is §3B in miniature.</dd>
+        <dt>Przysłówek</dt><dd><span class="pl">dokładnie</span> = exactly, precisely. Adjectives in <b>-ny</b> form adverbs in <b>-nie</b>: <i>dokładny → dokładnie</i>. Compare Day 1's <i>dobrze</i> (irregular) and today's <i>gładko</i> (regular <b>-o</b> type).</dd>
+        <dt>Termin</dt><dd>Polish metrology keeps the same distinction as English: <span class="pl">dokładność</span> = accuracy, how close to the true value; <span class="pl">precyzja</span> or <span class="pl">powtarzalność</span> = precision, repeatability. A cheap instrument can be precise and inaccurate.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[dɔˈkwad.nɔɕtɕ]</span> — do-KWAD-noshch. <b>ł</b> = [w] again, giving the cluster [kw] as in English <i>quad</i>. Stress penultimate: <b>-kwad-</b>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>do-kład-ny</i> = "laid right up to it". Spanish <i>exacto</i> is ex- + agere, "driven out". Both languages make precision out of a bodily action, and neither is transparent to its own speakers any more.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tolerancja</span><span class="e">tolerance (engineering &amp; social)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>tolerancja</b> · Gen. sg. <b>tolerancji</b> · Acc. sg. <b>tolerancję</b> · <b>Narz. sg. tolerancją</b> · Loc. sg. <b>tolerancji</b> · Nom. pl. <b>tolerancje</b></dd>
+        <dt>Klasa -cja</dt><dd>This word is the key to several hundred others. <b>Every</b> Latin noun in <b>-tiō</b> entered Polish as <b>-cja</b> — largely via German <i>-tion</i> — and they are <b>all feminine</b>, with genitive and locative in <b>-cji</b>: <i>konstrukcja, produkcja, funkcja, instalacja, informacja, korekcja, izolacja</i>. Where Spanish has <b>-ción</b>, Polish has <b>-cja</b>. Learn the one mapping and you inherit the whole technical stratum.</dd>
+        <dt>Etymologia</dt><dd>Latin <i>tolerantia</i> ← <b>tolerāre</b> "to bear, to endure" ← PIE <span class="mono">*telh₂-</span> "to lift, to bear" (also Latin <i>tollere, lātus</i>). Spanish <b>tolerancia</b> gives it to you free — the only work is the re-spelling.</dd>
+        <dt>Termin</dt><dd><span class="pl">pole tolerancji</span> = tolerance zone · <span class="pl">pasowanie</span> = fit · <span class="pl">luz</span> = clearance · <span class="pl">wcisk</span> = interference. The ISO 286 system, used in Polish drawings exactly as elsewhere, defines twenty standard grades from <b>IT01</b> to <b>IT18</b>: the low numbers are gauge-block work, IT7 is the everyday grade for bearing seats and locating fits, and IT14 upwards covers castings and rough forming.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[tɔlɛˈran.tsja]</span> — to-le-RAN-tsya. Critical: <b>c</b> = [ts], <i>always</i>. Polish never softens <b>-cja</b> into English "-shun" or Spanish "-ción" — you must hear a hard [ts] followed by [ja]. Stress penultimate: <b>-ran-</b>.</dd>
+      </dl><div class="hook"><b>Hook:</b> toleran<b>cja</b> ← toleran<b>cia</b>. Then apply the mapping: <i>construcción → konstrukcja</i>, <i>producción → produkcja</i>, <i>función → funkcja</i>. You just learned a hundred words.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">błąd</span><span class="e">error, mistake</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>błąd</b> · Gen. sg. <b>błędu</b> · <b>Narz. sg. błędem</b> · Loc. sg. <b>błędzie</b> · Nom. pl. <b>błędy</b> · Gen. pl. <b>błędów</b></dd>
+        <dt>Uwaga: ą ↔ ę</dt><dd>bł<u>ą</u>d but bł<u>ę</u>du, bł<u>ę</u>dem, bł<u>ę</u>dy. This is <i>exactly</i> the <b>ząb / zęba</b> alternation from Day 2 — long nasal in the closed final syllable, short nasal once an ending opens it. Two data points now; treat it as a rule and expect it on every masculine noun with <b>ą</b> before a final consonant.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*blǫdъ</span> "a wandering, a straying", from <span class="mono">*blęsti</span> "to wander, to talk nonsense". Family: <span class="pl">błądzić</span> = to wander, to err · <span class="pl">zabłądzić</span> = to get lost · <span class="pl">błędny</span> = erroneous (and <i>błędny rycerz</i> = a knight <i>errant</i>) · <span class="pl">obłęd</span> = madness.</dd>
+        <dt>Fakt</dt><dd>The metaphor "to be wrong = to wander" is independently built in half of Europe: Latin <b>errāre</b> "to wander" → Spanish <i>errar, error</i>; German <i>irren</i>; English <i>err, erratic</i>. Polish reached the same image from its own root. So <i>błąd</i> is <i>error</i> in structure as well as in meaning.</dd>
+        <dt>Termin</dt><dd><span class="pl">błąd pomiaru</span> = measurement error · <span class="pl">błąd systematyczny</span> = systematic error · <span class="pl">błąd przypadkowy</span> = random error · <span class="pl">margines błędu</span> = margin of error (genitive again).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[bwɔnt]</span> — one syllable, "bwont". Three things happen at once: <b>ł</b> = [w]; <b>ą</b> before <b>d</b> surfaces as [ɔn] (before <b>b/p</b> it was [ɔm], as in <i>ząb</i> — the nasal always takes the place of articulation of the following stop); and final <b>-d</b> devoices to [t]. But <b>błędu</b> = <span class="mono">[ˈbwɛn.du]</span>, with the [d] restored.</dd>
+      </dl><div class="hook"><b>Hook:</b> an error is a wandering — <i>błądzić</i> / <i>errar</i>. And <i>błąd/błędu</i> is <i>ząb/zęba</i> wearing a different consonant.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">milimetr</span><span class="e">millimetre</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>milimetr</b> · <b>Gen. sg. milimetra</b> · Narz. sg. <b>milimetrem</b> · Loc. sg. <b>milimetrze</b> · Nom. pl. <b>milimetry</b> · Gen. pl. <b>milimetrów</b></dd>
+        <dt>Uwaga</dt><dd>Genitive <b>-a</b>, not <i>-u</i> — and this time Day 2's rule <i>predicts</i> it: <b>units of measure take -a</b> (<i>kilograma, metra, litra, wolta</i>). One less thing to memorise. The plural is where Polish gets interesting: after <i>dwa, trzy, cztery</i> you say <i>dwa milimetry</i>, but from five upwards the numeral takes the genitive plural — <i>pięć milimetrów</i>. That is Day 2's "quantity + genitive" rule extended to numerals; the full system waits for another day.</dd>
+        <dt>Morfologia</dt><dd>Latin <b>mille</b> "thousand" + Greek <b>métron</b> "measure" — and <i>métron</i> descends from the same PIE <span class="mono">*meh₁-</span> as <span class="pl">mierzyć</span> at the top of this list. The native Slavic verb and the international unit are distant cousins who met again in a machine shop.</dd>
+        <dt>Uwaga: pisownia</dt><dd>Polish writes <b>metr</b>, not <i>metro</i> or <i>metre</i>: the word ends in the consonant cluster <b>-tr</b>, which Spanish phonology cannot allow word-finally and therefore pads with <i>-o</i>. Family: <span class="pl">centymetr, mikrometr, kilometr</span>. Note that <span class="pl">mikrometr</span> is both the unit (µm) and the micrometer screw gauge — context decides. In Polish decimals the separator is a <b>comma</b>: <i>0,05 mm</i>, read "zero przecinek zero pięć".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[miˈli.mɛtr]</span> — mi-LI-metr. Stress is penultimate as always, but <b>-metr</b> counts as a <i>single</i> syllable, so the stress lands on <b>-li-</b>. Same in <i>cen-TY-metr</i>. Say the final [tr] as a cluster; do not add a vowel.</dd>
+      </dl><div class="hook"><b>Hook:</b> Spanish pads the cluster (<i>metro</i>), Polish does not (<i>metr</i>). Same word, different ending policy — and the stress moves accordingly.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">sprawdzać / sprawdzić</span><span class="e">to check, to verify</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>sprawdzać</b> = niedokonany (checking, as routine or in progress) · <b>sprawdzić</b> = dokonany (to check it, once, done). The pair is formed by <b>stem alternation</b>, not by prefix — the <i>-dza-</i> imperfective against the <i>-dzi-</i> perfective. This is the <span class="pl">obracać / obrócić</span> pattern from Day 2, and here too the imperfective is the derived form. §3B explains why.</dd>
+        <dt>Odmiana</dt><dd><b>sprawdzać</b> — conj. III (-am/-asz): <i>sprawdzam · sprawdzasz · sprawdza · sprawdzamy · sprawdzacie · sprawdzają</i> (the <i>pływać</i> endings from Day 1).<br><b>sprawdzić</b> — conj. II (-ę/-isz): <i>sprawdzę · sprawdzisz · sprawdzi · sprawdzimy · sprawdzicie · sprawdzą</i> (the <i>robić</i> endings from Day 2). Since <i>sprawdzić</i> is perfective, every one of those forms is a <b>future</b>.</dd>
+        <dt>Morfologia</dt><dd><span class="mono">s-</span> + <span class="mono">praw-</span> + <span class="mono">-dzać</span>. The root is <span class="pl">prawda</span> "truth", from Proto-Slavic <span class="mono">*pravъ</span> "straight, right". To check something is, literally, <b>to truth it</b>. Family worth memorising as a block: <span class="pl">prawy</span> = right(-hand), righteous · <span class="pl">prawo</span> = law; a right · <span class="pl">naprawić</span> = to repair ("to make right") · <span class="pl">poprawka</span> = a correction · <span class="pl">sprawa</span> = a matter · <span class="pl">sprawny</span> = functional, efficient.</dd>
+        <dt>Uwaga: s- czy z-?</dt><dd>Day 2 gave you the "empty" prefix as <b>z-</b> (<i>zrobić</i>). Here the same prefix appears as <b>s-</b>. It is one morpheme with two spellings, and the choice is phonetic: <b>s-</b> before a voiceless consonant (<i>sprawdzać, spytać, skręcić</i>), <b>z-</b> before a voiced one or a vowel (<i>zrobić, zmierzyć, zużyć</i>). The spelling simply records what your mouth does anyway.</dd>
+        <dt>Etymologia</dt><dd>Slavic <span class="mono">*pravъ</span> and Latin <b>probus</b> "upright, honest" are both built on PIE <span class="mono">*pro-</span> "forward, in front" — and <i>probus</i> gives <i>probāre</i> → Spanish <b>probar, comprobar, prueba</b>. So <i>sprawdzać</i> and <i>comprobar</i> are near-parallel constructions on near-parallel roots.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈspravdzatɕ]</span> / <span class="mono">[ˈspravdʑitɕ]</span>. <b>w</b> = [v] and stays voiced, because what follows it is voiced. <b>dz</b> = [dz], one affricate, the voiced twin of <b>c</b>; in <i>sprawdzić</i> it softens to <b>dź</b> = [dʑ], the sound from <i>narzędzie</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> sprawdzać ← <i>prawda</i>. To check is to truth-test. And <i>naprawić</i> = to <i>re</i>-truth: repair.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gładki</span><span class="e">smooth</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>gładki</b> · f. <b>gładka</b> · n. <b>gładkie</b> · Narz. m./n. <b>gładkim</b> · Narz. f. <b>gładką</b> · comparative <b>gładszy</b> · adverb <b>gładko</b></dd>
+        <dt>Uwaga</dt><dd>Same shape as Day 1's <span class="pl">ciężki</span>, and for the same reason: the masculine ending looks like <b>-i</b> rather than <b>-y</b> because <b>k</b> and <b>g</b> can never be followed by <b>y</b> in Polish. It is not a separate declension, only the spelling rule you already know. Agreement as always: <i>gładki wał</i> (m.), <i>gładka śruba</i> (f.), <i>gładkie koło</i> (n.).</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*gladъkъ</span> "smooth, level". Generally connected with Latin <b>glaber</b> "smooth, hairless" (→ Spanish <i>glabro</i>, English <i>glabrous</i>) and German <b>glatt</b>; English <i>glad</i> belongs here too — it originally meant "bright, smooth" and only later "cheerful".</dd>
+        <dt>Rodzina</dt><dd><span class="pl">gładkość</span> = smoothness (the <b>-ość</b> machine again) · <span class="pl">gładzić</span> = to smooth, to stroke · <span class="pl">wygładzać</span> = to polish out. The engineering antonym is <span class="pl">chropowaty</span> "rough" — and note its suffix <b>-aty</b>, the one you met in <i>zębaty</i>. <span class="pl">Chropowatość powierzchni</span> = surface roughness, the Ra you look for on a drawing.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈgwat.ki]</span> — GWAT-ki. Two effects: <b>ł</b> = [w], and the cluster <b>dk</b> is pronounced <b>[tk]</b>, because <b>d</b> devoices before the voiceless <b>k</b>. So "gwat-ki", never "gwad-ki". This is the mirror image of the assimilation in <i>bez wody</i>: Polish consonant clusters agree in voicing, and it is the <i>last</i> consonant that decides.</dd>
+      </dl><div class="hook"><b>Hook:</b> gładki ~ <b>glatt</b> ~ <i>glabro</i>. And <i>gładko poszło</i> = "it went smoothly", the same idiom you have in Spanish.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">za · duży</span><span class="e">too (excessively) · big</span><span class="tag">funkcja / przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>za + przymiotnik</dt><dd><b>za</b> before an adjective or adverb means <b>"too, excessively"</b>: <span class="pl">za duży</span> too big · <span class="pl">za mały</span> too small · <span class="pl">za ciężki</span> too heavy (Day 1) · <span class="pl">za dużo</span> too much. Note that <i>za</i> does not inflect and does not change the adjective; it simply sits in front.</dd>
+        <dt>Trzy różne "za"</dt><dd>The same three letters do three unrelated jobs, and the case tells you which: <b>za</b> + adjective = "too"; <b>za</b> + <b>narzędnik</b> = "behind" (<span class="pl">za statkiem</span> = behind the ship) — one of the prepositions in §3A; <b>za</b> + accusative = "for, in exchange for". One form, three grammars. This is normal in Polish and it is why the case endings matter so much: they disambiguate the preposition, not the other way round.</dd>
+        <dt>duży</dt><dd>m. <b>duży</b> · f. <b>duża</b> · n. <b>duże</b> · comparative <b>większy</b> (irregular, supplied by <i>wielki</i>). The antonym is <span class="pl">mały</span> (comparative <i>mniejszy</i>). Etymologically <i>duży</i> and Day 2's <i>dużo</i> "a lot" are the same root, which originally meant <b>"strong, potent"</b> — compare Russian <i>дюжий</i> "sturdy" and Lithuanian <i>daug</i> "much". Polish shifted it from strength to size.</dd>
+        <dt>Uwaga: -y / -o</dt><dd><i>duży</i> (adjective, describes a noun) vs <i>dużo</i> (quantifier/adverb, takes the genitive). The <b>-y / -o</b> contrast is general: <i>gładki → gładko</i>, <i>ciężki → ciężko</i>, <i>dokładny → dokładnie</i>. Day 1's <i>dobrze</i> is one of the few irregulars.</dd>
+        <dt>W praktyce</dt><dd>This is how a part fails inspection: <span class="pl">Wymiar jest za duży.</span> · <span class="pl">Średnica jest za mała.</span> · <span class="pl">Tolerancja jest za duża.</span> Four words, and you have rejected a component.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[za]</span> · <span class="mono">[ˈdu.ʐɨ]</span> DOO-zhi. <b>ż</b> = [ʐ], the <i>rz</i> sound; <b>y</b> = [ɨ]. <i>duży</i> and <i>dużo</i> differ only in that final vowel, so make the [ɨ] and the [ɔ] genuinely different.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>za duży</i> = <i>demasiado grande</i>. Think of <b>za</b> as "beyond" — beyond big, beyond much, and (with the instrumental) beyond the ship, i.e. behind it.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>A. Narzędnik — the Instrumental case</h3>
+  <p>The genitive answered <b>czego?</b> "of what?". The instrumental answers <b>czym?</b> — "with
+  what? by means of what?". Its question words are <span class="pl">kim?</span> (whom) and
+  <span class="pl">czym?</span> (what), and Polish children learn them with the preposition attached:
+  <i>"z kim? z czym?"</i>. Keep the preposition out of your own production, though, because for the
+  central use there <b>is</b> no preposition — and that is the whole difficulty.</p>
+
+  <div class="rule"><b>The one habit to break.</b> Spanish needs <i>con</i>, English needs
+  <i>with</i>. Polish needs <b>nothing</b> — the ending alone carries "by means of".
+  <br>· <span class="pl">Mierzę suwmiarką.</span> — I measure with a caliper.
+  <br>· <span class="pl">Sprawdzam wymiar suwmiarką.</span> — I check the dimension with a caliper.
+  <br>Writing <i>*mierzę <b>z</b> suwmiarką</i> is not merely clumsy, it changes the meaning to "I
+  measure <i>in the company of</i> a caliper". The instrument is not your companion; it is the case
+  ending.</div>
+
+  <h4>The endings</h4>
+  <table class="g">
+    <tr><th>Rodzaj</th><th>Końcówka</th><th>Przykłady (dziś + Dni 1–2)</th></tr>
+    <tr><td>męski nieżywotny</td><td><b>-em</b></td><td>wał → wał<b>em</b> · pomiar → pomiar<b>em</b> · klucz → klucz<b>em</b> · błąd → błęd<b>em</b> <span class="gloss">(ą→ę)</span> · obrót → obrot<b>em</b> <span class="gloss">(ó→o)</span></td></tr>
+    <tr><td>… ale po k, g</td><td><b>-iem</b></td><td>silnik → silnik<b>iem</b> · statek → statk<b>iem</b> · klucz has no velar, so plain <i>kluczem</i>; milimetr likewise <i>milimetrem</i></td></tr>
+    <tr><td>nijaki</td><td><b>-em / -iem</b></td><td>koło → koł<b>em</b> · morze → morz<b>em</b> · tarcie → tarci<b>em</b> · łożysko → łożysk<b>iem</b> · narzędzie → narzędzi<b>em</b></td></tr>
+    <tr><td>żeński w -a</td><td><b>-ą</b></td><td>śruba → śrub<b>ą</b> · woda → wod<b>ą</b> · suwmiarka → suwmiark<b>ą</b> · średnica → średnic<b>ą</b> · tolerancja → tolerancj<b>ą</b></td></tr>
+    <tr><td>żeński spółgłoskowy</td><td><b>-ą</b></td><td>stal → stal<b>ą</b> · moc → moc<b>ą</b> · część → części<b>ą</b> · długość → długości<b>ą</b> · dokładność → dokładności<b>ą</b></td></tr>
+    <tr><td>przymiotnik</td><td><b>-ym/-im</b>, f. <b>-ą</b></td><td>nowy<b>m</b> wałem · gładki<b>m</b> kołem · ciężk<b>ą</b> śrubą · mał<b>ą</b> tolerancją</td></tr>
+    <tr><td>liczba mnoga, wszystkie rodzaje</td><td><b>-ami</b></td><td>narzędzi<b>ami</b> · klucz<b>ami</b> · śrub<b>ami</b> · częśc<b>iami</b> · koł<b>ami</b></td></tr>
+  </table>
+
+  <div class="rule"><b>Where the endings come from, and why -iem exists.</b> The singular
+  <b>-em</b> descends from Proto-Slavic <span class="mono">*-omь</span>, the instrumental of the
+  *o-stems — the same declension whose genitive <b>-a</b> you met on Day 2. The <b>-iem</b> variant
+  is not a second ending: Polish phonotactics simply forbid <b>k</b> or <b>g</b> before <b>e</b>,
+  so a [j] glide is inserted and written as <b>i</b>. <i>silnik + em</i> is unpronounceable;
+  <i>silnikiem</i> is what your mouth does instead. This is the identical constraint that forced
+  the locative of velar stems to be <b>-u</b> on Day 1 — one phonological fact, showing up in two
+  paradigms.
+  <br><br>The feminine <b>-ą</b> comes from <span class="mono">*-ojǫ</span>, contracted; note that
+  here the nasal <b>ą</b> is a <i>live grammatical ending</i>, not a fossil of lost length as it was
+  in <i>ząb</i> and <i>błąd</i>. Same letter, entirely different history.
+  <br><br>The plural <b>-ami</b> is the good news: it was originally the *a-stem (feminine) ending
+  and it spread by analogy to every gender, wiping out the older variety. The same levelling gave
+  Polish a single dative plural <b>-om</b> and a single locative plural <b>-ach</b>. So in the
+  plural, these three cases have <i>one</i> ending each for the whole language.</div>
+
+  <h4>Five jobs</h4>
+  <table class="g">
+    <tr><th>Job</th><th>Trigger</th><th>Example</th></tr>
+    <tr><td>1. Instrument / means</td><td><b>no preposition</b></td><td><span class="pl">mierzę suwmiarką</span> — I measure with a caliper</td></tr>
+    <tr><td>2. Accompaniment</td><td><b>z</b> + instr.</td><td><span class="pl">statek z silnikiem</span> — a ship with an engine</td></tr>
+    <tr><td>3. Static position</td><td>nad, pod, przed, za, między</td><td><span class="pl">za statkiem</span> — behind the ship</td></tr>
+    <tr><td>4. Predicate noun</td><td><b>być</b> + instr.</td><td><span class="pl">suwmiarka jest narzędziem</span> — a caliper is a tool</td></tr>
+    <tr><td>5. Route / transport</td><td><b>no preposition</b></td><td><span class="pl">statkiem</span> — by ship · <span class="pl">morzem</span> — by sea</td></tr>
+  </table>
+
+  <div class="rule"><b>Job 2 versus Day 2: one preposition, two cases, two meanings.</b> Day 2 gave
+  you <span class="pl">ze stali</span> "made of steel" — that is <b>z + genitive</b>, meaning
+  "out of". Job 2 here is <b>z + instrumental</b>, meaning "together with". The preposition is the
+  same word; the case does all the work.
+  <table class="g">
+    <tr><th></th><th>z + dopełniacz</th><th>z + narzędnik</th></tr>
+    <tr><td>Meaning</td><td>out of, made of, from</td><td>together with, accompanied by</td></tr>
+    <tr><td>Example</td><td><span class="pl">wał <b>ze stali</b></span> — a shaft made of steel</td><td><span class="pl">wał <b>z łożyskiem</b></span> — a shaft with a bearing</td></tr>
+  </table>
+  If you get this wrong, <i>statek z stali</i>, a Pole hears something close to "a ship travelling
+  in the company of steel". The case is not decoration.</div>
+
+  <div class="rule"><b>Job 4 and its guardrail.</b> When the predicate after
+  <span class="pl">być</span> is a <b>noun</b>, it goes into the instrumental:
+  <span class="pl">Jestem inżynierem.</span> "I am an engineer."
+  <span class="pl">Suwmiarka jest narzędziem.</span> The logic is old: the instrumental marked a
+  <i>role you occupy</i> rather than an identity you are — a classification, not an equation. Two
+  consequences:
+  <br>· With <b>to jest</b> you get the <b>nominative</b> instead:
+  <span class="pl">To jest narzędzie.</span> <i>To jest</i> points and identifies; <i>być</i> +
+  instrumental classifies. Both sentences are correct and they are not the same sentence.
+  <br>· With an <b>adjective</b> predicate, the instrumental is <b>wrong</b>:
+  <span class="pl">Wał jest gładki</span>, never <i>*gładkim</i>. Compare Day 1's
+  <span class="pl">Woda jest spokojna</span>. Nouns take the instrumental; adjectives stay
+  nominative. This is the single most common over-application by learners who have just discovered
+  the case.</div>
+
+  <div class="rule"><b>Word order, third instalment.</b> Day 2 closed on the observation that free
+  word order is a privilege the endings grant, withdrawn wherever they fall silent (masculine
+  inanimate accusative = nominative). The instrumental is the opposite extreme: <b>-em</b> and
+  <b>-ą</b> are unmistakable and collide with nothing, so an instrumental phrase can be moved
+  anywhere in the sentence with no risk of misreading. That freedom is used for
+  <i>information structure</i>:
+  <br>· <span class="pl">Mierzę średnicę suwmiarką.</span> — neutral; the tool is the new information.
+  <br>· <span class="pl">Suwmiarką mierzę średnicę.</span> — "with the <i>caliper</i> I measure the
+  diameter" (…and with something else, the roughness). Fronting the instrumental makes it the
+  topic under contrast.
+  <br>Nothing is ambiguous in either version, which is exactly why both are available. The endings
+  buy the freedom; the word order spends it on emphasis.</div>
+
+  <div class="card"><b>The seven Polish case names — and where they come from.</b> You now have three
+  of them, so it is worth seeing the whole set. Polish did not borrow the Latin terms; 18th-century
+  grammarians, chiefly <b>Onufry Kopczyński</b> in the 1780s, calqued them from native roots. Each
+  name is a small mnemonic.
+  <table class="g">
+    <tr><th>Polish</th><th>Latin</th><th>Built from</th><th>Status</th></tr>
+    <tr><td>mianownik</td><td>nominative</td><td><i>miano</i> "name"</td><td>Day 1 ✓</td></tr>
+    <tr><td>dopełniacz</td><td>genitive</td><td><i>dopełniać</i> "to complete"</td><td>Day 2 ✓</td></tr>
+    <tr><td>celownik</td><td>dative</td><td><i>cel</i> "goal, target"</td><td>later</td></tr>
+    <tr><td>biernik</td><td>accusative</td><td><i>brać</i> "to take"</td><td>previewed twice</td></tr>
+    <tr><td>narzędnik</td><td>instrumental</td><td><i>narzędzie</i> "tool"</td><td><b>today</b> ✓</td></tr>
+    <tr><td>miejscownik</td><td>locative</td><td><i>miejsce</i> "place"</td><td>Day 1 ✓</td></tr>
+    <tr><td>wołacz</td><td>vocative</td><td><i>wołać</i> "to call"</td><td>later</td></tr>
+  </table>
+  </div>
+
+  <h3>B. Prefiksacja — how one root becomes twenty words</h3>
+  <p>Half of today's vocabulary came out of a single root. That is not a coincidence of this lesson;
+  it is how the Polish lexicon is built. Where English and Spanish reach for a new Latin or Greek
+  stem, Polish prefixes a native one. Learn the prefix inventory and technical Polish stops looking
+  like a wall of unfamiliar words and starts looking like arithmetic.</p>
+
+  <table class="g">
+    <tr><th>Prefix</th><th>Spatial sense</th><th>On mierz-/miar-</th><th>Elsewhere you have seen it</th></tr>
+    <tr><td>po-</td><td>a bit; one pass; over a surface</td><td><b>pomiar</b> — a measurement</td><td><i>poprawka</i> a correction</td></tr>
+    <tr><td>wy-</td><td>out, to the end</td><td><b>wymiar</b> — a dimension; <b>wymierzyć</b> to mete out</td><td><i>wytrzymałość</i> (D2), <i>wygładzać</i></td></tr>
+    <tr><td>z- / s-</td><td>together; pure completion</td><td><b>zmierzyć</b> — to measure (pf.)</td><td><i>zrobić</i> (D2), <i>sprawdzać</i> (today)</td></tr>
+    <tr><td>od-</td><td>away, off</td><td><b>odmierzyć</b> — to measure off a quantity</td><td><i>odkręcić</i> to unscrew</td></tr>
+    <tr><td>przy-</td><td>up against, a little</td><td><b>przymiarka</b> — a trial fitting</td><td><i>przyrząd</i> instrument</td></tr>
+    <tr><td>nad-</td><td>over, above</td><td><b>nadmiar</b> — excess</td><td><i>nadciśnienie</i> overpressure</td></tr>
+    <tr><td>na-</td><td>onto</td><td><b>namierzyć</b> — to take a bearing on</td><td><i>nasmarować</i> (D2), <i>narzędzie</i></td></tr>
+    <tr><td>ob-</td><td>around</td><td>—</td><td><i>obracać</i> (D2), <i>obwód</i> circumference</td></tr>
+    <tr><td>prze-</td><td>through, across, re-</td><td><b>przemierzyć</b> — to traverse</td><td><i>przekładnia</i> gearbox (D2)</td></tr>
+    <tr><td>do-</td><td>up to, adding</td><td><b>domierzyć</b> — to measure up to a mark</td><td><i>dokładność</i> (today)</td></tr>
+  </table>
+
+  <div class="rule"><b>The three-step cycle — this is the mechanism, and it explains Day 2's puzzle.</b>
+  <br><b>Step 1.</b> A simple verb, imperfective: <span class="pl">mierzyć</span>.
+  <br><b>Step 2.</b> Add a prefix. Two things happen at once: the verb becomes <b>perfective</b>, and
+  it acquires the prefix's meaning: <span class="pl">wymierzyć</span> (pf.) "to measure out".
+  <br><b>Step 3.</b> But now the language has a meaning — "measuring out" — with no imperfective to
+  express it as a process. So it builds one, by <b>suffixing</b> the perfective:
+  <span class="pl">wymierzać</span> (impf.). This is called a <i>secondary imperfective</i>, and it
+  is why the imperfective is sometimes the <i>longer</i> word.
+  <br><br>That is exactly what puzzled you on Day 2 with <span class="pl">obracać / obrócić</span>,
+  and it is the same story for today's <span class="pl">sprawdzać / sprawdzić</span>: the perfective
+  came first as a prefixed form, and the imperfective was manufactured afterwards to match it. Two
+  patterns, one explanation:
+  <table class="g">
+    <tr><th>Type</th><th>Impf.</th><th>Pf.</th><th>Which was built from which</th></tr>
+    <tr><td>Step 1 → 2</td><td>mierzyć</td><td>zmierzyć</td><td>perfective built from imperfective by prefix</td></tr>
+    <tr><td>Step 2 → 3</td><td>sprawdzać</td><td>sprawdzić</td><td>imperfective built from perfective by suffix</td></tr>
+  </table>
+  Practical consequence: when you meet a new verb pair, look at which one is longer. Longer
+  imperfective means you are looking at a step-3 formation, and there is almost certainly a whole
+  nest of relatives sharing its root.</div>
+
+  <div class="rule"><b>And the nouns come free.</b> A prefixed verb stem can become a noun with
+  <b>no suffix at all</b> — you just stop. <i>obrócić → <b>obrót</b></i> (D2),
+  <i>pomierzyć → <b>pomiar</b></i>, <i>wymierzyć → <b>wymiar</b></i>,
+  <i>nadmierzyć → <b>nadmiar</b></i>. Technical Polish names its quantities and processes this way
+  by default, so a noun you do not recognise is very often a verb you do, wearing a prefix and
+  nothing else. Try it in reverse the next time you are stuck: strip the prefix, look for the root.</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. To jest suwmiarka — suwmiarka jest narzędziem.</div>
+      <div class="t">This is a caliper — a caliper is a tool.</div>
+      <div class="n">The whole of Job 4 in one line. <b>To jest suwmiarka</b> points and identifies, so the predicate is <b>nominative</b> (Day 1). <b>Suwmiarka jest narzędziem</b> classifies, so <i>być</i> takes the <b>instrumental</b>: <i>narzędzie → narzędziem</i>, neuter <b>-em</b> with the softening <b>i</b> before it. Two correct sentences, two different grammars, and the difference is real.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Inżynier mierzy średnicę wału suwmiarką.</div>
+      <div class="t">The engineer measures the diameter of the shaft with a caliper.</div>
+      <div class="n">Three cases stacked. <b>suwmiarką</b> = instrumental, Job 1, and note there is <b>no preposition</b> — this is the sentence to memorise. <b>wału</b> = genitive, Day 2 job 1, following its head noun. <b>średnicę</b> = accusative, the object of <i>mierzy</i>: feminine <b>-a → -ę</b>. The accusative is still only previewed — absorb the form, the system comes later. Word order is neutral, so the new information (the tool) lands last.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Bez pomiaru nie ma tolerancji, więc zawsze sprawdzamy wymiar.</div>
+      <div class="t">Without a measurement there is no tolerance, so we always check the dimension.</div>
+      <div class="n">Day 2 revision doing real work: <b>bez pomiaru</b> (bez + gen.) and <b>nie ma tolerancji</b> (genitive of negation, and note the <b>-cja → -cji</b> ending). <i>sprawdzamy</i> is imperfective — a standing practice, not a single event, so the imperfective is obligatory. <b>więc</b> from Day 1.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Ten wymiar jest za duży — to jest błąd.</div>
+      <div class="t">This dimension is too big — that is an error.</div>
+      <div class="n"><b>za duży</b> = "too big"; <i>za</i> does not inflect and leaves the adjective alone. <i>duży</i> agrees with masculine <i>wymiar</i>. Then <b>to jest błąd</b> — nominative after <i>to jest</i>, not instrumental. Had we negated it, the noun would move: <i>nie ma <b>błędu</b></i>, with the ą→ę alternation. (<i>ten</i> = "this", masculine; absorb it passively.)</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Nie ma pomiaru bez błędu.</div>
+      <div class="t">There is no measurement without error.</div>
+      <div class="n">Six words, two genitive triggers, one metrological truth. <b>pomiaru</b> after <i>nie ma</i>; <b>błędu</b> after <i>bez</i> — and there is the ą→ę alternation in production. Pronounce it: [ɲɛ ma pɔˈmjaru bɛz ˈbwɛndu] — note <i>bez</i> keeps its [z] because <b>b</b> is voiced.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Wał ze stali jest gładki, a łożysko z dobrym smarem pracuje bez tarcia.</div>
+      <div class="t">The steel shaft is smooth, and the bearing, with good grease, works without friction.</div>
+      <div class="n">The payoff sentence: the <b>z</b> contrast in a single line. <b>ze stali</b> = z + <i>genitive</i>, "made of" (Day 2). <b>z dobrym smarem</b> = z + <i>instrumental</i>, "accompanied by" — with the adjective agreeing in the instrumental too, <i>-ym</i>. <b>bez tarcia</b> = genitive again. And <b>gładki</b> stays <i>nominative</i> because it is an adjective predicate, not a noun. <i>pracuje</i> is the <b>-ować → -uję</b> class from Day 2. <i>a</i> is the contrastive "and", not <i>i</i>.</div></div>
+  </div>
+  <p class="gloss">Click any sentence to reveal its translation and grammar note.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Czym inżynier mierzy średnicę wału?</div>
+    <div class="qh">With what does the engineer measure the diameter of the shaft?</div>
+    <div class="a"><span class="pl">Inżynier mierzy średnicę wału suwmiarką.</span> — The question word itself is in the case being asked about: <b>czym</b> is the instrumental of <i>co</i>, exactly as <b>czego</b> was its genitive on Day 2. Polish tells you which case to answer in. And the answer must be a <b>bare</b> instrumental — <i>*z suwmiarką</i> would mean the caliper came along for company.</div></div>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Czym jest suwmiarka?</div>
+    <div class="qh">What is a caliper? (i.e. what kind of thing is it?)</div>
+    <div class="a"><span class="pl">Suwmiarka jest narzędziem.</span> — Job 4: a noun predicate after <i>być</i> takes the instrumental. <i>narzędzie → narzędziem</i>. Note that the question is <b>czym jest…?</b> and not <i>co jest…?</i> — Polish asks for a classification in the instrumental too. Compare the identifying question <span class="pl">Co to jest?</span> → <span class="pl">To jest suwmiarka</span>, nominative.</div></div>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Czego nie ma bez pomiaru?</div>
+    <div class="qh">What is there none of without a measurement?</div>
+    <div class="a"><span class="pl">Bez pomiaru nie ma tolerancji.</span> — Deliberate Day 2 retest: <b>czego</b> (genitive of <i>co</i>) is forced by <i>nie ma</i>, and both nouns in the answer are genitive for two different reasons — <b>pomiaru</b> after <i>bez</i>, <b>tolerancji</b> under negation. The <b>-cji</b> ending is today's new piece: every <i>-cja</i> noun does this.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The instrumental takes no preposition</b> when it means "by means of". <i>Mierzę suwmiarką.</i> Deleting the <i>con</i> / <i>with</i> is the habit to build.</li>
+    <li><b>Endings</b>: m./n. <b>-em</b> (<b>-iem</b> after k, g, because Polish cannot say <i>ke/ge</i>), f. <b>-ą</b>, and a single plural <b>-ami</b> for every gender — the plural is the easiest thing in the case system, because the feminine ending levelled the others out.</li>
+    <li><b>z</b> + genitive = "made of, out of" · <b>z</b> + instrumental = "together with". One preposition, two cases, two meanings: <i>wał ze stali</i> against <i>wał z łożyskiem</i>.</li>
+    <li><b>być + noun → instrumental</b> (<i>suwmiarka jest narzędziem</i>), but <b>być + adjective → nominative</b> (<i>wał jest gładki</i>), and <b>to jest + nominative</b>. Do not over-apply the case you just learned.</li>
+    <li><b>Prefixation is the engine.</b> One root plus ten prefixes gives <i>pomiar, wymiar, zmierzyć, odmierzyć, nadmiar, przymiarka, miernik</i>. When a technical noun looks unfamiliar, strip the prefix and look for a verb you know.</li>
+    <li><b>The aspect puzzle from Day 2 is now solved</b>: prefixing makes a verb perfective, and the language then builds a <i>new</i> imperfective by suffixing it. That is why <i>obracać</i> and <i>sprawdzać</i> are longer than their perfectives.</li>
+    <li><b>Alternations held</b>: <i>błąd → błędu / błędem</i> is <i>ząb → zęba</i> exactly. Two examples make a rule; expect it every time.</li>
+    <li>New sounds and rules: <b>dk → [tk]</b> in <i>gładki</i> (clusters agree in voicing, and the last consonant decides) · <b>ą</b> before <i>d</i> = [ɔn] but before <i>b</i> = [ɔm] · <b>-cja</b> = [tsja], never "-shun" · <b>k → c</b> before <i>-e</i> (<i>suwmiarce</i>) · <b>y</b> after <i>c, cz, dz, rz, sz, ż</i> where you would expect <i>i</i> (<i>mierzysz</i>).</li>
+    <li><b>-ość</b> is now a machine, not a fact: <i>długość, dokładność, gładkość, szerokość, wysokość, grubość</i>. And <b>-cja</b> is a second machine: every Spanish <i>-ción</i> is a Polish <i>-cja</i>, feminine, genitive <i>-cji</i>.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 4:</b> the rotation turns to <b>maritime history</b>, and
+  history forces the grammar's hand: we finally build the <b>czas przeszły</b>, the past tense — the
+  one tense in Polish where the verb agrees with the <i>gender</i> of its subject
+  (<i>robiłem / robiłam</i>, <i>statek płynął / śruba obracała się</i>), which is unlike anything in
+  Spanish or English. Aspect and past tense together are what let you narrate. The subject will be
+  Gdańsk and the grain trade — the Vistula as an artery, the Hanseatic connection, and why a
+  landlocked kingdom's wealth left through one river mouth. Expect the <b>biernik</b> (accusative)
+  to be formalised at last, since you have now seen <i>średnicę</i> and <i>tolerancję</i> in the
+  wild. Tonight, drill in production, not recognition: say <i>suwmiarką · narzędziem · stalą ·
+  łożyskiem · częścią</i> out loud until the endings arrive without a pause, and keep
+  <i>błąd/błędu</i> next to <i>ząb/zęba</i> on the same card.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

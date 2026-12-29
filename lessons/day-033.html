@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 33 — Stan wojenny i Okrągły Stół</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 33 — Stan wojenny i Okrągły Stół <span class="en">/ Martial law and the Round Table (1981–1989)</span></h1>
+  <div class="meta">Cykl: <b>Polish History (industrial/maritime)</b> · Sesja <b>33</b> · Gramatyka: <b>mowa zależna i cytat w tekście historycznym</b> · <b>QUIZ D31–32</b></div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz — powtórka Dni 31–32</h2>
+  <div class="quizbox">
+  <p class="gloss">Due this session (33 is a multiple of three). Eight items, five marked <b>NAPISZ</b> —
+  write the answer before revealing it; the point of a written item is that you cannot score it honestly by
+  recognising the right answer in a list. Standing rule: more than three clear failures → re-read D31's §3A/§3B
+  and D32's §3A tonight before D34.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q0','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">1. D31 — jaka jest różnica między <b>żaglowcem</b> a <b>parowcem</b>, i jaki jest dopełniacz liczby pojedynczej każdego z nich?</div>
+    <div class="qh">Recall. Tests whether the D31 pair survived without its own vocabulary row this session.</div>
+    <div class="a"><span class="pl">żaglowiec</span> — statek napędzany żaglami (wiatrem); dop. <b>żaglowca</b>.
+    <span class="pl">parowiec</span> — statek napędzany maszyną parową; dop. <b>parowca</b>. Oba są rzeczownikami
+    męskoosobowymi… nie, męskimi nieżywotnymi z ruchomym <i>e</i> w mianowniku, klasa D31's <i>chłopiec</i>
+    pattern.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Odmień <b>przeładunek</b> (D32) przez dopełniacz, celownik, narzędnik i miejscownik liczby pojedynczej.</div>
+    <div class="qh">Written. Case-form production on a fleeting-e noun taught two sessions ago.</div>
+    <div class="a"><span class="pl">Dop. przeładunku · Cel. przeładunkowi · Narz. przeładunkiem · Miejsc.
+    przeładunku.</span> The fleeting <i>-e-</i> drops the instant any ending is added — it survives only in
+    the bare nominative/accusative.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">3. D31 — wyjaśnij różnicę między TŁEM a WYDARZENIEM w narracji historycznej, na jednym przykładzie.</div>
+    <div class="qh">Recall, but judgement-based — this is D31's own warning that it cannot be drilled to one right answer.</div>
+    <div class="a"><span class="pl">TŁO</span> = niedokonany czas przeszły, stan lub czynność w tle, bez
+    wyraźnego końca (<i>Statki parowe zdobywały coraz większą przewagę</i>). <span class="pl">WYDARZENIE</span>
+    = dokonany czas przeszły, jedno zakończone działanie, które popycha historię naprzód (<i>Kanał Sueski
+    otwarto siedemnastego listopada</i>). Spanish imperfecto/indefinido, ale zastosowane na całym akapicie, nie
+    zdanie po zdaniu.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">4. <b>NAPISZ.</b> Przetłumacz, używając czasu teraźniejszego historycznego (D31 §3B): "On 17 November 1869 the Suez Canal opens."</div>
+    <div class="qh">Written. Retests the historic present's scope — reserved for the turning point, not for background.</div>
+    <div class="a"><span class="pl">Siedemnastego listopada tysiąc osiemset sześćdziesiątego dziewiątego roku
+    <b>otwiera się</b> Kanał Sueski.</span> Present tense narrating a dated past event for immediacy — no new
+    morphology, a register use of a form already owned since D2.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">5. D32 — jakiego przypadka wymaga <b>konkurować</b>, i z czym, i o co?</div>
+    <div class="qh">Recall of a verb government box from two sessions ago.</div>
+    <div class="a"><span class="pl">konkurować Z + narzędnik</span> (z kim/czym konkurujemy) <span class="pl">O
+    + biernik</span> (o co konkurujemy): <i>Gdynia konkuruje z Gdańskiem o kontenery.</i></div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">6. <b>NAPISZ.</b> Przetłumacz jednym zdaniem, używając <b>o ile … o tyle</b> i <b>podczas gdy</b> (D32 §3A) o dwóch dowolnych portach z D32.</div>
+    <div class="qh">Written. Forces two of D32's six connectors into one original sentence, as Q3 of D32 did with a different pair.</div>
+    <div class="a"><span class="pl">Przykład: O ile Gdańsk rośnie najszybciej ze wszystkich czterech portów, o
+    tyle Kaliningrad zależy od jednej linii kolejowej, podczas gdy Gdynia ma dostęp do całej sieci
+    europejskiej.</span> Any grammatical sentence with both connectors and correct government counts.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">7. <b>NAPISZ — otwarte ryzyko #5.</b> Przetłumacz: "The port authority announced that Gdańsk was competing with three other ports." Bez cofania czasu.</div>
+    <div class="qh">Written. Direct retest of backshifting, due every three sessions per the standing quiz requirement.</div>
+    <div class="a"><span class="pl">Zarząd portu ogłosił, że Gdańsk <b>konkuruje</b> z trzema innymi
+    portami.</span> The classic Spanish-shaped error is <i>*że Gdańsk konkurował</i>, which is grammatical but
+    means "had previously competed" — a changed meaning, not a mistake anyone will correct aloud.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">8. <b>NAPISZ.</b> Dlaczego hiszpańskie <i>competir</i> NIE jest kognatem <b>konkurować</b> — i jaki jest prawdziwy kognat?</div>
+    <div class="qh">Written. Retests D32's false-friend the way D32 itself predicted it would resist one-time correction.</div>
+    <div class="a"><span class="pl"><i>competir</i> ← łac. <i>competere</i> (com- + petere "dążyć razem"),
+    czasownik NIEZWIĄZANY z polskim słownictwem. Prawdziwy kognat to hiszp. <b>concurrir</b> ← łac.
+    <i>concurrere</i> "biec razem", ten sam rdzeń co <i>konkurencja/konkurować</i>.</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>Day 6 gave you the shipyard and two dates — Grudzień '70 and Sierpień '80 — in more historical
+  detail than almost anything else in this course: Anna Walentynowicz's dismissal, the twenty-one postulates
+  nailed to Brama nr 2, the three steel crosses of the Pomnik Poległych Stoczniowców. Today does not repeat
+  any of that.</b> It picks the story up where D6 left it — <i>Solidarność</i> registered, ten million
+  members, 10 November 1980 — and carries it through the decade D6 didn't reach: the night the state tried to
+  put that movement back in a box, and the spring eight years later when it sat down at a table with it
+  instead.</p>
+
+  <p><b>The night of 12–13 December 1981.</b> Poland was in its second year of economic collapse. In the
+  small hours a Military Council of National Salvation under General <b>Wojciech Jaruzelski</b> declared a
+  <b>stan wojenny</b> — the constitutional device is literally "a state of war" though no war was declared —
+  suspending civil rights, cutting telephone lines, and sending tanks and armoured cars into the streets of
+  every major city. At six that morning Polish Radio broadcast Jaruzelski's own voice; television carried the
+  same address a few hours later. It opened: <i>"Obywatelki i obywatele Polskiej Rzeczypospolitej Ludowej…
+  Ojczyzna nasza znalazła się nad przepaścią."</i> — "Citizens of the Polish People's Republic… Our homeland
+  has found itself at the edge of an abyss." In the first days some five thousand Solidarity activists,
+  advisors and intellectuals were interned; by the time martial law was lifted the total had reached
+  <b>10,131</b>, and more than <b>70 people</b> had died, most of them at the Wujek coal mine on 16 December
+  1981, nine days before Christmas.</p>
+
+  <div class="rule"><b>THE GRAMMAR TODAY IS NOT NEW — IT IS D18 GIVEN ITS HARDEST MATERIAL YET.</b> A single
+  sentence, Jaruzelski's own, is going to be quoted once and reported twice in this lesson, and the two
+  operations look almost identical on the page but are governed by different rules: a <b>CYTAT</b> reproduces
+  the exact words inside <i>cudzysłów</i>; <b>MOWA ZALEŻNA</b> paraphrases them inside a <i>że</i>-clause,
+  changing the person and the possessives but — as D18 first established — never the tense. Historical prose
+  runs on this distinction constantly, because it is forever choosing between showing you a primary source
+  and summarising one.</div>
+
+  <p><b>Thirteen entries.</b> <b>stan</b>, <b>wojenny</b> and <b>wprowadzać/wprowadzić</b> build today's own
+  headline collocation, <i>wprowadzić stan wojenny</i>. <b>internować</b>, <b>czołg</b> and
+  <b>policja/policyjny</b> (<i>godzina policyjna</i>, the curfew) name the machinery of repression.
+  <b>ogłaszać/ogłosić</b> and <b>przemówienie</b> name Jaruzelski's own broadcast. <b>cenzura</b>,
+  <b>podziemie</b> and <b>opozycja</b> name what resistance looked like for the rest of the decade. And
+  <b>okrągły</b> and <b>upadek</b> carry the lesson to 1989 — the round table the state and the opposition
+  eventually sat at, and the fall the table's own agreement set in motion.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Thirteen entries. Two are debt closures flagged before you read them: <b>ogłaszać/ogłosić</b>
+  finally gives a verb to the <i>głos</i> family (D13) that has sat there since the day it named
+  <i>ogłoszenie</i> only in passing; <b>podziemie</b> finally puts D20's and D26's unexplained <i>ziemia</i>
+  root to work, though <i>ziemia</i> itself still has no full entry of its own. <b>stan</b> and <b>wojenny</b>
+  are taught as a matched pair, exactly the way D32 paired <i>rozstaw/tor</i> — one bare root, one adjective
+  built on its genitive-plural stem.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stan</span><span class="e">state, condition → stać</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>stanu</b> · Cel. <b>stanowi</b> · Narz. <b>stanem</b> ·
+        <b>MIEJSC. STANIE</b> (n→ni, D4's palatalisation) · Nom./Biern. pl. <b>stany</b> · Dop. pl.
+        <b>stanów</b>. <b>stan wojenny</b> = martial law (today's own headline phrase); <b>stan cywilny</b> =
+        marital status; <b>w dobrym/złym stanie</b> = in good/bad condition; <b>Stany Zjednoczone</b> = "the
+        United States", the same word you already use without having met it on its own.</dd>
+        <dt>Rozbiór</dt><dd>← PSl <span class="mono">*stanъ</span>, a NOUN built directly on the same root as
+        <b>stać</b> "to stand" — D1's own verb, sitting inside <i>statek</i> since the very first lesson.
+        <span class="gloss">A <i>stan</i> is, at the root, simply a STANDING — the condition something is
+        found standing in.</span></dd>
+        <dt>Etymologia głębsza</dt><dd>← PIE <span class="mono">*steh₂-</span> "to stand" — the identical
+        root as Lat. <b>stāre</b> → Sp. <b>estar, estado</b>. <span class="gloss">Polish <i>stan</i> and
+        Spanish <i>estado</i> are not merely similar in meaning — they are the same word, built the same way,
+        from the same PIE verb, arrived at completely independently: a "state" is "a standing" in both
+        languages at once, five thousand years apart.</span></dd>
+        <dt>Wymowa</dt><dd>[stan]. Locative <b>stanie</b> [ˈsta.ɲɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>estado</i> and Polish <i>stan</i> both mean, at the root,
+      nothing more than "a standing" — and D1's own <i>statek</i> "a ship" is built on the identical
+      root, a thing that stands on the water.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wojenny</span><span class="e">of war, martial → wojna</span><span class="tag">adj.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Regular hard-stem adjective: <b>wojenny / wojenna / wojenne</b>, męskoosobowy pl.
+        <b>wojenni</b>, pozostałe pl. <b>wojenne</b>. Full case agreement as any adjective since D2.
+        <b>gospodarka wojenna</b> = war economy; <b>zbrodnia wojenna</b> = war crime; <b>okręt wojenny</b> = a
+        warship, reactivating D13's <i>okręt</i>.</dd>
+        <dt>Rozbiór</dt><dd>Built not on the nominative <b>wojna</b> (D4) directly, but on its
+        <b>GENITIVE PLURAL stem</b> — <i>wojen</i>, with D4's own fleeting <b>-e-</b> inserted between the
+        cluster <i>-n-</i> — plus the adjectival suffix <b>-ny</b>: <span class="mono">wojna → wojen (dop.
+        pl.) → wojen-ny</span>. <span class="gloss">This is the regular route for adjectives built on nouns
+        whose genitive plural needs a repair vowel — the adjective preserves the REPAIRED form, not the bare
+        nominative, which is why the -e- appears in <i>wojenny</i> but not in <i>wojna</i> itself.</span></dd>
+        <dt>Wymowa</dt><dd>[vɔˈjɛn.nɨ]. Double <b>nn</b>, both pronounced, unlike a single <i>n</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>wojenny</i> hides the same fleeting vowel D4 first showed you inside
+      <i>wojna</i>'s own genitive plural — the adjective is built on a form of the noun you have not been
+      given a reason to produce until today.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wprowadzać / wprowadzić</span><span class="e">to introduce, impose → prowadzić</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>wprowadzać</b> (ndk., conj. III: <i>wprowadzam, wprowadzasz, wprowadza,
+        wprowadzamy, wprowadzacie, wprowadzają</i>) / <b>wprowadzić</b> (dk., conj. II: <i>wprowadzę,
+        wprowadzisz, wprowadzi, wprowadzimy, wprowadzicie, wprowadzą</i>). Past: <i>wprowadził/
+        wprowadziła/wprowadzili</i>.</dd>
+        <dt>Rząd</dt><dd><b>wprowadzić COŚ</b> (+ biernik): <b>wprowadzić stan wojenny</b> = "to impose
+        martial law", today's headline collocation, pairing directly with the two entries above.</dd>
+        <dt>Rozbiór</dt><dd><b>w-</b> "into" + <b>prowadzić</b> "to lead, to guide" ← PSl
+        <span class="mono">*voditi</span>, the CAUSATIVE of <span class="mono">*vesti</span> "to lead" ← PIE
+        <span class="mono">*wedʰ-</span> "to lead, to guide". <span class="gloss">No Spanish reflex at all —
+        Spanish <i>conducir</i> and <i>guiar</i> both descend from unrelated roots — but the SAME PIE root
+        survives, oddly, in English <b>wed</b>: to "wed" a bride originally meant to LEAD her home, the
+        identical gesture as <i>wprowadzić</i> leading something IN.</span></dd>
+        <dt>Wymowa</dt><dd>[fprɔˈva.dzatɕ] / [fprɔˈva.dzitɕ]. <b>w devoiced to [f]</b> before the voiceless
+        <i>p</i>, D4's assimilation rule working across a prefix boundary.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> English "wed" and Polish <i>wprowadzić</i> share one Germanic/Slavic
+      root meaning "to lead" — a groom LEADS a bride in exactly the gesture a government LEADS a state of
+      emergency in.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">internować</span><span class="e">to intern (biaspectual)</span><span class="tag v">dwuasp.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Conj. III: <b>internuję, internujesz, internuje, internujemy, internujecie,
+        internują</b>. <b>BIASPECTUAL</b> — Tablica 9's category (D20), the same shape as <i>aresztować</i>:
+        one form serves as both perfective and imperfective, the reading decided by context alone
+        (<i>Internowano go wczoraj</i> = a single completed act; <i>W tamtym okresie internowano
+        tysiące</i> = a repeated, ongoing process).</dd>
+        <dt>Rząd</dt><dd><b>internować KOGOŚ</b> (+ biernik). Verbal noun <b>internowanie</b> (D2's -nie
+        class); a person under internment is <b>internowany</b> (substantivised adjective, declines like
+        <i>chory</i>).</dd>
+        <dt>Rozbiór</dt><dd>← Fr. <b>interner</b> ← Lat. <b>internus</b> "internal, inward" ← <b>inter</b>
+        "between, within". A free cognate: Sp. <b>interno, internar</b> are the identical family — and
+        Spanish <i>internar</i> is biaspectual too, so the shared oddity travelled with the loan.</dd>
+        <dt>Wymowa</dt><dd>[intɛrˈnɔ.vatɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>internar</i> and Polish <i>internować</i> are not just the
+      same root — they share the exact same grammatical oddity, having no separate perfective partner in
+      either language.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">czołg</span><span class="e">tank (military) → czołgać się</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>czołgu</b> · Cel. <b>czołgowi</b> · Narz.
+        <b>czołgiem</b> · Miejsc. <b>czołgu</b> · Nom./Biern. pl. <b>czołgi</b> · Dop. pl. <b>czołgów</b>.
+        Adj. <b>czołgowy</b>.</dd>
+        <dt>Rozbiór</dt><dd>← <b>czołgać się</b> "to crawl" ← PSl <span class="mono">*čьlgati</span>, an
+        exclusively Polish word with no wider Slavic family. <span class="gloss">The vehicle's name is a
+        genuinely modern, dated coinage: proposed in <b>1919</b> by Lt. <b>Władysław Kohutnicki</b>, describing
+        exactly how the first tanks looked from a distance — slow, low, dragging themselves across the ground
+        the way an animal crawls on its belly.</span></dd>
+        <dt>Etymologia głębsza</dt><dd>No secure external cognate in Spanish or Latin — another native
+        coinage in the vein of D17's "no free ride" set (D6's <i>stocznia/dźwig/wodować</i>, D22's
+        <i>kotwica</i>), and unusually recent: most of this course's native words are a thousand years old or
+        more, this one is barely a century.</dd>
+        <dt>Wymowa</dt><dd>[tʂɔwk]. <b>cz=[tʂ]</b>, <b>ł=[w]</b>, final <b>g devoiced to [k]</b> — three
+        familiar rules stacked in one four-letter word.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a tank is named, in Polish, not for what it does but for how it looks
+      doing it — a machine that "crawls", coined by one named Polish officer in 1919.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">policja / policyjny</span><span class="e">police / police- (adj.)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>policja</b> — feminine, <b>-cja</b> class (regular, like every earlier
+        <i>-cja</i> noun this course has given you): Dop./Cel./Miejsc. <b>policji</b> · Biern.
+        <b>policję</b> · Narz. <b>policją</b>. Adjective <b>policyjny</b>: <b>GODZINA POLICYJNA</b> = curfew
+        (lit. "the police hour"), reactivating D7's own <i>godzina</i>; <b>posterunek policyjny</b> = police
+        station.</dd>
+        <dt>Rozbiór</dt><dd>← Fr. <b>police</b> ← Lat. <b>polītia</b> ← Gk <b>politeía</b> "citizenship,
+        government, constitution" ← <b>pólis</b> "city". A free cognate: Sp. <b>policía</b> and
+        <b>política</b> are the same Greek family split into two senses that Polish also keeps
+        apart.</dd>
+        <dt>Wymowa</dt><dd>[pɔˈlit.sja]. <b>policyjna</b> [pɔlitsɨjna].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> "police" and "politics" are the same Greek word in English too — both
+      trace to the city, <i>pólis</i>, and its government.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ogłaszać / ogłosić</span><span class="e">to announce, proclaim → głos</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>ogłaszać</b> (ndk., conj. III: <i>ogłaszam, ogłaszasz…</i>) / <b>ogłosić</b> (dk.,
+        conj. II: <b>ogłoszę</b>, <b>ogłosisz</b>, ogłosi, ogłosimy, ogłosicie, ogłoszą) — <b>s→sz</b> before
+        the 1st sg. and 3rd pl. endings, the identical alternation D6's own <i>podpisać → podpiszę</i>
+        showed you.</dd>
+        <dt>Rząd</dt><dd><b>ogłosić COŚ</b> (+ biernik, a decision, a result) or <b>ogłosić, że…</b> (+
+        że-clause) — today's own grammar section's main verb of announcement.</dd>
+        <dt>Rozbiór</dt><dd><b>o(b)-</b> "around, about" + <b>głosić</b> "to proclaim" ← <b>głos</b> "voice"
+        (D13). <span class="gloss">D13 named the family — <i>głosić, głośny, zgłosić, ogłoszenie</i> — but
+        never gave the verb its own conjugation table; today closes that debt. <b>ogłoszenie</b>, "an
+        announcement/advertisement", was already named there in passing and is simply this verb's own
+        noun.</span></dd>
+        <dt>Wymowa</dt><dd>[ɔˈgwa.ʂatɕ] / [ɔˈgwɔ.ɕitɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the verb under D13's <i>ogłoszenie</i> has been sitting unconjugated for
+      twenty sessions — today it finally gets one.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przemówienie</span><span class="e">a speech, an address → mówić</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Neuter, <b>-enie</b> deverbal class: Dop. <b>przemówienia</b> · Cel./Miejsc.
+        <b>przemówieniu</b> · Narz. <b>przemówieniem</b> · Nom./Biern. pl. <b>przemówienia</b> · Dop. pl.
+        <b>przemówień</b>. <b>wygłosić przemówienie</b> = "to deliver a speech", pairing neatly with today's
+        own <i>ogłosić</i>: <b>ogłosić</b> announces a FACT or decision, <b>wygłosić</b> delivers a
+        PERFORMANCE — the content and the act of speaking it, kept apart by two different prefixes on two
+        different bases.</dd>
+        <dt>Rozbiór</dt><dd>← <b>przemówić</b> (dk.) / <b>przemawiać</b> (ndk.) "to give an address, to speak
+        formally to an audience" ← <b>prze-</b> "through, across" + <b>mówić</b> "to speak" (D6's own
+        <i>umowa</i> root). <span class="gloss">To "speak through/across" is to address a body of listeners
+        rather than a single interlocutor — the same directional sense of <i>prze-</i> D17 already gave you
+        in <i>przejść, przewóz</i>.</span></dd>
+        <dt>Wymowa</dt><dd>[pʂɛmuˈvjɛ.ɲɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same root that gave D6 its word for a contract, <i>umowa</i>
+      ("speech brought to a conclusion"), gives today its word for a speech — Polish keeps returning to one
+      verb, <i>mówić</i>, for everything to do with formal language.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">cenzura</span><span class="e">censorship</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, HARD stem (D6's <i>praca/umowa</i> pattern): Dop. <b>cenzury</b> ·
+        <b>CEL./MIEJSC. CENZURZE</b> (r→rz) · Biern. <b>cenzurę</b> · Narz. <b>cenzurą</b>. Verb
+        <b>cenzurować</b> (ndk.) / <b>ocenzurować</b> (dk.), D6's universal <i>-ować</i> verbaliser again;
+        agent noun <b>cenzor</b>.</dd>
+        <dt>Rozbiór</dt><dd>← Lat. <b>cēnsūra</b> ← <b>cēnsēre</b> "to assess, to judge, to rate" — the office
+        of the Roman <i>censor</i>, who assessed citizens' property and conduct. A free cognate: Sp.
+        <b>censura, censo, censar</b> descend from the identical Latin verb, as does English <b>census</b>.
+        <span class="gloss">The word arrived in its modern, narrowly political sense — cutting rather than
+        merely assessing — only much later; the Roman censor rated, he did not delete.</span></dd>
+        <dt>Wymowa</dt><dd>[tsɛnˈzu.ra]. Locative <b>cenzurze</b> [tsɛnˈzu.ʐɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> "census" and <i>cenzura</i> are the same Latin word — an ancient
+      Roman official who counted and rated citizens gave his name, two thousand years later, to the office
+      that reads their mail.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podziemie</span><span class="e">the underground (political) → ziemia</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Neuter, soft <b>-e</b> class (D5's <i>wybrzeże</i>/D32's <i>zaplecze</i> circumfix
+        pattern): Dop. <b>podziemia</b> · Cel./Miejsc. <b>podziemiu</b> · Narz. <b>podziemiem</b>. Adj.
+        <b>podziemny</b>: <b>prasa podziemna</b> = the underground press. <b>zejść do podziemia</b> = "to go
+        underground" (politically), <b>działać w podziemiu</b> = "to operate underground".</dd>
+        <dt>Rozbiór</dt><dd><b>pod-</b> "under" + <b>ziemia</b> "earth, ground" + <b>-e</b>, the identical
+        circumfix D5's <i>wybrzeże</i> and D32's <i>zaplecze</i> already showed you. <span class="gloss">
+        <b>ziemia</b> itself has been met twice without a full entry — inside D20's <i>poziom</i> (<i>po- +
+        -ziom</i> ← <i>ziemia</i>) and D26's <i>ląd</i> (which distinguished <i>ląd</i> "land against sea"
+        from <i>ziemia</i> "soil, the planet") — and still does not get one today; today only puts its root to
+        work a third time.</span></dd>
+        <dt>Etymologia głębsza</dt><dd><b>ziemia</b> ← PSl <span class="mono">*zemja</span> ← PIE
+        <span class="mono">*dʰǵʰem-</span> "earth, ground" — the same ancient root as Lat. <b>humus</b>
+        "ground, soil" and <b>humilis</b> "low, close to the ground" → Sp. <b>humilde</b> "humble".
+        <span class="gloss">To go "underground" politically and to be "humble" are, four thousand years back,
+        the same gesture: getting close to the earth.</span></dd>
+        <dt>Wymowa</dt><dd>[pɔˈdʑɛ.mjɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>humilde</i>, "humble", and Polish <i>podziemie</i>,
+      "the underground", share one PIE root for "earth" — both describe getting low, close to the
+      ground, one morally and one politically.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">opozycja</span><span class="e">opposition</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, <b>-cja</b> class: Dop./Cel./Miejsc. <b>opozycji</b> · Biern.
+        <b>opozycję</b> · Narz. <b>opozycją</b>. <b>partia opozycyjna</b> = an opposition party; <b>być w
+        opozycji DO</b> + dop. = "to be in opposition to", D3's genitive-of-direction family reactivated on an
+        abstract relationship.</dd>
+        <dt>Rozbiór</dt><dd>← Lat. <b>oppositiō</b> ← <b>ob-</b> "against" + <b>pōnere</b> "to place, to put"
+        (past participle <i>positus</i>). A free cognate: Sp. <b>oposición, oponer, poner</b> are the identical
+        Latin family — the same verb D32's <i>inwestycja</i> table already showed you can dress a person as
+        well as clothe money.</dd>
+        <dt>Wymowa</dt><dd>[ɔpɔˈzɨ.tsja].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>poner</i>, "to put", is the bare verb hiding inside
+      <i>opozycja</i> — an opposition is, literally, something placed AGAINST.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">okrągły</span><span class="e">round, circular → krąg</span><span class="tag">adj.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Regular hard-stem adjective: <b>okrągły / okrągła / okrągłe</b>, męskoosobowy pl.
+        <b>okrągli</b>. <b>OKRĄGŁY STÓŁ</b> = the Round Table (talks), today's own proper-noun collocation,
+        capitalised as a historical event.</dd>
+        <dt>Rozbiór</dt><dd><b>o-</b> + <b>krągły</b> ← <b>krąg</b> "a circle, a ring" ← PSl
+        <span class="mono">*krǫgъ</span>. No secure external Indo-European cognate has been established for
+        this root — another honest gap, in the vein of D17's "no free ride" words, rather than an invented
+        connection to English <i>ring</i>, which is Germanic and unrelated.</dd>
+        <dt>Wymowa</dt><dd>[ɔˈkrɔŋ.gwɨ]. <b>ą before g</b> → [ɔŋ], D3's nasal-vowel table.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a table with no head and no foot of its own — <i>okrągły</i> names the
+      shape the negotiators specifically chose so that no side would look subordinate to another.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">upadek</span><span class="e">the fall, collapse → upaść</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate, fleeting <b>-e-</b> (today's own <i>przeładunek</i> pattern
+        from D32): Mian./Biern. <b>upadek</b> · <b>DOP. UPADKU</b> · Cel. <b>upadkowi</b> · Narz.
+        <b>upadkiem</b> · Miejsc. <b>upadku</b>. <b>upadek komunizmu</b> = "the fall of communism", the
+        decade's own name for its ending.</dd>
+        <dt>Rozbiór</dt><dd>← <b>upaść</b> (dk.) / <b>upadać</b> (ndk.) "to fall" ← PSl
+        <span class="mono">*pasti</span> ← PIE <span class="mono">*ped-</span> "foot". A free cognate: Lat.
+        <b>pēs, pedis</b> "foot" → Sp. <b>pie, pedal, peatón</b> descend from the same root.
+        <span class="gloss">A fall is, at the root, a "foot-ing" — coming down onto the ground where the foot
+        belongs — the same ancient image Spanish keeps in a completely different modern word.</span></dd>
+        <dt>Wymowa</dt><dd>[uˈpa.dɛk]. Genitive <b>upadku</b> [uˈpat.ku] — <b>d devoiced to [t]</b> before the
+        voiceless <i>k</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>pie</i>, "foot", and Polish <i>upadek</i>, "a fall", share one
+      PIE root — to fall is, underneath the metaphor, simply to arrive at your own foot.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — MOWA ZALEŻNA I CYTAT (reported speech and direct quotation, at length)</h3>
+  <p>No new case, no new tense, no new Tablica — this is D18 reactivated on its hardest material yet, because
+  a text about a dictator's own broadcast is exactly where the difference between quoting someone and
+  reporting them stops being academic.</p>
+
+  <div class="rule"><b>THE HEADLINE, UNCHANGED SINCE D18.</b> Polish reported speech does not shift the
+  tense. <i>Jaruzelski powiedział, że ojczyzna <b>znalazła się</b> nad przepaścią</i> — the verb stays exactly
+  the tense it would have been in the original utterance, measured relative to the moment of speaking, not
+  relative to now. The dangerous error remains what D18 named it: producing a further-back tense out of
+  Spanish habit changes the MEANING (implies "had previously"), not just the register, and nobody corrects it
+  aloud because the sentence is perfectly grammatical.</div>
+
+  <h4>CYTAT przeciw MOWIE ZALEŻNEJ — the same sentence, two different operations</h4>
+  <table class="g">
+    <tr><th></th><th>Forma</th><th>Co się zmienia</th></tr>
+    <tr><td><b>CYTAT</b> (direct)</td>
+    <td>Jaruzelski powiedział: <b>„Ojczyzna nasza znalazła się nad przepaścią."</b></td>
+    <td>Nothing — the exact words, inside <i>cudzysłów</i>, introduced by a colon. First person, the speaker's
+    own <i>nasza</i>, preserved verbatim.</td></tr>
+    <tr><td><b>MOWA ZALEŻNA</b> (reported)</td>
+    <td>Jaruzelski powiedział, <b>że</b> ojczyzna <b>znalazła się</b> nad przepaścią.</td>
+    <td>The <i>że</i>-clause replaces the colon and quotation marks; the tense (<i>znalazła się</i>, perfective
+    past) does not move at all — only the sentence's punctuation and its status as someone's exact words
+    change.</td></tr>
+  </table>
+
+  <p><b>Punctuation, stated as a rule for the first time.</b> A direct quotation that is a full sentence is
+  introduced by a colon and closed inside the quotation marks: <span class="mono">Powiedział: „Zdanie."</span>
+  — the final period sits BEFORE the closing <i>cudzysłów</i>, not after it, because the period belongs to the
+  quoted sentence, not to the frame around it. Mowa zależna needs no quotation marks at all — D11's comma
+  before <i>że</i> does the entire job of marking where the reported content begins.</p>
+
+  <div class="rule"><b>WHAT USUALLY SHIFTS — AND THE ONE CASE WHERE IT DOESN'T.</b> D18 gave the deixis table:
+  <i>ja→on, mój→jego/swój, tu→tam, teraz→wtedy</i>. Today adds the one genuine complication: a
+  FIRST-PERSON-PLURAL possessive naming a shared national or collective identity — <i>nasza ojczyzna</i>,
+  "our homeland" — does not automatically become <i>jego ojczyzna</i> the way an individual's <i>mój</i>
+  would, IF the person reporting the words shares that same collective identity. A Polish historian writing
+  today can still write <i>Jaruzelski powiedział, że nasza ojczyzna…</i> and mean it sincerely, or write
+  <i>…że ojczyzna…</i> with the possessive simply dropped, treating the claim as neutral rather than adopting
+  it. This is a REGISTER judgement, not a mechanical substitution — the first genuine case since D18 where the
+  deixis table's "always shifts" needs a footnote.</div>
+
+  <h4>§3B — HEDGING: RZEKOMO, PODOBNO, WEDŁUG — reactivated at length on competing narratives</h4>
+  <p>D18 gave three ways to report a claim without committing to it. A martial-law text is where they earn
+  their keep, because the state and the opposition told two different stories about the same night, and the
+  vocabulary of hedging is how a historian keeps both visible without endorsing either.</p>
+
+  <table class="g tight">
+    <tr><th>Wyrażenie</th><th>Odcień</th><th>Przykład</th></tr>
+    <tr><td>według władz</td><td>neutral attribution (D18's <i>według</i> + dop.)</td><td>Według władz, stan wojenny był mniejszym złem.</td></tr>
+    <tr><td>władza twierdziła, że…</td><td>reports a CONTESTED claim — <i>twierdzić</i> (D19's family, reactivated) implies the claim is disputable</td><td>Władza twierdziła, że chodziło o obronę kraju.</td></tr>
+    <tr><td>podobno</td><td>neutral hearsay, everyday register</td><td>Podobno decyzję podjęto już w październiku.</td></tr>
+    <tr><td>rzekomo</td><td>sceptical, journalistic — the speaker doubts it</td><td>Wprowadzono stan wojenny rzekomo w obronie porządku.</td></tr>
+  </table>
+  <p class="gloss">A further register move, useful in historical prose specifically: a short exact phrase can
+  be quoted INSIDE an otherwise reported sentence, without breaking the mowa zależna frame — <i>Władza
+  twierdziła, że decyzja była „mniejszym złem" niż interwencja sowiecka</i>. The <i>że</i>-clause stays
+  indirect; only the loaded phrase itself is fenced off in quotation marks, exactly as this technique appears
+  in real Polish historiography.</p>
+
+  <p class="gloss">No word-order instalment — that thread closed on D21 and every session since D22 has said
+  so. No new Tablica. This section is entirely register and judgement, built on forms owned since D18.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for: TŁO/WYDARZENIE (D31,
+  sentence 1–2); the historic present at the turning point (sentence 10); a direct <i>cytat</i> against its
+  own reported version (sentences 3–4); an unshifted present inside a <i>że</i>-clause (sentence 6, open risk
+  #5); and <i>proszę</i> + bezokolicznik in the dialogue (open risk #11 — noted here for the last time; after
+  an eleventh consecutive positive answer, this course stops flagging it explicitly from D34 onward and
+  simply expects it, the way #1 and #13 were allowed to lapse before it).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Grudnia tysiąc dziewięćset osiemdziesiątego pierwszego roku Polska od dwóch lat <span class="sp">pogrążała się</span> w kryzysie gospodarczym, a "Solidarność" liczyła prawie dziesięć milionów <span class="sp">związkowców</span>.</div>
+      <div class="t">By December 1981 Poland had been sinking in economic crisis for two years, and "Solidarity" numbered almost ten million union members.</div>
+      <div class="n"><b>pogrążała się</b> — TŁO, imperfective, an ongoing state (D31's category, reactivated).<br>
+      <b>związkowiec</b> — met in passing, on D6's own <i>związek</i> root.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. W nocy z dwunastego na trzynastego grudnia władza <span class="sp">wprowadziła</span> <span class="sp">stan</span> <span class="sp">wojenny</span> — na ulice <span class="sp">wyjechały</span> <span class="sp">czołgi</span>.</div>
+      <div class="t">In the night of 12–13 December the authorities imposed martial law — tanks rolled out onto the streets.</div>
+      <div class="n"><b>wprowadziła, wyjechały</b> — WYDARZENIE, perfective, the single completed acts that move the story forward (D31's other half).<br>
+      <b>stan wojenny, czołgi</b> — today's own headword and collocation.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. O szóstej rano generał Wojciech Jaruzelski <span class="sp">ogłosił</span> w radiu <span class="sp">przemówienie</span>, które zaczynało się słowami: „Ojczyzna nasza znalazła się nad przepaścią."</div>
+      <div class="t">At six in the morning General Wojciech Jaruzelski announced an address on the radio, which began with the words: "Our homeland has found itself at the edge of an abyss."</div>
+      <div class="n"><b>CYTAT</b> — §3A's direct-quotation form, colon plus cudzysłów, the exact historical
+      words.<br>
+      <b>ogłosił, przemówienie</b> — both today's headwords, used together.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Innymi słowy: Jaruzelski <span class="sp">twierdził</span>, że ojczyzna <span class="sp">znalazła się</span> nad przepaścią — mowa zależna zmienia tylko interpunkcję, nie czas czasownika.</div>
+      <div class="t">In other words: Jaruzelski claimed that the homeland had found itself at the edge of an abyss — reported speech changes only the punctuation, not the tense of the verb.</div>
+      <div class="n"><b>MOWA ZALEŻNA</b> — the same sentence as line 3, converted; <b>znalazła się</b> stays
+      exactly the tense it was in the cytat, per D18's headline.<br>
+      <b>twierdził</b> — D19's family, reactivated (§3B).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. W pierwszych dniach <span class="sp">internowano</span> około pięciu tysięcy <span class="sp">działaczy</span> związku, a w całym okresie stanu wojennego — ponad dziesięć tysięcy.</div>
+      <div class="t">In the first days about five thousand union activists were interned, and over the whole period of martial law — more than ten thousand.</div>
+      <div class="n"><b>internowano</b> — impersonal -no form (D10, reactivated) of today's own biaspectual
+      verb.<br>
+      <b>około</b> + dop. — D19's approximator, governing the genitive numeral phrase.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Rzecznik rządu <span class="sp">ogłasza</span>, że sytuacja jest pod kontrolą — choć sam <span class="sp">komunikat</span> nadano już po wprowadzeniu <span class="sp">godziny</span> <span class="sp">policyjnej</span> i <span class="sp">cenzury</span> korespondencji.</div>
+      <div class="t">A government spokesman announces that the situation is under control — though the communiqué itself was broadcast only after the curfew and postal censorship had already been imposed.</div>
+      <div class="n"><b>ogłasza</b> — PRESENT, unshifted, inside indirect discourse embedded in a past-tense
+      frame (open risk #5): Polish reported speech never backshifts, and here the reporting verb itself is
+      present, making the whole clause a live demonstration rather than a converted one.<br>
+      <b>godzina policyjna, cenzura</b> — today's headwords.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Podobno</span> decyzję podjęto już w październiku, choć <span class="sp">opozycja</span> nazwała ją później zamachem stanu.</div>
+      <div class="t">Supposedly the decision had already been taken in October, though the opposition later called it a coup.</div>
+      <div class="n"><b>podobno</b> — §3B's neutral hearsay adverb, no tense of its own.<br>
+      <b>opozycja</b> — today's headword, subject of a perfective WYDARZENIE (<i>nazwała</i>).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Ósmego października tysiąc dziewięćset osiemdziesiątego drugiego roku Sejm <span class="sp">delegalizuje</span> "Solidarność" — związek formalnie przestaje istnieć i przechodzi do <span class="sp">podziemia</span>.</div>
+      <div class="t">On 8 October 1982 the Sejm outlaws "Solidarity" — the union formally ceases to exist and goes underground.</div>
+      <div class="n"><b>delegalizuje, przechodzi</b> — CZAS TERAŹNIEJSZY HISTORYCZNY (D31 §3B, reactivated):
+      present tense narrating a dated past event, reserved for a genuine turning point.<br>
+      <b>podziemia</b> — today's headword, genitive after <i>do</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Stan wojenny <span class="sp">zawieszono</span> trzydziestego pierwszego grudnia tysiąc dziewięćset osiemdziesiątego drugiego roku, a formalnie <span class="sp">zniesiono</span> go dwudziestego drugiego lipca roku następnego — ale <span class="sp">upadek</span> systemu zajął jeszcze sześć lat.</div>
+      <div class="t">Martial law was suspended on 31 December 1982 and formally lifted on 22 July of the following year — but the system's collapse still took another six years.</div>
+      <div class="n"><b>zawieszono, zniesiono</b> — impersonal -no forms (D10), two more WYDARZENIA.<br>
+      <b>upadek</b> — today's headword, the lesson's own bridge to 1989.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. <span class="sp">O ile</span> stan wojenny był próbą zatrzymania czasu, <span class="sp">o tyle</span> <span class="sp">Okrągły</span> Stół — od szóstego lutego do piątego kwietnia tysiąc dziewięćset osiemdziesiątego dziewiątego roku — okazuje się jego początkiem końca: czwartego czerwca odbywają się częściowo wolne wybory, a we wrześniu Tadeusz Mazowiecki zostaje pierwszym od wojny niekomunistycznym premierem w bloku sowieckim.</div>
+      <div class="t">Whereas martial law was an attempt to stop time, the Round Table — from 6 February to 5 April 1989 — turns out to be the beginning of its end: on 4 June partly free elections take place, and in September Tadeusz Mazowiecki becomes the first non-communist prime minister in the Soviet bloc since the war.</div>
+      <div class="n"><b>o ile … o tyle</b> — D32's correlative pair (§3A there), reactivated to close today's
+      own central claim.<br>
+      <b>okazuje się, odbywają się, zostaje</b> — historic present, THREE verbs running, marking this as the
+      lesson's genuine turning point, the longest historic-present stretch the course has given.</div></div>
+
+    <h4>Dialog — dwóch historyków przygotowujących wystawę</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Proszę sprawdzić</span> ten cytat Jaruzelskiego w archiwum i <span class="sp">proszę nie skracać</span> go w podpisie pod zdjęciem.</div>
+      <div class="t">— Please check this Jaruzelski quotation in the archive, and please don't shorten it in the photo caption.</div>
+      <div class="n"><b>proszę + bezokolicznik, twice, the second negated</b> — the default address form,
+      unbroken since D24; flagged explicitly here for the last time (see the reading's own preamble
+      above).<br>
+      <b>skracać</b> — D19's verb (<i>skracać/skrócić</i>), reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Dobrze, ale czy piszemy to jako <span class="sp">cytat</span>, czy jako mowę zależną?</div>
+      <div class="t">— Fine, but do we write it as a direct quote, or as reported speech?</div>
+      <div class="n"><b>czy</b> — D18's yes/no reported-question conjunction, live in an ordinary direct
+      question here.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Pierwsze zdanie jako cytat, w cudzysłowie — to są jego własne słowa. Reszta niech <span class="sp">zostanie</span> mową zależną, bo streszczamy, nie przepisujemy.</div>
+      <div class="t">— The first sentence as a quote, in quotation marks — those are his own words. Let the rest stay as reported speech, because we're summarising, not copying out.</div>
+      <div class="n"><b>niech zostanie</b> — third-person imperative particle <i>niech</i> + perfective, a form
+      met only in passing before now.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Rzekomo</span> istnieje jeszcze nagranie <span class="sp">przemówienia</span> bez cięć cenzury — <span class="sp">według</span> archiwum IPN, ale jeszcze go nie <span class="sp">znaleziono</span>.</div>
+      <div class="t">— Supposedly there's still a recording of the speech without censorship cuts — according to the IPN archive, but it hasn't been found yet.</div>
+      <div class="n"><b>rzekomo, według</b> — §3B's two hedges, in one line, together.<br>
+      <b>znaleziono</b> — impersonal -no under negation, D16's genitive of negation not triggered here because
+      the object is dropped, worth noticing rather than assuming.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <p class="gloss">Three questions. Q1 sends you back through §3A's cytat/mowa-zależna distinction. Q2 tests
+  the deixis footnote on collective possessives. <b>Q3 is written</b> and asks you to build a hedged sentence
+  from scratch.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Czym różni się interpunkcja cytatu od interpunkcji mowy zależnej?</div>
+    <div class="qh">Sends you back through §3A's punctuation rule.</div>
+    <div class="a"><span class="pl">Cytat</span> wymaga dwukropka i cudzysłowu, a kropka kończąca zdanie stoi
+    PRZED zamknięciem cudzysłowu, bo należy do cytowanego zdania. <span class="pl">Mowa zależna</span> nie ma
+    cudzysłowu wcale — samo <i>że</i> plus obowiązkowy przecinek (D11) wystarczą, żeby zaznaczyć, gdzie
+    zaczyna się treść relacjonowana.</span></div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Dlaczego zdanie 4 mogło zachować <b>ojczyzna</b> (bez zaimka) zamiast automatycznie zmienić <b>nasza</b> na <b>jego</b>?</div>
+    <div class="qh">Tests the footnote added to D18's deixis table.</div>
+    <div class="a"><span class="pl">Bo <i>nasza</i> w znaczeniu narodowym/zbiorowym nie podlega mechanicznej
+    zamianie jak zwykłe <i>mój</i> — narrator, jeśli sam identyfikuje się z tą samą wspólnotą, może zachować
+    <i>nasza</i> celowo albo, jak w tekście, po prostu pominąć zaimek, traktując twierdzenie neutralnie, bez
+    przyjmowania go za własne.</span> To decyzja rejestru, nie reguła mechaniczna.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Ułóż jedno zdanie o Okrągłym Stole, używając <i>rzekomo</i> ALBO <i>podobno</i> (twój wybór) plus <i>według</i> + dopełniacz.</div>
+    <div class="qh">Written. Forces one sceptical/neutral hedge and one attribution into a single original sentence about today's own second historical event.</div>
+    <div class="a"><span class="pl">Przykładowa odpowiedź: <b>Według</b> uczestników rozmów, władza
+    <b>rzekomo</b> zgodziła się na częściowo wolne wybory tylko dlatego, że nie wierzyła w wygraną
+    opozycji.</span><br>
+    Any grammatically correct sentence with both a hedge and <i>według</i> + dopełniacz counts — the content
+    is secondary to producing the frame, exactly as D32's own written item worked.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>D18 reactivated at its hardest yet, not extended with new morphology.</b> The no-backshift headline
+    is unchanged; what's new is the formal CYTAT/MOWA ZALEŻNA distinction (punctuation, not grammar) and one
+    genuine footnote to the deixis table — collective possessives like <i>nasza ojczyzna</i> don't shift
+    mechanically the way an individual's <i>mój</i> does.</li>
+
+    <li><b>Real history, verified.</b> Martial law: night of 12–13 December 1981, Jaruzelski's radio address
+    at 06:00 ("Ojczyzna nasza znalazła się nad przepaścią"), roughly 5,000 interned in the first days rising
+    to <b>10,131</b> over the whole period, more than <b>70 deaths</b>. Solidarity outlawed by the Sejm on
+    <b>8 October 1982</b>. Martial law suspended <b>31 December 1982</b>, formally lifted <b>22 July 1983</b>.
+    Round Table talks <b>6 February – 5 April 1989</b>; partly free elections <b>4 June 1989</b>; Tadeusz
+    Mazowiecki confirmed as prime minister by the Sejm on <b>12 September 1989</b>, the first non-communist
+    head of government in the Soviet bloc since the war.</li>
+
+    <li><b>Two debts closed.</b> <b>ogłaszać/ogłosić</b> finally conjugates the verb behind D13's
+    <i>ogłoszenie</i>; <b>podziemie</b> puts D20's and D26's still-untaught <i>ziemia</i> root to work a third
+    time without yet giving <i>ziemia</i> its own entry.</li>
+
+    <li><b>stan/wojenny taught as a matched pair</b>, the way D32 paired <i>rozstaw/tor</i> — one bare PSl
+    root shared with D1's own <i>stać</i>, one adjective built on that noun's genitive-plural stem.</li>
+
+    <li><b>Open risk #11 (proszę + bezokolicznik) allowed to lapse from explicit flagging</b> after an
+    eleventh consecutive correct instance in today's dialogue — joining #1 and #13 as risks this course now
+    trusts without naming.</li>
+
+    <li><b>Still no submitted answers outside quizzes — thirty-three sessions now.</b> Today carried the
+    session-33 review quiz in full (eight items, five written), due per the standing block plan; the next
+    quiz falls at session 36.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 34: Blok trzeci na jednej stronie.</b> Slot 7, Review/Mixed — the last
+  day of the D26–D34 block, drawing together D26's <i>dostęp do morza</i>, D28's operating-manual register,
+  D30's tolerances, D32's comparison connectors and today's mowa zależna/cytat distinction on one page. No
+  new grammar. <b>A written self-assessment of the whole course to date is due</b> — the block's own third
+  purpose, unmet for thirty-three sessions — and D34 should also draft <b>PLAN-D35-…</b> before the block
+  closes, since PLAN-D26-D34.md is exhausted after tomorrow.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

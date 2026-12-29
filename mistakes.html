@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moje błędy — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Postępy · Moje błędy</div>
+    <h1>Moje błędy</h1>
+    <p class="lead">Każdy błąd jest zapamiętany razem z poleceniem, Twoją odpowiedzią, poprawną wersją i wyjaśnieniem. Błąd wraca w powtórkach, dopóki nie odpowiesz dobrze dwa razy z rzędu — wtedy jest „poprawiony”.</p>
+  </header>
+  <div id="content">
+    <section class="card" aria-labelledby="cat-h">
+      <div class="card-head"><h3 id="cat-h">Według kategorii</h3><span class="label" id="cat-total"></span></div>
+      <div id="cats"></div>
+    </section>
+    <section class="section">
+      <div class="toolbar">
+        <div class="chips" id="filters" role="group" aria-label="Filtr"></div>
+        <div style="flex:1"></div>
+        <button class="btn red" type="button" id="practice">Ćwicz te błędy →</button>
+      </div>
+      <div id="list"></div>
+    </section>
+  </div>
+  <section id="play"></section>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E, cat = "all", status = "open";
+  function render() {
+    var cats = E.mistakeCategories(true), all = E.mistakes();
+    var max = cats.length ? cats[0].n : 1;
+    $("#cat-total").textContent = E.openMistakes().length + " otwartych · " + all.filter(function (m) { return m.corrected; }).length + " poprawionych";
+    $("#cats").innerHTML = cats.length ? cats.map(function (c) {
+      return '<div class="meter"><span class="t">' + esc(c.label) + "</span>" + PDI.bar(100 * c.n / max, "red") + '<span class="n">' + c.n + "</span></div>";
+    }).join("") : '<p class="muted small">Brak otwartych błędów.</p>';
+    var keys = ["all"].concat(Object.keys(E.CATEGORY_LABELS).filter(function (k) { return all.some(function (m) { return m.cat === k; }); }));
+    $("#filters").innerHTML = '<button class="chip" type="button" data-s="open" aria-pressed="' + (status === "open") + '">Otwarte</button><button class="chip" type="button" data-s="done" aria-pressed="' + (status === "done") + '">Poprawione</button>' +
+      '<span style="width:10px"></span>' + keys.map(function (k) {
+        return '<button class="chip" type="button" data-c="' + k + '" aria-pressed="' + (cat === k) + '">' + (k === "all" ? "Wszystkie" : esc(E.CATEGORY_LABELS[k])) + "</button>";
+      }).join("");
+    var list = all.filter(function (m) { return (status === "open" ? !m.corrected : m.corrected) && (cat === "all" || m.cat === cat); });
+    $("#list").innerHTML = PDI.ui.mistakeList(list.slice(0, 120), { full: true, emptyTitle: status === "open" ? "Brak otwartych błędów" : "Jeszcze nic nie poprawiono",
+      emptyText: status === "open" ? "Świetnie! Nowe błędy z ćwiczeń pojawią się tutaj automatycznie." : "Błędy poprawione dwa razy z rzędu przenoszą się tutaj." });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    PDI.boot(["questions"]).then(function (eng) {
+      E = eng; render();
+      $("#filters").onclick = function (e) {
+        var c = e.target.closest("[data-c]"), s = e.target.closest("[data-s]");
+        if (c) cat = c.getAttribute("data-c"); if (s) status = s.getAttribute("data-s"); render();
+      };
+      $("#practice").onclick = function () {
+        var open = E.openMistakes().filter(function (m) { return cat === "all" || m.cat === cat; });
+        var items = open.slice(-15).reverse().map(function (m) { var it = (m.ref && E.itemFromRef(m.ref)) || m.item; if (it) it.fromMistake = m.id; return it; }).filter(Boolean);
+        if (!items.length) { PDI.toast("Brak błędów do ćwiczenia w tej kategorii."); return; }
+        $("#content").classList.add("hidden");
+        PDI.player($("#play"), items, { backHref: "mistakes.html", backLabel: "Wróć do błędów", onQuit: function () { location.reload(); } });
+      };
+    }).catch(function (e) { $("#content").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

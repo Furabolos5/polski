@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 56 — Wiązania kadłuba: stępka, wręgi, podłużnice</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 56 — Wiązania kadłuba: stępka, wręgi, podłużnice <span class="en">/ Hull framing: keel, frames, longitudinals</span></h1>
+  <div class="meta">Cykl: <b>Marine/Ocean Engineering</b> · Sesja <b>56</b> · Gramatyka: <b>wzdłuż / w poprzek + dopełniacz · przymiotnik-klasyfikator po rzeczowniku</b> · Quiz: <b>nie</b> (następny w sesji 57, Dni 55–56)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>D1 gave you <i>kadłub</i>, D17 gave you <i>naprężenie</i> (stress), D42 gave you <i>gródź</i> (bulkhead) — all of them
+  describe the hull from the <i>outside</i> or as a whole. Today we open it up and look at the <b>skeleton inside the steel
+  skin</b>. A ship's hull is built like a body: the <b>stępka</b> is the spine along the bottom, the <b>wręgi</b> are the
+  ribs standing across it, the <b>pokładniki</b> are cross-beams under the deck, and the <b>poszycie</b> is the skin
+  stretched over all of it. Polish names this whole system <b>wiązania kadłuba</b> — "the hull's ties" — and the
+  interesting engineering question is not <i>what</i> the members are but <b>which direction most of them run</b>.</p>
+
+  <p><b>Wiązania</b> can be arranged in two ways. In the <b>system poprzeczny</b> (transverse) the frames are the main
+  members: many light frames stand close together, and long members along the ship are few. In the <b>system
+  wzdłużny</b> (longitudinal) it is the other way round: many closely spaced longitudinals run the length of the
+  hull, held by heavy transverse frames every few metres. The longitudinal system was patented in 1906 by the British
+  engineer Joseph Isherwood; the first commercial ship built on it was the tanker <i>Paul Paix</i> (1908). The idea
+  itself is older — the engineer John Scott Russell used longitudinal framing on the <i>Great Eastern</i> — but
+  Isherwood made it a working commercial system. It is standard for long ships such as tankers because a long hull
+  must resist bending along its length, and lengthwise members do exactly that job.</p>
+
+  <p><b>Cel po polsku:</b> po tej lekcji potrafisz nazwać elementy szkieletu kadłuba, powiedzieć, <i>w którą stronę</i> biegną
+  (<b>wzdłuż</b> czy <b>w poprzek</b>), i opisać dwa systemy wiązań.</p>
+
+  <p class="gloss">Standing procedure: before tabling a word I checked <code>log.md</code>. Four words were already
+  met in passing and are closed today as debts — <b>poprzeczny/wzdłużny</b> (D16's <i>drgania poprzeczne/wzdłużne</i>,
+  D42's <i>gródź poprzeczna/podłużna</i>), <b>wiązać</b> (D6's <i>związek</i> family list, D25's <i>obowiązek</i>, D52's
+  <i>węzeł</i>), <b>wzmocnienie</b> (a passing list in D19's session note) and <b>podwójny</b> (D22's <i>dno podwójne</i>).
+  Facts about Isherwood, the <i>Paul Paix</i> and the spacing of frames were verified by search on 2026-09-29; the spacing
+  figures below are typical orders of magnitude, not rules.</p>
+</section>
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Thirteen table entries (22 words), all built around one picture: the hull as a body. Click a row to open it. Where I could not verify an etymology, the entry says so instead of guessing.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stępka</span><span class="e">keel</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Ż., -ka (welarna): Mian. <b>stępka</b> · Dop. <b>stępki</b> · Cel./Miejsc. <b>stępce</b> (k→c, jak D3's suwmiarce) · Biern. stępkę · Narz. stępką · l.mn. stępki · Dop. l.mn. <b>STĘPEK</b> (ruchome -e- wchodzi między p i k, jak sprężarek D43). <b>położyć stępkę</b> = lay the keel — the traditional milestone that marks the start of a ship's construction (kłaść ← D15's pokład). Synonym: <b>kil</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>stęp-</b> + <b>-ka</b> (przyrostek rzeczownika żeńskiego, w wielu słowach zdrobniały). Rdzeń <b>stęp-</b> nie ma dla mnie w słownikach potwierdzonego znaczenia.</dd>
+        <dt>Etymologia</dt><dd><b>UWAGA — nie znalazłem pewnej etymologii</b> słowa stępka w dostępnych słownikach, więc jej nie podaję jako faktu. Ostrożna hipoteza (NIEZWERYFIKOWANA): rdzeń <i>stęp-</i> mógłby należeć do rodziny <i>stąpać / stopa</i> („to, na czym statek stoi"), ale tego nie potwierdzono. Pewne jest tylko synonimiczne <b>kil</b>: pożyczka germańska (niderl./dol.niem. <i>kiel</i>, por. niem. <i>Kiel</i>), z której wywodzi się też hiszp. <b>quilla</b> (przez franc.). Łacińskie <i>carīna</i> dało hiszp. <b>carena</b> („część podwodna kadłuba").</dd>
+        <dt>Wymowa</dt><dd>[ˈstɛmp.ka] — <b>ę</b> przed <b>p</b> traci nosowość i staje się [ɛm] (jak w D54's pogłębiać); akcent na przedostatnią sylabę <b>STĘP</b>; Dop. l.mn. stępek [ˈstɛm.pɛk].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Three names, one beam: <b>stępka = kil = quilla</b>. Think of it as the ship's spine (Sp. <i>columna</i>): everything else is attached to it. In English "to lay down a keel" and in Polish <i>położyć stępkę</i> — same ceremony, same verb "put/lay".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wręga</span><span class="e">frame (a rib of the hull)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Ż., -ga (welarna): Mian. <b>wręga</b> · Dop. <b>wręgi</b> · Cel./Miejsc. <b>wrędze</b> (g→dz, jak przewaga/przewadze) · Biern. wręgę · Narz. wręgą · l.mn. wręgi · Dop. l.mn. <b>wręg</b> (końcówka zerowa, bez ruchomego -e-). <b>rozstaw wręg</b> = frame spacing (D32's rozstaw + dop. l.mn.). Zbiorczo cały układ wręg to <b>ożebrowanie</b> (niżej).</dd>
+        <dt>Rozbiór</dt><dd><b>wręg-</b> + <b>-a</b> — rzeczownik od gołego rdzenia, bez przejrzystych morfemów. Słownik terminów opisuje wręgę jako „podstawowy poprzeczny element szkieletu statku": stoi <i>w poprzek</i> stępki, po obu burtach.</dd>
+        <dt>Etymologia</dt><dd><b>UWAGA — nie znalazłem pewnej etymologii</b> tego słowa w dostępnych źródłach; nie zgaduję. Znane jest tylko znaczenie techniczne. (Pokrewieństwo z innymi słowami słowiańskimi bywa proponowane, ale go nie sprawdziłem.)</dd>
+        <dt>Wymowa</dt><dd>[ˈvrɛŋ.ɡa] — <b>wr-</b> = [vr]; <b>ę</b> przed <b>g</b> = [ɛŋ]; akcent na <b>WRĘ</b>. Miejscownik wrędze [ˈvrɛn.dzɛ] — <b>dz</b> to jedna głoska [d͡z].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Body metaphor: <b>wręgi = ribs</b>. Standing every ~0.6 m along the spine, they give the hull its cross-section shape. English says "frame", Spanish <i>cuaderna</i> (also <i>costilla</i> in loose speech) — Polish keeps the "rib" picture in the collective word <i>ożebrowanie</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wzdłużnik · podłużnica</span><span class="e">longitudinal member</span><span class="tag">męski / żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>wzdłużnik</b> (m. nieżyw., -nik): Mian./Biern. wzdłużnik · Dop. <b>wzdłużnika</b> (-a konkretne, D2) · Cel. wzdłużnikowi · Narz. wzdłużnikiem · Miejsc. <b>wzdłużniku</b> (k → -u) · l.mn. wzdłużniki · Dop. l.mn. wzdłużników. — <b>podłużnica</b> (ż., -ica): Mian. <b>podłużnica</b> · Dop./Cel./Miejsc. <b>podłużnicy</b> · Biern. podłużnicę · Narz. podłużnicą · l.mn. podłużnice · Dop. l.mn. <b>podłużnic</b>. Oba oznaczają element biegnący wzdłuż kadłuba; źródła używają obu, więc nie zakładaj ostrego podziału. Słownik: wzdłużnik = „element umocnienia wzdłużnego kadłuba".</dd>
+        <dt>Rozbiór</dt><dd><b>wz-</b> + <b>dłuż</b> + <b>-nik</b>: „ten (element), który biegnie <i>wzdłuż</i>" — przyrostek <b>-nik</b> z Tablicy 7 (osoba/rzecz). <b>po-</b> + <b>dłuż-</b> + <b>-n(y)</b> + <b>-ica</b>: „ta podłużna (belka)" — rzeczownik żeński utworzony od przymiotnika <i>podłużny</i> (który znasz z D42's <i>gródź podłużna</i>). Oba słowa stoją na TYM SAMYM rdzeniu <b>dłuż-</b>: to rdzeń <b>dług-</b> z D3's <i>długość</i>, w którym <b>g → ż</b> (pierwsza palatalizacja) — tak samo w <i>dłuższy</i>, <i>dłużej</i>. Dwa różne przedrostki (<i>wz-</i>, <i>po-</i>) dają to samo „wzdłuż".</dd>
+        <dt>Etymologia</dt><dd>Rdzeń <b>dług-/dłuż-</b> ← psł. <b>*dьlgъ</b> „długi", pokrewny łac. <b>longus</b> (→ hiszp. <i>longitud</i>, <i>largo</i>), ang. <i>long</i>, niem. <i>lang</i> — początkowe <i>dl-</i> uprościło się w łacinie i germańskim do <i>l-</i>. Dlatego <b>longitudinal</b> i <b>wzdłużny</b> to to samo pojęcie z dwóch gałęzi jednego drzewa; D52's <i>długość geograficzna</i> = łac. <i>longitūdō</i> to ten sam rdzeń.</dd>
+        <dt>Wymowa</dt><dd>wzdłużnik [ˈvzdwuʐ.ɲik] — gromada <b>wzdł-</b> = [vzdw]; <b>ł</b> = [w]; <b>ó/u</b> = [u]; <b>ż</b> = [ʐ]; <b>-nik</b> = [ɲik] (n zmiękczone przez i). podłużnica [pɔdwuʐˈɲi.t͡sa], akcent na <b>NI</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Longitudinal = wzdłużny</b> — both contain the idea "long" (Lat. <i>longus</i> ↔ Pol. <i>dług-</i>). If you remember D52's <i>długość</i> = longitude, then <i>wzdłużnik</i> is simply "the longitude-member": the beam that runs the whole length.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pokładnik</span><span class="e">deck beam</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżyw., -nik: Mian./Biern. <b>pokładnik</b> · Dop. <b>pokładnika</b> · Cel. pokładnikowi · Narz. pokładnikiem · Miejsc. <b>pokładniku</b> · l.mn. pokładniki · Dop. l.mn. pokładników. <b>pokładnik ramowy</b> = a heavy (web) deck beam. Glossary: belka poprzeczna nad wręgami, na której leży pokład.</dd>
+        <dt>Rozbiór</dt><dd><b>pokład</b> (D15) + <b>-nik</b>: „element należący do pokładu". Pokład sam to <b>po-</b> + <b>kład-</b> ← <i>kłaść</i> „to lay": „to, co jest położone (na wierzchu)". Więc pokładnik = „to, co trzyma to, co jest położone".</dd>
+        <dt>Etymologia</dt><dd>Rdzeń <i>kład-</i> ← psł. <b>*klasti</b> ← PIE <b>*kleh₂-</b> (D15): ang. <i>lade/load</i>, niem. <i>laden</i>. Sufiks <b>-nik</b> rodzimy. Hiszp. <i>cubierta</i> (deck) nazywa pokład od tego, co go <i>przykrywa</i>; polski od tego, co jest <i>położone</i>.</dd>
+        <dt>Wymowa</dt><dd>[pɔˈkwad.ɲik] — <b>ł</b> = [w]; <b>d</b> przed <b>n</b> zostaje dźwięczne (reguła D2 asymiluje tylko przed bezdźwięczną); <b>-nik</b> = [ɲik]; akcent na <b>KŁAD</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Pokład → pokładnik</b>: same recipe as <i>dno → dennik</i> and <i>wzdłuż → wzdłużnik</i>. With <b>-nik</b> you build "the member of X" — a productive rule in ship structure vocabulary.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">poszycie</span><span class="e">shell plating; skin</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., klasa -cie (jak życie ← żyć): Mian./Biern. <b>poszycie</b> · Dop. <b>poszycia</b> · Cel./Miejsc. <b>poszyciu</b> · Narz. <b>poszyciem</b> · l.mn. rzadka. <b>poszycie burtowe</b> = side shell · <b>poszycie dna</b> · <b>poszycie pokładu</b>. Słownik: „powłoka okrywająca od zewnątrz kadłub; zapewnia szczelność i pływalność".</dd>
+        <dt>Rozbiór</dt><dd><b>po-</b> („na wierzchu, po całej powierzchni") + <b>szy-</b> (<i>szyć</i> „sew") + <b>-cie</b> (rzeczownik odczasownikowy po temacie na samogłoskę: <i>bić → bicie, pić → picie, szyć → szycie</i>). Dosłownie: „to, co jest naszyte na wierzchu".</dd>
+        <dt>Etymologia</dt><dd><i>szyć</i> ← psł. <b>*šiti</b> ← PIE <b>*syuh₁-</b> „sew" = łac. <b>suere</b> → hiszp. <b>sutura</b> („szew"), i przez <i>cōnsuere</i> hiszp. <b>coser</b>. Blachy kadłuba się nitowało lub spawa (spawać, D35) — <b>nie szyje</b>; słowo to metafora „przykrycia" (być może ślad dawnej tradycji łodzi szytych, ale tej historii dla polskiego słowa NIE sprawdziłem).</dd>
+        <dt>Wymowa</dt><dd>[pɔˈʂɨ.tɕɛ] — <b>sz</b> = [ʂ]; po <b>sz</b> samogłoska <b>y</b> = [ɨ]; <b>cie</b> = [tɕɛ]; akcent na <b>SZY</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish gives you <b>sutura</b> (a sewn seam): <i>poszycie</i> is "what is sewn on top" — the skin of the ship, even though it is riveted or welded, not sewn.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dennik</span><span class="e">floor (transverse bottom member)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżyw., -nik: Mian./Biern. <b>dennik</b> · Dop. <b>dennika</b> · Cel. <b>dennikowi</b> · Narz. dennikiem · Miejsc. <b>denniku</b> · l.mn. denniki · Dop. l.mn. denników. Słownik: „poprzeczne wiązanie mocowane od góry do stępki, które zapewnia oparcie dla poszycia dna".</dd>
+        <dt>Rozbiór</dt><dd><b>den-</b> + <b>-nik</b>. <b>den-</b> to temat oboczny słowa <b>dno</b> (D22): ten sam, który widzisz w Dop. l.mn. <i>den</i> i w rodzinie <i>denny, dennica, bezdenny</i>. Dennik = „element dna". <b>NIE mylić</b> z podłogą pokoju: angielskie <i>floor</i> w budowie okrętów to właśnie dennik.</dd>
+        <dt>Etymologia</dt><dd><i>dno</i> ← psł. <b>*dъno</b> ← PIE <b>*dʰubno-</b> = łac. <b>fundus</b> → hiszp. <b>fondo</b> (D22, przestawka spółgłosek). Dennik jest więc krewnym hiszp. <i>fondo</i>, choć wygląda inaczej.</dd>
+        <dt>Wymowa</dt><dd>[ˈdɛn.ɲik] — <b>e</b> w środku [ɛ]; <b>-nik</b> = [ɲik]; akcent na <b>DEN</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Dno → dennik</b>: the "bottom-member" that stands on the keel and carries the bottom plating. English calls it a <i>floor</i> — a false friend for anyone who thinks of a room.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stewa</span><span class="e">stem (post at bow or stern)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Ż.: Mian. <b>stewa</b> · Dop. <b>stewy</b> · Cel./Miejsc. <b>stewie</b> (w→wi, D6) · Biern. stewę · Narz. stewą · l.mn. stewy · Dop. l.mn. <b>stew</b>. <b>stewa dziobowa</b> (dziób D1) · <b>stewa rufowa</b> (rufa D15). Słownik PWN: belka stalowa lub drewniana kończąca kadłub na dziobie lub rufie; w statku drewnianym „przedłużenie stępki" w części dziobowej i rufowej.</dd>
+        <dt>Rozbiór</dt><dd><b>stew-</b> + <b>-a</b> — pożyczka niemiecka wcielona do żeńskiej deklinacji przez dodanie <b>-a</b> (niem. <i>Steven</i> traci końcowe <i>-en</i>).</dd>
+        <dt>Etymologia</dt><dd>← niem. <b>Steven</b> (PWN), ostatecznie ze średnioniderlandzkiego/dolnoniemieckiego <i>steven</i>. <b>Ang. <i>stem</i></b> („pień dziobowy") to najpewniej to samo słowo germańskie — stąd „<i>from stem to stern</i>". Kolejna niemiecka pożyczka w terminologii okrętowej, obok D16's <i>sztywny</i> (niem. <i>steif</i>).</dd>
+        <dt>Wymowa</dt><dd>[ˈstɛ.va] — <b>w</b> = [v]; akcent na <b>STE</b>; Dop. l.mn. stew [stɛf] — końcowe <b>w</b> ogłuszone do [f] (jak D32's rozstaw [ˈrɔz.staf]).</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> English gives you the hook for free: the bow post is the <b>stem</b> — "from <i>stem</i> to stern" means "from end to end". Polish borrowed the same Germanic word as <b>stewa</b>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ożebrowanie · żebro</span><span class="e">framing (the whole set of ribs); rib</span><span class="tag n">nijaki / nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>ożebrowanie</b> (n., klasa -nie D2): Mian./Biern. ożebrowanie · Dop. <b>ożebrowania</b> · Cel./Miejsc. <b>ożebrowaniu</b> · Narz. ożebrowaniem. — <b>żebro</b> (n.): Mian./Biern. żebro · Dop. <b>żebra</b> · Cel. żebru · Narz. żebrem · Miejsc. <b>żebrze</b> (r→rz) · l.mn. żebra · Dop. l.mn. <b>żeber</b> (ruchome -e-). <b>ożebrowanie kadłuba</b> = the hull's frame system as a whole. Także <i>ożebrować</i> (dk./ndk.) „wyposażyć w żebra".</dd>
+        <dt>Rozbiór</dt><dd><b>o-</b> („wokół, zaopatrzyć w") + <b>żebr-</b> („rib") + <b>-ow-</b> (przyrostek czasownika od rzeczownika, jak D4's <i>budować</i>) + <b>-anie</b> (rzeczownik odczasownikowy). Fuzja: <i>żebro → ożebrować</i> „zaopatrzyć w żebra" → <i>ożebrowanie</i> „zaopatrzone-w-żebra jako całość". Zbiorcza nazwa dla wszystkich wręg (i często wzdłużników) razem.</dd>
+        <dt>Etymologia</dt><dd><i>żebro</i> ← psł. <b>*ŕebro</b> (czes. <i>žebro</i>, ros. <i>ребро</i>). Często porównuje się je z germ. <i>*ribjō</i> (ang. <i>rib</i>, niem. <i>Rippe</i>), ale <b>szczegóły pokrewieństwa oraz powód polskiego początkowego ż- są sporne — nie podaję ich jako faktu</b>.</dd>
+        <dt>Wymowa</dt><dd>żebro [ˈʐɛ.brɔ]; ożebrowanie [ɔ.ʐɛ.brɔˈva.ɲɛ] — <b>ż</b> = [ʐ], <b>w</b> = [v], <b>ni</b> = [ɲ]; akcent na przedostatnią <b>WA</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Ożebrowanie = "ribbing"</b>: the Polish word keeps the body metaphor alive — spine (<i>stępka</i>), ribs (<i>wręgi</i>), skin (<i>poszycie</i>). Sp. <i>costilla</i> = <i>żebro</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wiązać / związać · wiązanie</span><span class="e">to tie, bind · a tie; a hull framing member</span><span class="tag v">czasownik + n.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>wiązać</b> (ndk., klasa I: <b>wiążę / wiążesz / wiąże / wiążemy / wiążecie / wiążą</b> — <b>z→ż</b> w całym czasie teraźniejszym, jak D53's zagrażać → zagrożę; przeszły wiązał / wiązała / wiązali) · <b>związać</b> (dk.: <b>zwiążę / zwiążesz / zwiążą</b>; przeszły związał) + BIERNIK (wiązać linę; wiązać coś <b>z</b> + narz.). <b>wiązanie</b> (n., klasa -nie D2): Dop. wiązania · Cel./Miejsc. wiązaniu · Narz. wiązaniem · l.mn. <b>wiązania</b> · Dop. l.mn. <b>wiązań</b> (końcówka -ń, jak D24's uszczelnień). <b>wiązania kadłuba</b> = the hull's structural members; także „bond" (chemical) i „binding".</dd>
+        <dt>Aspekt</dt><dd><b>ndk. wiązać / dk. związać</b> — para przez przedrostek <b>z-</b> („razem"), Tablica 9, sposób 1: przedrostek robi z tego samego czasownika dokonany. Czasownik ndk. opisuje proces wiązania, dk. — jednorazowe związanie w całość.</dd>
+        <dt>Rozbiór</dt><dd><b>wiąz-</b> + <b>-a-</b> + <b>-ć</b>; rzeczownik: <b>wiąz-</b> + <b>-a-</b> + <b>-nie</b>. Klasa I (<i>-ę/-esz</i>), ponieważ przed końcówką następuje zamiana <b>z → ż</b> przed <b>-ę</b> i <b>-e-</b>: tak samo jak w D53's <i>zagrażać → zagrożę</i>. Wiązanie kadłuba = „to, co wiąże kadłub w całość".</dd>
+        <dt>Etymologia</dt><dd><b>DŁUG ZAMKNIĘTY</b>: rodzina słowa <i>wiązać</i> została wymieniona mimochodem w D6's <i>związek</i>, D25's <i>obowiązek</i> i D52's <i>węzeł</i>, ale samo <i>wiązać</i> nie miało hasła. ← psł. <b>*vęzati</b>. Ten jeden rdzeń <b>*vęz-</b> daje trzy pisownie samogłoski: <b>węzeł</b> (ę), <b>wiązać</b> (ią), <b>więzy / więzień</b> (ię) — podział jest historyczny i nieprzewidywalny, więc uczy się <b>rodziny słów, nie reguły</b>. Głębsze pochodzenie PIE — nie podaję (niepewne).</dd>
+        <dt>Wymowa</dt><dd>wiązać [ˈvjɔ̃.zat͡ɕ] — <b>ą</b> przed <b>z</b> = nosowe [ɔ̃] (przed szczelinową, nie zwarciową); <b>wi</b> = [vʲ]; wiążę [ˈvjɔ̃.ʐɛ̃]; wiązanie [vjɔ̃ˈza.ɲɛ]; akcent na przedostatnią.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> One root, one family: <b>wiązać – związek – obowiązek – węzeł – więzień</b>. The Spanish equivalent is <i>atar / ligar</i> (<i>ligamento</i> — not a cognate, but the same idea): "the hull's ties" = the members that tie the steel into one body.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">usztywniać / usztywnić · usztywnienie</span><span class="e">to stiffen · stiffener</span><span class="tag v">czasownik + n.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>usztywniać</b> (ndk., klasa III: usztywniam / usztywniasz / usztywniają; przeszły usztywniał) · <b>usztywnić</b> (dk., klasa II: <b>usztywnię / usztywnisz / usztywnią</b>; przeszły usztywnił / usztywniła / usztywnili) + BIERNIK — <i>usztywnić poszycie</i>. <b>usztywnienie</b> (n.): Dop. usztywnienia · Cel./Miejsc. usztywnieniu · Narz. usztywnieniem · l.mn. usztywnienia · Dop. l.mn. <b>usztywnień</b>. Znaczenie podwójne: czynność (stiffening) i element (stiffener).</dd>
+        <dt>Aspekt</dt><dd><b>ndk. usztywniać / dk. usztywnić</b> — dokonany na <b>-ić</b>, niedokonany wtórny na <b>-iać</b> (-i- zostaje, końcówka klasy III) — dokładnie jak D54's <i>pogłębić / pogłębiać</i>. Dokonany opisuje wynik („teraz jest sztywne"), niedokonany — proces lub powtarzalność.</dd>
+        <dt>Rozbiór</dt><dd><b>u-</b> + <b>sztywn-</b> + <b>-ić</b>: przedrostek <b>u-</b> („doprowadzić do stanu"), <b>sztywn-</b> ← D16's <i>sztywny</i>, przyrostek <b>-ić</b> „uczynić X-owym" (kauzatyw). Ta sama budowa co D24's <i>uszczelnienie</i> (u- + szczeln- + -ić) — „uczynić szczelnym" / „uczynić sztywnym".</dd>
+        <dt>Etymologia</dt><dd><i>sztywny</i> ← niem. <b>steif</b> (D16, czternasta pożyczka niemiecka; łac. <i>stīpes</i> „pal"). <i>usztywnić</i> jest więc polskim czasownikiem zbudowanym na niemieckim przymiotniku — pożyczka przyjęła polskie morfemy.</dd>
+        <dt>Wymowa</dt><dd>usztywnić [uˈʂtɨv.ɲit͡ɕ] · usztywniać [uˈʂtɨv.ɲat͡ɕ] · usztywnienie [uʂtɨvˈɲɛ.ɲɛ] — gromada <b>sztywn-</b> = [ʂtɨvɲ]; <b>w</b> dźwięczne przed <b>n</b> (D16); <b>ni</b> = [ɲ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Stiffener → usztywnienie</b>: the verb comes from D16's <i>sztywny</i> (from German <i>steif</i>). Once you know D24's <i>uszczelnić = make tight</i>, you can decode <i>usztywnić = make stiff</i> without a dictionary.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wzmacniać / wzmocnić · wzmocnienie</span><span class="e">to strengthen · strengthening</span><span class="tag v">czasownik + n.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>wzmacniać</b> (ndk., klasa III: wzmacniam / wzmacniasz / wzmacniają; przeszły wzmacniał) · <b>wzmocnić</b> (dk., klasa II: <b>wzmocnię / wzmocnisz / wzmocnią</b>; przeszły wzmocnił / wzmocniła / wzmocnili) + BIERNIK, często + goły NARZĘDNIK środka (D3/D51): <i>wzmocnić poszycie wzdłużnikami</i>. <b>wzmocnienie</b> (n.): Dop. wzmocnienia · Cel./Miejsc. wzmocnieniu · l.mn. wzmocnienia · Dop. l.mn. <b>wzmocnień</b>.</dd>
+        <dt>Aspekt</dt><dd><b>ndk. wzmacniać / dk. wzmocnić</b> — para przez <b>zmianę samogłoski rdzenia o→a</b> (<b>mocn-</b> → <b>macn-</b>), dokładnie jak D53's <i>skroplić / skraplać</i> i <i>obrócić / obracać</i>. Ryzyko #10 z dziennika: dokonany jest podstawowy, niedokonany powstaje z niego przez o→a i <b>-a-</b>.</dd>
+        <dt>Rozbiór</dt><dd><b>wz-</b> („w górę; nasilenie") + <b>mocn-</b> (<i>moc</i> D2 + <b>-n-</b>, jak w <i>mocny</i>) + <b>-ić</b> („uczynić"). Wzmocnić = „uczynić bardziej mocnym". <b>DŁUG ZAMKNIĘTY</b>: <i>wzmocnienie</i> pojawiło się mimochodem w liście notatki D19 (jako pochodna D2's <i>moc</i>), bez własnego hasła.</dd>
+        <dt>Etymologia</dt><dd><i>moc</i> ← psł. <b>*moťь</b> (z <i>*mog-tь</i>, rzeczownik od <i>móc</i> „can"), pokrewne niem. <b>Macht / mögen</b>, ang. <b>might / may</b> (PIE <b>*magʰ-</b> „być zdolnym"). Hiszp. <i>poder</i> to inna droga (łac. <i>posse</i>).</dd>
+        <dt>Wymowa</dt><dd>wzmocnić [ˈvzmɔt͡ɕ.ɲit͡ɕ] · wzmacniać [ˈvzmat͡ɕ.ɲat͡ɕ] — <b>wzm-</b> = [vzm]; <b>c</b> przed <b>ń</b> zmiękcza się do [t͡ɕ]; akcent na <b>WZMOC / WZMAC</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Wzmocnić = "give more moc"</b> (power). Compare Spanish <i>reforzar</i>. In a hull, the two verbs work as a pair: <i>usztywnić</i> = make it stiff, <i>wzmocnić</i> = make it strong — a plate can be strong but flexible, or stiff but brittle (D17!).</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">poprzeczny / wzdłużny</span><span class="e">transverse / longitudinal</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>poprzeczny</b>, poprzeczna, poprzeczne; virile l.mn. <b>poprzeczni</b> (n→ni) · Dop. m./n. poprzecznego · Dop. ż. poprzecznej · Narz. m./n. poprzecznym · Biern./Narz. ż. poprzeczną · przysł. <b>poprzecznie</b>. <b>wzdłużny</b>, wzdłużna, wzdłużne; virile l.mn. <b>wzdłużni</b> · analogicznie; przysł. zwykle zastępuje je przyimek <b>wzdłuż</b>. Bliski synonim: <b>podłużny</b> (D42: gródź podłużna). <b>system poprzeczny · system wzdłużny · system mieszany</b> (combined). Przysłówkowo: <b>w poprzek</b> (across) · <b>wzdłuż</b> (along) — patrz §3A.</dd>
+        <dt>Rozbiór</dt><dd><b>po-</b> + <b>przek</b> + <b>-ny</b>: rdzeń <i>przek</i> to ten sam rdzeń, co w <b>przez</b> (D4, „through, across"), więc <i>poprzeczny</i> = „biegnący przez (oś)". <b>wz-</b> + <b>dłuż</b> + <b>-ny</b>: „biegnący wzdłuż długości". Oba tworzą klasyfikacyjne przymiotniki techniczne — ich zadanie to nazwać <i>rodzaj</i>, nie opisać cechę (§3B).</dd>
+        <dt>Etymologia</dt><dd><b>DŁUG ZAMKNIĘTY</b> — obie formy spotykane mimochodem: D16's <i>drgania poprzeczne/wzdłużne/skrętne</i> i D42's <i>gródź poprzeczna/podłużna</i>. <i>przez</i> należy do rodziny łac. <b>per</b> (→ hiszp. <i>por</i>, <i>per-</i>); łac. <b>trānsversus</b> („obrócony w poprzek") dało <b>transversal</b> w hiszp. i ang., a <b>wzdłużny</b> odpowiada <b>longitudinal</b> ← <i>longus</i> (patrz wzdłużnik).</dd>
+        <dt>Wymowa</dt><dd>poprzeczny [pɔˈpʂɛt͡ʂ.nɨ] — <b>rz</b> po bezdźwięcznym <b>p</b> ogłusza się do [ʂ]; <b>cz</b> = [t͡ʂ]; akcent na <b>PRZEC</b>. wzdłużny [ˈvzdwuʐ.nɨ] — <b>ł</b> = [w], <b>ó</b> = [u], <b>ż</b> = [ʐ] (dźwięczne przed n).</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Transversal / poprzeczny, longitudinal / wzdłużny</b>: Spanish and English share the Latin pair; Polish has its own two adjectives built on the prepositions <i>przez</i> and <i>wzdłuż</i>. Mixed system = <i>system mieszany</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podwójny</span><span class="e">double, twofold</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>podwójny</b>, podwójna, podwójne; virile l.mn. <b>podwójni</b> · Dop. m./n. podwójnego · Narz. m./n. podwójnym · Biern./Narz. ż. podwójną · przysł. <b>podwójnie</b>. <b>dno podwójne</b> = double bottom — dwie warstwy poszycia dna z przestrzenią między nimi (D22's <i>dno</i>). Także <i>podwójny kadłub</i>, <i>podwójna stępka</i>.</dd>
+        <dt>Rozbiór</dt><dd><b>po-</b> + <b>dwój-</b> (<i>dwa</i>, <i>dwójka</i>) + <b>-ny</b>: „dwukrotny". <b>ó</b> w rdzeniu <i>dwój-</i> = [u], jak w <i>dwójka</i>. <b>DŁUG ZAMKNIĘTY</b>: <i>dno podwójne</i> stało w D22's haśle <i>dno</i> jako przykładowa fraza, bez własnej tabeli.</dd>
+        <dt>Etymologia</dt><dd><i>dwa</i> ← psł. <b>*dъva</b> ← PIE <b>*dwóh₁</b> = łac. <b>duo</b> → hiszp. <b>dos</b>; łac. <b>duplus</b> (duo + -plus) → hiszp. <b>doble</b>. Hiszpańskie <b>doble fondo</b> to dokładny odpowiednik <i>dna podwójnego</i> (D22: dno ↔ <i>fondo</i>).</dd>
+        <dt>Wymowa</dt><dd>[pɔdˈvuj.nɨ] — <b>w</b> = [v]; <b>ó</b> = [u]; <b>-jn-</b> = [jn]; akcent na <b>WÓJ</b>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <b>Dno podwójne = doble fondo</b>: two Spanish words, two Polish words, same picture — a bottom made of two skins. The <i>po-…-ny</i> frame ("<i>po</i>-two-<i>ny</i>") also appears in <i>poprzeczny</i>.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>Two mechanisms today, both small but constantly used in structural drawings and class-society reports. No new case,
+  tense or Tablica (still eleven) — one new pair of prepositions added to D20's genitive row, and one word-order
+  reactivation applied inside the noun phrase.</p>
+
+  <div class="rule"><b>§3A — WZDŁUŻ + DOPEŁNIACZ i W POPRZEK + DOPEŁNIACZ.</b> To say that a member runs <i>along</i> or
+  <i>across</i> something, Polish uses two prepositions and puts the thing they refer to in the <b>dopełniacz</b>:
+  <b>wzdłuż burty</b> (along the side), <b>w poprzek statku</b> (across the ship). English says "along the side" with no
+  case at all; Polish must pick one, and the correct pick is the genitive.</div>
+
+  <div class="scroll"><table class="g">
+    <tr><th>Przyimek</th><th>Przypadek</th><th>Przykład</th><th>Znaczenie</th></tr>
+    <tr><td>wzdłuż</td><td>+ DOP.</td><td>wzdłuż burty · wzdłuż stępki · wzdłuż całego kadłuba</td><td>along the side · along the keel · along the whole hull</td></tr>
+    <tr><td>w poprzek</td><td>+ DOP.</td><td>w poprzek statku · w poprzek dna · w poprzek stępki</td><td>across the ship · across the bottom · across the keel</td></tr>
+    <tr><td>równolegle do / prostopadle do</td><td>+ DOP. (D37)</td><td>wzdłużniki są równoległe do stępki, wręgi są prostopadłe do stępki</td><td>parallel to / perpendicular to — a <i>relation between two lines</i></td></tr>
+    <tr><td>przez</td><td>+ BIERN. (D4, D55)</td><td>statek płynie przez cieśninę</td><td>motion <i>through</i> a space — the fourth path outside D54's grid</td></tr>
+  </table></div>
+
+  <h4>Dlaczego dopełniacz?</h4>
+  <p>Two facts explain the choice, and the first one you already own. <b>(1)</b> D20 taught that the genitive takes about
+  two-thirds of the whole inventory of prepositions, so the genitive is the right guess in the dark. <b>(2)</b> These two
+  prepositions grew out of nouns and adverbs, not out of old case-marked prepositions — <i>wzdłuż</i> is <b>wz-</b> +
+  <b>dłuż</b> (the root of <i>długość</i>, D3), i.e. "along the length"; <i>poprzek</i> is the noun for "the cross
+  direction" (the <i>po-</i> + <i>przek</i> of <i>poprzeczny</i>), and <i>w poprzek</i> is "into/along the cross
+  direction". When a phrase of this kind takes a complement, it is the complement of a <i>measure or part</i> — "the
+  length <b>of the side</b>", "the cross-direction <b>of the ship</b>" — and Polish puts a possessor of that kind in the
+  genitive, the same case as D2's <i>długość statku</i>. This is the standard way such prepositions are explained; I did
+  not trace their exact Old Polish forms, so treat it as a memory aid that matches the pattern, not as a
+  proved history.</p>
+
+  <div class="rule"><b>Kierunek, nie ruch.</b> <i>Wzdłuż</i> and <i>w poprzek</i> describe how a member is <b>oriented</b>
+  (static), and they also work with verbs of motion (<i>statek płynie wzdłuż wybrzeża</i>, D5's <i>wybrzeże</i> family).
+  They do <b>not</b> change case between static and dynamic use — unlike D37's <i>nad/pod/przed/za/między</i>, which
+  swap <b>narzędnik ↔ biernik</b>. One preposition, one case, both readings: that is why they are the easy ones.</div>
+
+  <h4>Szyk: co jest nowe, stoi na końcu</h4>
+  <p>Polish word order is <b>not free</b> — it is <i>information-structured</i> (D1): known material first, new material
+  last. Compare the same three words in two orders:</p>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Zdanie</th><th>Odpowiada na pytanie</th><th>Nowa informacja</th></tr>
+    <tr><td>Wzdłuż burty znajdują się <b>wzdłużniki</b>.</td><td>Co jest wzdłuż burty?</td><td>wzdłużniki (last)</td></tr>
+    <tr><td>Wzdłużniki znajdują się <b>wzdłuż burty</b>.</td><td>Gdzie są wzdłużniki?</td><td>wzdłuż burty (last)</td></tr>
+  </table></div>
+  <p>Two things to notice. First, the fronted phrase <i>wzdłuż burty</i> is the "stage" — a place you already have in mind
+  — and the new subject arrives at the end, so the verb agrees with it: <b>znajdują się</b> (plural) because
+  <i>wzdłużniki</i> is plural, even though it comes last. Second, the preposition never separates from its noun: you can
+  add an adjective between them (<i>wzdłuż całej burty</i>, genitive feminine <b>-ej</b>) but you cannot put the noun
+  first and drag the preposition behind it. In writing, a structural description almost always starts with the
+  place, then the verb, then the members — <i>Wzdłuż burty i dna znajdują się wzdłużniki i podłużnice</i>.</p>
+
+  <p class="gloss">Pronunciation trap: <b>w poprzek</b> is written as two words, but the <b>w</b> before the voiceless
+  <b>p</b> assimilates to [f] (D2), so the phrase is pronounced as one unit: [fpɔˈpʂɛk] — and the <b>rz</b> after <b>p</b>
+  is devoiced to [ʂ].</p>
+
+  <div class="rule"><b>§3B — PRZYMIOTNIK-KLASYFIKATOR PO RZECZOWNIKU.</b> Adjectives that <i>describe</i> stand before the
+  noun (<i>ciężka wręga</i>, <i>duży statek</i>); adjectives that name a <b>type inside a technical vocabulary</b> stand
+  <b>after</b> it: <b>system poprzeczny</b>, <b>system wzdłużny</b>, <b>dno podwójne</b>, <b>gródź wodoszczelna</b>
+  (D42), <b>poszycie burtowe</b>. This is the same information-structure rule as above, applied <i>inside</i> the phrase:
+  the noun is the known topic (the system, the bottom, the bulkhead), the adjective is the piece that selects which
+  kind — and the selecting information comes last.</div>
+
+  <p>The test is practical: if the phrase has natural siblings that differ only in the adjective —
+  <i>system poprzeczny / wzdłużny / mieszany</i>, <i>dno pojedyncze / podwójne</i> — then the adjective is a classifier and
+  follows the noun. <i>Poprzeczny system</i> is not ungrammatical; it just sounds like an emphasised property ("the
+  <i>transverse</i> one, in contrast to something I just mentioned") rather than the name of the type, and it is not how
+  a dictionary or a class rule would list it. The adjective agrees with the noun exactly as since D1; only the
+  <b>plural</b> deserves a table, because the genitive plural <b>-ych</b> is what makes long technical chains work:</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Przypadek</th><th>wiązanie poprzeczne (n., l.mn.)</th><th>system wiązań poprzecznych</th></tr>
+    <tr><td>Mian.</td><td>wiązania poprzeczne</td><td>—</td></tr>
+    <tr><td>Dop.</td><td>wiązań poprzecznych</td><td>system <b>wiązań poprzecznych</b> (a system of transverse members)</td></tr>
+    <tr><td>Cel.</td><td>wiązaniom poprzecznym</td><td>—</td></tr>
+    <tr><td>Biern.</td><td>wiązania poprzeczne</td><td>—</td></tr>
+    <tr><td>Narz.</td><td>wiązaniami poprzecznymi</td><td>kadłub jest wzmocniony <b>wiązaniami poprzecznymi</b></td></tr>
+    <tr><td>Miejsc.</td><td>(w) wiązaniach poprzecznych</td><td>w <b>wiązaniach poprzecznych</b> rozstaw jest mały</td></tr>
+  </table></div>
+
+  <p>Singular locative matters too: <b>w systemie poprzecznym</b> — the noun takes D1's locative <b>-e</b> with the
+  palatalisation <b>m→mi</b> (system → <i>systemie</i>), and the adjective takes masculine locative <b>-ym</b>. Note the chain of
+  genitives <i>system wiązań poprzecznych kadłuba</i>: the head noun comes first, each dependent noun
+  in the genitive follows — the same left-to-right order as D2's <i>długość statku</i>, and the mirror of English
+  ("the hull's transverse framing system").</p>
+
+  <h4>Dodatek: dwa człony równe — łącznik</h4>
+  <p>D35 taught compound adjectives where the first part modifies the second and is fused with the interfix <b>-o-</b>
+  and no hyphen: <i>wysokoprężny</i>, <i>szybkoobrotowy</i>. Its counterpart is the <b>coordinate</b> compound, where the
+  two parts are <b>equal partners</b> ("A and B"): those take a <b>hyphen</b> and no interfix — <i>polsko-niemiecki</i>,
+  <i>biało-czerwony</i>. By the same rule a member that works in both directions would be <i>poprzeczno-wzdłużny</i>. I
+  give this only to show the spelling rule; the standard name for the combined system is simply <b>system mieszany</b>
+  (<i>mieszany</i> ← <i>mieszać</i> "to mix", met here in passing, not tabled).</p>
+</section>
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Click a sentence for translation and note.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Kadłub ma szkielet — stępkę, wręgi i pokładniki — oraz poszycie z blach stalowych.</div>
+      <div class="t">The hull has a skeleton — keel, frames and deck beams — and shell plating made of steel plates.</div>
+      <div class="n">The dash list is in apposition to <b>szkielet</b>, so it takes the same case (biernik): <b>stępkę</b> (feminine -ę) shows it; <b>wręgi, pokładniki</b> look like nominative because plural inanimate biernik = mianownik. <b>z blach</b>: z + dop. l.mn. (blacha → blach, zero ending). <b>oraz</b> = "and" in written register.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Stępka leży wzdłuż dna kadłuba, a stewa dziobowa i stewa rufowa stoją na jej końcach.</div>
+      <div class="t">The keel lies along the bottom of the hull, and the bow stem and the stern stem stand at its ends.</div>
+      <div class="n"><b>wzdłuż dna</b> (§3A, wzdłuż + dop.). Two subjects joined by <b>i</b> → plural verb <b>stoją</b>. <b>na jej końcach</b>: na + miejsc. l.mn.; <b>koniec → końcach</b> (fleeting -e- gone, n→ń).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Wręgi stoją w poprzek statku, a rozstaw wręg jest rzędu sześćdziesięciu centymetrów.</div>
+      <div class="t">The frames stand across the ship, and the frame spacing is of the order of sixty centimetres.</div>
+      <div class="n"><b>w poprzek statku</b> (§3A). <b>rozstaw wręg</b> (D32's rozstaw + dop. l.mn.). <b>rzędu</b> + dop. (D50's "of the order of"), then the numeral phrase in the genitive: <b>sześćdziesięciu centymetrów</b> (D19). Sixty centimetres is a typical order of magnitude for light transverse framing, not a rule.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Dennik leży na stępce w poprzek dna, od burty do burty.</div>
+      <div class="t">The floor lies on the keel across the bottom, from side to side.</div>
+      <div class="n"><b>na stępce</b>: miejsc. with k→c (D3). <b>w poprzek dna</b> (§3A). <b>od burty do burty</b>: range with od + dop. … do + dop. (D50's range pair); burta → burty (dop.).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Wzdłuż burty i dna znajdują się wzdłużniki i podłużnice, które usztywniają poszycie i wzmacniają kadłub.</div>
+      <div class="t">Along the side and the bottom there are longitudinals and longitudinal girders, which stiffen the plating and strengthen the hull.</div>
+      <div class="n">§3A's fronted phrase: <b>wzdłuż burty i dna</b> (two genitives after one preposition); verb <b>znajdują się</b> agrees with the LAST-placed subject (plural). <b>które</b> = nominative plural (non-virile) of <i>który</i>, referring back to the two nouns. <b>usztywniają / wzmacniają</b> + biernik.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. W zależności od długości statku i od rodzaju ładunku inżynier wybiera system poprzeczny, wzdłużny lub mieszany.</div>
+      <div class="t">Depending on the length of the ship and on the type of cargo, the engineer chooses a transverse, longitudinal or mixed system.</div>
+      <div class="n"><b>w zależności od</b> + dop. (D-owned <i>zależeć od</i> turned into a prepositional phrase; compare D20's compound prepositions). <b>długości</b> (D3), <b>rodzaju</b> (D22's rodzaj + dop.). <b>system poprzeczny, wzdłużny lub mieszany</b>: classifier adjectives after the noun (§3B), the second and third sharing the noun by ellipsis. <b>ładunku</b> is the D10 <i>-unek</i> family (met in passing, not tabled).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. W systemie poprzecznym wręgi stoją blisko siebie, natomiast w systemie wzdłużnym blisko siebie stoją wzdłużniki, a ciężkie wręgi — co kilka metrów.</div>
+      <div class="t">In the transverse system the frames stand close together, whereas in the longitudinal system it is the longitudinals that stand close together, and the heavy frames only every few metres.</div>
+      <div class="n"><b>w systemie poprzecznym / wzdłużnym</b> (§3B: loc. m. -ym, noun m→mi). <b>natomiast</b> (D32/D53/D55). <b>blisko siebie</b>: blisko + dop. of the reflexive pronoun. Word order (§3A): in the second clause the NEW subject <b>wzdłużniki</b> comes after the verb. <b>co kilka metrów</b>: co + biern. = "every", kilka + dop. l.mn.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. W 1906 roku brytyjski inżynier Joseph Isherwood dostał patent na system wzdłużny, a w 1908 roku zbudowano według niego zbiornikowiec „Paul Paix".</div>
+      <div class="t">In 1906 the British engineer Joseph Isherwood received a patent for the longitudinal system, and in 1908 the tanker <i>Paul Paix</i> was built according to it.</div>
+      <div class="n"><b>w 1906 roku</b>: w + miejsc. of <i>rok</i> (roku). <b>patent na</b> + biern. <b>zbudowano</b>: impersonal -no (D54), which hides the shipyard as agent. <b>według niego</b>: według + dop.; <b>niego</b> with the n- of a pronoun after a preposition. Verified 2026-09-29: patent 1906, <i>Paul Paix</i> (1908) first commercial application.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. System wzdłużny daje kadłubowi większą sztywność przy mniejszej grubości blach, dlatego duże zbiornikowce buduje się zwykle w tym systemie.</div>
+      <div class="t">The longitudinal system gives the hull greater stiffness with thinner plating, which is why large tankers are usually built in this system.</div>
+      <div class="n"><b>daje kadłubowi</b> (cel.) <b>sztywność</b> (biern.). <b>większą</b> (D3's comparative of duży). <b>przy mniejszej grubości</b>: przy + miejsc. <b>blach</b> (dop. l.mn.). <b>buduje się</b>: reflexive impersonal "is built". <b>w tym systemie</b>: loc. of <i>ten system</i>. Qualitative claim only: longitudinals give better longitudinal strength; the size of the saving in plating varies with the design.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Inżynier powiedział, że poszycie pęka przy dziobie i że trzeba wzmocnić wręgi.</div>
+      <div class="t">The engineer said that the plating is cracking near the bow and that the frames need to be strengthened.</div>
+      <div class="n"><b>OPEN RISK #5</b>: <b>powiedział</b> (past) + <b>pęka</b> (unshifted present — Polish does NOT backshift to *pękało*). Second clause: <b>że trzeba</b> + infinitive <b>wzmocnić</b> (dk.), impersonal necessity. <b>przy dziobie</b>: przy + miejsc. (dziób → dziobie, b→bi). <b>pękać</b> (D16).</div></div>
+
+    <h4>Dialog — w stoczni, praktykant i inżynier</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Co inspektor powiedział o poszyciu dna?</div>
+      <div class="t">— What did the inspector say about the bottom plating?</div>
+      <div class="n"><b>o</b> + miejsc. (<i>poszyciu</i>, D19's "about"). <b>powiedział</b> — past of the perfective, one utterance.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Powiedział, że poszycie jest w dobrym stanie, ale że jeden dennik pęka przy stępce.</div>
+      <div class="t">— He said the plating is in good condition, but that one floor is cracking next to the keel.</div>
+      <div class="n"><b>OPEN RISK #5</b> again: <b>powiedział</b> + two unshifted presents <b>jest</b> and <b>pęka</b> (each clause repeats <b>że</b>). <b>w dobrym stanie</b>: locative with the adjective <b>-ym</b>. <b>przy stępce</b>: k→c.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Trzeba wymienić cały dennik, czy wystarczy go wzmocnić?</div>
+      <div class="t">— Do we have to replace the whole floor, or is it enough to strengthen it?</div>
+      <div class="n"><b>trzeba</b> + infinitive (impersonal). <b>cały dennik</b>: biernik of inanimate masculine = mianownik. <b>go</b> = biernik of <i>ono/on</i> (a floor is masculine inanimate, so <b>go</b> is the shortened form, not a person). <b>wystarczy</b> + infinitive.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Napisał w raporcie, że wystarczy go wzmocnić i że statek może dalej pływać.</div>
+      <div class="t">— He wrote in the report that it is enough to strengthen it and that the ship can keep sailing.</div>
+      <div class="n"><b>napisał</b> (past) + unshifted presents <b>wystarczy</b> and <b>może</b> (third use of open risk #5 today). <b>w raporcie</b>: miejsc. with t→ci-type palatalisation. <b>dalej pływać</b>: <b>dalej</b> "further/still" + D1's indeterminate <b>pływać</b>.</div></div>
+
+  </div>
+</section>
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three comprehension questions in Polish. Question 2 is a written one (NAPISZ) — please write your own answer before you click. Click a card to reveal the model answer.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Z czego jest zbudowany szkielet kadłuba?</div>
+    <div class="qh">Sentence 1 and §2.</div>
+    <div class="a"><span class="pl">Szkielet kadłuba jest zbudowany ze stępki, wręg i pokładników, a poszycie leży na zewnątrz.</span>
+    Grammar: <b>zbudowany z</b> + dopełniacz (D3's <i>zbudowany ze stali</i>); <b>ze</b> before the cluster <b>st-</b>; genitives <b>stępki</b>, <b>wręg</b> (zero ending), <b>pokładników</b>.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Dlaczego duże zbiornikowce mają zwykle system wzdłużny?</div>
+    <div class="qh">Written. Sentence 9 and §3B.</div>
+    <div class="a"><span class="pl">Duże zbiornikowce mają zwykle system wzdłużny, bo długi kadłub musi być sztywny wzdłuż, a ten system daje większą sztywność przy mniejszej grubości blach.</span>
+    Grammar: <b>bo</b> introduces a reason (<b>dlatego</b> would point forward); classifier adjective <b>wzdłużny</b> after <b>system</b> (§3B); <b>przy</b> + miejsc. (<i>grubości</i>) + dop. l.mn. <i>blach</i>.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. Co inżynier powiedział o poszyciu przy dziobie?</div>
+    <div class="qh">Sentence 10 — open risk #5.</div>
+    <div class="a"><span class="pl">Powiedział, że poszycie pęka przy dziobie i że trzeba wzmocnić wręgi.</span> Grammar: <b>powiedział</b> (past) +
+    <b>pęka</b> (unshifted present); second clause repeats <b>że</b> and uses impersonal <b>trzeba</b> + <b>wzmocnić</b>; <b>przy dziobie</b>: b→bi.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Thirteen entries, 22 words</b>, all about the hull as a body: <i>stępka</i> (spine), <i>wręga</i> (rib), <i>wzdłużnik / podłużnica</i> (longitudinal), <i>pokładnik</i> (deck beam), <i>poszycie</i> (skin), <i>dennik</i> (floor), <i>stewa</i> (bow/stern post), <i>ożebrowanie / żebro</i>; three verb pairs and their nouns — <i>wiązać/związać</i>, <i>usztywniać/usztywnić</i>, <i>wzmacniać/wzmocnić</i>; and the adjectives <i>poprzeczny, wzdłużny, podwójny</i>.</li>
+
+    <li><b>One suffix builds the structure vocabulary:</b> <b>-nik</b> turns <i>pokład, dno, wzdłuż</i> into <i>pokładnik, dennik, wzdłużnik</i> — "the member belonging to X".</li>
+
+    <li><b>Four debts closed:</b> <i>poprzeczny/wzdłużny</i> (D16, D42), <i>wiązać</i> (D6, D25, D52), <i>wzmocnienie</i> (D19), <i>podwójny</i> (D22).</li>
+
+    <li><b>Grammar:</b> <b>§3A</b> <i>wzdłuż</i> and <i>w poprzek</i> take the genitive and do not change case between static and dynamic use; word order puts new information last (<i>Wzdłuż burty znajdują się wzdłużniki</i>). <b>§3B</b> classifier adjectives follow the noun (<i>system poprzeczny</i>, <i>dno podwójne</i>); genitive plural <i>-ych</i> in chains (<i>system wiązań poprzecznych</i>); coordinate compounds take a hyphen.</li>
+
+    <li><b>Facts (verified 2026-09-29):</b> longitudinal framing was patented in 1906 by Joseph Isherwood; the tanker <i>Paul Paix</i> (1908) was the first commercial application; earlier examples such as the <i>Great Eastern</i> existed. Heavy frames in a longitudinal system stand every few metres, closely spaced longitudinals in between; transverse frames of a light hull stand roughly half a metre to under a metre apart (order of magnitude only).</li>
+
+    <li><b>Not verified, not claimed:</b> the etymology of <i>stępka</i> and <i>wręga</i>, the detail behind <i>żebro</i>'s initial ż-, and whether Polish uses <i>wzdłużnik</i> and <i>podłużnica</i> for different sizes of member. <b>Met in passing, not tabled:</b> <i>kil, podłużny, mieszany, ładunek</i>.</li>
+
+    <li><b>Reported speech (open risk #5)</b> was exercised three times today (sentence 10, dialogue lines 2 and 4) and once in Question 3.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 57.</b> Mechanical Engineering — slot 2: <b>Wymiennik ciepła i chłodzenie wodą morską</b> — plate and shell-and-tube heat exchangers, central cooling systems, fouling. It sits on D43's <i>chłodnica</i> and D36's diesel engine. <b>A review quiz opens the lesson as section 0</b> (57 is a multiple of three), covering Days 55–56: 6–8 items, at least two written, and a fresh open-risk-#5 sentence. Grammar: numerals in engineering (D30/D43/D50) applied to temperatures, with figures verified before writing.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

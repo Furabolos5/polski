@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 58 — Paliwa alternatywne: LNG, metanol, amoniak</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 58 — Paliwa alternatywne: LNG, metanol, amoniak <span class="en">/ Alternative fuels: LNG, methanol, ammonia</span></h1>
+  <div class="meta">Cykl: <b>General Engineering</b> · Sesja <b>58</b> · Gramatyka: <b>ile razy większy: porównanie wielokrotne · rodzina pal-</b> · Quiz: <b>nie</b> (następny w sesji 60, Dni 58–59)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>In D12 you met <i>gaz</i>, in D50 <i>spaliny</i> (what leaves the exhaust), and in D53 <i>skroplony gaz ziemny</i> and the <i>gazowiec</i>. Today we ask the question behind all of them: <b>what will ships burn instead of heavy fuel oil?</b> Three answers are in use or in development — <b>LNG</b>, <b>methanol</b> and <b>ammonia</b> — and none is a clean win. Each trades <b>energy density</b> (how much energy fits in a litre), <b>storage</b> (how cold or how pressurised the tank must be) and <b>safety</b> (toxic, flammable, corrosive). A ship&rsquo;s <b>range</b> depends on the first of these, and so does the size of the tank.</p>
+
+  <p>The regulatory backdrop is in motion: the <b>IMO</b> has a 2023 strategy aiming at net-zero emissions from shipping around 2050, and its <b>Net-Zero Framework</b> (a global fuel standard plus a pricing mechanism) was postponed in October 2025 and is still being negotiated. We keep the policy to three sentences in the reading, and put the engineering on the page.</p>
+
+  <p><b>Cel po polsku:</b> po tej lekcji potrafisz porównać trzy paliwa jednym zdaniem (<b>ile razy większy jest zbiornik</b>, <b>ile procent gęstości energii</b>), nazwać ich zagrożenia (<i>toksyczny, łatwopalny</i>) i rozłożyć na części całą rodzinę <b>pal-</b>.</p>
+
+  <p class="gloss"><b>Facts verified by search on 2026-10-03.</b> (1) IMO&rsquo;s 2023 GHG strategy: net-zero from international shipping &ldquo;by or around 2050&rdquo;; the Net-Zero Framework contains a <b>global fuel standard</b> (GHG intensity of fuel falling over time) and a <b>pricing mechanism</b> (imo.org FAQ). (2) On <b>17 October 2025</b> the extraordinary MEPC session voted <b>57 to 49 to adjourn for one year</b>; earliest application would have been 1 March 2028 (DNV). (3) <b>MEPC 84 (2026)</b> took no decisions on design; two more intersessional meetings were agreed; <b>MEPC 85 is scheduled for 30 November–3 December 2026</b>, with a decision point reported for <b>4 December 2026</b> by one source only (Ammonia Energy Association; DNV gives no dedicated date) — <b>status can change, check before relying on it</b>. (4) Energy densities (lower heating value, per kg / per litre): heavy fuel 40.5 MJ/kg · 38.5 MJ/l; LNG 50.0 · 22.2; methanol 19.9 · 15.8; ammonia 18.8 · 11.5 (Marine Insight Pro, 2026, <b>secondary source</b>); Maritime Executive gives the volumetric ratios to LNG as methanol 63%, ammonia 51% — <b>sources disagree</b>. (5) Storage: LNG at about −162 °C, liquid hydrogen about −253 °C (−252,762 °C, Wikipedia PL); methanol is liquid at ambient conditions; ammonia is kept under pressure or refrigerated; methanol is toxic and flammable; ammonia is toxic and corrosive to some metals. (6) <b>Laura Maersk</b>: 2,100 TEU, built by Hyundai Mipo Dockyard, dual-fuel methanol/diesel engines (MAN ES / HHI), launched 4 April 2023, named 14 September 2023, described as the first methanol-powered container ship (Wikipedia). (7) <b>wodór</b>: Lavoisier coined <i>hydrogenium</i>; Jędrzej Śniadecki used <i>wodoród</i> in 1800; Filip Walter shortened it; Kraków Academy approved in 1900 (Wikipedia PL). <b>Not verified, not claimed:</b> the etymologies of <i>metanol, amoniak, toksyczny</i> (recalled), the roots of <i>łatwy, tlen, wrzeć, sięgać</i>, the boiling point of ammonia (−33 °C, remembered), the aspect partner of <i>bunkrować</i>. <b>Derived by me:</b> the percentages and tank-size ratios (division of the secondary-source figures).</p>
+
+  <p class="gloss"><b>Debts closed today (four):</b> <b>paliwo</b> (D36 <i>wtrysk paliwa</i>, <i>gaźnik</i>, <i>żeliwo</i>), <b>gaz ziemny</b> (D53 <i>skroplony gaz ziemny</i>), <b>wodór</b> (D13 <i>węglowodór</i>) and <b>zasięg</b> (D39, D52). <b>Met in passing, not tabled:</b> <i>odroczenie, olej napędowy, litr, kriogeniczny, netto</i>.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Fourteen table entries (about twenty-four words), built around one trade-off: <b>energy density against storage against safety</b>. Click a row to open it. Where I could not verify an etymology, the entry says so instead of guessing.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">paliwo · paliwo alternatywne</span><span class="e">fuel · alternative fuel</span><span class="tag n">rodzaj nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>N. nijaki, jak <i>żeliwo, spoiwo</i>: Mian./Biern. <b>paliwo</b> · Dop. <b>paliwa</b> · Cel. paliwu · Narz. paliwem · Miejsc. <b>paliwie</b> (w→wi, D6) · l.mn. <b>paliwa</b> · Dop. l.mn. <b>paliw</b> (końcówka zerowa, D5) · przym. <b>paliwowy</b>. <b>Dług zamknięty:</b> <i>paliwo</i> padło mimochodem w <i>gaźnik</i>, <i>wtrysk</i> (<i>wtrysk paliwa</i>, D36) i w liście przyrostka <i>-iwo</i> przy <i>żeliwo</i>, ale nigdy nie dostało własnego hasła.</dd><dt>Rozbiór</dt><dd><b>pal-</b> (z <i>palić</i>, „sprawiać, że coś płonie”) + <b>-iw-</b> + <b>-o</b> (nijaka końcówka). Przyrostek <b>-iwo</b> tworzy nazwy <b>materiałów i substancji</b> (<i>żeliwo, spoiwo, pieczywo</i>): <i>paliwo</i> = „to, co się pali (żeby dało energię)”. Fuzja: samogłoska tematyczna <i>-i-</i> + <i>w</i> + <i>-o</i> daje trzy sylaby <i>pa-li-wo</i>.</dd><dt>Etymologia</dt><dd><i>palić</i> ← psł. *paliti, czasownik sprawczy („sprawić, że płonie”); jego związek z <i>płonąć, płomień</i> (ta sama rodzina, inna samogłoska korzenia) jest prawdopodobny, ale go dziś <b>nie sprawdzałem</b>. Hiszp. <i>combustible</i> to ta sama myśl w innej morfologii: łac. <i>combūrere</i> „spalić całkiem”.</dd><dt>Wymowa</dt><dd>[paˈli.vɔ] — <b>w</b> = [v]; akcent na przedostatnią: pa-<b>LI</b>-wo; <b>i</b> po <b>l</b> to zwykłe [i] (nie zmiękcza już niczego).</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>combustible</i> = „możliwy do spalenia”, <i>paliwo</i> = „to, co się pali”. Dwa kraje, dwie morfologie, jedna idea. Całą rodzinę <i>pal-</i> rozbieramy w §3B.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">alternatywny</span><span class="e">alternative (adj.)</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>alternatywny, alternatywna, alternatywne</b> (Tablica 1: -y/-a/-e); m-os. l.mn. <b>alternatywni</b> (ny→ni); Dop. m./n. alternatywnego · Narz. alternatywnym · Dop. l.mn. alternatywnych. Rzeczownik <b>alternatywa</b> (f.) „wybór między dwiema możliwościami”. <b>paliwa alternatywne</b> = paliwa „inne niż tradycyjne”.</dd><dt>Rozbiór</dt><dd><b>alternatyw-</b> (z <i>alternatywa</i>) + <b>-ny</b> (przyrostek przymiotników relacyjnych, jak <i>zmęczeniowy</i> D16 → tu <i>-ny</i>). <b>Przymiotnik-klasyfikator</b> (D56): w terminie stoi PO rzeczowniku — <i>paliwa alternatywne</i>, nie *<i>alternatywne paliwa</i> (to drugie brzmi jak opis, nie jak nazwa typu).</dd><dt>Etymologia</dt><dd>łac. <i>alternāre</i> „robić na przemian” ← <i>alter</i> „drugi z dwóch” (hiszp. <i>alternativo, alterar</i>; ang. <i>alter ego</i>). Do polskiego trafiło przez język zachodnioeuropejski (francuski/niemiecki) — dokładnej drogi <b>nie sprawdzałem</b>.</dd><dt>Wymowa</dt><dd>[al.tɛr.naˈtɨv.nɨ] — <b>ty</b> twarde [tɨ]; <b>w</b> przed <b>n</b> = [v]; akcent na przedostatnią: alterna-<b>TYW</b>-ny.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>alternativo</i>. „Plan B” po polsku to <i>wariant alternatywny</i>. Uwaga: <i>alternatywny</i> to „inny wybór”, a nie koniecznie „lepszy” — czy dane paliwo jest czystsze, musi pokazać rachunek.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gaz ziemny</span><span class="e">natural gas</span><span class="tag">rzeczownik + przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>gaz</b> (m. nieżyw.): Mian./Biern. gaz · Dop. <b>gazu</b> (substancja, D2) · Narz. gazem · Miejsc. <b>gazie</b> (z→zi) · l.mn. gazy. <b>ziemny, ziemna, ziemne</b>. Razem: <b>gaz ziemny</b> · Dop. <b>gazu ziemnego</b> · Narz. gazem ziemnym · Miejsc. <b>w gazie ziemnym</b>. <b>Dług zamknięty:</b> D53 podał <i>skroplony gaz ziemny = LNG</i> wewnątrz hasła <i>skraplać</i>, a <i>ziemny</i> wystąpił tylko w <i>podziemie</i> (D20).</dd><dt>Rozbiór</dt><dd><b>ziem-</b> (<i>ziemia</i>) + <b>-ny</b> = „pochodzący z ziemi”. Klasyfikator po rzeczowniku (D56). <b>LNG</b> = <i>skroplony gaz ziemny</i>: <i>skroplony</i> to imiesłów bierny od <i>skroplić</i> (D53) — gaz ochłodzony do cieczy. W polskim tekście technicznym zwykle czyta się skrót po angielsku: <i>el-en-dżi</i>.</dd><dt>Etymologia</dt><dd><i>ziemia</i> ← psł. *zemja ← pie. *dʰéǵʰōm „ziemia” (łac. <i>humus, humilis</i>, gr. <i>chthōn</i>); ta sama rodzina co D20's <i>podziemie</i>. <i>gaz</i> — słowo ukute ok. 1650 r. przez van Helmonta z gr. <i>kháos</i> (D12). Hiszp. <i>gas natural</i>; polski używa też <i>gaz naturalny</i>, ale <i>ziemny</i> jest ustalonym terminem.</dd><dt>Wymowa</dt><dd>[ɡas ˈʑɛm.nɨ] — pojedyncze <b>gaz</b> kończy się na [s] (końcowe ogłuszanie), ale przed <b>ziemny</b> zostaje [z], bo następna głoska jest dźwięczna [ʑ]; <b>zi</b> = [ʑ]; akcent: <b>ZIEM</b>-ny.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>gas natural</i> ↔ <i>gaz ziemny</i> — hiszpański mówi „naturalny”, polski „z ziemi”. A LNG po hiszpańsku to <i>GNL</i> (<i>gas natural licuado</i>).</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">metanol</span><span class="e">methanol</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>M. nieżyw., rdzeń twardy na <b>-l</b>: Mian./Biern. <b>metanol</b> · Dop. <b>metanolu</b> (substancja, D2) · Cel. metanolowi · Narz. <b>metanolem</b> · Miejsc. <b>metanolu</b> · l.mn. rzadka (<i>metanole</i> = rodzaj chemiczny). <b>silnik na metanol</b>, <b>zbiornik na metanol</b> (na + biernik = „przeznaczony na coś”).</dd><dt>Rozbiór</dt><dd><b>metan-</b> (<i>metan</i>, najprostszy węglowodór) + <b>-ol</b> (końcówka nazw <b>alkoholi</b>) = „alkohol od metanu”. W nazwach chemicznych <b>-ol</b> zawsze oznacza alkohol: <i>etanol, glicerol</i>. Metanol jest <b>cieczą w zwykłej temperaturze</b> i dlatego jego zbiorniki są prostsze niż zbiorniki LNG; jest też <b>toksyczny i łatwopalny</b> (sprawdzone dziś, źródło wtórne).</dd><dt>Etymologia</dt><dd><i>metan</i> ← <i>metyl</i> ← fr. <i>méthyle</i> ← gr. <i>méthy</i> „wino” + <i>hýlē</i> „drewno” (pamiętam; <b>dziś nie sprawdzałem</b>). <i>-ol</i> ← <i>alkohol</i> ← arab. <i>al-kuḥl</i> „drobny proszek” (z pamięci). Hiszp. <i>metanol</i> brzmi identycznie; historyczna nazwa „alkohol drzewny” zachowuje tę samą grecką ideę.</dd><dt>Wymowa</dt><dd>[mɛˈta.nɔl] — <b>e</b> w pierwszej sylabie [ɛ]; <b>o</b> [ɔ]; końcowe <b>l</b> bez zmiany; akcent na przedostatnią: me-<b>TA</b>-nol.</dd></dl>
+      <div class="hook"><b>Hook:</b> to samo słowo po hiszpańsku, po angielsku i po polsku — tylko akcent: <i>me-TA-nol</i> (pl.) vs <i>me-ta-NOL</i> (hiszp.).</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">amoniak</span><span class="e">ammonia</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>M. nieżyw., rdzeń na <b>-k</b> (welarny): Mian./Biern. <b>amoniak</b> · Dop. <b>amoniaku</b> · Cel. amoniakowi · Narz. <b>amoniakiem</b> (-iem po welarnej, D3) · Miejsc. <b>amoniaku</b> · l.mn. rzadka. <b>silnik na amoniak</b>, <b>statek na amoniak</b>.</dd><dt>Rozbiór</dt><dd><b>amoni-</b> + <b>-ak</b>; rzeczownik pojedynczy, ale to <b>związek chemiczny</b> (NH₃: azot + wodór), nie metal. Przechowuje się go jako <b>ciecz pod ciśnieniem lub w obniżonej temperaturze</b> (sprawdzone dziś w źródle wtórnym); w przeciwieństwie do LNG nie wymaga temperatury kriogenicznej rzędu −162 °C. Nie zawiera <b>węgla</b>, więc samo jego spalanie nie wytwarza dwutlenku węgla. <b>Toksyczny i żrący</b> dla niektórych metali (źródło wtórne).</dd><dt>Etymologia</dt><dd>gr. <i>ammōniakón</i> ← <i>Ámmōn</i>, egipski bóg (świątynia Amona w Libii, przy której zbierano sól amonową) — <b>tradycyjna etymologia z pamięci, nie sprawdzona dziś</b>. Hiszp. <i>amoníaco</i>. Droga do polskiego (niem. <i>Ammoniak</i> czy łac.) <b>niesprawdzona</b>.</dd><dt>Wymowa</dt><dd>[aˈmɔ.ɲak] — <b>ni</b> przed <b>a</b> = [ɲ]; <b>ia</b> w <i>niak</i> to jedna sylaba; akcent na przedostatnią: a-<b>MO</b>-niak.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>amoníaco</i> — prawie to samo, tylko z akcentem na <i>-ní-</i>. Zapamiętaj wzór: <b>metanol + amoniak + wodór</b> to trzy słowa, dwa z nich znasz z Hiszpanii niemal bez zmian.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wodór</span><span class="e">hydrogen</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>M. nieżyw.: Mian./Biern. <b>wodór</b> · Dop. <b>wodoru</b> · Cel. wodorowi · Narz. <b>wodorem</b> · Miejsc. <b>wodorze</b> (r→rz, D6) · przym. <b>wodorowy</b>. W <i>węglowodór</i> (<i>węgiel</i>, D13: „węgiel” i „carbon”) to ten sam wodór. <b>Dług zamknięty:</b> <i>węglowodór</i> był wymieniony mimochodem w haśle <i>węgiel</i>.</dd><dt>Rozbiór</dt><dd><b>wod-</b> (<i>woda</i>, D1) + <b>-o-</b> (łącznik, jak w D35) + <b>-ór</b> (skrócone z <i>-ród</i>). Polska nazwa jest <b>kalką</b> łacińsko-francuskiego <i>hydrogenium</i>: gr. <i>hydōr</i> „woda” + <i>genes</i> „rodzący”. Wodór to najlżejszy gaz i ma najniższą temperaturę wrzenia z tej czwórki: około <b>−253 °C</b>, dlatego wymaga jeszcze głębszego chłodzenia niż LNG.</dd><dt>Etymologia</dt><dd><b>Zweryfikowane dziś (Wikipedia PL):</b> nazwę <i>hydrogenium</i> nadał Lavoisier („tworzący wodę”); po polsku <b>Jędrzej Śniadecki użył w 1800 r. formy <i>wodoród</i></b>, którą skrócił Filip Walter, a Akademia Umiejętności w Krakowie zatwierdziła w 1900 r. Że <i>-ród</i> pochodzi od <i>rodzić</i> („tworzyć”), to <b>moja interpretacja kalki</b>, której nie sprawdzałem.</dd><dt>Wymowa</dt><dd>[ˈvɔ.dur] — <b>ó</b> = [u] (tak samo jak <b>u</b>; rozróżnienie jest tylko ortograficzne); <b>w</b> = [v]; końcowe <b>r</b> bez ogłuszania; akcent: <b>WO</b>-dór.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>hidrógeno</i> = „hidro-” (woda) + „-geno” (rodzący). Polski zrobił to samo z rodzimych cegiełek: <b>wodo-</b> + <b>-ród</b>. <i>ó</i> w środku to [u], więc mów „WO-dur”.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">energia · gęstość energii</span><span class="e">energy · energy density</span><span class="tag f">rodzaj żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>energia</b> (f., -ia jak <i>ziemia</i>): Mian. <b>energia</b> · Dop. <b>energii</b> (-ia→-ii) · Cel./Miejsc. <b>energii</b> · Biern. <b>energię</b> · Narz. energią · l.mn. energie · Dop. l.mn. energii. <b>gęstość</b> (f., klasa -ość, D2): Dop./Cel./Miejsc. <b>gęstości</b> · Biern. gęstość · Narz. <b>gęstością</b>. Przymiotnik <b>gęsty, gęsta, gęste</b> („dense, thick”).</dd><dt>Rozbiór</dt><dd><b>gęst-</b> (<i>gęsty</i>) + <b>-ość</b> (D2: rzeczownik od przymiotnika, jak <i>długość, wielkość</i>) = „stan bycia gęstym”. <b>Gęstość energii</b> to ile energii mieści się w jednostce paliwa, i trzeba od razu podać <b>jednostkę</b> — na kilogram (<b>gęstość masowa</b>) albo na litr (<b>gęstość objętościowa</b>). Dwa przymiotniki po rzeczowniku jako klasyfikator (D56): <i>gęstość energii objętościowa</i>.</dd><dt>Etymologia</dt><dd><i>energia</i> ← gr. <i>enérgeia</i> ← <i>en-</i> + <i>érgon</i> „praca” (hiszp. <i>energía</i>; ten sam <i>érgon</i> jest w <i>ergonomia</i>). <i>gęsty</i> ← psł. *gǫstъ (psł. <i>ǫ</i> dało polskie <i>ę</i>: ta sama zmiana co w <i>ręka, męka</i>); dalsze pokrewieństwa <b>niesprawdzone</b>.</dd><dt>Wymowa</dt><dd>[ɛˈnɛr.ɡja] / [ˈɡɛ̃ɕ.tɔɕtɕ] — w <b>gęstość</b> <b>ę</b> przed <b>s</b> to nosowe [ɛ̃] (nie <i>en</i>); <b>ść</b> = [ɕtɕ]; akcent: <b>GĘS</b>-tość, e-<b>NER</b>-gia.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>densidad energética</i>. <i>Gęsty</i> to też „gęsta mgła” i „gęsta zupa” — ten sam obraz: dużo „treści” w małej objętości.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">toksyczny · trujący</span><span class="e">toxic · poisonous</span><span class="tag">przymiotniki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>toksyczny, toksyczna, toksyczne</b>; m-os. l.mn. <b>toksyczni</b> · Dop. toksycznego · Narz. toksycznym. <b>trujący, trująca, trujące</b> (imiesłów czynny od <b>truć</b>: <i>truję, trujesz, truje, trujemy, trujecie, trują</i>). Rzeczownik <b>trucizna</b> (f.).</dd><dt>Rozbiór</dt><dd><b>toksyczn-</b> (z <i>toksyna</i>) + <b>-y</b>. <b>toksyczny</b> to rejestr techniczny i międzynarodowy (grecki rdzeń), a <b>trujący</b> to rodzimy odpowiednik („coś, co truje”). W instrukcjach i kartach charakterystyki jest <i>toksyczny</i>. Dwa rzeczowniki męskie nieżywotne w jednym zdaniu dają <b>niemęskoosobowy</b> plural: <i>Amoniak i metanol są toksyczne</i> (nie *<i>toksyczni</i>).</dd><dt>Etymologia</dt><dd><i>toksyczny</i> ← gr. <i>toxikón (phármakon)</i> „(trucizna) do strzał” ← <i>tóxon</i> „łuk” (hiszp. <i>tóxico</i>, ang. <i>toxic</i>) — w tym słowie siedzi łucznik! <i>truć</i>, <i>trucizna</i>: rodzimy rdzeń <i>tru-</i>; dalszej etymologii <b>nie sprawdzałem</b>.</dd><dt>Wymowa</dt><dd>[tɔkˈsɨt͡ʂ.nɨ] — <b>cz</b> = [t͡ʂ]; <b>y</b> = [ɨ]; skupisko <b>ks</b> czytaj ostro [ks]; akcent na przedostatnią: tok-<b>SYCZ</b>-ny.</dd></dl>
+      <div class="hook"><b>Hook:</b> hiszp. <i>tóxico</i> ≈ <i>toksyczny</i>; <i>tóxon</i> = łuk, więc „toksyczny” znaczył najpierw „zatruty (grot) do łuku”.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">łatwopalny</span><span class="e">easily flammable</span><span class="tag">przymiotnik złożony</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>łatwopalny, łatwopalna, łatwopalne</b>; m-os. l.mn. <b>łatwopalni</b> · Dop. łatwopalnego · Narz. łatwopalnym. Pisownia <b>łączna</b>. <b>niepalny</b> = nie ulegający spalaniu (<i>nie-</i> razem, D16). Wzorzec rodzin: <i>palny</i> = „zdolny się palić”.</dd><dt>Rozbiór</dt><dd><b>łatwo</b> (przysłówek od <i>łatwy</i>) + <b>palny</b> (<b>pal-</b> + <b>-ny</b>). W przymiotniku złożonym D35 pierwszy człon przymiotnikowy dostaje łącznik <b>-o-</b>; tu <b>-o</b> już jest końcówką przysłówka <i>łatwo</i>, więc nie dodajemy drugiego. Porównaj: <i>wysokoprężny</i> (wysok- + -o- + prężny), <i>łatwopalny</i> (łatwo + palny). Znaczy dosłownie „łatwo-do-spalenia”.</dd><dt>Etymologia</dt><dd><i>palny</i> ← <i>palić</i> (jak <i>paliwo</i>). <i>łatwy</i>: pochodzenie <b>niepewne</b>, nie podaję. Hiszp. <i>fácilmente inflamable</i> — „łatwo” + „zapalny”, taka sama budowa, tylko dwa słowa.</dd><dt>Wymowa</dt><dd>[wat.fɔˈpal.nɨ] — <b>ł</b> = [w]; <b>tw</b> → [tf]: <b>w</b> po bezdźwięcznym <b>t</b> traci dźwięczność ([tf], nie [tv]); akcent na przedostatnią: łatwo-<b>PAL</b>-ny.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>fácil + quemar</i> → <i>łatwo + palić</i>. Przeciwieństwo <i>niepalny</i> = „ognioodporny” w skrócie. <b>Metanol i wodór są łatwopalne</b>; wodór ma bardzo szeroki zakres palności (4–75% w powietrzu, źródło wtórne).</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wrzeć · wrzenie</span><span class="e">to boil · boiling</span><span class="tag v">czasownik niedokonany</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wrzeć</b> (ndk., <b>nieregularny</b>): <b>wrę, wrzesz, wrze, wrzemy, wrzecie, wrą</b>; przeszły <b>wrzał, wrzała, wrzało</b>. Aspekt: tylko ndk. w znaczeniu „wrzeć”; dk. <b>zawrzeć</b> (<i>zawrze</i>) = „zacząć wrzeć”; ten sam zapis <i>zawrzeć</i> znaczy też „zawrzeć umowę” — czy to jedno słowo historycznie, <b>nie sprawdzałem</b>. <b>wrzenie</b> (n., rzeczownik odsłowny -enie, D2): Dop. <b>wrzenia</b> · Miejsc. <b>wrzeniu</b>. <b>temperatura wrzenia</b> = boiling point.</dd><dt>Rozbiór</dt><dd><b>wrz-</b> + <b>-eć</b>. Odmiana typu I (<i>-ę, -esz</i>), ale z <b>wymianą rdzenia</b>: <i>wrę, wrą</i> (rdzeń <b>wr-</b>) kontra <i>wrz-esz, wrz-e, wrz-emy</i> (rdzeń <b>wrz-</b>) — ta sama zamiana r→rz przed -e- co w D6's <i>para → parze</i>, tu w odmianie czasownika; ten sam wzorzec mają <i>drzeć</i> (<i>drę, drzesz</i>) i <i>trzeć</i> (<i>trę, trzesz</i>). <b>Temperatura wrzenia</b> = dopełniacz rzeczownika odsłownego (jak <i>temperatura zapłonu</i>): „temperatura, w której coś wrze”.</dd><dt>Etymologia</dt><dd>psł. *vьrěti „wrzeć, kipieć”; głębsze pokrewieństwa (np. z innymi językami indoeuropejskimi) <b>niesprawdzone</b>. Hiszp. <i>hervir</i> i <i>punto de ebullición</i> (łac. <i>ēbullīre</i> „kipieć”) — to hiszpańskie słowo <b>tylko brzmi podobnie</b>, nie twierdzę pokrewieństwa.</dd><dt>Wymowa</dt><dd>[vʐɛt͡ɕ] — <b>wrz</b> = [vʐ]: <b>w</b> = [v] i <b>rz</b> = [ʐ] razem, bez samogłoski między nimi; <b>ć</b> końcowe = [t͡ɕ]; wrzenie [ˈvʐɛ.ɲɛ]; akcent na przedostatnią: <b>WRZE</b>-nie.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>wrze ≈ hierve</i> (tylko brzmienie, nie etymologia). Trzy ważne liczby: LNG wrze w −162 °C, amoniak około −33 °C (z pamięci, nie sprawdzone dziś), wodór w −253 °C.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zasięg</span><span class="e">range, reach</span><span class="tag">rodzaj męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>M. nieżyw., rdzeń welarny: Mian./Biern. <b>zasięg</b> · Dop. <b>zasięgu</b> (abstrakcyjne, D2) · Cel. zasięgowi · Narz. <b>zasięgiem</b> · Miejsc. <b>zasięgu</b> · l.mn. zasięgi · Dop. l.mn. zasięgów. <b>w zasięgu</b> + dop. = „within reach of”, <b>poza zasięgiem</b> + dop. <b>Dług zamknięty:</b> <i>zasięg</i> padał mimochodem (D39, D52), bez hasła.</dd><dt>Rozbiór</dt><dd><b>za-</b> + <b>sięg</b> (z <i>sięgać</i> „dosięgać”; ndk. <i>sięgać</i> / dk. <i>sięgnąć</i>, D9's -nąć). <b>Zasięg statku</b> = jak daleko statek dopłynie na jednym zapasie paliwa — z paliwem o mniejszej gęstości energii zasięg <b>maleje</b>, jeśli zbiornik jest ten sam (wniosek logiczny, nie liczba).</dd><dt>Etymologia</dt><dd><i>sięgać</i> ← psł. *sęgati „sięgać, dosięgać” (pokrewne lit. <i>siekti</i> „dosięgać” — pamiętam, <b>nie sprawdzałem</b>). Hiszp. <i>alcance</i> to dokładny odpowiednik: ta sama idea „dosięgnąć”.</dd><dt>Wymowa</dt><dd>[ˈza.ɕɛŋk] — <b>ę</b> przed <b>g</b> wymawia się [ɛŋ]; końcowe <b>g</b> = [k] (ogłuszanie); <b>si</b> = [ɕ]; dwie sylaby, akcent na pierwszą (przedostatnią): <b>ZA</b>-sięg.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>alcance</i> = <i>zasięg</i>. Zapamiętaj frazę: <b>zasięg na metanolu</b> jest mniejszy niż <b>na oleju napędowym</b>.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">bunkrowanie · bunkrować</span><span class="e">bunkering (fuelling a ship) · to bunker</span><span class="tag v">czasownik niedokonany</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>bunkrować</b> (ndk., klasa -ować: <b>bunkruję, bunkrujesz, bunkruje, bunkrujemy, bunkrujecie, bunkrują</b>; przeszły bunkrował, bunkrowała). Aspektowy partner dokonany <b>nie jest tu sprawdzony</b>; w tekstach używa się głównie rzeczownika <b>bunkrowanie</b> (n.): Dop. <b>bunkrowania</b> · Miejsc. <b>bunkrowaniu</b>. <b>bunkrowanie statku metanolem</b> (narzędnik bez przyimka, D3/D57).</dd><dt>Rozbiór</dt><dd><b>bunkr-</b> (z <i>bunkier</i>; ruchome <i>-ie-</i> wypada, D4) + <b>-ow-</b> (przyrostek czasowników odrzeczownikowych) + <b>-ać</b>; rzeczownik odsłowny <b>-anie</b> (D2). Znaczenie: „napełniać zbiorniki paliwa statku”. <b>Bunkier</b> jest też obiektem wojskowym — to ta sama rodzina, ale inne znaczenie.</dd><dt>Etymologia</dt><dd>ang. <i>bunker</i> „zasobnik na węgiel (na statku)” ← szk. <i>bunker</i> „skrzynia, ławka” (z pamięci); polskie <i>bunkier</i> ← niem. <i>Bunker</i> (<b>dokładna droga niesprawdzona</b>). Hiszp. <i>búnker</i> i <i>abastecimiento de combustible</i> („bunkering”).</dd><dt>Wymowa</dt><dd>[buŋˈkrɔ.vat͡ɕ] — <b>n</b> przed <b>k</b> = [ŋ]; skupisko <b>kr</b>; <b>w</b> = [v]; akcent na przedostatnią: bun-<b>KRO</b>-wać.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>bunker</i> to najpierw skrzynia na węgiel, a dopiero potem schron. Statek „bunkruje” — czyli „napełnia swój bunkier paliwem”. Widać historię: żegluga parowa → węgiel → olej → LNG, metanol.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dwupaliwowy</span><span class="e">dual-fuel (adj.)</span><span class="tag">przymiotnik złożony</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>dwupaliwowy, dwupaliwowa, dwupaliwowe</b>; m-os. l.mn. <b>dwupaliwowi</b> (owy→owi) · Dop. m./n. dwupaliwowego · Narz. dwupaliwowym. Klasyfikator po rzeczowniku: <b>silnik dwupaliwowy</b>, <b>statek dwupaliwowy</b>. Pisownia <b>łączna</b>.</dd><dt>Rozbiór</dt><dd><b>dwu-</b> (człon liczebnikowy) + <b>paliw-</b> (<i>paliwo</i> bez końcówki) + <b>-owy</b> (przyrostek od rzeczowników). <b>Bez łącznika -o-</b>: liczebnik daje gotowy prefiks (jak <i>dwuśrubowy</i> D35, <i>dwukierunkowy</i> D49, <i>wielostopniowy</i> D43), w przeciwieństwie do <i>wysokoprężny</i>, gdzie przymiotnik <i>wysoki</i> wymaga <i>-o-</i>. Znaczy: „o dwóch paliwach”.</dd><dt>Etymologia</dt><dd><i>dwa</i> ← pie. *dwóh₁ (łac. <i>duo</i>, hiszp. <i>dos</i>); reszta jak w <i>paliwo</i> i D35's <i>-owy</i>. Hiszp. <i>bicombustible</i> / ang. <i>dual-fuel</i>.</dd><dt>Wymowa</dt><dd>[dvu.pa.liˈvɔ.vɨ] — <b>dw</b> = [dv]; <b>w</b> = [v] w obu miejscach; akcent na przedostatnią: dwupali-<b>WO</b>-wy.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>bi-combustible</i> = <i>dwu-paliwowy</i>: ten sam prefiks liczebnikowy (<i>bi-</i> / <i>dwu-</i>) i ta sama budowa. <b>Laura Maersk</b> ma silnik dwupaliwowy.</div></div></div>
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">emisja · dwutlenek węgla</span><span class="e">emission · carbon dioxide</span><span class="tag f">rodzaj żeński / męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>emisja</b> (f., -ja): Mian. <b>emisja</b> · Dop./Cel./Miejsc. <b>emisji</b> · Biern. <b>emisję</b> · Narz. emisją · l.mn. emisje · Dop. l.mn. <b>emisji</b>; czas. <b>emitować</b> (<i>emituję, emitujesz</i>; ten sam czasownik w obu aspektach — aspektowość <b>nie sprawdzona</b>). <b>dwutlenek węgla</b> (m.): Dop. <b>dwutlenku węgla</b> · Narz. dwutlenkiem węgla · „CO₂” czytaj <i>ce-o-dwa</i> lub <i>dwutlenek węgla</i>. <b>zerowa emisja netto</b> = net-zero emissions.</dd><dt>Rozbiór</dt><dd><b>dwu-</b> (dwa) + <b>tlen</b> + <b>-ek</b> (zdrobniały/techniczny przyrostek rzeczownika męskiego) = „dwu-tlenek”: dwa atomy tlenu. <b>węgla</b> to dopełniacz od <i>węgiel</i> (D13; <i>węgiel</i> = węgiel kamienny <b>i</b> pierwiastek C) — dosłownie „dwutlenek <i>czego?</i> węgla”, jak hiszp. <i>dióxido de carbono</i> (de = dopełniacz). <b>netto</b> = nieodmienne, z włoskiego („po odliczeniu”); <b>zerowa emisja netto</b> znaczy, że emisje po odliczeniu pochłonięcia = 0.</dd><dt>Etymologia</dt><dd><i>emisja</i> ← łac. <i>ēmissiō</i> ← <i>ēmittere</i> „wysłać z” (<i>ē-</i> + <i>mittere</i>; hiszp. <i>emisión</i>). <i>tlen</i>: słowo polskiego pochodzenia (XIX w.), jego dokładną etymologię <b>pominąłem, nie sprawdziłem</b>. <i>netto</i> ← wł. <i>netto</i> „czysty” (z pamięci).</dd><dt>Wymowa</dt><dd>[ɛˈmi.sja] / [dvuˈtlɛ.nɛk ˈvɛ̃.ɡla] — <b>sj</b> w <i>emisja</i> = [sj]; <b>ę</b> w <i>węgla</i> przed <b>g</b> [ɛŋ]; <b>dw</b> = [dv]; akcent: e-<b>MI</b>-sja, dwu-<b>TLE</b>-nek.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>dióxido de carbono</i> = <i>dwutlenek węgla</i>, klocek w klocek, a <i>emisión</i> = <i>emisja</i>. Gdy powiesz „dwutlenek węgla”, wypowiadasz hiszpański wzorzec po polsku.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p class="gloss">No new case, tense or Tablica (still eleven). §3A reactivates the comparison machinery of D8, D19, D32, D46 and D53 on a new problem — <b>how many times bigger?</b> — and adds the one thing those days lacked: <b>multiplication</b> (<i>dwa razy, półtora raza, dwa i pół raza</i>). §3B is word formation: one root, <b>pal-</b>, seven words.</p>
+
+  <h3>§3A. Ile razy więcej? Porównanie wielokrotne i procentowe</h3>
+  <p>Do tej pory uczyłeś się mówić <i>który jest większy</i> i <i>o ile</i>. Inżynier pyta o trzecią rzecz: <b>ile razy?</b> To pytanie o <b>iloraz</b>, nie o różnicę. Spójrz najpierw na dane.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Paliwo</th><th>Gęstość energii (MJ/l)</th><th>% gęstości ciężkiego paliwa</th><th>Zbiornik większy …</th></tr>
+    <tr><td>ciężkie paliwo (odniesienie)</td><td>38,5</td><td>100</td><td>—</td></tr>
+    <tr><td>LNG</td><td>22,2</td><td>≈ 58</td><td>≈ 1,7 raza</td></tr>
+    <tr><td>metanol</td><td>15,8</td><td>≈ 41</td><td>≈ 2,4 raza</td></tr>
+    <tr><td>amoniak</td><td>11,5</td><td>≈ 30</td><td>≈ 3,3 raza</td></tr>
+  </table></div>
+  <p class="gloss"><b>Skąd te liczby.</b> Pierwsza kolumna liczb pochodzi z jednego źródła wtórnego (Marine Insight Pro, 2026, wartości opałowe i gęstości). Druga i czwarta kolumna są <b>wyliczone przeze mnie</b> przez dzielenie, więc dziedziczą błąd źródła. Drugie źródło (Maritime Executive) podaje inny stosunek metanol : LNG (63% zamiast 71%) — liczby różnią się między źródłami, więc <b>traktuj je jako rząd wielkości, nie jako stałą</b>. Porównanie nie uwzględnia kształtu zbiornika, izolacji ani ciśnienia (dla LNG i amoniaku to istotne); jedno z badań wymienia dla statku 22 000 TEU zbiornik amoniaku ≈ 1,9 raza większy niż zbiornik LNG (35 340 m³ wobec 18 600 m³).</p>
+
+  <h4>1. Ile razy: <i>X razy</i> + stopień wyższy</h4>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Co mówisz</th><th>Konstrukcja</th><th>Przykład</th></tr>
+    <tr><td>krotność</td><td>liczebnik + <b>razy</b> + stopień wyższy (D8) + <b>niż</b> / <b>od</b> + dop. (D8)</td><td>Zbiornik jest <b>trzy razy większy niż</b> tamten. / … <b>większy od</b> tamtego.</td></tr>
+    <tr><td>krotność (≥5)</td><td><b>pięć razy</b>, <b>dziesięć razy</b> (to samo <i>razy</i>)</td><td>Ma <b>dziesięć razy</b> mniej energii.</td></tr>
+    <tr><td>ułamek</td><td><b>półtora raza</b>, <b>dwa i pół raza</b> + dop. l.poj.</td><td><b>półtora raza</b> większy · <b>dwa i pół raza</b> większy</td></tr>
+    <tr><td>połowa</td><td><b>o połowę</b> + stopień wyższy (o + biernik, D19)</td><td>o połowę mniejszy (= <i>dwa razy mniejszy</i>)</td></tr>
+    <tr><td>część całości</td><td>liczebnik + <b>procent</b> + dop.</td><td>trzydzieści procent <b>gęstości energii</b></td></tr>
+    <tr><td>zbliżenie</td><td><b>około</b> + dop. · <b>prawie</b> / <b>niemal</b> · <b>ponad</b> + biernik</td><td>około dwóch i pół raza · prawie dwa i pół raza · ponad trzy razy</td></tr>
+  </table></div>
+
+  <div class="rule"><b>Mechanizm: czym jest <i>razy</i>?</b> <i>Raz</i> to rzeczownik męski o znaczeniu „jedno zdarzenie, jedno uderzenie”; stąd <i>jeden raz</i>, <i>za pierwszym razem</i>. W liczeniu zachowuje się jak każdy rzeczownik policzalny: 2–4 → <b>razy</b> (mianownik l.mn.: <i>dwa razy, trzy razy, cztery razy</i>); 5+ → <b>dopełniacz l.mn.</b> (D19: <i>pięć razy</i>), który jest tu <b>nieregularnie identyczny</b> z mianownikiem — przewidywałbyś końcówkę <i>-ów</i>, a słowo ma <i>razy</i> (forma <i>razów</i> istnieje dla „ciosów”, o ile pamiętam; dziś nie sprawdzałem). <b>Półtora</b> i <b>pół</b> działają jak w D57: po <i>półtora</i> i po <i>i pół</i> rzecz policzona jest w <b>dopełniaczu liczby pojedynczej</b> (<i>półtora raza, dwa i pół raza</i>). <b>Dwa razy mniejszy</b> po polsku znaczy „o połowę mniejszy”, wbrew ścisłej logice; rejestr formalny zna też <i>dwukrotnie</i> (<i>dwu-</i> + <i>-krotnie</i>; nieweryfikowane).</div>
+
+  <h4>2. <i>Około</i> a <i>prawie</i> a <i>ponad</i>: który z nich rządzi przypadkiem?</h4>
+  <p><b>Około</b> jest przyimkiem z dopełniaczem (D19), więc liczebnik <b>sam</b> idzie do dopełniacza (<i>około dwóch i pół raza</i>, <i>około sześćdziesięciu procent</i>, ten sam krok co w D57 <i>około dziewięćdziesięciu stopni</i>). <b>Prawie</b> i <b>niemal</b> są <b>przysłówkami</b>: nie rządzą niczym, liczebnik zostaje w mianowniku (<i>prawie dwa i pół raza</i>). <b>Ponad</b> jest przyimkiem z biernikiem, ale liczebniki męskie nieżywotne mają ten sam kształt w mianowniku i bierniku, więc <i>ponad trzy razy</i> wygląda jak mianownik. Test: zamień <i>trzy</i> na <i>pięć</i> — wszystkie trzy konstrukcje zachowają się spójnie (<i>ponad pięć razy</i>).</p>
+
+  <h4>3. Sześć łączników na liczbach paliw (D32/D46/D53)</h4>
+  <div class="scroll"><table class="g tight">
+    <tr><th>Łącznik</th><th>Rząd</th><th>Przykład z paliwami</th></tr>
+    <tr><td>w porównaniu z</td><td>+ narz.</td><td><b>W porównaniu z tradycyjnym paliwem</b> LNG ma mniejszą gęstość energii.</td></tr>
+    <tr><td>w przeciwieństwie do</td><td>+ dop.</td><td><b>W przeciwieństwie do LNG</b> metanol jest cieczą w zwykłej temperaturze.</td></tr>
+    <tr><td>natomiast</td><td>—</td><td>LNG jest kriogeniczny, <b>natomiast</b> metanol — nie. <i>(kriogeniczny: tylko jako słowo; nietabelaryzowane)</i></td></tr>
+    <tr><td>podczas gdy</td><td>— (+ zdanie)</td><td>LNG wymaga −162 °C, <b>podczas gdy</b> metanol nie wymaga chłodzenia.</td></tr>
+    <tr><td>o ile … o tyle</td><td>— (dwa zdania)</td><td><b>O ile</b> metanol jest prostszy w magazynowaniu, <b>o tyle</b> ma mniejszą gęstość energii niż LNG.</td></tr>
+    <tr><td>odpowiednio</td><td>—</td><td>Gęstości wynoszą <b>odpowiednio</b> 22,2, 15,8 i 11,5 MJ/l.</td></tr>
+  </table></div>
+  <p><b>Patrz na ostatni wyraz</b> (D39): <i>z</i> → narzędnik, <i>do</i> → dopełniacz; reszta łączników nie rządzi niczym. Dopisek na dziś: <b>o ile … o tyle</b> łączy dwa <b>pełne</b> zdania, dlatego w każdym z nich powtarza się orzeczenie (<i>jest … ma</i>).</p>
+
+  <h4>4. Jednostki: <i>megadżul na litr</i> i czytanie liczb dziesiętnych</h4>
+  <p>Gęstość energii czyta się jednostką <b>na</b> jednostkę: <b>22,2 MJ/l</b> = <i>dwadzieścia dwa i dwie dziesiąte megadżula na litr</i>. Reguła D53: część ułamkowa rodzi <b>dopełniacz l.poj.</b> (<i>megadżula</i>, <i>nie</i> *<i>megadżuli</i>); <b>15,8</b> = <i>piętnaście i osiem dziesiątych megadżula na litr</i>; <b>11,5</b> = <i>jedenaście i pół megadżula na litr</i> (<i>i pół</i>, D57); <b>38,5</b> = <i>trzydzieści osiem i pół megadżula na litr</i>. <b>na litr</b> = <i>na</i> + biernik; wybór biernika jest tu konwencją, „na każdą jednostkę”, i <b>nie wyjaśniam tego historycznie</b>, bo tego nie sprawdzałem.</p>
+
+  <h4>5. Szyk: który wyraz idzie na koniec?</h4>
+  <p>Neutralny szyk: <i>Zbiornik na amoniak jest <b>ponad trzy razy większy</b>.</i> (nowa informacja — krotność — na końcu). Szyk z przesunięciem: <i>Ponad trzy razy większy jest <b>zbiornik na amoniak</b>.</i> To już odpowiedź na pytanie „<i>który zbiornik jest ponad trzy razy większy?</i>”; nowością jest teraz podmiot, więc to on stoi na końcu. Polskie zdanie nie ma „wolnego” szyku, tylko szyk <b>informacyjny</b> (D1/D21): dopełniacz i ich krotność można przestawić bez zmiany ról, bo końcówki niosą role, ale <b>nacisk wędruje</b> na ostatni człon.</p>
+
+  <h3>§3B. Jedna rodzina, siedem słów: <i>pal-</i></h3>
+  <p>Dziś znasz <i>paliwo, łatwopalny, dwupaliwowy</i>, a z D50 znasz <i>spaliny</i>. To <b>jedna rodzina</b>: korzeń <b>pal-</b> i różne przyrostki. Jeśli rozumiesz, jaką pracę wykonuje każdy przyrostek, nie musisz uczyć się tych słów osobno.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Słowo</th><th>Budowa</th><th>Praca przyrostka</th></tr>
+    <tr><td>palić (ndk.)</td><td><b>pal-</b> + -ić</td><td>czasownik bazowy: „spalać, wypalać, kopcić”</td></tr>
+    <tr><td>spalić / spalać</td><td><b>s-</b> + pal- + -ić / -ać</td><td><i>s-</i> (z-): „do końca” (D3); para aspektowa przez <i>-ić → -ać</i></td></tr>
+    <tr><td>spalanie</td><td>spal- + <b>-anie</b></td><td>rzeczownik odsłowny: proces (D2)</td></tr>
+    <tr><td>spaliny (D50)</td><td>spal- + <b>-iny</b></td><td>„to, co powstało ze spalenia” (pluralia tantum)</td></tr>
+    <tr><td>paliwo</td><td>pal- + <b>-iwo</b></td><td>materiał: „to, co się pali”</td></tr>
+    <tr><td>palny</td><td>pal- + <b>-ny</b></td><td>przymiotnik „zdolny się palić”</td></tr>
+    <tr><td>łatwopalny</td><td><b>łatwo</b> + palny</td><td>przysłówek + przymiotnik, bez dodatkowego -o-</td></tr>
+    <tr><td>niepalny</td><td><b>nie-</b> + palny</td><td><i>nie-</i> razem z przymiotnikiem (D16)</td></tr>
+    <tr><td>dwupaliwowy</td><td><b>dwu-</b> + paliw- + <b>-owy</b></td><td>człon liczebnikowy + rzeczownik + przyrostek</td></tr>
+  </table></div>
+
+  <div class="rule"><b>Mechanizm: pięć rodzajów składania w jednej tabeli.</b> (1) <b>Prefiks + rdzeń</b> (<i>s-pal-ić</i>): zmienia aspekt/sens, nie klasę słowa. (2) <b>Rdzeń + przyrostek rzeczownika</b> (<i>-iwo, -anie, -iny</i>): zmienia klasę na rzeczownik i mówi, <i>jaki</i> rzeczownik (materiał / proces / produkt uboczny). (3) <b>Rdzeń + -ny</b>: przymiotnik „zdolny”. (4) <b>Przymiotnik złożony z przysłówkiem</b> (<i>łatwo + palny</i>): pierwszy człon już kończy się na -o, więc <b>nie dodaje się łącznika</b>; porównaj <i>wysokoprężny</i> D35 (wysok- + <b>-o-</b> + prężny). (5) <b>Człon liczebnikowy + rzeczownik + -owy</b> (<i>dwu-paliw-owy</i>): liczebnik daje gotowy prefiks, nie ma łącznika (D35, D43, D49). <b>Pisownia:</b> <i>łatwopalny</i> i <i>dwupaliwowy</i> razem; <i>niepalny</i> razem (przymiotnik, D16); <b>nie</b> <i>pali się</i> osobno (czasownik). Zauważ też <b>parę wejście–wyjście</b>: <i>paliwo → spaliny</i> to dwie strony tego samego procesu, co D50 i D57 pokazały od strony wydechu i ciepła.</div>
+  <p class="gloss">Że <i>palić</i> i <i>płonąć / płomień</i> to jedna rodzina z różnym stopniem samogłoski korzenia (a ~ ło), jest <b>prawdopodobne, ale dziś niesprawdzone</b>; niniejszy rozbiór <b>nie polega</b> na tej hipotezie.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Click a sentence for translation and note. <b>Figures are from secondary sources or derived by me</b> (see §1); the scene in the dialogue is invented.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Tradycyjne paliwo statków jest tanie, ale emituje dużo dwutlenku węgla.</div>
+      <div class="t">The traditional fuel of ships is cheap, but it emits a lot of carbon dioxide.</div>
+      <div class="n"><b>tradycyjne paliwo</b>: opisowy przymiotnik PRZED rzeczownikiem (porównaj klasyfikator <i>paliwo alternatywne</i>, po rzeczowniku, D56). <b>paliwo statków</b>: dopełniacz przynależności. <b>jest tanie</b>: orzecznik przymiotnikowy, nijaki -e. <b>emituje</b>: <i>emitować</i> (-ować: -uje). <b>dużo dwutlenku węgla</b>: <i>dużo</i> + dopełniacz (rzeczownik niepoliczalny), łańcuch dwóch dopełniaczy.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Dlatego w 2023 roku IMO przyjęła strategię: żegluga ma osiągnąć zerową emisję netto około 2050 roku.</div>
+      <div class="t">That is why in 2023 the IMO adopted a strategy: shipping is to reach net-zero emissions around 2050.</div>
+      <div class="n"><b>w 2023 roku</b>: miejsc. (<i>w roku</i>). <b>przyjęła</b>: przeszły dokonany, 3. os. żeńska (-ła, IMO = <i>organizacja</i>, f.) + biernik <b>strategię</b> (-ę). <b>ma osiągnąć</b>: <i>mieć</i> + bezokolicznik = „ma zamiar / ma obowiązek” (D26 rejestr). <b>zerową emisję netto</b>: biernik żeński -ą / -ę; <i>netto</i> nieodmienne. <b>około 2050 roku</b>: <i>około</i> + dopełniacz. <b>Fakt sprawdzony 2026-10-03:</b> strategia IMO z 2023 r. zakłada zerową emisję netto z żeglugi „by or around 2050”.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. W październiku 2025 roku pięćdziesiąt siedem państw głosowało za odroczeniem decyzji o Net-Zero Framework, a czterdzieści dziewięć było przeciw.</div>
+      <div class="t">In October 2025, fifty-seven states voted in favour of postponing the decision on the Net-Zero Framework, and forty-nine were against.</div>
+      <div class="n"><b>pięćdziesiąt siedem państw głosowało</b>: 5+ wymaga dopełniacza liczby mnogiej (<i>państw</i>) i czasownika w r. nijakim l.poj. (D19). <b>za odroczeniem</b>: <i>za</i> + narzędnik („na rzecz”, D37 statyczny przypadek <i>za</i>); <i>odroczenie</i> = rzeczownik odsłowny od <i>odroczyć</i> (poznane mimochodem, nietabelaryzowane). <b>decyzji</b>: dop. od <i>decyzja</i> (-ja → -ji). <b>przeciw</b>: tu bez dopełnienia („przeciw odroczeniu” w domyśle). <b>Fakt sprawdzony:</b> 17 października 2025 r. wynik 57 do 49 za odroczeniem o rok (DNV).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Tymczasem armatorzy szukają dziś paliw alternatywnych: LNG, metanolu i amoniaku.</div>
+      <div class="t">In the meantime, shipowners are looking for alternative fuels today: LNG, methanol and ammonia.</div>
+      <div class="n"><b>armatorzy</b>: m-os. l.mn. (r→rz). <b>szukają</b> + dopełniacz (Tablica 11: <i>szukać</i> + dop.). <b>paliw alternatywnych</b>: dop. l.mn. (paliw zero, D5) + klasyfikator w dop. l.mn. -ych. Lista w dopełniaczu: <b>LNG</b> (nieodmienne), <b>metanolu</b>, <b>amoniaku</b> (dop. -u, D2: substancje). Szyk: nowa informacja (która paliwa) idzie na koniec.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. W porównaniu z tradycyjnym paliwem LNG, metanol i amoniak mają odpowiednio około sześćdziesięciu, czterdziestu i trzydziestu procent gęstości energii.</div>
+      <div class="t">Compared with the traditional fuel, LNG, methanol and ammonia have, respectively, about sixty, forty and thirty per cent of its energy density.</div>
+      <div class="n"><b>w porównaniu z tradycyjnym paliwem</b>: <i>z</i> + narzędnik (D32/D46/D53; patrz na ostatni wyraz). <b>LNG, metanol i amoniak mają</b>: trzy rzeczowniki męskie nieżywotne → czasownik w formie niemęskoosobowej <i>mają</i>. <b>odpowiednio</b>: „kolejno, każdemu swoje” — pary 1–1, 2–2, 3–3. <b>około sześćdziesięciu … procent</b>: <i>około</i> + dop., liczebnik sam w dopełniaczu (D57); <i>procent</i> bez końcówki (D19); <b>gęstości energii</b>: dopełniacz miary. <b>Liczby: wyliczone przeze mnie z danych wtórnych (58 / 41 / 30%), zaokrąglone; patrz §1.</b></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Aby statek miał ten sam zasięg, zbiornik na metanol musi być prawie dwa i pół raza większy niż zbiornik na tradycyjne paliwo, a zbiornik na amoniak — ponad trzy razy większy.</div>
+      <div class="t">For a ship to have the same range, the tank for methanol must be almost two and a half times bigger than a tank for the traditional fuel, and the tank for ammonia more than three times bigger.</div>
+      <div class="n"><b>aby statek miał</b>: <i>aby</i> + końcówka czasu przeszłego -ł = cel („żeby ... miał”). <b>ten sam zasięg</b>: biernik m. nieżywotny = mianownik. <b>zbiornik na metanol</b>: <i>na</i> + biernik = „przeznaczony na”. <b>prawie dwa i pół raza większy</b>: §3A — <i>i pół</i> + dopełniacz l.poj. (<i>raza</i>, D57). <b>niż zbiornik</b>: <i>niż</i> + ten sam przypadek (mian., D8). <b>ponad trzy razy większy</b>: <i>ponad</i> + biernik; <i>trzy razy</i> (2–4: mianownik); po myślniku <i>większy</i> powtórzono dla jasności. <b>Liczby wyliczone z danych wtórnych: 38,5 : 15,8 ≈ 2,4 oraz 38,5 : 11,5 ≈ 3,3.</b></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Metanol jest cieczą w zwykłej temperaturze, natomiast LNG wrze w temperaturze minus stu sześćdziesięciu dwóch stopni Celsjusza.</div>
+      <div class="t">Methanol is a liquid at ordinary temperature, whereas LNG boils at a temperature of minus one hundred sixty-two degrees Celsius.</div>
+      <div class="n"><b>jest cieczą</b>: <i>być</i> + narzędnik dla stanu/klasy (D3/D9). <b>w zwykłej temperaturze</b>: miejsc. żeński -ej. <b>natomiast</b>: spójnik kontrastu bez rządu (D32). <b>wrze</b>: <i>wrzeć</i>, 3. os. (§2). <b>w temperaturze minus stu sześćdziesięciu dwóch stopni</b>: §3A z D57 — liczebnik sam w dopełniaczu po <i>w temperaturze</i>; <i>minus</i> nieodmienne. <b>Fakt sprawdzony:</b> LNG −162 °C; metanol ciekły w warunkach otoczenia (Marine Insight, źródło wtórne).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Amoniak i metanol są toksyczne, a metanol i wodór są łatwopalne.</div>
+      <div class="t">Ammonia and methanol are toxic, and methanol and hydrogen are easily flammable.</div>
+      <div class="n">Dwa rzeczowniki męskie nieżywotne → <b>niemęskoosobowy</b> plural: <i>toksyczne</i>, <i>łatwopalne</i> (nie *<i>toksyczni</i>). <b>a</b> = kontrast słabszy niż <i>natomiast</i> (dwa przeciwstawne zdania o różnych podmiotach). <b>Fakt sprawdzony:</b> metanol toksyczny i łatwopalny, amoniak toksyczny, wodór o szerokim zakresie palności (Marine Insight Pro, 2026).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Laura Maersk ma silnik dwupaliwowy: pali metanol albo olej napędowy, a jej pojemność wynosi dwa tysiące sto TEU.</div>
+      <div class="t">Laura Maersk has a dual-fuel engine: it burns methanol or diesel oil, and its capacity is two thousand one hundred TEU.</div>
+      <div class="n"><b>silnik dwupaliwowy</b>: klasyfikator po rzeczowniku (D56) + przymiotnik złożony z liczebnikiem (D35). <b>pali</b> + biernik (<i>metanol</i> = mian. dla m. nieżyw.; <i>olej napędowy</i> poznane mimochodem: <i>napęd</i> D23). <b>albo</b> = „lub”. <b>jej pojemność</b>: <i>jej</i> = „jej” (<i>Laura</i>, f.). <b>wynosi dwa tysiące sto TEU</b>: 2100 — <i>dwa tysiące</i> (2–4) + <i>sto</i>; TEU nieodmienne. <b>Fakt sprawdzony:</b> 2100 TEU, stocznia Hyundai Mipo (Korea), silnik na metanol i olej napędowy, nazwany we wrześniu 2023 r. jako pierwszy kontenerowiec na metanol (Wikipedia).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Inżynier powiedział, że amoniak nie zawiera węgla, więc samo jego spalanie nie wytwarza dwutlenku węgla.</div>
+      <div class="t">The engineer said that ammonia does not contain carbon, so its combustion in itself does not produce carbon dioxide.</div>
+      <div class="n"><b>Ryzyko #5:</b> <i>powiedział, że amoniak nie zawiera</i> — czas teraźniejszy NIE cofa się po czasowniku mówienia w przeszłym (D18/D33). <b>nie zawiera węgla</b>, <b>nie wytwarza dwutlenku</b>: przeczenie zamienia biernik w dopełniacz (test D53: <i>zawiera węgiel</i> → <i>nie zawiera węgla</i>). <b>samo jego spalanie</b>: <i>samo</i> = „samo w sobie” (nijakie, zgodne ze <i>spalanie</i>); rodzina <i>pal-</i> w §3B. <b>Uwaga fachowa:</b> to prawda dla chemii samego NH₃; w prawdziwych silnikach (paliwo pilotowe, tlenki azotu) obraz jest bardziej złożony — tego dziś nie sprawdzałem.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">Dialog:<br>— Gdzie dziś bunkrujemy ten statek?<br>— W Rotterdamie. Zbiorniki na metanol są duże.<br>— Jaki zasięg mamy na metanolu?<br>— Kapitan powiedział, że na metanolu zasięg jest mniejszy niż na oleju napędowym, bo metanol ma mniej energii w jednym litrze.</div>
+      <div class="t">— Where are we bunkering this ship today?<br>— In Rotterdam. The tanks for methanol are big.<br>— What range do we have on methanol?<br>— The captain said that on methanol the range is smaller than on diesel oil, because methanol has less energy in one litre.</div>
+      <div class="n"><b>bunkrujemy</b>: 1. os. l.mn. (-ować, §2). <b>w Rotterdamie</b>: miejsc. (m→mie, D6). <b>zbiorniki na metanol są duże</b>: nm-os. plural (-e). <b>zasięg mamy na metanolu</b>: <i>na</i> + miejsc. = „na czym płyniemy”. <b>Linia 4: ryzyko #5</b> — <i>powiedział, że … jest</i> (teraźniejszy bez zmiany). <b>mniejszy niż</b>: niż + miejsc. (ten sam przypadek: <i>na oleju</i>). <b>mniej energii</b>: <i>mniej</i> + dop. (D8). <b>w jednym litrze</b>: miejsc. (litr, d. mimochodem). Rozmówcy: kadet i kapitan; scena jest wymyślona, tylko wniosek (zasięg maleje przy mniejszej gęstości energii) wynika z liczb w §1.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the answer before revealing it). Click to reveal.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Ile państw głosowało w październiku 2025 roku za odroczeniem decyzji o Net-Zero Framework?</div>
+    <div class="qh">Sentence 3.</div>
+    <div class="a"><span class="pl">Pięćdziesiąt siedem państw głosowało za odroczeniem decyzji.</span> Grammar: <b>pięćdziesiąt siedem państw</b> (5+ → dopełniacz l.mn.), czasownik nijaki l.poj. <i>głosowało</i> (D19); <b>za odroczeniem</b> (za + narz.); <b>decyzji</b> (dop. -ji).</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Gęstość energii amoniaku wynosi około trzydziestu procent gęstości tradycyjnego paliwa. Ile razy większy musi być zbiornik na amoniak, żeby statek miał ten sam zasięg? Odpowiedz całym zdaniem.</div>
+    <div class="qh">Written. §3A: ile razy + stopień wyższy.</div>
+    <div class="a"><span class="pl">Zbiornik na amoniak musi być ponad trzy razy większy niż zbiornik na tradycyjne paliwo.</span> Grammar: <b>ponad trzy razy większy</b> (ponad + biernik; 2–4 → <i>razy</i>; stopień wyższy, D8); <b>niż</b> + mianownik; <b>na tradycyjne paliwo</b> (na + biernik = „przeznaczony na”). Obliczenie: 100 : 30 ≈ 3,3. Akceptowalne: <i>trzy i jedna trzecia raza</i> albo <i>około trzy razy</i>; błędne: *<i>trzy razów</i> i *<i>trzy raz</i>.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Co powiedział inżynier o amoniaku?</div>
+    <div class="qh">Sentence 10 — open risk #5.</div>
+    <div class="a"><span class="pl">Inżynier powiedział, że amoniak nie zawiera węgla.</span> Grammar: <b>powiedział, że … nie zawiera</b> — czas teraźniejszy bez cofania (ryzyko #5, D18/D33); <b>nie zawiera węgla</b> — przeczenie → dopełniacz (D53). <i>Zawierał</i> (przeszły) znaczyłoby inną rzecz: że amoniak „zawierał” węgiel kiedyś.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Fourteen entries (about twenty-four words)</b>: <i>paliwo, alternatywny, gaz ziemny, metanol, amoniak, wodór, energia/gęstość energii, toksyczny/trujący, łatwopalny, wrzeć/wrzenie, zasięg, bunkrowanie/bunkrować, dwupaliwowy, emisja/dwutlenek węgla</i>.</li>
+    <li><b>Four debts closed</b>: <i>paliwo</i>, <i>gaz ziemny</i>, <i>wodór</i>, <i>zasięg</i>. Met in passing, not tabled: <i>odroczenie, olej napędowy, litr, kriogeniczny, netto</i>.</li>
+    <li><b>Grammar §3A</b>: <i>X razy</i> + stopień wyższy + <i>niż / od</i>; <i>półtora raza, dwa i pół raza</i> (i pół + dop. l.poj.); <i>o połowę</i>; <i>około</i> (rządzi) vs <i>prawie, ponad</i> (nie rządzą); the six comparison connectors on fuel figures; <i>megadżul na litr</i>; information-structured word order. <b>§3B</b>: the <i>pal-</i> family and five kinds of word-building (prefix, noun suffix, <i>-ny</i>, adverb + adjective with no extra <i>-o-</i>, numeral + noun + <i>-owy</i>).</li>
+    <li><b>Facts (verified 2026-10-03):</b> IMO 2023 strategy: net-zero around 2050; NZF adjourned 17 Oct 2025 by 57 to 49; MEPC 85 scheduled for 30 Nov–3 Dec 2026; Laura Maersk 2,100 TEU, Hyundai Mipo, dual-fuel methanol/diesel; LNG −162 °C, hydrogen about −253 °C; methanol liquid at ambient temperature and toxic/flammable; ammonia stored under pressure or refrigerated, toxic. <b>Secondary-source or derived:</b> energy densities and every percentage / tank-size ratio. <b>Sources disagree</b> on methanol : LNG (63% vs 71%).</li>
+    <li><b>Not verified, not claimed:</b> the etymologies of <i>metanol, amoniak, toksyczny</i> (recalled), the roots of <i>łatwy, tlen, wrzeć, sięgać</i>, the genitive plural <i>razów</i> vs <i>razy</i>, the boiling point of ammonia, the aspect partner of <i>bunkrować</i>, and whether <i>palić</i> and <i>płonąć</i> share a root.</li>
+    <li><b>Reported speech (open risk #5)</b> was exercised in sentence 10, dialogue line 4 and Question 3. No quiz today (58 is not a multiple of three).</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 59.</b> Maritime History — slot 4: <b>Kompanie wschodnioindyjskie (VOC i EIC)</b> — the chartered trading companies that turned D52&rsquo;s navigation into a global business: shares, fleets, monopolies. It sits on D45&rsquo;s <i>Hanza</i> and D52&rsquo;s <i>odkrycia</i>. Grammar: background-versus-event (D31/D38/D45/D52) once more, with the historic present on one dated scene; facts verified by search at the time of writing. No quiz (59 is not a multiple of three); the <b>review quiz is due at session 60</b>, covering Days 58–59.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

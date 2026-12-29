@@ -1,0 +1,745 @@
+# Short version of every chapter (2 minutes, A1). One block per chapter:
+#   @day  /  polish = english ; … (5 words)  /  ? one grammar tip (*…* = Polish)  /  four lines "polish = english", speakers alternate
+@1
+statek = ship ; kadłub = hull ; silnik = engine ; morze = sea ; port = port
+? *w* + place changes the ending: *port → w porcie*, *woda → w wodzie*.
+Gdzie jest statek? = Where is the ship?
+Statek jest w porcie. = The ship is in the port.
+Czy morze jest spokojne? = Is the sea calm?
+Tak, dziś jest spokojne. = Yes, it is calm today.
+@2
+wał = shaft ; łożysko = bearing ; koło = wheel ; część = part ; klucz = key, wrench
+? *nie ma* + genitive: *smar → nie ma smaru*, *klucz → nie ma klucza*.
+Co robisz? = What are you doing?
+Naprawiam silnik. = I am repairing the engine.
+Masz klucz? = Do you have a wrench?
+Nie, nie mam klucza. = No, I don't have a wrench.
+@3
+pomiar = measurement ; narzędzie = tool ; długość = length ; średnica = diameter ; błąd = mistake
+? The tool you use goes in the instrumental, with no preposition: *mierzę suwmiarką* = I measure with a caliper.
+Co mierzysz? = What are you measuring?
+Mierzę średnicę wału. = I am measuring the diameter of the shaft.
+Czy jest błąd? = Is there a mistake?
+Tak, ale bardzo mały. = Yes, but a very small one.
+@4
+rzeka = river ; miasto = city ; handel = trade ; żagiel = sail ; wojna = war
+? Past tense: a man says *byłem*, a woman says *byłam*. For things: *statek był*, *rzeka była*.
+Gdzie płynęły statki? = Where did the ships sail?
+Płynęły Wisłą do Gdańska. = They sailed down the Vistula to Gdańsk.
+Co było na statkach? = What was on the ships?
+Było tam zboże. = There was grain there.
+@5
+Bałtyk = the Baltic ; granica = border ; kraj = country ; towar = goods ; tysiąc = thousand
+? After 2, 3, 4: *dwa statki*. From 5 up: *pięć statków*.
+Ile statków jest w porcie? = How many ships are in the port?
+Pięć statków. = Five ships.
+Czy trzeba płacić cło? = Do we have to pay customs duty?
+Tak, za ten towar trzeba. = Yes, for these goods we do.
+@6
+stocznia = shipyard ; praca = work ; umowa = contract ; brama = gate ; dźwig = crane
+? Giving to someone uses the dative: *daję mu*, *daję jej*, *daję koledze*.
+Gdzie pracujesz? = Where do you work?
+Pracuję w stoczni. = I work in a shipyard.
+Masz już umowę? = Do you have a contract yet?
+Tak, jutro ją podpiszę. = Yes, I will sign it tomorrow.
+@7
+dzień = day ; tydzień = week ; godzina = hour ; pytanie = question ; język = language
+? Speak politely with *pan* (to a man) or *pani* (to a woman) and *he/she* verb forms: *Czy pan rozumie?*
+Czy pan mówi po polsku? = Do you speak Polish?
+Trochę. Uczę się. = A little. I am learning.
+Mam jedno pytanie. = I have one question.
+Proszę, słucham. = Go ahead, I'm listening.
+@8
+ster = rudder ; siła = force ; oś = axis ; przechył = heel, list ; równowaga = balance
+? Comparing: *ciężki → cięższy*, *duży → większy*, *mały → mniejszy*. “Than” is *niż*.
+Dlaczego statek ma przechył? = Why does the ship have a list?
+Bo ładunek jest z jednej strony. = Because the cargo is on one side.
+Czy to jest niebezpieczne? = Is that dangerous?
+Trochę. Trzeba go przesunąć. = A little. We need to move it.
+@9
+pompa = pump ; ciśnienie = pressure ; zawór = valve ; rura = pipe ; zbiornik = tank
+? One word, two verbs: *otwieram* = I am opening, *otworzę* = I will open.
+Czy pompa działa? = Is the pump working?
+Tak, ale ciśnienie jest niskie. = Yes, but the pressure is low.
+Czy zawór jest otwarty? = Is the valve open?
+Nie. Już otwieram. = No. I'm opening it now.
+@10
+rysunek = drawing ; skala = scale ; grubość = thickness ; cienki = thin ; wzór = formula, pattern
+? *jest* + *-ny / -ony*: *rysunek jest gotowy*, *blacha jest zrobiona ze stali* = is made of steel.
+Masz ten rysunek? = Do you have that drawing?
+Tak, jest na biurku. = Yes, it is on the desk.
+Jaka jest grubość blachy? = What is the thickness of the plate?
+Dziesięć milimetrów. = Ten millimetres.
+@11
+bitwa = battle ; okręt = warship ; flaga = flag ; zatoka = bay ; wróg = enemy
+? *który* = who, which: *okręt, który wygrał* = the ship that won.
+Kiedy była bitwa pod Oliwą? = When was the Battle of Oliwa?
+W 1627 roku. = In 1627.
+Kto wygrał? = Who won?
+Wygrała polska flota. = The Polish fleet won.
+@12
+gaz = gas ; ropa = crude oil ; rurociąg = pipeline ; cena = price ; rynek = market
+? *od* + genitive: *To zależy od ceny* = It depends on the price.
+Czy gaz jest drogi? = Is gas expensive?
+To zależy od rynku. = It depends on the market.
+Skąd jest ten gaz? = Where is this gas from?
+Z Norwegii. = From Norway.
+@13
+węgiel = coal ; kopalnia = mine ; kolej = railway ; przemysł = industry ; Śląsk = Silesia
+? Going to a place: *do* + genitive. *Jadę do kopalni*, *jadę do Warszawy*.
+Skąd jest twój kolega? = Where is your friend from?
+Ze Śląska. = From Silesia.
+Gdzie pracuje? = Where does he work?
+W kopalni węgla. = In a coal mine.
+@14
+człowiek = person ; ręka = hand ; oko = eye ; dom = house ; droga = road
+? *iść* = go once, now (*idę do domu*). *chodzić* = go regularly (*chodzę do pracy*).
+Dokąd idziesz? = Where are you going?
+Idę do domu. = I'm going home.
+Widzisz ten statek? = Do you see that ship?
+Tak, jest bardzo ważny. = Yes, it is very important.
+@15
+fala = wave ; wiatr = wind ; sztorm = storm ; rufa = stern ; pokład = deck
+? No subject needed: *trzeba* = one must, *można* = one may, *nie wolno* = it is forbidden.
+Jaka jest pogoda? = What is the weather like?
+Jest silny wiatr i duża fala. = There is a strong wind and a big swell.
+Czy można wyjść na pokład? = Can we go out on deck?
+Nie, teraz nie wolno. = No, it is not allowed now.
+@16
+drgania = vibration ; sztywny = stiff ; własny = own ; pękać = to crack ; unikać = to avoid
+? *być* + noun → instrumental: *jestem inżynierem*. *być* + adjective stays: *jestem zmęczony*.
+Skąd są te drgania? = Where is this vibration from?
+Z wirnika pompy. = From the pump rotor.
+Czy to problem? = Is it a problem?
+Tak, rura może pęknąć. = Yes, the pipe may crack.
+@17
+żelazo = iron ; stop = alloy ; twardy = hard ; kruchy = brittle ; próbka = sample
+? Prefixes give direction: *wejść* = go in, *wyjść* = go out, *przyjść* = arrive on foot.
+Czy ta stal jest twarda? = Is this steel hard?
+Tak, ale nie jest krucha. = Yes, but it is not brittle.
+Masz próbkę? = Do you have a sample?
+Tak, jedną. = Yes, one.
+@18
+podróż = journey ; pasażer = passenger ; załoga = crew ; kapitan = captain ; bandera = ship's flag
+? Reported speech is easy: the tense stays. *Powiedział, że jest chory* = He said he was ill.
+Co powiedział kapitan? = What did the captain say?
+Powiedział, że płyniemy jutro. = He said that we sail tomorrow.
+Ilu jest pasażerów? = How many passengers are there?
+Prawie stu. = Almost a hundred.
+@19
+lód = ice ; szlak = route ; skrót = shortcut ; koszt = cost ; opłata = fee
+? *po* + locative has two uses: *po pracy* = after work, *po lodzie* = across the ice.
+Czy ten szlak jest krótszy? = Is this route shorter?
+Tak, ale jest dużo lodu. = Yes, but there is a lot of ice.
+Czy opłata jest wysoka? = Is the fee high?
+Tak, koszt jest duży. = Yes, the cost is high.
+@20
+kanał = canal ; śluza = lock ; poziom = level ; barka = barge ; szczyt = top, peak
+? Position with *przed, za, nad, pod* takes the instrumental: *przed śluzą* = in front of the lock.
+Gdzie jest barka? = Where is the barge?
+Stoi przed śluzą. = It is waiting in front of the lock.
+Długo czekamy? = Do we wait long?
+Nie, piętnaście minut. = No, fifteen minutes.
+@21
+remont = renovation, refit ; rdza = rust ; farba = paint ; przeciek = leak ; naprawiać = to repair
+? *naprawiam* = I am repairing. *naprawię* = I will repair and finish it.
+Kiedy kończy się remont? = When does the refit end?
+W piątek. = On Friday.
+Czy jest dużo rdzy? = Is there a lot of rust?
+Tak, potrzebujemy farby. = Yes, we need paint.
+@22
+kotwica = anchor ; łańcuch = chain ; burta = ship's side ; dno = bottom ; lina = rope, line
+? Commands: *rzuć!* to one person, *rzućcie!* to several. Politely: *proszę rzucić*.
+Gdzie jest kotwica? = Where is the anchor?
+Już jest na dnie. = It is already on the bottom.
+Czy lina jest dobra? = Is the line good?
+Tak, jest nowa. = Yes, it is new.
+@23
+napęd = propulsion ; przekładnia = gearbox ; opór = resistance ; awaria = breakdown ; sprzęgło = clutch
+? *mieć* + accusative: *mamy awarię* = we have a breakdown. Feminine *-a* becomes *-ę*.
+Co się stało? = What happened?
+Mamy awarię sprzęgła. = The clutch has broken down.
+Czy przekładnia działa? = Does the gearbox work?
+Tak, przekładnia działa dobrze. = Yes, the gearbox works well.
+@24
+spoina = weld ; łuk = arc, bow ; wada = defect ; dźwięk = sound ; jakość = quality
+? *szukać* takes the genitive: *szukam wady* = I'm looking for a defect.
+Jaka jest jakość spoiny? = What is the quality of the weld?
+Dobra, ale jest mała wada. = Good, but there is a small defect.
+Gdzie? = Where?
+Tutaj, na końcu. = Here, at the end.
+@25
+łódź = boat ; przepis = rule ; alarm = alarm ; wina = fault ; ostrzegać = to warn
+? *przez* + accusative names the cause: *przez błąd* = because of a mistake.
+Czy to jest alarm? = Is this an alarm?
+Tak, ale tylko próbny. = Yes, but it is only a drill.
+Gdzie jest nasza łódź? = Where is our boat?
+Na prawej burcie. = On the starboard side.
+@26
+prawo = law, right ; ląd = land ; dostęp = access ; spór = dispute ; szkoda = damage
+? *powinien* = should: a man *powinien*, a woman *powinna*, more people *powinni*.
+Czy mamy prawo tu płynąć? = Do we have the right to sail here?
+Tak, to jest morze otwarte. = Yes, this is the open sea.
+Czy powinniśmy dzwonić? = Should we call?
+Nie, to nie jest konieczne. = No, it is not necessary.
+@27
+powtórka = review ; pamięć = memory ; przyczyna = cause ; skutek = effect ; wniosek = conclusion
+? *bo* = because, *więc* = so: *Jest awaria, więc czekamy.* A comma always goes before them.
+Dlaczego robimy powtórkę? = Why are we doing a review?
+Bo pamięć jest krótka. = Because memory is short.
+Jaki jest wniosek? = What is the conclusion?
+Trzeba ćwiczyć codziennie. = You have to practise every day.
+@28
+wskaźnik = indicator ; zespół = team, unit ; siłownik = actuator ; niezależny = independent ; płetwa = fin, blade
+? *w razie* + genitive = in case of: *w razie awarii* = in case of a breakdown.
+Co robić w razie awarii steru? = What do we do if the rudder fails?
+Włączyć drugą pompę. = Switch on the second pump.
+Czy są niezależne? = Are they independent?
+Tak, każda ma swój silnik. = Yes, each has its own motor.
+@29
+wydajność = output ; wysokość = height, head ; krzywa = curve ; łopatka = blade ; obieg = circuit
+? Many technical adjectives end in *-owy*: *pompa → pompowy*, *gaz → gazowy*, *silnik → silnikowy*.
+Jaka jest wydajność pompy? = What is the output of the pump?
+Sto metrów sześciennych na godzinę. = A hundred cubic metres per hour.
+Czy to wystarczy? = Is that enough?
+Tak, na jeden obieg. = Yes, for one circuit.
+@30
+otwór = hole ; wałek = small shaft ; pasować = to fit ; klasa = class, grade ; graniczny = limit (adj.)
+? Decimals: *0,5* is *zero przecinek pięć*. Polish writes a comma, not a point.
+Czy wałek pasuje? = Does the shaft fit?
+Nie, otwór jest za mały. = No, the hole is too small.
+O ile za mały? = Too small by how much?
+O jedną dziesiątą milimetra. = By a tenth of a millimetre.
+@31
+żaglowiec = sailing ship ; parowiec = steamship ; para = steam ; maszyna = machine ; prędkość = speed
+? A process: *płynął* = was sailing. A result: *przypłynął* = arrived.
+Co jest szybsze? = What is faster?
+Parowiec, bo ma maszynę. = The steamship, because it has an engine.
+A żaglowiec? = And the sailing ship?
+On potrzebuje wiatru. = It needs wind.
+@32
+kontener = container ; ładować = to load ; tor = track ; inwestycja = investment ; konkurencja = competition
+? Comparison: *większy niż* or *większy od* + genitive: *większy od Gdyni*.
+Który port jest większy? = Which port is bigger?
+Gdańsk jest większy niż Gdynia. = Gdańsk is bigger than Gdynia.
+Czy ładujemy kontenery? = Are we loading containers?
+Tak, od rana. = Yes, since the morning.
+@33
+stan = state, condition ; policja = police ; czołg = tank ; opozycja = opposition ; okrągły = round
+? Years: *w 1981 roku* is read *w tysiąc dziewięćset osiemdziesiątym pierwszym roku*.
+Kiedy był stan wojenny? = When was martial law?
+Zaczął się w 1981 roku. = It started in 1981.
+A Okrągły Stół? = And the Round Table?
+W 1989 roku. = In 1989.
+@34
+instrukcja = manual ; liczba = number ; cytat = quotation ; porównanie = comparison ; blok = block
+? Read a fraction like this: *1/2* = *jedna druga* or *pół*, *1,5* = *półtora*.
+Gdzie jest instrukcja? = Where is the manual?
+Leży obok pompy. = It is lying next to the pump.
+Czy jest po polsku? = Is it in Polish?
+Tak, i po angielsku. = Yes, and in English.
+@35
+śruba = propeller, screw ; tuleja = sleeve ; gwint = thread ; piasta = hub ; uszczelnienie = seal
+? Compound adjectives use *-o-* or a number: *szybkoobrotowy* = high-speed, *dwuśrubowy* = twin-screw.
+Ile śrub ma ten statek? = How many propellers does this ship have?
+Dwie. = Two.
+Czy uszczelnienie jest nowe? = Is the seal new?
+Nie, trzeba je wymienić. = No, it needs replacing.
+@36
+suw = stroke ; zapłon = ignition ; wydech = exhaust ; korba = crank ; świeca = spark plug, candle
+? Order words: *najpierw* = first, *potem* = then, *na końcu* = at the end.
+Co jest najpierw? = What comes first?
+Najpierw ssanie, potem sprężanie. = First intake, then compression.
+A na końcu? = And at the end?
+Na końcu jest wydech. = At the end there is the exhaust.
+@37
+widok = view ; kąt = angle, corner ; równoległy = parallel ; arkusz = sheet ; znak = sign
+? *na* + locative = where: *na rysunku*. *na* + accusative = where to: *patrzę na rysunek*.
+Co jest na rysunku? = What is on the drawing?
+Widok z góry. = A view from above.
+Jaki jest kąt? = What is the angle?
+Dziewięćdziesiąt stopni. = Ninety degrees.
+@38
+konwój = convoy ; niszczyciel = destroyer ; strata = loss ; sojusznik = ally ; wybuch = explosion
+? “How many” + people uses *ilu*, with things *ile*: *ilu ludzi*, *ile okrętów*.
+Ile okrętów ma konwój? = How many ships does the convoy have?
+Czterdzieści. = Forty.
+Czy były straty? = Were there losses?
+Tak, dwa statki. = Yes, two ships.
+@39
+kabel = cable ; sieć = network ; dane = data ; dowód = proof, ID ; czujnik = sensor
+? *dane* is always plural: *dane są*, *nie mam danych* = I have no data.
+Dlaczego nie ma internetu? = Why is there no internet?
+Kabel jest uszkodzony. = The cable is damaged.
+Czy mamy dane z czujnika? = Do we have data from the sensor?
+Tak, są już na dysku. = Yes, they are already on the drive.
+@40
+spółka = company ; kryzys = crisis ; przejąć = to take over ; odbudowa = rebuilding ; tonaż = tonnage
+? *po* + locative = after: *po wojnie* = after the war, *po obiedzie* = after lunch.
+Co było po wojnie? = What happened after the war?
+Odbudowa floty. = The rebuilding of the fleet.
+Czy to była duża spółka? = Was it a big company?
+Tak, miała dużo statków. = Yes, it had many ships.
+@41
+cykl = cycle ; przekrój = cross-section ; kabel = cable ; śruba = propeller ; konwój = convoy
+? To say what you like doing: *lubię* + infinitive. *Lubię czytać o statkach.*
+Który temat lubisz? = Which topic do you like?
+Lubię silniki. = I like engines.
+A historia? = And history?
+Też jest ciekawa. = It is interesting too.
+@42
+balast = ballast ; gródź = bulkhead ; trym = trim ; zalać = to flood ; wodoszczelny = watertight
+? *drzwi* (door) is plural only, like English “scissors”: *drzwi są zamknięte* = the door is closed.
+Po co jest balast? = What is ballast for?
+Statek jest wtedy stabilny. = The ship is stable then.
+Czy drzwi są wodoszczelne? = Is the door watertight?
+Tak, ale muszą być zamknięte. = Yes, but it must be closed.
+@43
+sprężarka = compressor ; chłodnica = cooler ; butla = gas bottle ; rozruch = start-up ; suszyć = to dry
+? *możemy* + infinitive = we can, we may: *możemy zacząć* = we can start.
+Czy butla jest pełna? = Is the bottle full?
+Prawie. Ma trzydzieści barów. = Almost. It has thirty bar.
+Możemy zacząć rozruch? = Can we start up?
+Tak, wszystko gotowe. = Yes, everything is ready.
+@44
+świadectwo = certificate ; rejestr = register ; nadzór = supervision ; ważność = validity ; wyposażenie = equipment
+? *do* + date = until: *ważne do piątku*, *ważne do końca roku*.
+Czy świadectwo jest ważne? = Is the certificate valid?
+Tak, do końca roku. = Yes, until the end of the year.
+Kto robi przegląd? = Who does the survey?
+Inspektor z rejestru. = A surveyor from the register.
+@45
+bursztyn = amber ; drewno = wood ; traktat = treaty ; potęga = power ; przywilej = privilege
+? *z* + genitive = made of: *z drewna*, *z bursztynu*, *ze stali*.
+Z czego jest ten dom? = What is this house made of?
+Z drewna. = Of wood.
+Gdzie kupię bursztyn? = Where can I buy amber?
+W Gdańsku, na Starym Mieście. = In Gdańsk, in the Old Town.
+@46
+głęboki = deep ; ruda = ore ; zasoby = resources ; obszar = area ; dziedzictwo = heritage
+? Size questions: *Jak głęboki…?* = How deep…? *Jak duży…?* = How big…?
+Jak głęboki jest ocean? = How deep is the ocean?
+Tutaj cztery kilometry. = Here, four kilometres.
+Co jest na dnie? = What is on the bottom?
+Ruda i różne metale. = Ore and various metals.
+@47
+wieś = village ; rybak = fisherman ; okno = window ; dworzec = station ; kamień = stone
+? *kiedyś* = once, in the past; *teraz* = now. *Kiedyś była tu wieś, teraz jest miasto.*
+Czy Gdynia to stare miasto? = Is Gdynia an old city?
+Nie, kiedyś to była wieś. = No, it used to be a village.
+Kto tam mieszkał? = Who lived there?
+Głównie rybacy. = Mostly fishermen.
+@48
+ruch = movement, traffic ; port = port ; balast = ballast ; bursztyn = amber ; klasa = class
+? *duży ruch* = heavy traffic. Nouns ending in a consonant are usually masculine: *ten ruch*.
+Dlaczego stoimy? = Why have we stopped?
+Jest duży ruch. = There is a lot of traffic.
+W porcie też? = In the port too?
+Tak, wszędzie. = Yes, everywhere.
+@49
+kierunek = direction ; strumień = stream ; tunel = tunnel ; manewr = manoeuvre ; holownik = tug
+? *w lewo* = to the left, *w prawo* = to the right, *prosto* = straight on.
+W którym kierunku płyniemy? = Which direction are we sailing?
+Teraz w lewo. = Now to the left.
+Potrzebujemy holownika? = Do we need a tug?
+Nie, mamy ster strumieniowy. = No, we have a thruster.
+@50
+turbina = turbine ; spaliny = exhaust gas ; dysza = nozzle ; opóźnienie = delay ; powietrze = air
+? *mieć opóźnienie* = to be late (trains, projects): *pociąg ma opóźnienie*.
+Co napędza turbinę? = What drives the turbine?
+Spaliny z silnika. = The exhaust gas from the engine.
+Dlaczego jest opóźnienie? = Why is there a delay?
+Turbina musi przyspieszyć. = The turbine has to speed up.
+@51
+żywica = resin ; włókno = fibre ; warstwa = layer ; forma = mould ; rdzeń = core
+? Ordinals agree like adjectives: *pierwsza warstwa*, *drugi dzień*, *trzecie okno*.
+Ile warstw robimy? = How many layers are we making?
+Trzy. = Three.
+Czy pierwsza jest sucha? = Is the first one dry?
+Jeszcze nie. = Not yet.
+@52
+gwiazda = star ; słońce = sun ; kurs = course ; zegar = clock ; wyprawa = expedition
+? Directions: *na północ* = to the north, *na południe*, *na wschód*, *na zachód*.
+Jaki mamy kurs? = What is our course?
+Płyniemy na zachód. = We are sailing west.
+Widzisz gwiazdy? = Do you see the stars?
+Nie, jest za jasno. = No, it is too bright.
+@53
+wąski = narrow ; gardło = throat ; tankowiec = tanker ; pirat = pirate ; omijać = to avoid, go round
+? Opposites help: *wąski ↔ szeroki*, *krótki ↔ długi*, *drogi ↔ tani*.
+Czy ta cieśnina jest wąska? = Is this strait narrow?
+Tak, i jest duży ruch. = Yes, and there is heavy traffic.
+Możemy ją ominąć? = Can we go round it?
+Tak, ale to długa droga. = Yes, but it is a long way.
+@54
+brzeg = shore, bank ; wyspa = island ; zachód = west ; wschód = east ; mieszkać = to live
+? *mieszkam w* + locative: *w Warszawie*, *w Szczecinie*. On an island: *na wyspie*.
+Gdzie mieszkasz? = Where do you live?
+Mieszkam w Warszawie, na Woli. = I live in Warsaw, in Wola.
+Gdzie leży Szczecin? = Where is Szczecin?
+Na zachodzie, nad Odrą. = In the west, on the Oder.
+@55
+pogłębiarka = dredger ; rzeka = river ; gwiazda = star ; warstwa = layer ; wyspa = island
+? *nad* + instrumental with water: *nad morzem* = at the seaside, *nad rzeką* = by the river.
+Gdzie byłeś w weekend? = Where were you at the weekend?
+Byłem nad morzem. = I was at the seaside.
+Co widziałeś? = What did you see?
+Pogłębiarkę i dwa statki. = A dredger and two ships.
+@56
+stępka = keel ; wręga = frame ; poszycie = plating ; żebro = rib ; podwójny = double
+? *składa się z* + genitive = consists of: *Kadłub składa się z wręg i poszycia.*
+Co to jest stępka? = What is a keel?
+To najniższa część kadłuba. = It is the lowest part of the hull.
+Czy dno jest podwójne? = Is the bottom double?
+Tak, tak jest bezpieczniej. = Yes, it is safer that way.
+@57
+ciepło = heat, warm ; płyta = plate ; słony = salty ; słodki = sweet, fresh ; chłodzić = to cool
+? *jest ciepło* = it is warm, *jest zimno* = it is cold. No word for “it”.
+Czy ta woda jest słona? = Is this water salty?
+Tak, to woda morska. = Yes, it is sea water.
+Co chłodzi silnik? = What cools the engine?
+Woda słodka. = Fresh water.
+@58
+paliwo = fuel ; wodór = hydrogen ; gaz ziemny = natural gas ; energia = energy ; zasięg = range
+? *na* + accusative = runs on: *silnik na gaz*, *samochód na prąd*.
+Na co jest ten silnik? = What does this engine run on?
+Na gaz ziemny. = On natural gas.
+Jaki zasięg ma statek? = What range does the ship have?
+Bardzo duży. = A very long one.
+@59
+herbata = tea ; pieprz = pepper ; akcja = share ; kapitał = capital ; kolonia = colony
+? *Poproszę* + accusative = I'd like: *Poproszę herbatę* (not *herbata*).
+Co pijesz? = What are you drinking?
+Herbatę z Indii. = Tea from India.
+Czy była droga? = Was it expensive?
+Dziś nie, kiedyś tak. = Not today, but it used to be.
+@60
+czarny = black ; pokój = peace, room ; zakaz = ban ; państwo = state ; Turcja = Turkey
+? *nie wolno* + infinitive = must not: *Tu nie wolno parkować.*
+Czy możemy tu wpłynąć? = Can we sail in here?
+Nie, tu jest zakaz. = No, there is a ban here.
+Kto decyduje? = Who decides?
+Turcja. = Turkey.
+@61
+fabryka = factory ; zakład = plant ; bezrobocie = unemployment ; trójkąt = triangle ; lotnictwo = aviation
+? *dużo* + genitive: *dużo pracy*, *dużo fabryk*, *mało czasu*.
+Czy było bezrobocie? = Was there unemployment?
+Tak, bardzo duże. = Yes, a lot.
+Co zbudowano? = What was built?
+Nowe fabryki i nowe miasto. = New factories and a new city.
+@62
+puszcza = forest ; herbata = tea ; fabryka = factory ; zakaz = ban ; pokój = room, peace
+? *w weekend* = at the weekend, *w sobotę* = on Saturday, *we wtorek* = on Tuesday.
+Co robisz w sobotę? = What are you doing on Saturday?
+Jadę do puszczy. = I'm going to the forest.
+Sam? = On your own?
+Nie, z kolegą. = No, with a friend.
+@63
+olej = oil ; filtr = filter ; maszynownia = engine room ; wyciek = leak ; osad = sediment
+? *poniżej* / *powyżej* + genitive = below / above: *poniżej zera* = below zero.
+Skąd jest ten olej? = Where is this oil from?
+Jest wyciek w maszynowni. = There is a leak in the engine room.
+Czy filtr jest czysty? = Is the filter clean?
+Nie, trzeba go wymienić. = No, it needs replacing.
+@64
+hałas = noise ; próżnia = vacuum ; pęcherzyk = bubble ; objaw = symptom ; zapas = reserve
+? *słyszę* = I hear, *słychać* = one can hear: *Słychać hałas.*
+Słyszysz ten hałas? = Do you hear that noise?
+Tak, to pompa. = Yes, it is the pump.
+Dlaczego hałasuje? = Why is it noisy?
+Filtr jest zatkany. = The filter is blocked.
+@65
+badanie = examination ; kontrola = inspection ; szczelina = gap ; rosnąć = to grow ; trwałość = durability
+? *od* = since, for: *od roku* = for a year, *od poniedziałku* = since Monday. The verb stays present.
+Od kiedy jest to pęknięcie? = Since when has this crack been here?
+Od miesiąca. = For a month.
+Czy rośnie? = Is it growing?
+Tak, powoli. = Yes, slowly.
+@66
+maszt = mast ; linia = line ; sygnał = signal ; ranny = wounded ; Hiszpan = Spaniard
+? Nationalities take a capital letter: *Hiszpan, Hiszpanka*. Adjectives do not: *hiszpański*.
+Jesteś Hiszpanem? = Are you Spanish?
+Tak, jestem z Hiszpanii. = Yes, I am from Spain.
+Znasz bitwę pod Trafalgarem? = Do you know the Battle of Trafalgar?
+Tak, była w 1805 roku. = Yes, it was in 1805.
+@67
+wejście = entrance ; wyjście = exit ; głębokość = depth ; jacht = yacht ; rocznica = anniversary
+? *w-* = in, *wy-* = out: *wejście / wyjście*, *wjazd / wyjazd*, *wchodzić / wychodzić*.
+Gdzie jest wejście? = Where is the entrance?
+Tam, po lewej stronie. = There, on the left.
+Czy jacht może wpłynąć? = Can a yacht sail in?
+Tak, tu jest głęboko. = Yes, it is deep here.
+@68
+poczta = post office ; samolot = plane ; obrona = defence ; pomnik = monument ; mur = wall
+? Dates: *pierwszego września* = on the first of September. Day and month are in the genitive.
+Co to za pomnik? = What monument is that?
+To Westerplatte. = It is Westerplatte.
+Kiedy zaczęła się wojna? = When did the war begin?
+Pierwszego września 1939 roku. = On 1 September 1939.
+@69
+większość = most ; poczta = post office ; wyjście = exit ; samolot = plane ; kontrola = inspection
+? *większość* + genitive takes a singular verb: *Większość ludzi mówi po polsku.*
+Czy wszyscy mówią po polsku? = Does everyone speak Polish?
+Większość tak. = Most do.
+A ty? = And you?
+Ja się uczę. = I am learning.
+@70
+choroba = illness ; choroba morska = seasickness ; komfort = comfort ; podnosić = to raise ; zmniejszać = to reduce
+? *-się* makes a verb happen by itself: *zmniejszam* = I reduce, *zmniejsza się* = it decreases.
+Masz chorobę morską? = Are you seasick?
+Trochę. Statek bardzo się kołysze. = A little. The ship is rolling a lot.
+Czy są stabilizatory? = Are there stabilisers?
+Tak, już działają. = Yes, they are working now.
+@71
+prąd = electric current ; światło = light ; bezpiecznik = fuse ; bateria = battery ; włączać = to switch on
+? *włączyć* = on, *wyłączyć* = off: *Włącz światło! Wyłącz telefon!*
+Dlaczego nie ma światła? = Why is there no light?
+Nie ma prądu. = There is no power.
+Gdzie są bezpieczniki? = Where are the fuses?
+W szafce przy drzwiach. = In the cabinet by the door.
+@72
+czynsz = rent ; kaucja = deposit ; rachunek = bill ; meble = furniture ; winda = lift
+? Polite requests: *Czy mogę…?* = May I…? *Czy mógłby pan…?* = Could you…? (to a man)
+Ile wynosi czynsz? = How much is the rent?
+Trzy tysiące złotych. = Three thousand zlotys.
+Czy jest winda? = Is there a lift?
+Tak, i są nowe meble. = Yes, and there is new furniture.
+@73
+gęsty = thick ; rzadki = thin, rare ; miedź = copper ; nacisk = pressure ; próbka = sample
+? *im… tym…* = the more… the more…: *im cieplej, tym lepiej* = the warmer, the better.
+Czy ten olej jest gęsty? = Is this oil thick?
+Tak, bo jest zimny. = Yes, because it is cold.
+A kiedy jest ciepły? = And when it is warm?
+Wtedy jest rzadki. = Then it is thin.
+@74
+wrak = wreck ; muzeum = museum ; nurek = diver ; dąb = oak ; zwiedzać = to visit, tour
+? *muzeum* does not change in the singular: *w muzeum*, *do muzeum*. Plural: *muzea*.
+Co chcesz zwiedzić? = What do you want to visit?
+Muzeum okrętu Wasa. = The Vasa ship museum.
+Gdzie ono jest? = Where is it?
+W Sztokholmie. = In Stockholm.
+@75
+elektrownia = power station ; farma wiatrowa = wind farm ; noga = leg ; fundament = foundation ; wynosić = to amount to
+? *O ile więcej?* = How much more? *o dziesięć* = by ten. *dwa razy więcej* = twice as much.
+Co widać na morzu? = What can be seen at sea?
+To farma wiatrowa. = It is a wind farm.
+Czy jest duża? = Is it big?
+Tak, dwa razy większa niż stara. = Yes, twice as big as the old one.
+@76
+spotkanie = meeting ; termin = deadline, date ; oferta = offer ; załącznik = attachment ; wysyłać = to send
+? A work e-mail starts *Dzień dobry,* or *Szanowny Panie / Szanowna Pani,* and ends *Z poważaniem*.
+O której jest spotkanie? = What time is the meeting?
+O dziesiątej. = At ten.
+Wysłałeś ofertę? = Did you send the offer?
+Tak, jest w załączniku. = Yes, it is in the attachment.
+@77
+dar = gift ; wachta = watch, shift ; absolwent = graduate ; zbierać = to collect ; regaty = regatta
+? *lata* and *lat* = years: *dwa lata*, but *pięć lat*. Your age: *Mam dwadzieścia pięć lat.*
+Ile lat ma ten żaglowiec? = How old is this sailing ship?
+Ponad sto. = Over a hundred.
+Gdzie stoi? = Where is it moored?
+W Gdyni. = In Gdynia.
+@78
+metal = metal ; cynk = zinc ; chronić = to protect ; zamiast = instead of ; dlatego = that is why
+? *dlatego* = that's why, *dlatego że* / *bo* = because. *Pada, dlatego jadę tramwajem.*
+Po co jest ten cynk? = What is this zinc for?
+Chroni stal. = It protects the steel.
+Czy go ubywa? = Does it wear away?
+Tak, dlatego go wymieniamy. = Yes, that is why we replace it.
+@79
+sprzedawać = to sell ; kupować = to buy ; jedwab = silk ; pas = belt, lane ; warunek = condition
+? *kupuję coś komuś* = I buy something for someone: *Kupuję mamie herbatę.*
+Do kogo należy ten port? = Who does this port belong to?
+Do dużej firmy. = To a big company.
+Kto go sprzedał? = Who sold it?
+Państwo. = The state.
+@80
+leżeć = to lie ; według = according to ; jedwab = silk ; metal = metal ; muzeum = museum
+? *stoi* for upright things, *leży* for flat ones: *butelka stoi*, *książka leży*.
+Gdzie leży Pireus? = Where is Piraeus?
+W Grecji. = In Greece.
+Gdzie leży mój telefon? = Where is my phone?
+Na stole. = On the table.
+@81
+echo = echo ; sekunda = second ; dzielić = to divide ; mielizna = shallows ; pionowy = vertical
+? Sums aloud: *dwa plus dwa to cztery*, *dziesięć podzielić przez dwa to pięć*.
+Jaka jest głębokość? = What is the depth?
+Dwadzieścia metrów. = Twenty metres.
+Czy tu jest mielizna? = Are there shallows here?
+Tak, trzeba uważać. = Yes, we have to be careful.
+@82
+lekarz = doctor ; apteka = pharmacy ; recepta = prescription ; głowa = head ; gorączka = fever
+? *Boli mnie głowa* = My head hurts. More than one: *Bolą mnie plecy*.
+Co panu dolega? = What is the matter?
+Boli mnie głowa. = I have a headache.
+Czy ma pan gorączkę? = Do you have a fever?
+Nie, tylko kaszel. = No, only a cough.
+@83
+tlen = oxygen ; kwas = acid ; komin = funnel, chimney ; strefa = zone ; usuwać = to remove
+? *z* + genitive = out of: *dym z komina*, *woda z rury*, *jestem z Hiszpanii*.
+Co wychodzi z komina? = What is coming out of the funnel?
+Czyste spaliny. = Clean exhaust gas.
+Czy jesteśmy w strefie? = Are we in the zone?
+Tak, od rana. = Yes, since the morning.
+@84
+zaczynać = to begin ; kończyć = to finish ; jezioro = lake ; komar = mosquito ; ocean = ocean
+? *zaczynam* / *kończę* + infinitive (imperfective): *Zaczynam rozumieć.* = I'm starting to understand.
+O której kończysz pracę? = What time do you finish work?
+O siedemnastej. = At five p.m.
+A kiedy zaczynasz? = And when do you start?
+O dziewiątej. = At nine.
+@85
+pożar = fire (accident) ; ogień = fire ; dym = smoke ; gaśnica = fire extinguisher ; wąż = hose, snake
+? Emergency numbers: *straż pożarna 998*, all services *112*. *Pali się!* = Fire!
+Czujesz dym? = Can you smell smoke?
+Tak! Pali się! = Yes! Fire!
+Gdzie jest gaśnica? = Where is the fire extinguisher?
+Przy drzwiach. = By the door.
+@86
+rozmowa = conversation ; doświadczenie = experience ; pracownik = employee ; studia = studies ; kierownik = manager
+? *od* + genitive + present: *Pracuję tu od pół roku* = I have worked here for half a year.
+Jakie ma pan doświadczenie? = What experience do you have?
+Pracuję jako inżynier. = I work as an engineer.
+Od kiedy? = Since when?
+Od dwóch lat. = For two years.
+@87
+nauka = science, learning ; biegun = pole ; ciemny = dark ; imię = first name ; nazwisko = surname
+? *Mam na imię…* = my first name is…, *Nazywam się…* = my (full) name is…
+Jak się pan nazywa? = What is your name?
+Nazywam się Marek Nowak. = My name is Marek Nowak.
+Kim był Arctowski? = Who was Arctowski?
+Był polskim naukowcem. = He was a Polish scientist.
+@88
+lodówka = fridge ; mięso = meat ; warzywa = vegetables ; owoce = fruit ; szczelny = airtight
+? *warzywa* and *owoce* are plural: *owoce są świeże*. Lots of: *dużo owoców*, *dużo warzyw*.
+Co jest w lodówce? = What is in the fridge?
+Mięso i warzywa. = Meat and vegetables.
+A owoce? = And fruit?
+Nie ma. Trzeba kupić. = There isn't any. We need to buy some.
+@89
+sąsiad = neighbour ; łazienka = bathroom ; pralka = washing machine ; mokry = wet ; szczęście = luck, happiness
+? *zapomniałem* (man) / *zapomniałam* (woman) = I forgot. *Przepraszam, zapomniałem!*
+Dlaczego podłoga jest mokra? = Why is the floor wet?
+Pralka się zepsuła. = The washing machine broke down.
+Czy sąsiad już wie? = Does the neighbour know yet?
+Tak, przeprosiłem go. = Yes, I apologised to him.
+@90
+niebezpieczny = dangerous ; powstać = to arise ; sąsiad = neighbour ; lodówka = fridge ; dym = smoke
+? *nie-* turns an adjective round: *bezpieczny / niebezpieczny*, *drogi / niedrogi*.
+Czy to jest niebezpieczne? = Is this dangerous?
+Nie, to bezpieczne. = No, it is safe.
+Jesteś pewien? = Are you sure?
+Tak, sprawdziłem. = Yes, I checked.
+@91
+kocioł = boiler ; pomoc = help ; palnik = burner ; sadza = soot ; doba = 24 hours
+? *pomagać* + dative: *pomagam koledze*, *pomóż mi!* = help me!
+Możesz mi pomóc? = Can you help me?
+Jasne, w czym? = Sure, with what?
+Kocioł nie działa. = The boiler is not working.
+Sprawdźmy palnik. = Let's check the burner.
+@92
+pociąg = train ; bilet = ticket ; peron = platform ; przesiadka = change (of trains) ; czekać = to wait
+? *czekać na* + accusative: *czekam na pociąg*, *czekam na ciebie*.
+Z którego peronu jedzie pociąg? = Which platform does the train go from?
+Z peronu trzeciego. = From platform three.
+Czy jest przesiadka? = Is there a change?
+Tak, w Iławie. = Yes, in Iława.
+@93
+ładunek = cargo ; hak = hook ; hamulec = brake ; ważyć = to weigh ; tona = tonne
+? *waży* + number: *waży dwie tony*, *waży pięć ton*. *Ile ważysz?* = How much do you weigh?
+Ile waży ładunek? = How much does the cargo weigh?
+Dwanaście ton. = Twelve tonnes.
+Czy hak jest zamknięty? = Is the hook closed?
+Tak, można podnosić. = Yes, you can lift.
+@94
+góra lodowa = iceberg ; rakieta = rocket, flare ; szalupa = lifeboat ; odpowiadać = to answer ; przeżyć = to survive
+? *za mało* = too few, *za dużo* = too many, + genitive: *za mało szalup*.
+Co stało się z Titanikiem? = What happened to the Titanic?
+Uderzył w górę lodową. = It hit an iceberg.
+Czy było dużo szalup? = Were there many lifeboats?
+Nie, było ich za mało. = No, there were too few.
+@95
+butelka = bottle ; gość = guest ; bok = side ; blok = block ; pływający = floating
+? *z okazji* + genitive = on the occasion of: *z okazji urodzin*. *Na zdrowie!* = Cheers!
+Kiedy jest wodowanie? = When is the launch?
+Jutro o dwunastej. = Tomorrow at twelve.
+Ilu będzie gości? = How many guests will there be?
+Około stu. = About a hundred.
+@96
+usterka = fault ; raport = report ; zgłosić = to report ; pilny = urgent ; część zamienna = spare part
+? Phone opening: *Dzień dobry, chciałbym zgłosić usterkę.* A woman says *chciałabym*.
+Chciałbym zgłosić usterkę. Czy mogę teraz? = I would like to report a fault. May I now?
+Tak, co się stało? = Yes, what happened?
+Cieknie pompa. Czy to pilne? = The pump is leaking. Is that urgent?
+Tak, zaraz przyjdę. = Yes, I will come right away.
+@97
+nauczyciel = teacher ; sklep = shop ; warsztat = workshop ; ojciec = father ; syn = son
+? *zostać* + instrumental = to become: *został inżynierem*, *została nauczycielką*.
+Kim był Cegielski? = Who was Cegielski?
+Najpierw był nauczycielem. = First he was a teacher.
+A potem? = And then?
+Potem miał fabrykę. = Then he had a factory.
+@98
+lekki = light ; czysty = clean ; brudny = dirty ; talerz = plate ; ściana = wall
+? *lekki → lżejszy*, *ciężki → cięższy*: *Olej jest lżejszy od wody.*
+Czy to paliwo jest czyste? = Is this fuel clean?
+Nie, jest w nim woda. = No, there is water in it.
+Co jest lżejsze? = Which is lighter?
+Paliwo jest lżejsze od wody. = Fuel is lighter than water.
+@99
+cień = shadow ; sąd = court ; kara = penalty ; fałszywy = false ; sędzia = judge
+? *pod* + instrumental = under: *pod polską banderą* = under the Polish flag.
+Pod jaką banderą płynie ten statek? = What flag is this ship sailing under?
+Pod fałszywą. = A false one.
+Czy będzie kara? = Will there be a penalty?
+Sąd zdecyduje. = The court will decide.
+@100
+rozkaz = order ; przyznać się = to admit ; pociąg = train ; raport = report ; sąsiad = neighbour
+? A hundred: *sto*. *Setna lekcja* = the hundredth lesson. *Gratulacje!* = Congratulations!
+Która to lekcja? = Which lesson is this?
+Setna! = The hundredth!
+Gratulacje! Jesteś zmęczony? = Congratulations! Are you tired?
+Trochę, ale zadowolony. = A little, but happy.
+@101
+pełny = full ; pusty = empty ; litr = litre ; powoli = slowly ; dokument = document
+? *Do pełna, proszę* = Fill it up, please. You will hear and use it at every petrol station.
+Czy zbiornik jest pusty? = Is the tank empty?
+Prawie. Ile litrów potrzebujemy? = Almost. How many litres do we need?
+Czterdzieści. Możesz mówić powoli? = Forty. Can you speak slowly?
+Tak, przepraszam. = Yes, sorry.
+@102
+urząd = office ; ulica = street ; numer = number ; paczka = parcel ; kolejka = queue
+? *potrzebuję* + genitive: *potrzebuję formularza*, *potrzebuję pomocy*.
+Czy mogę odebrać paczkę? = Can I collect a parcel?
+Tak, poproszę numer. = Yes, the number, please.
+Czy potrzebuje pani dokumentu? = Do you need a document?
+Tak, dowód albo paszport. = Yes, an ID card or a passport.
+@103
+dźwignia = lever ; kula = ball ; ręczny = manual ; ustawić = to set ; gniazdo = seat, nest
+? *jeśli* = if: *Jeśli ciśnienie jest za wysokie, zawór się otwiera.*
+Czy ten zawór jest ręczny? = Is this valve manual?
+Tak, tu jest dźwignia. = Yes, here is the lever.
+Co, jeśli ciśnienie rośnie? = What if the pressure rises?
+Zawór sam się otworzy. = The valve will open by itself.
+@104
+król = king ; srebro = silver ; skóra = leather, skin ; wiosło = oar ; prawdopodobnie = probably
+? Sure or not: *na pewno* = certainly, *chyba* = I think, *prawdopodobnie* = probably.
+Czy wikingowie byli w Polsce? = Were the Vikings in Poland?
+Tak, na przykład w Wolinie. = Yes, for example in Wolin.
+Czym handlowali? = What did they trade in?
+Na pewno srebrem i futrami. = Certainly silver and furs.
+@105
+pozycja = position ; antena = antenna ; komputer = computer ; różnica = difference ; dokładny = accurate
+? *ufać* + dative: *ufam komputerowi* = I trust the computer, *ufam ci* = I trust you.
+Czy statek ma kotwicę? = Does the ship have an anchor?
+Tak, ale teraz pracuje komputer. = Yes, but now the computer is working.
+Czy pozycja jest dokładna? = Is the position accurate?
+Tak, ufam tej antenie. = Yes, I trust this antenna.
+
+@106
+wachta = watch ; dziennik = log ; odczyt = reading ; uwaga = attention ; gotowy = ready
+? *na* + accusative after *zwrócić uwagę*: *Proszę zwrócić uwagę na pompę.*
+Czy pompa jest gotowa? = Is the pump ready?
+Tak, jest gotowa. = Yes, it is ready.
+Gdzie jest dziennik? = Where is the log?
+Dziennik leży na stole. = The log is on the table.

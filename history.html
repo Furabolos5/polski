@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Historia — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Materiały · Historia</div>
+    <h1>Historia Polski i Bałtyku <span class="en">— po polsku</span></h1>
+    <p class="lead">Każdy moduł uczy jednocześnie historii i języka: słownictwo, czytanie, słuchanie, pytania po polsku i temat do mówienia. Historię morską i stoczniową znajdziesz też w lekcjach kursu.</p>
+  </header>
+  <div id="view"></div>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E, H;
+  function list() {
+    var I = E.col("items");
+    $("#view").innerHTML = '<ol class="list" style="list-style:none;padding:0">' + H.modules.map(function (m) {
+      var r = I["hi:" + m.id];
+      return '<li><a class="li" href="#' + m.id + '"><span class="mono small" style="min-width:96px;color:var(--red)">' + esc(m.period) + '</span><span class="main-col"><span class="t serif" style="font-size:18px;display:block">' + esc(m.title) + '</span><span class="s">' + esc(m.en) + " · " + m.level + "</span></span>" +
+        (r ? '<span class="badge green">✓</span>' : "") + PDI.icon("arrow") + "</a></li>";
+    }).join("") + "</ol>";
+  }
+  function module(m) {
+    var lessons = (m.lessons || []).map(function (d) { var L = E.data.lByDay[d]; return L ? '<a class="btn small" href="lesson.html?d=' + d + '">D' + d + " · " + esc(L.pl) + "</a>" : ""; }).join("");
+    $("#view").innerHTML = '<a href="#" class="small">← wszystkie moduły</a>' +
+      '<article style="margin-top:10px"><div class="eyebrow">' + esc(m.period) + '<span class="sep">/</span>' + m.level + '</div><h2 style="font-size:30px;margin:8px 0 4px">' + esc(m.title) + '</h2><p class="muted">' + esc(m.en) + "</p>" +
+      '<section class="card section"><div class="label">1 · Słownictwo</div><div class="chips" style="margin-top:10px">' + m.vocab.map(function (v) {
+        return '<button class="chip" type="button" data-say="' + esc(v[0]) + '"><span class="serif">' + esc(v[0]) + '</span><span class="muted" style="font-weight:400">— ' + esc(v[1]) + "</span></button>"; }).join("") + "</div></section>" +
+      '<section class="card section"><div class="row between"><div class="label">2 · Czytanie i słuchanie</div><div class="row">' + PDI.sayButton(m.text.map(function (x) { return x[0]; }).join(" "), "Posłuchaj całości") +
+      PDI.sayButton(m.text.map(function (x) { return x[0]; }).join(" "), "Wolniej", 0.75) + '</div></div><p class="small muted" style="margin:8px 0 0">Najpierw posłuchaj bez czytania, potem czytaj. Kliknij zdanie, aby zobaczyć tłumaczenie.</p>' +
+      '<div class="reading" style="margin-top:10px">' + m.text.map(function (x) { return '<span class="s" tabindex="0" role="button" data-en="' + esc(x[1]) + '">' + esc(x[0]) + "</span> "; }).join("") + "</div></section>" +
+      '<section class="card section"><div class="label">3 · Pytania — odpowiadaj po polsku</div>' + m.questions.map(function (q, i) {
+        return '<div style="margin:14px 0" data-q="' + i + '"><div class="serif" style="font-size:18px">' + (i + 1) + ". " + esc(q.q) + '</div><textarea class="input" rows="2" style="margin-top:6px" aria-label="Odpowiedź"></textarea><div data-fb></div></div>';
+      }).join("") + '<div class="ex-actions"><button class="btn primary" type="button" id="chk">Sprawdź</button></div></section>' +
+      '<section class="card section"><div class="label">4 · Mówienie</div><p class="serif" style="font-size:19px;margin:8px 0">' + esc(m.speak) + '</p><div id="sp"></div><div class="ex-actions"><button class="btn" type="button" id="sp-done">Gotowe — oceń się</button></div><div id="sp-fb"></div></section>' +
+      '<section class="section"><div class="row"><button class="btn red" type="button" id="drill">Ćwicz zdania z tego modułu →</button>' + lessons + "</div></section></article><section id='play'></section>";
+    PDI.$$(".reading .s").forEach(function (s) { s.onclick = function () { s.classList.toggle("show"); }; s.onkeydown = function (e) { if (e.key === "Enter") s.classList.toggle("show"); }; });
+    $("#chk").onclick = function () {
+      var good = 0;
+      m.questions.forEach(function (q, i) {
+        var box = document.querySelector('[data-q="' + i + '"]'), text = box.querySelector("textarea").value.trim(), kw = PDI.eval.keywords(text, q.kw), ok = !!text && kw.ratio >= 0.99;
+        if (ok) good++;
+        box.querySelector("[data-fb]").innerHTML = '<div class="feedback ' + (ok ? "ok" : "bad") + '" style="margin-top:8px"><div class="verdict">' + (ok ? "Dobrze" : "Jeszcze nie") + '</div><div class="small">Wzór: <span class="serif">' + esc(q.a) + "</span></div></div>";
+        E.record({ skill: "reading", mode: "sentence", level: m.level, ref: i === 0 ? "hi:" + m.id : null, prompt: m.title + ": " + q.q, promptText: q.q, explain: "Wzór: " + q.a },
+          { ok: ok, quality: ok ? 2 : 0, verdict: ok ? "exact" : "incomplete", user: text, expected: q.a });
+      });
+      PDI.toast(good + " / " + m.questions.length);
+    };
+    var spEl = $("#sp"); spEl.innerHTML = PDI.micBlock() + '<textarea class="input" rows="3" style="margin-top:10px" placeholder="Transkrypcja albo zapis tego, co powiedziałeś"></textarea>';
+    var ta = spEl.querySelector("textarea"); PDI.wireMic(spEl, function (t) { ta.value = t; });
+    $("#sp-done").onclick = function () {
+      $("#sp-fb").innerHTML = '<div class="row" style="margin-top:8px"><button class="btn" type="button" data-q="0">Trudno</button><button class="btn" type="button" data-q="1">Średnio</button><button class="btn primary" type="button" data-q="2">Płynnie</button></div>';
+      $("#sp-fb").onclick = function (e) {
+        var b = e.target.closest("[data-q]"); if (!b) return; var q = +b.getAttribute("data-q");
+        E.record({ skill: "speaking", mode: "conversation", level: m.level, ref: "hs:" + m.id, prompt: m.speak }, { ok: q >= 1, quality: q, verdict: "self", user: ta.value });
+        var L = E.col("speaking"); L.push({ date: E.today(), mode: "history", task: m.id, level: m.level, words: PDI.eval.tokens(ta.value).length, self: q }); E.save("speaking");
+        $("#sp-fb").innerHTML = '<p class="small muted">Zapisano.</p>';
+      };
+    };
+    $("#drill").onclick = function () {
+      var B = E.builders, ss = E.data.sentences.filter(function (s) { return s.ref === m.id; });
+      var items = [];
+      ss.forEach(function (s, i) { var it = [B.build, B.translate, B.dictation][i % 3](s) || B.translate(s); if (it) items.push(it); });
+      if (!items.length) { PDI.toast("Brak zdań — uruchom build danych."); return; }
+      PDI.player($("#play"), items, { backHref: "history.html#" + m.id, backLabel: "Wróć do modułu" });
+      $("#play").scrollIntoView({ behavior: "smooth" });
+    };
+    window.scrollTo(0, 0);
+  }
+  function route() {
+    var id = location.hash.slice(1), m = H.modules.filter(function (x) { return x.id === id; })[0];
+    if (m) module(m); else list();
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    Promise.all([PDI.boot(), PDI.load("history")]).then(function (r) {
+      E = r[0]; H = r[1].history; window.addEventListener("hashchange", route); route();
+    }).catch(function (e) { $("#view").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

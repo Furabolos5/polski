@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 18 — Transatlantyki i Gdynia–Ameryka</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 18 — Transatlantyki i Gdynia–Ameryka <span class="en">/ The liners and the Gdynia–America Line</span></h1>
+  <div class="meta">Cykl: <b>Historia morska</b> · Sesja <b>18</b> · Gramatyka: <b>mowa zależna + rządy czasowników mówienia</b> · <b>QUIZ</b> (Dni 16–17)</div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Powtórka / Review quiz — Dni 16–17</h2>
+  <p class="gloss">Eight items over the negation system, the suffix table and the prefixed motion
+  verbs. Say each answer <b>aloud</b> before you reveal it — except item 2, which you must
+  <b>write down</b>, because it is the first exercise in this course that cannot be heard at all.
+  Scoring: if more than three fail, skip §3B today, re-read Day 16 §3A and Day 17 §3A, and drill
+  those instead.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q1','show')">Pokaż / ukryj wszystkie odpowiedzi</button></div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">1. „Nobody ever said anything to anybody."</div>
+    <div class="qh">Four negative words and one more besides. Build it.</div>
+    <div class="a"><span class="pl">Nikt nigdy nikomu nic nie powiedział.</span><br>
+    <b>Five negatives in one clause</b>, which is not emphasis and not double negation — it is simply
+    how the sentence is built. <i>nikt</i> (mianownik) · <i>nigdy</i> · <i>nikomu</i>
+    (<b>celownik</b>, because <i>powiedzieć</i> governs the dative — see §3B today) · <i>nic</i>
+    (biernik) · and <b>nie</b> in front of the verb, which can never be deleted.<br>
+    Spanish gets four of the five: <i>nadie dijo nunca nada a nadie</i> — and then <b>deletes</b> the
+    <i>no</i>. That deletion is the one thing Polish forbids. <span class="gloss">If you produced
+    <i>*Nikt powiedział</i>, that is the single error Day 16 was written to prevent: it is not a wrong
+    sentence, it is not a sentence.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">2. <b>Napisz</b>, razem czy osobno: (a) an unbalanced rotor · (b) we did not balance the rotor · (c) not better · (d) that is not good</div>
+    <div class="qh">Write all four out. This is the first purely orthographic item of the course — there is nothing to hear.</div>
+    <div class="a">(a) <span class="pl">niewyważony wirnik</span> — <i>nie</i> + <b>przymiotnik</b> (an
+    adjectival participle counts as an adjective) → <b>razem</b>.<br>
+    (b) <span class="pl">nie wyważyliśmy wirnika</span> — <i>nie</i> + <b>czasownik</b> →
+    <b>osobno</b>. And <i>wirnika</i> is genitive, because negation converted the accusative.<br>
+    (c) <span class="pl">nie lepszy</span> — <i>nie</i> + <b>stopień wyższy</b> → <b>osobno</b>,
+    always.<br>
+    (d) <span class="pl">niedobrze</span> — <i>nie</i> + a <b>derived adverb</b> → <b>razem</b>.<br>
+    <b>Four words, two spellings, one particle, and no acoustic difference whatever</b> —
+    <i>niewyważony</i> and <i>nie wyważyliśmy</i> are pronounced with the same unstressed
+    <i>nie</i> leaning forward onto what follows. This is why Day 16 said it can only be learnt by
+    reading, and why it is being tested in writing. <span class="gloss">Rule in one line: joined to
+    nouns, adjectives, participles and derived adverbs; separate from verbs and comparatives.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">3. Which of these four changes when you put <i>nie</i> in front? <span class="mono">Mam sztywny wał · Steruję statkiem · Pomagam koledze · Myślę o rezonansie</span></div>
+    <div class="qh">One of them. Say which, say what it becomes, and say why the other three do not move.</div>
+    <div class="a">Only the first: <span class="pl">Nie mam sztywnego wału.</span><br>
+    The genitive of negation converts the <b>BIERNIK</b> and nothing else. <i>statkiem</i> is
+    narzędnik (governed by <i>sterować</i>), <i>koledze</i> is celownik (governed by
+    <i>pomagać</i>), <i>o rezonansie</i> is miejscownik (governed by <i>o</i>) — none of them is an
+    accusative, so none of them has anywhere to go: <i>nie steruję statkiem</i>, <i>nie pomagam
+    koledze</i>, <i>nie myślę o rezonansie</i>.<br>
+    <span class="gloss">And the fifth case that never moves is the <b>predicate</b>: <i>nie jest
+    sztywnym elementem</i>, not <i>*nie jest sztywnego elementu</i>, because <i>być</i> takes a
+    complement and not an object. That is the sophisticated error, and if you made it, rule one
+    landed and got over-applied.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">4. Rozłóż na części: <i>obciążalność</i> · <i>kruszarka</i></div>
+    <div class="qh">Two words you have never seen. Take them apart with Tablica 7 and say what each must mean.</div>
+    <div class="a"><span class="pl">ob-ciąż-al-ność</span> — <i>ob-</i> (D3) + <b>ciąż-</b> (the
+    <i>ciężki</i> of Day 1, in its <i>ą</i> grade) + <i>-al-</i> (the adjectival <i>-alny</i>
+    "-able") + <b>-ość</b> (property) = "load-able-ness" = <b>current-carrying capacity, load
+    rating</b>. It is Day 16's <i>obciążenie</i> with two more suffixes.<br>
+    <span class="pl">krusz-arka</span> — <b>kruszyć</b> "to crush" (the verb under Day 17's
+    <i>kruchy</i> and <i>kruszywo</i>) + <b>-arka</b> (machine, Tablica 7, as in
+    <i>tokarka</i>, <i>sprężarka</i>) = <b>a crusher</b>.<br>
+    <span class="gloss">Neither needs a dictionary. That is the entire point of Tablica 7, and this is
+    the first time it has been tested on words that were not in the lesson.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">5. Wstaw czasownik i przyimek: (a) ___ ___ stoczni <i>(entered)</i> · (b) ___ ___ stoczni <i>(left)</i> · (c) ___ ___ stocznię <i>(crossed)</i></div>
+    <div class="qh">Third person masculine singular past. The preposition matters as much as the verb.</div>
+    <div class="a">(a) <span class="pl">wszedł do stoczni</span> · (b) <span class="pl">wyszedł ze
+    stoczni</span> · (c) <span class="pl">przeszedł przez stocznię</span><br>
+    <b>The prefix and the preposition must agree</b> — <i>w-</i> → <b>do</b> + dopełniacz, <i>wy-</i>
+    → <b>z</b> + dopełniacz, <i>prze-</i> → <b>przez</b> + biernik. Note that (c) is the only one with
+    an accusative, because <i>przez</i> is an accusative preposition (D4).<br>
+    Two extras to check: all three build their past on the suppletive <b>szedł</b> stem of Day 14
+    (<i>wszedł / weszła</i>, <i>wyszedł / wyszła</i>, <i>przeszedł / przeszła</i>); and (b) is
+    <b>ze</b> stoczni, not <i>*z stoczni</i>, because <i>z</i> takes the fuller form before a
+    consonant cluster — Day 4's <i>ze zbożem</i>, <i>ze stali</i>.</div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">6. <b>Powiedz na głos:</b> (a) Steel is hard. (b) Steel is an alloy of iron and carbon. (c) Cast iron is a brittle material.</div>
+    <div class="qh">The priority item of this quiz. Produce all three before revealing anything.</div>
+    <div class="a">(a) <span class="pl">Stal jest twarda.</span> — <i>być</i> + <b>przymiotnik</b> →
+    <b>MIANOWNIK</b>, feminine to agree with <i>stal</i>.<br>
+    (b) <span class="pl">Stal jest stopem żelaza i węgla.</span> — <i>być</i> + <b>rzeczownik</b> →
+    <b>NARZĘDNIK</b>. And <i>żelaza i węgla</i> are genitive modifiers following their head (D2).
+    Equally correct and more natural in a definition: <span class="pl">Stal to stop żelaza i
+    węgla</span> — <i>to</i> takes the <b>mianownik</b> on both sides.<br>
+    (c) <span class="pl">Żeliwo jest kruchym materiałem.</span> — noun predicate again, so instrumental
+    again, with the adjective agreeing inside it.<br>
+    <b>The two classic errors, named for the twenty-first time:</b> <i>*Stal jest twardą</i>
+    (instrumental with a bare adjective, straight from <i>es dura</i>) and <i>*Stal jest twardy stop</i>
+    (nominative with a noun predicate, straight from <i>es una aleación dura</i>).
+    <span class="gloss">Scoring for this item alone: if you got all three, this thread is closed after
+    eighteen days. If you got (a) and (c) but not (b), the rule is there and the reflex is not — do
+    Day 16's ten-pair drill tonight.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">7. „One cannot steer a ship without a rudder."</div>
+    <div class="qh">Three systems in one short sentence. Build it and name all three.</div>
+    <div class="a"><span class="pl">Bez steru nie można sterować statkiem.</span><br>
+    <b>bez steru</b> — <i>bez</i> + <b>dopełniacz</b> (D2), and <i>steru</i> is the <i>-u</i> genitive.
+    <b>nie można</b> + <b>bezokolicznik</b> — D15's impersonal predicate, negated. <b>sterować
+    statkiem</b> — the <b>NARZĘDNIK</b> that this verb governs (D8), and it does <b>not</b> become
+    <i>*statku</i> under the negation, because the genitive of negation converts accusatives only
+    (item 3 above).<br>
+    <span class="gloss">Spanish offers no help at all here: <i>gobernar el barco</i> is a plain direct
+    object, so <i>*sterować statek</i> is the sentence your instinct will build. This is the
+    second-oldest open item in the record and the first time it has been asked for as production.</span></div>
+  </div>
+
+  <div class="q q1" onclick="tog(this,'show')">
+    <div class="qt">8. Cztery słowa, cztery znaczenia: <i>naprężenie · ciśnienie · odkształcenie · zmęczenie</i></div>
+    <div class="qh">Define each in one phrase, then say which is a cause and which an effect.</div>
+    <div class="a"><b>naprężenie</b> — mechanical <b>stress</b>, the force per unit area a
+    <i>solid</i> carries inside itself (D17) · <b>ciśnienie</b> — <b>pressure</b>, what a
+    <i>fluid</i> pushes on a surface with (D9) · <b>odkształcenie</b> — <b>strain</b>, the change of
+    shape (D17) · <b>zmęczenie</b> — <b>fatigue</b>, failure under stresses repeated far below the
+    static strength (D16).<br>
+    <b>Naprężenie jest przyczyną, a odkształcenie skutkiem.</b> Stress is the cause, strain is the
+    effect — and note both nouns in the <b>narzędnik</b> after <i>być</i>, item 6's rule doing real
+    work in a real sentence.<br>
+    <span class="gloss">A pipe has <i>ciśnienie</i> in it and <i>naprężenie</i> in its wall. An
+    engineer who blurs those two is writing nonsense in any language.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>This course has been telling one story in pieces since Day 4 without ever saying so. Day 4 gave
+  you Gdańsk and the Vistula grain trade — the old, foreign-owned way Poland reached the sea. Day 5
+  gave you <b>Gdynia</b>, the fishing village turned into a port from nothing after 1922. Day 13 gave
+  you the <b>Magistrala Węglowa</b>, the Coal Trunk Line built to carry Silesian coal to that port
+  without crossing German territory. Today those three chapters converge on two ships, and on the
+  strangest ship-financing arrangement in Polish history.</p>
+  <p>On <b>29 November 1933</b> Poland signed a contract with the <i>Cantieri Riuniti
+  dell'Adriatico</i> yard at <b>Monfalcone</b>, near Trieste, for two passenger-and-cargo motor ships.
+  Poland had almost no hard currency and no yard of her own able to build them. So the price —
+  <b>69 million lire</b> — was settled the only way it could be: <b>60 million of it was paid in
+  coal</b>, delivered to Italy over five years. The coal came down the railway of Day 13 to the quays
+  of Day 5, and came back as <b>MS Piłsudski</b> and <b>MS Batory</b>.</p>
+  <p>They were not built as prestige objects only. Between 1918 and 1938 more than <b>two million
+  people emigrated permanently from Poland</b>, and the liner was the only way across the Atlantic.
+  The company that ran them, <b>Gdynia–Ameryka Linie Żeglugowe</b> (GAL), began work on 31 October
+  1934 as the successor to a firm founded to carry emigrants. By the mid-thirties the American quota
+  had been cut and the ships were being sold as floating exhibitions of Polish design instead — some
+  eighty artists worked on their interiors — but the emigrant traffic is why they existed at all.</p>
+  <p>The two sisters had opposite fates, and that is the shape of today's reading. <i>Piłsudski</i>
+  struck a mine on her first wartime voyage in November 1939 and sank off Yorkshire; her captain,
+  Mamert Stankiewicz, the man who had overseen her construction, was the last off and died of
+  exhaustion. <i>Batory</i> survived everything — Narvik, Dunkirk, the Wawel tapestries and the Bank
+  of England's gold to Canada, 480 evacuated British children to Australia — and was still sailing in
+  1969.</p>
+  <p><b>§3A is mowa zależna</b>, reported speech, and it is the one area of the language where Polish
+  is <b>dramatically simpler</b> than either English or Spanish: <b>Polish does not shift tenses</b>.
+  <i>Powiedział, że jest inżynierem</i> is "he said he <b>was</b> an engineer", with the present tense
+  left exactly where it was. That single fact removes a whole apparatus you have had to carry in two
+  other languages — and it also creates the one dangerous error of the day, because shifting the tense
+  out of Spanish habit produces a perfectly grammatical Polish sentence with the wrong meaning.</p>
+  <p><b>§3B</b> is the government of the verbs of speaking — who takes the <b>celownik</b>, who takes
+  the <b>biernik</b>, and why there is no rule, only two lists worth memorising. It extends the
+  running thread that began on Day 7 with <i>uczyć się</i> + dopełniacz.</p>
+  <p class="gloss">The quiz is above, as section 0. Do it first.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Fourteen entries. The load is lighter than fourteen looks: <b>podróż</b> is Day 14's
+  <i>droga</i> under a prefix, <b>wychodźca</b> is yesterday's <i>wychodzić</i> plus yesterday's
+  <i>-ca</i>, <b>nabrzeże</b> is Day 5's <i>wybrzeże</i> with a different prefix, <b>załoga</b> sits on
+  the <i>łoże</i> of Day 2's <i>łożysko</i>, and <b>ratować</b> is the verb under the <i>ratunek</i>
+  Day 10 listed and never explained. Five of the fourteen are words you could almost have predicted.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">transatlantyk</span><span class="e">ocean liner</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>transatlantyk</b> · <b>Dop. sg. transatlantyku</b> · Cel. sg. <b>transatlantykowi</b> · Narz. sg. <b>transatlantykiem</b> (<i>-iem</i> after a velar, D3) · Miejsc. sg. <b>transatlantyku</b> (velar → <i>-u</i>, D1) · Nom./Biern. pl. <b>transatlantyki</b> · Dop. pl. <b>transatlantyków</b> · Adj. <b>transatlantycki</b> (k→c before <i>-ki</i>)</dd>
+        <dt>Uwaga</dt><dd>Note the genitive. This is a large concrete object and Day 2's tendency predicts <i>-a</i> — but the form is <b>transatlantyku</b>, with the <i>-u</i> of abstracts. Day 2 said the split is genuinely unlearnable by rule and leaks in both directions (<i>klucza</i> against <i>wału</i>); here is the leak on a word you will actually read. <span class="gloss">The <i>-a/-u</i> split is the one masculine cell you must simply learn per word.</span><br>In Polish the <b>noun</b> means the ship; the <b>adjective</b> <i>transatlantycki</i> means "transatlantic". The synonym is <b>liniowiec</b> — <i>linia</i> + <b>-owiec</b>, Tablica 7's ship-type suffix, the same one in <i>zbiornikowiec</i> (a tanker), <i>żaglowiec</i> (a sailing ship), <i>lodołamacz</i> being built differently again.</dd>
+        <dt>Etymologia</dt><dd><i>trans-</i> "across" + <b>Atlantyk</b> ← Gk <i>Atlantikós</i> ← <i>Átlas</i>, the Titan who held up the sky at the western edge of the world. Exactly Spanish <b>transatlántico</b>, morpheme for morpheme, and one of the very few words in this course where nothing needs explaining.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[tran.saˈtlan.tɨk]</span> — four syllables, stress on <b>LAN</b>, penultimate as always. <b>y</b> = [ɨ], the sound Spanish does not have; final <b>k</b> stays [k]. The <i>tl</i> cluster in the middle is easy for a Spanish speaker and hard for an English one.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>transatlántico</i>, free. And the native alternative <b>liniowiec</b> is Tablica 7's <i>-owiec</i>, the same suffix as <i>zbiornikowiec</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rejs</span><span class="e">voyage, sailing</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>rejs</b> · Dop. sg. <b>rejsu</b> (abstract <i>-u</i>, D2) · Cel. sg. <b>rejsowi</b> · Narz. sg. <b>rejsem</b> · <b>Miejsc. sg. rejsie</b> · Nom./Biern. pl. <b>rejsy</b> · Dop. pl. <b>rejsów</b></dd>
+        <dt>Uwaga</dt><dd>The locative <b>rejsie</b> is your <b>fourth</b> sighting of <b>s → si</b> [ɕ], after <i>czasie</i> (D7), <i>okresie</i> (D15) and <i>rezonansie</i> (D16). Four data points on one mutation is no longer a fact to memorise; it is a rule you should now apply to any new masculine noun ending in <i>-s</i>.<br>Frames: <b>dziewiczy rejs</b> "maiden voyage" (<i>dziewiczy</i> ← <i>dziewica</i> "a virgin" — Polish took the English and German image rather than Spanish <i>viaje inaugural</i>) · <b>wyjść w rejs</b> "to set out on a voyage", <i>w</i> + <b>biernik</b> because it is motion (D4) · <b>w rejsie</b> "on a voyage", <i>w</i> + miejscownik because it is a state · <b>rejs nr 39</b>, the way a liner's crossings were numbered.</dd>
+        <dt>Etymologia</dt><dd>Germanic: German <b>Reise</b> or Dutch <b>reis</b>, both "a journey", ← Proto-Germanic <span class="mono">*reisō</span> ← <span class="mono">*rīsan</span> "to rise, to set out" — <b>the same root as English <i>rise</i></b>. Which of the two donors handed it over is <b>not settled</b>: if German, it is roughly the twenty-first German loan of this course; if Dutch, it is the second after Day 15's <b>rufa</b>. Both layers are real and both are maritime, so honestly it could be either.<br><span class="gloss">Compare Spanish, which has no such word and says <i>travesía</i> from <i>través</i>, or <i>viaje</i> from Latin <i>viāticum</i> "provisions for the road".</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[rɛjs]</span> — <b>one syllable</b>. <i>ej</i> is a vowel plus a glide, as in Spanish <i>rey</i>; the final <b>s</b> is voiceless [s] and stays so. Contrast <b>rejsie</b> <span class="mono">[ˈrɛj.ɕɛ]</span>, where the <i>s</i> has gone soft.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>rejs</i> ← <i>Reise/reis</i>, the same root as English <b>rise</b> — a voyage is a setting-out. And <i>rejsie</i> is your fourth <b>s→si</b>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">podróż</span><span class="e">journey, travel</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>podróż</b> · Dop./Cel./Miejsc./Woł. sg. <b>podróży</b> · Narz. sg. <b>podróżą</b> · Nom./Biern. pl. <b>podróże</b> · Dop. pl. <b>podróży</b> · Cel. pl. <b>podróżom</b> · Narz. pl. <b>podróżami</b> · Miejsc. pl. <b>podróżach</b></dd>
+        <dt>Uwaga</dt><dd>A <b>consonant-final feminine with a soft stem</b> — the <i>kolej</i> class of Day 13, with the four-way syncretism you first met in <i>stocznia</i>: <b>podróży</b> serves as genitive, dative, locative and genitive plural. Four cells, one form, nothing to learn.<br><b>Keep <i>rejs</i> and <i>podróż</i> apart.</b> <i>Rejs</i> is a ship's passage, a scheduled sailing, a leg — it is a term of the trade. <i>Podróż</i> is any journey by any means, and is the ordinary word: <i>podróż służbowa</i> "a business trip", <i>podróż w czasie</i> "time travel", <i>Szczęśliwej podróży!</i> "Have a good trip!" Roughly Spanish <i>travesía</i> against <i>viaje</i>.<br>Verb <b>podróżować</b> (D6's <i>-ować</i>), agent <b>podróżnik</b> "a traveller, an explorer" — the <i>-nik</i> suffix again — and <b>podróżny</b> as both adjective and noun ("a passenger", the word on railway signs).</dd>
+        <dt>Morfologia</dt><dd><b>pod-</b> "along, under" + <b>-dróż</b> ← <b>DROGA</b> (D14). A journey is literally <b>"an along-the-road"</b>. And the <i>g</i> of <i>droga</i> has become <b>ż</b> by the <b>FIRST palatalisation</b>, because the old suffix here began with a front glide — the same operation as <i>droga → droższy</i> (D14's note), <i>waga → ważyć</i> (D16) and <i>brzeg → wybrzeże</i> (D5), and set against <i>droga → drodze</i> and <i>waga → wadze</i>, which are the SECOND. Day 7's distinction is now doing predictive work for the fifth time.<br>Note the vowel: <i>podróż / podróży</i> keeps <b>ó</b> in every cell, while the parent <i>droga / dróg</i> alternates. The alternation belongs to the paradigm, not to the root.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈpɔ.druʂ]</span> — <b>ó</b> = [u], and the final <b>ż</b> DEVOICES to [ʂ]. But <b>podróży</b> = <span class="mono">[pɔˈdru.ʐɨ]</span> with a fully voiced [ʐ]. The <i>żuraw / żurawia</i> pair of Day 4 all over again, and the first of two examples today.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>pod + droga</b> (D14), with <i>g→ż</i> — a journey is "along the road". And [ˈpɔdruʂ] against [pɔˈdruʐɨ]: the final consonant devoices, the inner one does not.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pasażer</span><span class="e">passenger</span><span class="tag">m. osobowy</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>pasażer</b> · <b>Dop./Biern. sg. pasażera</b> (acc.=gen., m. personal) · Cel. sg. <b>pasażerowi</b> · Narz. sg. <b>pasażerem</b> · <b>Miejsc./Woł. sg. pasażerze</b> (r→rz) · <b>Nom. pl. pasażerowie</b> · Dop./Biern. pl. <b>pasażerów</b> · Cel. pl. <b>pasażerom</b> · Narz. pl. <b>pasażerami</b> · Fem. <b>pasażerka</b></dd>
+        <dt>Uwaga</dt><dd>Two Day 5 rules confirmed at once. The locative and vocative show <b>r → rz</b> before the palatalising <i>-e</i> (<i>towarze</i>, <i>inżynierze</i>, <i>rurze</i>); and the nominative plural takes <b>-owie</b>, which Day 5 explained as a <i>u</i>-stem survival repurposed for status, occupation and titles — the same ending as <i>panowie</i>, <i>inżynierowie</i>, <i>królowie</i>. <span class="gloss">You will also hear <i>pasażerzy</i>, which is standard too; <i>-owie</i> is the older and more formal of the two.</span><br>Frames: <b>na pokładzie</b> (D15) · <b>klasa turystyczna</b> "tourist class" — in 1936 a ticket from Poland to the United States cost <b>$94.50</b> one way and <b>$169</b> return · <b>ruch pasażerski</b> "passenger traffic".</dd>
+        <dt>Etymologia</dt><dd>Through French <i>passager</i> or German <i>Passagier</i> from Italian <i>passaggiero</i>, ultimately Latin <b>passus</b> "a step, a pace" → <i>passāre</i>. Spanish <b>pasajero</b>, <i>paso</i>, <i>pasar</i>, <i>pasaje</i> — the same word, and one of the cleanest free rides in the course. <span class="gloss">The Polish shape with <i>-er</i> rather than <i>-ero</i> dates the loan: it came in through German or French, not directly from Italian.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[paˈsa.ʐɛr]</span> — <b>ż</b> = [ʐ], the sound in <i>rzeka</i> and <i>morze</i>, NOT the Spanish <i>j</i> and not an English <i>z</i>. The single <b>s</b> is [s], so the word is <i>pa-SA-żer</i> with a clean [s] and a buzzing [ʐ] — the risk is pronouncing the <i>ż</i> as a Spanish <i>y</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>pasajero</i> = <i>pasażer</i>. And <b>pasażerowie</b> takes the status ending <i>-owie</i>, like <i>panowie</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">emigrant · wychodźca</span><span class="e">emigrant</span><span class="tag">m. osobowy</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>emigrant</b>: Dop./Biern. sg. <b>emigranta</b> · Cel. <b>emigrantowi</b> · Narz. <b>emigrantem</b> · <b>Miejsc. emigrancie</b> (t→ci) · <b>Nom. pl. emigranci</b> (t→ci, virile) · Dop./Biern. pl. <b>emigrantów</b> · Nouns <b>emigracja</b> (the <i>-cja</i> class, D3), <b>imigrant</b> · Verb <b>emigrować / wyemigrować</b><br><b>wychodźca</b>: Dop./Biern./Cel./Miejsc. sg. <b>wychodźcy</b> · Narz. <b>wychodźcą</b> · Woł. <b>wychodźco</b> · Nom. pl. <b>wychodźcy</b> · Dop./Biern. pl. <b>wychodźców</b> · Cel. pl. <b>wychodźcom</b> · Noun <b>wychodźstwo</b></dd>
+        <dt>Uwaga</dt><dd><b>wychodźca</b> declines like <i>kolega</i> (D7) and <i>dowódca</i> (D11): masculine personal in agreement, feminine in its endings. Day 7's specimen of declension-class ≠ gender, third instance.<br><b>Register split.</b> <i>Emigrant</i> is the ordinary modern word. <i>Wychodźca</i> and <i>wychodźstwo</i> are the interwar and official terms — they are what the 1930s documents, the ministry files and the histories of GAL actually say, so you need them to read about today's subject at all. <span class="gloss">The <b>Syndykat Emigracyjny</b>, set up on 11 January 1930 with the State Treasury holding 60 per cent, existed to organise exactly this traffic.</span></dd>
+        <dt>Morfologia</dt><dd><b>wy-</b> + <b>chodź-</b> + <b>-ca</b> — and every one of those three pieces is from <b>yesterday's lesson</b>. <i>wy-</i> + <i>chodzić</i> is <b>wychodzić / wyjść</b> "to go out", §3B of Day 17; <b>-ca</b> is Tablica 7's agent suffix, as in <i>dowódca</i>. So a <i>wychodźca</i> is <b>"one who goes out"</b>.<br>Now look at the borrowed word beside it: Latin <b>ē-migrāre</b> is <i>ex</i> "out" + <i>migrāre</i> "to move" — <b>the same two morphemes in the same order</b>. Polish built the native word and then borrowed the Latin one anyway, and both survive with different registers. That is the third time this course has caught the pattern, after <i>fala / wełna</i> (D15) and <i>sztorm / burza</i> (D15).<br>Note <b>dź</b> before <b>-ca</b>: the <i>dzi</i> of <i>chodzić</i> keeps its softness and the spelling switches to <b>dź</b> because no vowel follows.</dd>
+        <dt>Wymowa</dt><dd><b>wychodźca</b> <span class="mono">[vɨˈxɔdʑ.tsa]</span> — the cluster <b>dźc</b> = [dʑts], a soft affricate immediately followed by a hard one, and probably the hardest thing on this page. Say <i>wy-chodź</i> and then <i>-ca</i> separately, then join them. <b>ch</b> = [x], the Spanish <i>jota</i>. <b>emigrant</b> <span class="mono">[ɛmiˈɡrant]</span> is easy by comparison; note <i>e</i> = [ɛ] and <i>g</i> = a hard [ɡ] as in <i>gato</i>, never the Spanish <i>ge</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> yesterday's <b>wychodzić</b> + yesterday's <b>-ca</b> = <b>wychodźca</b>, which is <i>ē-migrāre</i> built out of Slavic parts. Native word, borrowed twin, two registers.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">armator</span><span class="e">shipowner, operator</span><span class="tag">m. osobowy</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>armator</b> · Dop./Biern. sg. <b>armatora</b> · Cel. <b>armatorowi</b> · Narz. <b>armatorem</b> · <b>Miejsc./Woł. armatorze</b> (r→rz) · <b>Nom. pl. armatorzy</b> (r→rz, virile — exactly <i>inżynierzy</i>, D5) · Dop./Biern. pl. <b>armatorów</b> · Adj. <b>armatorski</b></dd>
+        <dt>Uwaga</dt><dd><b>Not simply "the owner".</b> An <i>armator</i> is the party that <b>operates</b> a ship commercially and answers for her — the legal person under whose responsibility she sails. GAL was the <i>armator</i> of <i>Batory</i>; today's international rules call the same party "the Company". The registered owner may be someone else entirely, which is exactly why the language keeps a separate word. <span class="gloss">Spanish keeps the same distinction with <i>armador</i> against <i>propietario</i>, and <i>armar un barco</i> "to fit out a ship" is the verb behind both.</span><br>Frames: <b>pod polską banderą</b> (below) · <b>flota armatora</b> · <b>zmienić armatora</b>.</dd>
+        <dt>Etymologia</dt><dd>Latin <b>armātor</b> ← <i>armāre</i> "to equip, to fit out" ← <i>arma</i> "equipment, arms". Spanish <b>armador</b> — the same word, and <i>arma</i>, <i>armar</i>, <i>armadura</i>, <i>armada</i> are the whole family. <span class="gloss">Note what the Latin <b>-tor</b> suffix is doing: it is the exact functional twin of Polish <b>-ca</b> (<i>wychodźca</i>, <i>dowódca</i>) and <b>-nik</b> (<i>silnik</i>, <i>robotnik</i>, <i>ratownik</i>). Three suffixes, one job — naming the doer — and Polish now shows you all three side by side in one lesson.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[arˈma.tɔr]</span> — stress on <b>MA</b>, penultimate, identical placement to Spanish <i>armador</i>. Both <b>a</b>s are the open [a] Spanish already has; <b>o</b> = [ɔ], never a diphthong.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>armador</i>, from <i>armar un barco</i>. And Latin <b>-tor</b> = Polish <b>-ca</b> = Polish <b>-nik</b>: three suffixes for one idea.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">załoga</span><span class="e">crew</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>załoga</b> · Dop. sg. <b>załogi</b> (<i>-i</i> after <i>g</i>, D3) · <b>Cel./Miejsc. sg. ZAŁODZE</b> (g→dz) · Biern. sg. <b>załogę</b> · Narz. sg. <b>załogą</b> · Woł. <b>załogo</b> · Nom./Biern. pl. <b>załogi</b> · <b>Dop. pl. załóg</b> (o→ó) · Cel. pl. <b>załogom</b> · Adj. <b>załogowy</b>, <b>bezzałogowy</b> "unmanned"</dd>
+        <dt>Uwaga</dt><dd>Two old rules and one new warning.<br><b>(1)</b> <b>załodze</b> is <b>g → dz</b>, the <b>SECOND</b> palatalisation, joining <i>koledze</i> (D7), <i>równowadze</i> (D8), <i>wadze</i> (D16) and <i>fladze</i> (D11) — fifth sighting, and it stands against the <b>FIRST</b> palatalisation <i>g → ż</i> you have just seen in today's <i>podróż</i>. Two mutations of one consonant, in two words, in one lesson.<br><b>(2)</b> <b>załóg</b> is the genitive plural with <b>compensatory lengthening</b> o→ó, Day 5's repair, joining <i>zbóż</i>, <i>kół</i>, <i>mórz</i>, <i>słów</i>, <i>umów</i>.<br><b>(3) The agreement warning.</b> <i>Załoga</i> means many people but is grammatically <b>feminine singular</b>: <b>załoga wróciła</b>, never <i>*załoga wrócili</i>. Spanish does exactly the same with <i>la tripulación volvió</i>, so trust your Spanish here and not your English. <span class="gloss"><i>Batory</i> carried a crew of <b>260</b> officers and ratings when new, and <b>313</b> people on her last voyage before the war.</span></dd>
+        <dt>Morfologia</dt><dd><b>za-</b> + <b>-łog-</b> ← <i>łożyć / legać</i> ← Proto-Slavic <span class="mono">*legti</span> "to lie" — <b>the root of <i>łoże</i> "a bed"</b>, and therefore of Day 2's <b>łożysko</b> (a bearing), Day 12's <b>złoże</b> (a geological deposit) and Day 12's <b>zależeć</b> (to depend, "to lie behind"). A crew is <b>"what is laid in place"</b>, i.e. what has been installed aboard.<br>So one Proto-Slavic verb for lying down has given this course a bearing, a riverbed, a gas field, a dependency and a ship's company. <span class="gloss">Same root as Latin <i>lectus</i> → Spanish <i>lecho</i>, and English <i>lie</i>, <i>lay</i>, <i>ledge</i>.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[zaˈwɔ.ɡa]</span> — <b>ł</b> = [w], so "za-WO-ga" with an English <i>w</i>. And <b>załodze</b> <span class="mono">[zaˈwɔ.dzɛ]</span>, where <b>dz</b> is <b>ONE</b> affricate [dz], the voiced twin of <i>c</i> [ts] — not [d]+[z], and not the soft <i>dź</i> [dʑ] of <i>dźwig</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> the <b>łoże</b> of Day 2's <i>łożysko</i>. A bearing, a deposit, a dependency and a crew are all "beds". And <b>załodze</b> is your fifth <b>g→dz</b>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kapitan</span><span class="e">captain, master</span><span class="tag">m. osobowy</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>kapitan</b> · Dop./Biern. sg. <b>kapitana</b> · Cel. <b>kapitanowi</b> · Narz. <b>kapitanem</b> · Miejsc. <b>kapitanie</b> · <b>WOŁ. kapitanie!</b> · <b>Nom. pl. kapitanowie</b> · Dop./Biern. pl. <b>kapitanów</b> · Cel. pl. <b>kapitanom</b></dd>
+        <dt>Uwaga</dt><dd>The vocative is the point of this entry. <b>Panie kapitanie!</b> is how you address one, and Day 7 said the vocative is dead for first names and <b>obligatory for titles</b> — this is the register where it is most alive. Both words decline: <i>pan</i> → <i>panie</i>, <i>kapitan</i> → <i>kapitanie</i>. <span class="gloss">Yesterday's dialogue opened <i>Panie inżynierze</i> by the same rule.</span><br><b>Nom. pl. -owie</b> again, for the same reason as <i>pasażerowie</i> and <i>panowie</i>: Day 5's status-and-title ending.<br>The real Polish qualification is <b>kapitan żeglugi wielkiej</b>, "master mariner, unlimited" — literally "captain of the great navigation", with <i>żegluga</i> from Day 5's word family and a frozen genitive modifier following its head (D2). <i>Kapitan</i> is also an army rank, and the ship's master in law is the <b>kapitan statku</b>.</dd>
+        <dt>Etymologia</dt><dd>Latin <b>capitāneus</b> "chief" ← <b>caput</b> "head" → Spanish <b>capitán</b>, and the same <i>caput</i> gives <i>cabeza</i>, <i>cabo</i>, <i>capital</i>, <i>caudillo</i>, <i>capítulo</i>. <span class="gloss">Note that Polish borrowed the Latin word for the head of a ship but built its own word for the act of commanding: <b>dowodzić</b> + narzędnik (D11), <i>do-</i> + <i>wodzić</i>. Borrowed noun, native verb.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[kaˈpi.tan]</span> — stress on <b>PI</b>. The vocative <b>kapitanie</b> <span class="mono">[ka.piˈta.ɲɛ]</span> has the soft <b>ń</b> [ɲ] before the ending, the automatic <i>n → ni</i> of Day 6's <i>wojnie</i>; and the stress moves one syllable right, because it is always penultimate.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>caput</i> → <i>capitán</i> → <i>kapitan</i>. And <b>Panie kapitanie!</b> is the vocative in the one register where nobody would dare drop it.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">bandera</span><span class="e">ship's ensign; flag state</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>bandera</b> · Dop. sg. <b>bandery</b> · <b>Cel./Miejsc. sg. banderze</b> (r→rz) · Biern. sg. <b>banderę</b> · Narz. sg. <b>banderą</b> · Woł. <b>bandero</b> · Nom./Biern. pl. <b>bandery</b> · Dop. pl. <b>bander</b> (zero ending, no repair needed)</dd>
+        <dt>Uwaga</dt><dd><b>Keep <i>bandera</i> and <i>flaga</i> (D11) apart, because Polish will not let you blur them.</b> A <b>flaga</b> is a piece of cloth with a design on it. A <b>bandera</b> is the ensign a ship flies, and therefore her <b>nationality in law</b> — her flag state. So: <i>statek <b>pod polską banderą</b></i> "a ship under the Polish flag", <b>bandera wygodna</b> "a flag of convenience", <b>podnieść banderę</b> / <b>opuścić banderę</b> — the two ceremonies that begin and end a ship's life.<br>Those two verbs are not decoration. <i>Batory's</i> ensign was blessed and hoisted on <b>17 May 1936</b> and lowered for the last time in the Hong Kong breakers' yard on <b>2 June 1971</b> — thirty-five years, and the Polish accounts of the ship begin and end on exactly those two acts. <span class="gloss">Spanish uses <i>bandera</i> for both senses and has to say <i>¿de qué bandera es el barco?</i> to get at the legal one.</span></dd>
+        <dt>Etymologia</dt><dd>Italian <b>bandiera</b> → Spanish <b>bandera</b>, French <i>bannière</i>, English <i>banner</i>; ultimately Gothic <b>bandwa</b> "a sign", so a Germanic word that went south into Latin, was rebuilt there, and came back north. <b>Polish <i>bandera</i> and Spanish <i>bandera</i> are the same word</b>, and this is very likely the <b>first securely Italian loan</b> of the course — Day 5's <i>flota</i> may have arrived the same way but could equally have come through German.<br><span class="gloss">Which completes a picture this course has been assembling for three weeks. The layers of Polish sea-language, dated by their shape: <b>German</b> for the yard and the workshop (<i>ster, waga, rura, huta, sztorm, sztywny, hartować</i>), <b>Dutch</b> for the hull and the hardware (<i>rufa</i>, and probably <i>rejs</i>), <b>Italian</b> for the ensign and the ceremony (<i>bandera</i>), <b>Latin</b> for nineteenth-century physics (<i>rezonans, amplituda, moment</i>), <b>English</b> for the twentieth century (<i>terminal, szelf, strajk</i>). Five donors, five centuries, and each one still sitting in the part of the ship it arrived through.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[banˈdɛ.ra]</span> — stress on <b>DE</b>, penultimate, exactly as in Spanish. The only differences from Spanish are that <b>e</b> is a firm [ɛ] and <b>r</b> is a single tap, never rolled long.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>bandera</i> = <i>bandera</i>, arriving through Italian. But <b>flaga</b> is cloth and <b>bandera</b> is a nationality.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wymiana</span><span class="e">exchange, barter</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>wymiana</b> · Dop. sg. <b>wymiany</b> · <b>Cel./Miejsc. sg. wymianie</b> (n→ni) · Biern. sg. <b>wymianę</b> · Narz. sg. <b>wymianą</b> · Nom./Biern. pl. <b>wymiany</b> · Dop. pl. <b>wymian</b> · Verbs <b>wymieniać</b> (impf. III) / <b>wymienić</b> (pf. II <i>wymienię / wymienisz</i>)</dd>
+        <dt>Uwaga</dt><dd>The word for the arrangement that built today's two ships: <b>wymiana barterowa</b>, and more plainly <i>węgiel w zamian za statki</i>, "coal in exchange for ships". Other frames: <b>wymiana handlowa</b> "trade" (the standard economic term) · <b>wymiana ciepła</b> "heat exchange", and its device the <b>wymiennik ciepła</b> "heat exchanger" — the <i>-nik</i> suffix again, and after <i>ratownik</i> and <i>skarbnik</i> below, that is <b>three more members today</b> · <b>w zamian za</b> + biernik "in exchange for".<br>The verb is worth as much as the noun: <b>wymienić</b> means "to exchange", "to <b>replace</b>" (<i>wymienić łożysko</i> — the commonest sentence in a maintenance report) and "to <b>mention</b>" (<i>wymienić nazwiska</i>). One verb, three jobs, all in engineering registers.</dd>
+        <dt>Morfologia</dt><dd><b>wy-</b> + <b>-miana</b> ← <i>mienić</i> ← Proto-Slavic <span class="mono">*měna</span> "an exchange" ← PIE <span class="mono">*mey-</span> "to change" = Latin <b>mūtāre</b> → Spanish <i>mudar</i>, <i>mudanza</i>, <i>mutuo</i>, <i>común</i>, <i>municipio</i>, <i>permutar</i>. Native family: <b>zmiana</b> "a change" (which you met in passing yesterday, in <i>zmiana kształtu</i>), <b>zamiana</b>, <b>odmiana</b> "a variety; a declension", <b>niezmienny</b> "invariant", <b>zmienna</b> "a variable".<br><b>A trap worth naming.</b> <i>wymiana</i> and Day 3's <b>wymiar</b> "a dimension" look like sisters and are not: <i>wymiar</i> ← <b>miara</b> "a measure", <i>wymiana</i> ← <b>miana</b> "a change". Same prefix, two unrelated roots, one letter apart. This is exactly the risk Tablica 7 creates — decomposition is powerful and will occasionally hand you a false joint.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[vɨˈmja.na]</span> — <b>w</b> = [v], <b>y</b> = [ɨ]. The <i>-mia-</i> is one syllable [mja], as in Spanish <i>miedo</i>, not two.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>mienić</i> = Latin <b>mūtāre</b> → <i>mudar</i>. And do not confuse <b>wymiana</b> (exchange) with <b>wymiar</b> (dimension, D3) — <i>miana</i> against <i>miara</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">mina</span><span class="e">naval mine</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>mina</b> · Dop. sg. <b>miny</b> · <b>Cel./Miejsc. sg. minie</b> (n→ni) · Biern. sg. <b>minę</b> · Narz. sg. <b>miną</b> · Nom./Biern. pl. <b>miny</b> · Dop. pl. <b>min</b> · Adj. <b>minowy</b></dd>
+        <dt>Uwaga</dt><dd><b>Polish splits what Spanish keeps together.</b> Spanish <i>mina</i> is both the hole you dig and the weapon that explodes. Polish gives the hole to <b>KOPALNIA</b> (D13, <i>kopać</i> "to dig" + the place-suffix <i>-nia</i>) and keeps <b>mina</b> for the weapon only. Saying <i>*pracował w minie</i> for "he worked in a mine" is not a small slip; it says he worked inside an explosive device.<br>And a second split inside Polish: <b>mina</b> also means <b>a facial expression</b> — <i>robić miny</i> "to make faces", <i>kwaśna mina</i> "a sour face". Two French words, one Polish spelling. Context does all the work.<br>Frames: <b>wpaść na minę</b> "to strike a mine", <i>na</i> + <b>biernik</b> · <b>pole minowe</b> "a minefield" · <b>stawiać miny</b> "to lay mines" · <b>trałowiec</b> "a minesweeper", built with the <i>-owiec</i> of <i>zbiornikowiec</i>.</dd>
+        <dt>Etymologia</dt><dd>French <b>mine</b>, probably ultimately Celtic <span class="mono">*meina</span> "ore" — the same word as Spanish <b>mina</b>. The military sense is older than the explosive: a <i>mine</i> was first a tunnel dug under a wall, which is why the word for a hole in the ground came to mean a bomb at all. <i>Undermine</i> in English preserves the original picture; so does Polish <b>podminować</b>. <span class="gloss">The facial-expression <i>mina</i> is a different French <i>mine</i>, of uncertain and probably Breton origin — the two are homonyms in French too.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈmi.na]</span> — two syllables, stress on <b>MI</b>, and the <b>n</b> here is a plain hard [n] because <i>a</i> follows it. But <b>minie</b> <span class="mono">[ˈmi.ɲɛ]</span> has the soft [ɲ] of Spanish <i>niño</i>, because the ending <i>-e</i> palatalised it.</dd>
+      </dl><div class="hook"><b>Hook:</b> Spanish <i>mina</i> is two things; Polish <b>mina</b> is the bomb and <b>kopalnia</b> (D13) is the hole. Do not confuse them out loud.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ratować / uratować</span><span class="e">to rescue, to save</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>ratować</b> (niedokonany, the <i>-ować → -uję</i> class of D2): <b>ratuję · ratujesz · ratuje · ratujemy · ratujecie · ratują</b> · Past on the infinitive stem: <b>ratował / ratowała / ratowali</b> · Imper. <b>ratuj!</b><br><b>uratować</b> (dokonany, empty prefix <i>u-</i>): <b>uratuję, uratujesz…</b> — all <b>futures</b>, by Day 2's rule · Past <b>uratował</b> · Imper. <b>uratuj!</b><br>Imiesłowy: <b>ratujący</b> (D9) · <b>uratowany</b> (D9) · <b>ratując</b> (D15) · Bezosobnik <b>uratowano</b> (D10)</dd>
+        <dt>Uwaga</dt><dd><b>ratować KOGOŚ</b> — a plain <b>biernik</b>, no surprises, and negation converts it as always (<i>nie uratowano kapitana</i>). Reflexive <b>ratować się</b> "to save oneself, to escape".<br><b>The noun came first.</b> Day 10 listed <b>RATUNEK</b> among the <i>-unek</i> nouns (with <i>rysunek</i>, <i>kierunek</i>, <i>rachunek</i>) and did not explain it. Here is its verb, eight days later — the same debt-paying pattern as <i>wytrzymać</i> under <i>wytrzymałość</i> yesterday.<br>The family is the safety equipment of every ship afloat: <b>koło ratunkowe</b> a lifebuoy · <b>łódź ratunkowa</b> a lifeboat · <b>pas ratunkowy</b> a lifejacket · <b>tratwa ratunkowa</b> a liferaft · <b>ratownik</b> a rescuer or lifeguard · <b>ratownictwo morskie</b> marine salvage, which in law is the thing you get paid for. <span class="gloss">And <b>Ratunku!</b> is what a Pole shouts for help — in the <b>dopełniacz</b>, a genitive of appeal, like <i>Pomocy!</i></span></dd>
+        <dt>Etymologia</dt><dd>From Middle High German <b>retten</b> "to save, to rescue" (modern German <i>retten</i>, and English <i>to rid</i> is a relative). Brückner files it plainly as a German loan, which makes it the next in a series that reached twenty yesterday — so <b>the twenty-first German loan</b>, or the twenty-second if <i>rejs</i> above turns out to be German rather than Dutch. <span class="gloss">Spanish <i>salvar</i>, <i>rescatar</i> and <i>socorrer</i> are all Latin and share nothing with it; this is a word to learn cold, though the shape of <i>ratunek</i> — German <i>-ung</i> naturalised, exactly as Day 10 said — makes the loan visible on sight.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[raˈtɔ.vatɕ]</span> — the infinitive ending <b>-ć</b> = [tɕ], soft, the sound in <i>być</i>. <b>ratuję</b> <span class="mono">[raˈtu.jɛ]</span>, and note the whole <i>-uję</i> paradigm shifts the stress onto the <i>-u-</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> Day 10's <b>ratunek</b> finally has its verb, and it is German <i>retten</i>. <b>Ratunku!</b> = <i>¡Socorro!</i> — in the genitive.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nabrzeże</span><span class="e">quay, wharf</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>nabrzeże</b> · Dop. sg. <b>nabrzeża</b> · <b>Cel./Miejsc. sg. nabrzeżu</b> (soft stem → <i>-u</i>, D4) · Narz. sg. <b>nabrzeżem</b> · Nom./Biern. pl. <b>nabrzeża</b> · Dop. pl. <b>nabrzeży</b> · Cel. pl. <b>nabrzeżom</b></dd>
+        <dt>Uwaga</dt><dd><b>You already own this word's twin.</b> Day 5 gave you <b>WYBRZEŻE</b> "coast" and named the device that built it: <b>prefix + noun + -e</b>, an areal circumfix, with <i>przedmieście</i>, <i>podziemie</i> and <i>zagłębie</i> as the other members. Change the prefix and you get today's word:<br><span class="pl">wy- + brzeg + -e</span> = the land <b>out along</b> the water = <b>the coast</b><br><span class="pl">na- + brzeg + -e</span> = the structure built <b>on</b> the bank = <b>the quay</b><br>One root, two prefixes, two words, and you had to learn only the second. This is what Tablica 7 was for.<br>Frames: <b>przy nabrzeżu</b> "alongside" (<i>przy</i> + miejscownik) · <b>przybić do nabrzeża</b> "to come alongside" · <b>nabrzeże węglowe</b> "the coal quay" — Gdynia had one, and it is where the payment for these two ships was loaded. <i>Batory</i> sailed on her maiden voyage from in front of the <b>Dworzec Morski</b>, the Maritime Station of 1933, on the <b>Nabrzeże Francuskie</b>. <span class="gloss">Sailors also say <b>keja</b>, a colloquial synonym from Dutch <i>kaai</i> / English <i>quay</i> — another fossil of the Dutch layer.</span></dd>
+        <dt>Morfologia</dt><dd><b>na-</b> + <b>brzeg</b> + <b>-e</b>, with <b>g → ż</b> — the <b>FIRST</b> palatalisation, and the second instance in today's lesson after <i>droga → podróż</i>. Family: <b>brzeg</b> a bank or shore, <b>pobrzeże</b>, <b>przybrzeżny</b> "inshore, coastal", <b>wybrzeże</b>. ← Proto-Slavic <span class="mono">*bergъ</span>, cognate with German <b>Berg</b> "mountain" — the same word meant a height and an edge before Slavic and Germanic chose different halves of the meaning.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[naˈbʐɛ.ʐɛ]</span> — <b>two</b> [ʐ] sounds in three syllables, one written <i>rz</i> and one written <i>ż</i>, and they are <b>the same sound</b>. That identity is the single most useful fact about Polish spelling: <i>rz</i> = <i>ż</i> = [ʐ], and only etymology decides which you write.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>wy-</b>brzeże is the coast (D5); <b>na-</b>brzeże is the quay. Same <i>brzeg</i>, different prefix — and <i>rz</i> and <i>ż</i> in one word to prove they are one sound.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">skarb</span><span class="e">treasure; the Treasury</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>skarb</b> · Dop. sg. <b>skarbu</b> (abstract <i>-u</i>) · Cel. <b>skarbowi</b> · Narz. <b>skarbem</b> · <b>Miejsc. skarbie</b> (b→bi, D1's <i>kadłubie</i>) · Nom./Biern. pl. <b>skarby</b> · Dop. pl. <b>skarbów</b> · Adj. <b>skarbowy</b></dd>
+        <dt>Uwaga</dt><dd>Two senses, and the second is the one you will meet if you ever live in Poland.<br><b>(1) Treasure.</b> <i>skarby wawelskie</i> — the Wawel treasures, the royal tapestries and regalia that <i>Batory</i> carried to Canada in June 1940 together with 2,950 cases of Bank of England valuables. Thirty-four cases of tapestries and two trunks of precious objects, got out of Poland by Karol Estreicher.<br><b>(2) The Treasury.</b> <b>SKARB PAŃSTWA</b> "the State Treasury" — <i>państwo</i> from Day 7, in the genitive behind its head (D2), and the phrase is a legal person that owns things. Hence the adjective: <b>urząd skarbowy</b> "the tax office", <b>rok skarbowy</b>, <b>policja skarbowa</b>. <span class="gloss">The Emigration Syndicate of 1930 was 60 per cent owned by the <i>Skarb Państwa</i> — the same phrase, doing ordinary administrative work.</span><br>Family, all built with suffixes you own: <b>skarbiec</b> "a strongroom, a treasury vault" (the <b>-ec</b> of Tablica 7, with a fleeting <i>-e-</i>: <i>skarbiec / skarbca</i>) · <b>skarbnik</b> "a treasurer" (<b>-nik</b> again) · <b>skarbonka</b> "a money box".</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*skarbъ</span>, and the deeper origin is <b>disputed</b>. It is usually taken as a Germanic loan (compared with Old High German <i>scerf</i>, a small coin, and a Germanic <span class="mono">*skarb-</span>), but the direction of borrowing is not agreed and some authorities derive it natively. <b>Flagged as unsettled</b>, on the policy this course has applied to <i>czas</i> (D7), <i>siła</i> (D8), <i>okres</i> (D15), <i>grzbiet</i> (D15) and <i>drgania</i> (D16): where the etymology is genuinely open, you are told so rather than given a tidy story. <span class="gloss">Spanish <i>tesoro</i> ← Latin <i>thēsaurus</i> ← Greek is unrelated, so this is another word without a handhold.</span></dd>
+        <dt>Wymowa</dt><dd><span class="mono">[skarp]</span> — <b>one syllable</b>, and the final <b>b</b> DEVOICES to [p]. But <b>skarbu</b> <span class="mono">[ˈskar.bu]</span> keeps the [b]. That is the second final-devoicing pair today, after <i>podróż / podróży</i> — same rule, different consonant.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>Skarb Państwa</b> and <b>urząd skarbowy</b> — the treasure and the tax office are one word. And the vault is <b>skarbiec</b>, with Tablica 7's <i>-ec</i>.</div></div>
+    </div>
+
+  </div>
+  <p class="gloss">Click any row to open it. <b>Met in passing today, not counted as new:</b>
+  <i>nadzorować</i> (<i>nad-</i> + <i>-zór</i>, the root of Day 10's <i>wzór</i>) · <i>wystrój</i> "décor"
+  (<i>wy-</i> + <i>strój</i>) · <i>bliźniak</i> "a twin" (← <i>bliski</i> "near") · <i>skrzynia</i> "a crate,
+  a chest" (← Latin <i>scrinium</i>, whence Spanish <i>escriño</i>) · <i>złom</i> "scrap" (←
+  <i>złamać</i> "to break") · <i>oba / obu</i> "both", an old dual like Day 5's <i>oczy</i> and
+  <i>ręce</i> · <i>około</i> + dopełniacz "about, approximately", which is tomorrow's grammar arriving a
+  day early.</p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — Mowa zależna / Reported speech: the language where Polish is easier</h3>
+
+  <p>Every grammar section for seventeen days has cost you something. This one gives something back.
+  Polish reported speech has <b>one</b> rule that English and Spanish do not have, and it is a rule
+  that <b>deletes work</b>.</p>
+
+  <div class="rule"><b>MOWA ZALEŻNA — the whole of it in one line:</b> Polish <b>does not shift the
+  tense</b>. Whatever tense the speaker used, that tense stays. Everything else — the person, the
+  possessives, <i>here</i>, <i>now</i>, <i>today</i> — does shift.</div>
+
+  <p>Start with the two forms. <b>Mowa niezależna</b> is direct speech, and Polish punctuates it either
+  with quotation marks — note their shape, <b>„</b>opening at the bottom<b>"</b> closing at the top —
+  or with a dash at the start of each turn, which is the normal way of setting out dialogue in a Polish
+  book. <b>Mowa zależna</b> is reported speech, introduced by a conjunction and always preceded by a
+  comma (Day 11's mechanical rule, no judgement required).</p>
+
+  <h4>1. No backshift — the headline</h4>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>What he said</th><th>Polish reported</th><th>English</th><th>Spanish</th></tr>
+    <tr><td>„Jestem inżynierem."</td><td>Powiedział, że <b>jest</b> inżynierem.</td><td>he said he <b>was</b> an engineer</td><td>dijo que <b>era</b> ingeniero</td></tr>
+    <tr><td>„Statek tonie."</td><td>Meldował, że statek <b>tonie</b>.</td><td>he reported the ship <b>was sinking</b></td><td>informó de que <b>se hundía</b></td></tr>
+    <tr><td>„Byłem w Gdyni."</td><td>Powiedział, że <b>był</b> w Gdyni.</td><td>he said he <b>had been</b> in Gdynia</td><td>dijo que <b>había estado</b></td></tr>
+    <tr><td>„Wrócę w piątek."</td><td>Obiecał, że <b>wróci</b> w piątek.</td><td>he promised he <b>would</b> return</td><td>prometió que <b>volvería</b></td></tr>
+    <tr><td>„Zapłaciliśmy węglem."</td><td>Napisali, że <b>zapłacili</b> węglem.</td><td>they wrote they <b>had paid</b></td><td>escribieron que <b>habían pagado</b></td></tr>
+  </table></div>
+
+  <p><b>Why.</b> This is not an arbitrary quirk; it follows from where the tense is anchored. In Polish
+  the tense of the subordinate clause is measured <b>relative to the reporting verb</b>. In English and
+  Spanish it is measured relative to <b>now</b>. So:</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Relation to the moment of speaking</th><th>Polish uses</th><th>English needs</th><th>Spanish needs</th></tr>
+    <tr><td>simultaneous with it</td><td><b>czas teraźniejszy</b> — <i>że jest</i></td><td>past</td><td>imperfecto</td></tr>
+    <tr><td>earlier than it</td><td><b>czas przeszły</b> — <i>że był</i></td><td>past perfect</td><td>pluscuamperfecto</td></tr>
+    <tr><td>later than it</td><td><b>czas przyszły</b> — <i>że będzie</i></td><td>would + infinitive</td><td>condicional</td></tr>
+  </table></div>
+
+  <p>Three relations, three tenses, and Polish already had all three. English and Spanish had to invent
+  a pluperfect and a future-in-the-past to say the same things, because their subordinate tense is tied
+  to the present moment and has to reach backwards past it. <b>Polish never developed a
+  future-in-the-past at all</b>, and now you can see why it never needed one. This is the same logic
+  that made Day 6's tense grid so small: five occupied boxes where Spanish has fourteen.</p>
+
+  <div class="rule"><b>THE ERROR OF THE DAY, and it is a bad one.</b> Your Spanish will push you to
+  write <i>*Powiedział, że <b>był</b> inżynierem</i> for "he said he was an engineer". That is
+  <b>perfectly grammatical Polish</b> — and it means <b>"he said he had <i>previously</i> been an
+  engineer"</b>, i.e. that he no longer is. The mistake does not produce a broken sentence you can
+  hear; it produces a working sentence with a different meaning, which nobody will correct because
+  nobody will notice. <b>Of everything in this lesson, this is the item to over-learn.</b></div>
+
+  <p><b>And the same fact when reading.</b> Polish historical and technical prose is full of present
+  tenses inside <i>że</i>-clauses, and none of them means "now": <i>Kapitan meldował, że statek
+  <b>tonie</b></i> is "the captain reported the ship <b>was</b> sinking"; <i>Prasa pisała, że
+  „Batory" <b>jest</b> pływającym salonem sztuki</i> is "the press wrote that <i>Batory</i>
+  <b>was</b> a floating art gallery". Translate the tense by the frame, not by the form.</p>
+
+  <h4>2. The four conjunctions</h4>
+
+  <div class="scroll"><table class="g">
+    <tr><th>Original is a…</th><th>Introduced by</th><th>Example</th></tr>
+    <tr><td>statement</td><td><b>że</b> + comma</td><td>„Statek jest gotowy." <span class="arrow">→</span> Powiedział, <b>że</b> statek jest gotowy.</td></tr>
+    <tr><td>yes/no question</td><td><b>czy</b> + comma</td><td>„Czy statek jest gotowy?" <span class="arrow">→</span> Zapytał, <b>czy</b> statek jest gotowy.</td></tr>
+    <tr><td>wh-question</td><td>the <b>question word itself</b></td><td>„Kiedy wypłyniemy?" <span class="arrow">→</span> Zapytał, <b>kiedy</b> wypłyną.</td></tr>
+    <tr><td>order or request</td><td><b>żeby</b> + past-form, or the bare infinitive</td><td>„Wróćcie!" <span class="arrow">→</span> Kazał, <b>żeby</b> wrócili. / Kazał im wrócić.</td></tr>
+  </table></div>
+
+  <p>Four notes, each of which reuses something you own:</p>
+
+  <p><b>(a) <i>że</i> can never be dropped.</b> English deletes "that" freely — <i>he said the ship
+  was ready</i>. Polish never does, and Day 11's comma always stands in front of it. Spanish agrees
+  with Polish here: <i>que</i> is obligatory too.</p>
+
+  <p><b>(b) <i>czy</i> is Day 7's yes/no particle promoted to a conjunction.</b> It is the one that
+  opened <i>Czy pan rozumie?</i> Now it does a second job: <i>Nie wiem, <b>czy</b> statek zatonął</i>
+  "I don't know whether the ship sank". This is Spanish <i>si</i> and English <i>whether</i>, and again
+  it cannot be omitted. <span class="gloss">Careful: Polish <i>czy</i> and Spanish <i>si</i> match in
+  indirect questions, but the conditional <i>si</i> "if" is Polish <b>jeśli / gdyby</b> (D12). One
+  Spanish word, two Polish ones — and a question is never <i>jeśli</i>.</span></p>
+
+  <p><b>(c) Wh-questions need no repair at all.</b> English has to undo its inversion (<i>where is he</i>
+  → <i>where he is</i>); Spanish has to worry about accents and word order. Polish has no inversion in
+  questions to begin with — Day 7 made the point that <i>Co pan robi?</i> and <i>Pan robi…</i> have the
+  same order — so the reported question is the direct question with a comma in front of it and the
+  person adjusted. <b>Nothing else moves.</b></p>
+
+  <p><b>(d) Commands go through <i>żeby</i> + the past-form</b>, which is Day 12's machinery unchanged:
+  the form carries no past meaning, it is simply what <i>by</i> demands. Same subject as the main verb,
+  or a dative object naming the addressee, and you may use the bare infinitive instead: <i>Kazał
+  załodze <b>wrócić</b></i>. Day 12's test still decides between <i>że</i> and <i>żeby</i>: a
+  <b>fact</b> takes <i>że</i>, a <b>wish or an instruction</b> takes <i>żeby</i>. <i>Powiedział, że
+  wrócili</i> = he said they came back; <i>Powiedział, żeby wrócili</i> = he told them to come
+  back.</p>
+
+  <h4>3. What does shift: person, possessives and deixis</h4>
+
+  <p>The tense stays. Almost everything else behaves exactly as in Spanish.</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Direct</th><th>Reported</th><th>Why</th></tr>
+    <tr><td><b>ja</b> · <i>-m / -em</i></td><td><b>on / ona</b> · third person</td><td>the speaker is now being talked about</td></tr>
+    <tr><td><b>mój</b>, <b>nasz</b></td><td><b>jego</b>, <b>jej</b>, <b>ich</b>, or <b>swój</b></td><td>possessives follow the person</td></tr>
+    <tr><td><b>tu</b></td><td><b>tam</b></td><td>the place of speaking is no longer here</td></tr>
+    <tr><td><b>teraz</b></td><td><b>wtedy</b>, <b>w tym momencie</b></td><td>the moment of speaking is no longer now</td></tr>
+    <tr><td><b>dziś</b></td><td><b>tego dnia</b></td><td>Day 7's genitive of time</td></tr>
+    <tr><td><b>wczoraj</b></td><td><b>dzień wcześniej</b>, <b>poprzedniego dnia</b></td><td>Day 8's comparative adverb doing calendar work</td></tr>
+    <tr><td><b>jutro</b></td><td><b>następnego dnia</b>, <b>nazajutrz</b></td><td>genitive of time again</td></tr>
+    <tr><td><b>ten</b></td><td><b>ów</b>, <b>tamten</b></td><td>the pointing has to be done from further away</td></tr>
+  </table></div>
+
+  <p>So the sentence to hold in your head is: <b>everything shifts except the tense.</b> That is the
+  whole of §3A, and it is why the deixis table above is longer than the tense rule.</p>
+
+  <div class="card"><b>One worked example, all of it at once.</b><br>
+  Direct: <span class="pl">Kapitan powiedział: „Jutro wychodzimy w rejs, a mój drugi oficer zostaje tu,
+  w porcie."</span><br>
+  Reported: <span class="pl">Kapitan powiedział, że <b>następnego dnia</b> <b>wychodzą</b> w rejs, a
+  <b>jego</b> drugi oficer <b>zostaje</b> <b>tam</b>, w porcie.</span><br>
+  <i>jutro → następnego dnia</i> (deixis shifts) · <i>wychodzimy → wychodzą</i> (person shifts, tense
+  does <b>not</b> — English needs "were sailing") · <i>mój → jego</i> · <i>zostaje</i> stays present
+  where English needs "was staying" · <i>tu → tam</i> · and the comma before <i>że</i> and before
+  <i>a</i>. <span class="gloss">Six changes and one deliberate non-change.</span></div>
+
+  <h4>4. Szyk wyrazów, odcinek osiemnasty</h4>
+
+  <p>The reported clause keeps <b>ordinary word order</b> — nothing inverts, nothing moves to the end.
+  If you have ever studied German this is worth a moment's pleasure. The reporting clause is the mobile
+  part: <i>Powiedział, że statek tonie</i> is the default; <i>Że statek tonie, powiedział sam
+  kapitan</i> is possible and strongly contrastive ("that the ship was sinking was said by the captain
+  himself"); and the parenthetical <i>Statek, powiedział, już tonął</i> exists but is bookish. Day 11's
+  comma rule fences every one of these versions automatically.</p>
+
+  <h4>5. Register: how Polish reports without a verb of saying</h4>
+
+  <p>Polish has no grammaticalised reportive mood — unlike Bulgarian or Turkish, it cannot mark
+  "I did not see this myself" in the verb. It uses adverbs and impersonals instead, and these are what
+  you will actually meet in a newspaper or a history:</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Marker</th><th>Force</th><th>Example</th></tr>
+    <tr><td><b>podobno</b></td><td>neutral hearsay — the everyday one</td><td><i>Podobno przewiózł złoto do Kanady.</i> "Apparently he…"</td></tr>
+    <tr><td><b>rzekomo</b></td><td>sceptical, journalistic — "allegedly"</td><td><i>Rzekomo nikt nie wiedział.</i></td></tr>
+    <tr><td><b>jakoby</b></td><td>formal and openly doubting</td><td><i>Twierdził, jakoby był kapitanem.</i></td></tr>
+    <tr><td><b>według</b> + <b>dopełniacz</b></td><td>attribution — "according to"</td><td><i>Według kapitana statek dał się uratować.</i></td></tr>
+    <tr><td><b>jak twierdzi / jak pisze</b></td><td>attribution inside a sentence</td><td><i>…jak twierdzi Pertek…</i></td></tr>
+    <tr><td><b>podano, że</b> · <b>poinformowano, że</b></td><td>Day 10's <b>bezosobnik</b> — the press register</td><td><i>W radiu podano, że statek płynie na złom.</i></td></tr>
+  </table></div>
+
+  <p><span class="gloss"><b>podobno</b> is not a verb, so it has no tense and cannot be negated in the
+  ordinary way — <i>podobno nie przewiózł</i> negates the reported content, not the reporting. And note
+  that <i>według</i> takes the genitive, joining <i>bez, do, od, dla, z powodu, podczas, powyżej</i> on
+  the list of genitive prepositions that has been growing since Day 2.</span></p>
+
+  <h3>§3B — Czasowniki mówienia i ich rządy / The verbs of speaking and what they govern</h3>
+
+  <p>Reported speech needs verbs of speaking, and every one of them governs its addressee in a case you
+  cannot guess. Day 7 said verb government is a lexical fact and nothing else; this is that thread's
+  longest instalment, and the honest news is that there is no rule — but there are <b>two groups</b>,
+  and grouping them is most of the work.</p>
+
+  <div class="rule"><b>The split.</b> Verbs of <b>giving information</b> take the person in the
+  <b>CELOWNIK</b> — you tell something <i>to</i> somebody, exactly as Day 6's <i>dać komuś coś</i>.
+  Verbs of <b>acting on a person</b> — asking them, begging them, warning them, informing them — take
+  the person in the <b>BIERNIK</b>, because the person is what the verb operates on.</div>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Verb</th><th>Governs</th><th>Example</th><th>Spanish</th></tr>
+    <tr><td><b>powiedzieć / mówić</b></td><td><b>komuś</b> (cel.) + <i>że</i>; <b>o czymś</b> (miejsc.)</td><td>Powiedział <b>kapitanowi</b>, że…</td><td>decir <b>a</b> alguien</td></tr>
+    <tr><td><b>opowiadać / opowiedzieć</b></td><td><b>komuś o czymś</b></td><td>Opowiedział <b>nam</b> o rejsie.</td><td>contar</td></tr>
+    <tr><td><b>odpowiadać / odpowiedzieć</b></td><td><b>komuś</b>; <b>na coś</b> (na + biern.)</td><td>Odpowiedział <b>armatorowi</b> <b>na pytanie</b>.</td><td>responder</td></tr>
+    <tr><td><b>obiecać / obiecywać</b></td><td><b>komuś</b>, że</td><td>Obiecał <b>załodze</b>, że wrócą.</td><td>prometer</td></tr>
+    <tr><td><b>radzić / poradzić</b></td><td><b>komuś</b>, żeby</td><td>Radził <b>mu</b>, żeby czekał.</td><td>aconsejar</td></tr>
+    <tr><td><b>kazać</b></td><td><b>komuś</b> + BEZOKOLICZNIK</td><td><b>Kazano załodze</b> milczeć.</td><td>mandar</td></tr>
+    <tr><td><b>zaprzeczać / zaprzeczyć</b></td><td><b>CZEMUŚ</b> (cel.!)</td><td>Zaprzeczył <b>tym pogłoskom</b>.</td><td>negar <i>algo</i></td></tr>
+    <tr><td><b>pytać / zapytać</b></td><td><b>KOGOŚ o coś</b> (biern. + biern.)</td><td>Zapytał <b>kapitana</b> o pogodę.</td><td>preguntar <b>a</b></td></tr>
+    <tr><td><b>prosić / poprosić</b></td><td><b>KOGOŚ o coś</b>; …, żeby</td><td>Poprosił <b>mnie</b> o pomoc.</td><td>pedir <b>a</b></td></tr>
+    <tr><td><b>informować / poinformować</b></td><td><b>KOGOŚ o czymś</b> (biern. + miejsc.)</td><td>Poinformował <b>nas</b> o wypadku.</td><td>informar <b>a</b></td></tr>
+    <tr><td><b>zapewniać / zapewnić</b></td><td><b>KOGOŚ</b>, że</td><td>Zapewnił <b>pasażerów</b>, że…</td><td>asegurar <b>a</b></td></tr>
+    <tr><td><b>ostrzegać / ostrzec</b></td><td><b>KOGOŚ przed czymś</b> (biern. + narz.)</td><td>Ostrzegł <b>ich</b> przed <b>minami</b>.</td><td>advertir <b>a</b></td></tr>
+    <tr><td><b>twierdzić</b></td><td>no personal object — just <i>że</i></td><td>Twierdził, że statek dało się uratować.</td><td>afirmar</td></tr>
+    <tr><td><b>przyznać się</b></td><td><b>DO czegoś</b> (dop.)</td><td>Przyznał się <b>do błędu</b>.</td><td>admitir</td></tr>
+  </table></div>
+
+  <p><b>Two things to notice, and one to memorise.</b></p>
+
+  <p><b>(1) Spanish does not help, because Spanish marks both groups the same way.</b> Spanish puts
+  <i>a</i> in front of the person for <i>decir a</i>, <i>preguntar a</i>, <i>pedir a</i>,
+  <i>informar a</i> alike — its dative and its personal accusative look identical. Polish keeps them
+  apart in the ending, so a distinction that is invisible in Spanish is compulsory in Polish. This is
+  the same asymmetry Day 4 described from the other side, when Polish's animate accusative turned out
+  to be Spanish's <i>a personal</i>.</p>
+
+  <p><b>(2) <i>zaprzeczyć</i> takes the dative of the <b>thing</b></b>, not of a person —
+  <i>zaprzeczyć faktom</i> "to deny the facts". It joins Day 6's small dative-governing family
+  (<i>pomagać, dziękować, wierzyć, ufać, przeszkadzać</i>) — and note the semantic thread running
+  through all of them: help, thanks, trust, hindrance and denial are all things you direct <b>at</b>
+  something. The dative in Polish is a target, which is exactly what its native name says
+  (<i>celownik</i> ← <i>cel</i> "a target", Day 6).</p>
+
+  <p><b>(3) <i>kazać</i> is the one to memorise</b>, because it is high-frequency, it takes the
+  <b>dative</b> of the person and a bare <b>infinitive</b>, and it has no ordinary perfective partner —
+  it serves as both, with <i>nakazać / rozkazać</i> as the formal perfectives. So it joins
+  <i>sterować</i> (D8) and <i>pracować</i> (D6) on the short list of verbs whose aspect is a lexical
+  gap. <i>Kazał mi czekać</i> "he told me to wait"; and in the impersonal, <b>kazano załodze
+  milczeć</b> "the crew were ordered to keep quiet" — Day 10's <i>-no</i> form with a dative and an
+  infinitive and no subject anywhere, which is as compressed as Polish gets and is exactly how the
+  history books say it.</p>
+
+  <div class="rule"><b>Rule of thumb, worth writing on a card.</b> <b>CELOWNIK:</b> powiedzieć ·
+  opowiedzieć · odpowiedzieć · obiecać · radzić · kazać · zaprzeczyć. <b>BIERNIK:</b> pytać · prosić ·
+  informować · zapewnić · ostrzec. Say each group aloud as a block — that is how the two lists get
+  learnt, not by rule and not one verb at a time.</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Eight sentences and a four-line dialogue. The story runs from the contract of 1933 to
+  the breakers' yard of 1971. Every sentence carries either a reported clause, a full spoken date, or a
+  prefixed motion verb with its preposition — and several carry all three.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Dwudziestego dziewiątego listopada tysiąc dziewięćset trzydziestego trzeciego roku Polska podpisała ze stocznią w Monfalcone umowę na dwa statki pasażerskie.</div>
+      <div class="t">On 29 November 1933 Poland signed a contract with the shipyard at Monfalcone for two passenger ships.</div>
+      <div class="n">A Day 13 date at full length: <b>the whole thing is DOPEŁNIACZ with no preposition</b> — <i>dwudziestego dziewiątego listopada… roku</i> — and <i>tysiąc dziewięćset</i> stays a frozen cardinal while <i>trzydziestego trzeciego</i> declines. <b>podpisała</b> is Day 6's verb with the feminine past ending, agreeing with <i>Polska</i>. <b>ze stocznią</b> — <i>z</i> + <b>narzędnik</b> of accompaniment (D3), in the fuller form <i>ze</i> before the <i>st-</i> cluster (D4). <b>umowę na</b> + <b>biernik</b> is the standard frame for a contract <i>for</i> something. <span class="gloss">And <i>pasażerskie</i> is a classifying adjective — it follows in the phrase <i>statki pasażerskie</i>, D2's rule.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Polska nie miała czym zapłacić, więc zapłaciła węglem: z sześćdziesięciu dziewięciu milionów lirów aż sześćdziesiąt spłacono węglem ze Śląska, dostarczanym do Włoch przez pięć lat.</div>
+      <div class="t">Poland had nothing to pay with, so she paid in coal: of the sixty-nine million lire, as much as sixty was paid off in Silesian coal, delivered to Italy over five years.</div>
+      <div class="n">The sentence of the whole lesson. <b>nie miała czym zapłacić</b> — Day 3's instrumental interrogative <i>czym</i> plus an infinitive, an idiom meaning "had nothing to pay with"; the case is doing the work a Spanish speaker would give to <i>con qué</i>. <b>zapłaciła węglem</b> — the <b>bare instrumental of means</b>, no preposition at all, which is the habit Day 3 said would need forcing for weeks. <b>spłacono</b> is Day 10's <b>bezosobnik</b>, subjectless and keeping its accusative object (<i>sześćdziesiąt</i>). <b>dostarczanym</b> is Day 9's passive participle agreeing with <i>węglem</i> in the instrumental — Day 12's verb <i>dostarczać</i>, four suffixes deep and perfectly readable. And <b>przez pięć lat</b> is a <b>NEW job for <i>przez</i></b>: Day 4 gave you spatial "across" and causal "because of", and this is the third — <i>przez</i> + biernik for a <b>duration</b>, i.e. Spanish <i>durante</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Mamert Stankiewicz, który nadzorował budowę „Piłsudskiego" w Monfalcone, mówił potem, że zna ten statek lepiej niż własny dom.</div>
+      <div class="t">Mamert Stankiewicz, who had supervised the building of the <i>Piłsudski</i> at Monfalcone, said afterwards that he knew that ship better than his own house.</div>
+      <div class="n"><b>że zna</b> — <b>§3A in one word.</b> The present tense stands, and English must render it "he knew". Write <i>*że znał</i> and you have said he knew her once and no longer does. <b>który nadzorował</b> — Day 11's relative pronoun: masculine from the antecedent, nominative from its own clause, comma in front. <b>„Piłsudskiego"</b> — ship names of this shape decline <b>like adjectives or surnames</b>: gen./acc. <i>Piłsudskiego</i>, loc. <i>na Piłsudskim</i>. <b>lepiej niż</b> — Day 8's suppletive adverb and comparison frame, and <i>niż</i> not <i>od</i> because a noun phrase in the nominative follows. <b>własny dom</b> — Day 16's <i>własny</i> on Day 14's <i>dom</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Wystrój wnętrz obu transatlantyków zaprojektowało około osiemdziesięciu artystów, a prasa pisała, że „Batory" jest pływającym salonem sztuki.</div>
+      <div class="t">The interiors of both liners were designed by some eighty artists, and the press wrote that <i>Batory</i> was a floating art gallery.</div>
+      <div class="n">Three things at once. <b>obu</b> is an old <b>dual</b> form, "of both", like Day 5's <i>oczy</i> and <i>ręce</i> — it takes the genitive plural after it. <b>około osiemdziesięciu artystów zaprojektowało</b> — <i>około</i> forces the <b>dopełniacz</b> and the verb goes <b>neuter singular</b>, Day 5's five-and-up agreement, with <i>około</i> arriving a day before tomorrow's lesson on quantity. And <b>jest pływającym salonem sztuki</b> — <i>być</i> + a <b>NOUN</b> predicate → <b>NARZĘDNIK</b>, twenty-first rehearsal, with Day 9's active participle inside it and Day 2's genitive modifier <i>sztuki</i> behind it. <span class="gloss">Also <b>pisała, że jest</b>: the press wrote it in 1936 and the tense stays present, because it is simultaneous with the writing.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Osiemnastego maja tysiąc dziewięćset trzydziestego szóstego roku „Batory" wyszedł z Gdyni w dziewiczy rejs do Nowego Jorku z sześciuset pasażerami na pokładzie.</div>
+      <div class="t">On 18 May 1936 <i>Batory</i> left Gdynia on her maiden voyage to New York with six hundred passengers aboard.</div>
+      <div class="n">Yesterday's grammar doing history. <b>wyszedł z</b> — the prefix <i>wy-</i> and the preposition <b>z</b> + dopełniacz agreeing, as §3B of Day 17 insisted; past on the suppletive <i>szedł</i> stem. Then <b>three prepositions in a row, three different cases</b>: <b>w dziewiczy rejs</b> (<i>w</i> + <b>biernik</b>, because it is motion into something, D4) · <b>do Nowego Jorku</b> (<i>do</i> + <b>dopełniacz</b>) · <b>z sześciuset pasażerami</b> (<i>z</i> + <b>narzędnik</b>, and note <i>sześciuset</i>, the oblique form of the numeral) · <b>na pokładzie</b> (<i>na</i> + <b>miejscownik</b>, a state, D1). Four prepositional phrases, four cases, no ambiguity anywhere — which is what the endings are for.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Do lata tysiąc dziewięćset trzydziestego dziewiątego roku „Batory" odbył trzydzieści osiem rejsów przez Atlantyk, a w ostatni przedwojenny rejs wyszedł z Gdyni dwudziestego czwartego sierpnia.</div>
+      <div class="t">By the summer of 1939 <i>Batory</i> had made thirty-eight Atlantic crossings, and she left Gdynia on the last of them before the war on 24 August.</div>
+      <div class="n"><b>odbył trzydzieści osiem rejsów</b> — the numeral is the OBJECT here, so it takes the <b>dopełniacz liczby mnogiej</b> (<i>rejsów</i>, five-and-up) while the <b>verb agrees with <i>Batory</i></b> and stays masculine singular. That is worth pausing on: Day 5's neuter-singular rule applies when the numeral phrase is the <b>subject</b>, not when it is the object. <b>przez Atlantyk</b> is <i>przez</i> in its Day 4 spatial sense, one sentence after its new durational one. <b>w ostatni… rejs wyszedł</b> — the accusative phrase has been <b>fronted</b> for emphasis, which the endings make safe (D2), and <i>przedwojenny</i> is <i>przed-</i> + <i>wojna</i> + <i>-ny</i>, a Tablica 7 build you can now do yourself.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Jego bliźniak nie miał tyle szczęścia: dwudziestego szóstego listopada tysiąc dziewięćset trzydziestego dziewiątego roku „Piłsudski" wyszedł z Newcastle jako transportowiec wojskowy, wpadł na minę i zatonął u brzegów Yorkshire.</div>
+      <div class="t">Her twin had less luck: on 26 November 1939 the <i>Piłsudski</i> left Newcastle as a troop transport, struck a mine and sank off the Yorkshire coast.</div>
+      <div class="n"><b>nie miał tyle szczęścia</b> — <i>tyle</i> + <b>dopełniacz</b> (Day 5's quantity words), and <i>szczęścia</i> would be genitive anyway under the negation. <b>jako transportowiec wojskowy</b> — <b>jako takes the MIANOWNIK</b>, and this is a genuinely useful contrast to hold against §3A's instrumental: <i>był transportowcem</i> (instrumental, because <i>być</i> + noun) but <i>pływał <b>jako</b> transportowiec</i> (nominative, because <i>jako</i> is not <i>być</i>). <b>wpadł na minę</b> — <i>na</i> + <b>biernik</b>; and <i>wpaść</i> is <i>w-</i> + <i>paść</i>, another prefixed motion verb. <b>zatonął</b> — Day 11's verb, and the <i>-nąć</i> past keeps its <i>-ną-</i> (unlike <i>pękł</i>). <b>u brzegów</b> — <i>u</i> + <b>dopełniacz</b>, "off, by", with the genitive plural of <i>brzeg</i>, the root inside today's <i>nabrzeże</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Kapitan Stankiewicz zszedł ze statku jako ostatni; uratowano prawie całą załogę, ale jego samego nie udało się uratować.</div>
+      <div class="t">Captain Stankiewicz was the last off the ship; almost the whole crew was saved, but he himself could not be.</div>
+      <div class="n"><b>zszedł ze statku</b> — the prefix <i>z-</i> "down, off" and the preposition <b>z(e)</b> + dopełniacz, agreeing; and <i>ze</i> in the fuller form before the cluster. <b>uratowano prawie całą załogę</b> — Day 10's <b>bezosobnik keeping its ACCUSATIVE</b>, which is the form's signature and the thing Spanish <i>se salvó</i> cannot do. <b>jego samego nie udało się uratować</b> — the negation reaches all the way through an impersonal and an infinitive to the object at the end (D15), and <i>jego samego</i> is the genitive-accusative of <i>on</i> with <i>sam</i> "himself" agreeing. <span class="gloss">Stankiewicz died of exhaustion and hypothermia aboard the ship that picked the survivors up. He is the „Znaczy Kapitan" of Karol Olgierd Borchardt's book — the best-known Polish sea memoir of the century.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p" style="margin-top:16px"><span class="sp">Na nabrzeżu w Gdyni, marzec tysiąc dziewięćset siedemdziesiątego pierwszego roku / On the quay at Gdynia, March 1971</span></div>
+      <div class="t">&nbsp;</div><div class="n">&nbsp;</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Słyszałeś, że „Batory" wychodzi dziś w ostatni rejs? W radiu podano, że płynie do Hongkongu, na złom.</div>
+      <div class="t">— Did you hear that <i>Batory</i> is going out on her last voyage today? On the radio they said she's sailing to Hong Kong, for scrap.</div>
+      <div class="n"><b>Słyszałeś, że…</b> — the reported clause with <i>że</i> and its comma. <b>W radiu podano, że płynie</b> — Day 10's <b>bezosobnik</b> as the news register (§3A part 5), and the present <i>płynie</i> is <b>simultaneous with the announcement</b>, which English renders "was sailing". <b>wychodzi</b> is an imperfective present used for a scheduled future — exactly as Spanish <i>sale hoy</i>. <b>na złom</b> — <i>na</i> + biernik of purpose.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Wiem. Mój dziadek pływał na nim jako marynarz i zawsze mówił, że to szczęśliwy statek.</div>
+      <div class="t">— I know. My grandfather sailed on her as a seaman and always used to say she was a lucky ship.</div>
+      <div class="n"><b>na nim</b> — Day 14's <b>n- rule</b>: after a preposition the third-person pronoun begins with <i>n-</i>. Note that Polish ships are <b>masculine</b> (<i>statek</i>), so <i>na nim</i> where English says "on her". <b>jako marynarz</b> — the <b>mianownik</b> after <i>jako</i> again, one sentence after sentence 7 set it against the instrumental. <b>mówił, że to szczęśliwy statek</b> — an imperfective past ("used to say") plus <b>to</b> as the equative copula, which takes the <b>MIANOWNIK</b> on both sides (D4's <i>Wisła to rzeka</i>). Had he said <i>że jest szczęśliwym statkiem</i> it would be the instrumental. Both are right; the two constructions are not interchangeable in form.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Podobno w czterdziestym roku przewiózł do Kanady arrasy wawelskie i skrzynie ze złotem Banku Anglii.</div>
+      <div class="t">— Apparently in 1940 she carried the Wawel tapestries and cases of the Bank of England's gold to Canada.</div>
+      <div class="n"><b>Podobno</b> — §3A part 5, the everyday hearsay marker, doing the work a whole reporting clause would otherwise do. <b>w czterdziestym roku</b> — naming only the year takes <b>w</b> + <b>miejscownik</b> (D13), against the bare genitive of a full date in sentences 1, 5, 7 and 8; and the century is simply dropped in speech, as in English "in forty". <b>przewiózł</b> — Day 5's verb, perfective, with the ó/o alternation in the masculine past (<i>przewiózł / przewiozła</i>). <b>ze złotem</b> — <i>z</i> + narzędnik of content, in the fuller form before the <i>zł-</i> cluster, and <b>złotem Banku Anglii</b> stacks two genitives behind their head (D2).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Przewiózł. Ale kazano wtedy całej załodze milczeć, więc nikt nie wiedział, co jest w skrzyniach.</div>
+      <div class="t">— She did. But the whole crew was ordered to keep quiet at the time, so nobody knew what was in the cases.</div>
+      <div class="n">The best four words in the lesson: <b>co jest w skrzyniach</b>. English and Spanish must shift it — "what <b>was</b> in the cases", <i>lo que <b>había</b></i> — and Polish leaves it in the present, because it is simultaneous with the not-knowing. If you can produce that clause unshifted, §3A has landed.<br>Around it: <b>Przewiózł.</b> — the bare verb as a full answer, which is how Polish says "yes, she did" (there is no <i>do</i>-support to borrow). <b>kazano całej załodze milczeć</b> — Day 10's impersonal + <b>celownik</b> (§3B: <i>kazać</i> governs the dative) + a bare infinitive, with <b>załodze</b> showing today's <i>g→dz</i>. <b>nikt nie wiedział</b> — Day 16's obligatory double negation.</div></div>
+
+  </div>
+  <p class="gloss">Click any sentence to reveal its translation and grammar note.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <p class="gloss">Three questions: one on the case of an instrument, one on reported speech as
+  production, one on a construction that generalises §3A's oldest guardrail. Answer aloud in full
+  sentences before revealing anything.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Czym Polska zapłaciła za dwa transatlantyki?</div>
+    <div class="qh">The question word tells you the case of the answer.</div>
+    <div class="a"><span class="pl">Polska zapłaciła za nie węglem ze Śląska — z sześćdziesięciu dziewięciu milionów lirów węglem spłacono sześćdziesiąt.</span><br>
+    <b>Czym?</b> is the <b>narzędnik</b> of <i>co</i> (D3), so the answer must be a <b>bare
+    instrumental</b>: <b>węglem</b>, with no preposition. Spanish and English both need one
+    (<i>con carbón</i>, "with coal"), and after eighteen days this is still the habit most likely to
+    slip.<br>
+    Then notice that <b>one short clause holds two different jobs of one preposition-free system</b>:
+    <i>zapłacić <b>za</b> coś</i> (Day 5's <i>za</i> + <b>biernik</b>, "in exchange for") and
+    <i>zapłacić <b>czymś</b></i> (the instrument). What is being bought is accusative; what it is being
+    bought with is instrumental; and nothing has to be reordered to keep them apart.<br>
+    <span class="gloss">One trap in the answer: <b>za nie</b> means "for them", not "for not". After a
+    preposition the third-person pronoun takes Day 14's <b>n-</b>, so <i>je</i> becomes <i>nie</i> —
+    which collides on the page with the negation <i>nie</i> and is told apart only by position. The
+    negation leans forward onto a verb; this one follows a preposition.</span></div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Zamień na mowę zależną: Kapitan powiedział: „Statek jest gotowy i wypłyniemy jutro."</div>
+    <div class="qh">Put it into reported speech. Then say exactly what changed and what deliberately did not.</div>
+    <div class="a"><span class="pl">Kapitan powiedział, że statek jest gotowy i że wypłyną następnego dnia.</span><br>
+    <b>Three changes and one non-change.</b><br>
+    <b>jest → jest.</b> Unchanged. English demands "was", Spanish demands <i>estaba</i>; Polish leaves
+    the present standing because it was true at the moment of speaking. <b>This is the whole
+    lesson.</b><br>
+    <b>wypłyniemy → wypłyną.</b> The <b>person</b> shifts from first plural to third plural, but the
+    tense does not: it was a future and it stays a future. Spanish would have to reach for the
+    conditional <i>saldrían</i>; Polish has no future-in-the-past and does not miss it.<br>
+    <b>jutro → następnego dnia.</b> The <b>deixis</b> shifts, because "tomorrow" was relative to the
+    day he spoke. Day 7's genitive of time supplies the phrase.<br>
+    <b>The second <i>że</i></b> is optional but normal in careful Polish, and each <i>że</i> takes its
+    comma (D11).<br>
+    <span class="gloss">If you produced <i>*że statek <b>był</b> gotowy i że <b>wypłynęliby</b>
+    jutro</i>, you have written good Spanish grammar in Polish words: the first clause now says the ship
+    <i>had been</i> ready, and the second is a conditional about an unreal voyage.</span></div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Dlaczego marynarze nazywali „Batorego" szczęśliwym statkiem?</div>
+    <div class="qh">Answer the question — and then look at the case the question itself is written in.</div>
+    <div class="a"><span class="pl">Nazywali go szczęśliwym statkiem, bo przeszedł całą wojnę bez poważnych uszkodzeń, a jego bliźniak zatonął już w pierwszym wojennym rejsie.</span><br>
+    <b>The grammar is in the question.</b> <b>nazywać KOGOŚ CZYMŚ</b> — <b>biernik</b> for the person or
+    thing named, <b>NARZĘDNIK</b> for what you call it. So <i>nazywali <b>Batorego</b> szczęśliwym
+    <b>statkiem</b></i>.<br>
+    And that <b>generalises the guardrail</b> you have been rehearsing since Day 3. It is not a fact
+    about <i>być</i>; it is a fact about <b>noun predicates</b>. Any verb that assigns a name or a
+    status to something puts that name in the instrumental: <b>być</b> (jest statkiem) · <b>zostać</b>
+    (został kapitanem) · <b>nazywać</b> (nazywali go statkiem) · <b>okazać się</b> (okazał się
+    szczęśliwym statkiem) · <b>mianować</b>. <span class="gloss">The one that breaks the pattern is
+    <b>uważać ZA</b> + <b>biernik</b> — <i>uważali go za szczęśliwy statek</i> — because the
+    preposition takes over the case-marking. Learn that one as the exception.</span><br>
+    Two smaller points. <b>„Batorego"</b> declines like an adjective, as in reading sentence 3. And
+    <b>przeszedł całą wojnę</b> is yesterday's <i>prze-</i> + <i>iść</i> taking a <b>bare
+    accusative</b> with no <i>przez</i> — which looks like a breach of Day 17's prefix-and-preposition
+    rule and is not: when the thing crossed is a <b>period</b> rather than a place, the accusative
+    alone does the work. <i>Przejść przez pokład</i>, but <i>przejść wojnę</i>.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Polish does not shift tenses in reported speech.</b> <i>Powiedział, że <b>jest</b>
+    inżynierem</i> = "he said he <b>was</b> an engineer". The subordinate tense is measured against the
+    reporting verb, not against now — so present means simultaneous, past means earlier, future means
+    later, and Polish never needed a pluperfect or a future-in-the-past to say any of it.</li>
+    <li><b>And that is why the error is dangerous.</b> <i>*Powiedział, że <b>był</b> inżynierem</i> is
+    correct Polish meaning "he said he had <i>previously</i> been an engineer". Your Spanish will build
+    it, it will sound fine, and nobody will correct it. Over-learn this one item.</li>
+    <li><b>Four conjunctions, no repairs.</b> Statements take <b>że</b> (never droppable, always with a
+    comma); yes/no questions take <b>czy</b>; wh-questions keep their question word and need no
+    de-inversion, because Polish never inverted; orders take <b>żeby</b> + the past-form or a bare
+    infinitive, which is Day 12's machinery unchanged.</li>
+    <li><b>Everything shifts except the tense.</b> Person, possessives, <i>tu → tam</i>, <i>teraz →
+    wtedy</i>, <i>dziś → tego dnia</i>, <i>jutro → następnego dnia</i>. The deixis table is longer than
+    the tense rule, which tells you where the real work is.</li>
+    <li><b>The verbs of speaking split in two, and Spanish cannot help.</b> <b>CELOWNIK</b>:
+    <i>powiedzieć, opowiedzieć, odpowiedzieć, obiecać, radzić, kazać, zaprzeczyć</i>. <b>BIERNIK</b>:
+    <i>pytać, prosić, informować, zapewnić, ostrzec</i>. Spanish marks both with <i>a</i>, so a
+    distinction that is invisible there is compulsory here. Learn the two groups as blocks.</li>
+    <li><b>Noun predicates take the instrumental — and it was never about <i>być</i>.</b> Today's
+    <i>nazywać kogoś <b>czymś</b></i> generalises the rule you have rehearsed twenty-one times:
+    <i>być, zostać, nazywać, okazać się, mianować</i> all put the naming noun in the narzędnik. The
+    exception is <b>uważać ZA</b> + biernik, where a preposition takes over. And <b>jako</b> takes the
+    <b>mianownik</b>: <i>był transportowcem</i> but <i>pływał jako transportowiec</i>.</li>
+    <li><b>Two ships were bought with coal.</b> The contract of 29 November 1933 with Monfalcone came to
+    69 million lire, of which <b>60 million was paid in Polish coal</b> delivered over five years. The
+    coal travelled the railway of Day 13 to the port of Day 5 and came back as the two liners of
+    Day 18 — this course's interwar arc closing on itself.</li>
+    <li><b>Two sisters, two fates.</b> <i>Piłsudski</i>, launched December 1934, sailed her maiden
+    voyage in September 1935 and struck a mine on 26 November 1939, three months into the war;
+    <i>Batory</i>, launched 3 July 1935, sailed in May 1936 and survived Narvik, Dunkirk, the Bank of
+    England's gold, the Wawel tapestries and 480 evacuated children, and was still working in 1969. The
+    Poles called her <b>szczęśliwy statek</b>, and the British convoy captains said it in English.</li>
+    <li><b>A word you could have built yourself.</b> <b>wychodźca</b> = yesterday's <i>wychodzić</i> +
+    yesterday's <i>-ca</i>, and it means exactly Latin <i>ē-migrāre</i>, "one who goes out", assembled
+    independently from Slavic parts. Polish then borrowed <i>emigrant</i> anyway and gave the two
+    different registers — the third time this course has caught that pattern, after <i>fala/wełna</i>
+    and <i>sztorm/burza</i>.</li>
+    <li><b>One prefix apart.</b> <b>wybrzeże</b> (D5) is the coast; <b>nabrzeże</b> is the quay. Same
+    <i>brzeg</i>, same circumfix, different preposition-turned-prefix — and <i>nabrzeże</i> spells the
+    one sound [ʐ] twice, once as <i>rz</i> and once as <i>ż</i>.</li>
+    <li><b>The loan layers are now complete, and each sits where it arrived.</b> <b>German</b> in the
+    workshop (<i>ster, waga, rura, huta, sztorm, hartować, ratować</i>), <b>Dutch</b> on the hull
+    (<i>rufa</i>, probably <i>rejs</i>), <b>Italian</b> on the ensign (<i>bandera</i>), <b>Latin</b> in
+    the physics (<i>rezonans, amplituda, armator</i>), <b>English</b> in the twentieth century
+    (<i>terminal, szelf, strajk</i>). Five donors, five centuries, one ship.</li>
+    <li><b>And one root you keep meeting in bed.</b> <b>załoga</b> sits on the <i>łoże</i> of
+    <i>łożysko</i> (D2), <i>złoże</i> (D12) and <i>zależeć</i> (D12): a bearing, a gas field, a
+    dependency and a ship's company are all "what is laid in place". Its dative <b>załodze</b> is your
+    fifth <i>g→dz</i>, standing beside today's <i>g→ż</i> in <i>podróż</i> — one consonant, two
+    palatalisations, one lesson.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 19:</b> slot 5, <b>Geopolityka</b>, and the subject is
+  the route that would make today's Atlantic crossing look short — <b>Arktyka i Północna Droga
+  Morska</b>, the Northern Sea Route: ice class, the distance from Rotterdam to Yokohama by Suez against
+  the same trip over the top of Siberia, and who claims what. It picks up Day 5's straits and Day 12's
+  energy vocabulary and puts them in the one sea that is changing fastest. <b>No quiz</b> — session 19
+  is not a multiple of three; the next falls on session 21 and will cover Days 19 and 20. Grammar takes
+  <b>ilość i miara</b>, the language of quantity: <i>około, ponad, blisko, co najmniej, prawie,
+  zaledwie</i>, percentages, fractions, and the distributive <b>po</b> + miejscownik — everything you
+  need to state a number in Polish and have it agree with its verb. <i>Około</i> made an early
+  appearance in today's reading sentence 4, along with the neuter singular it forces.
+  <span class="gloss">Tonight: take the four reported clauses from today's dialogue and say each one
+  back as direct speech, then forward again as reported. Then do the reverse with three sentences of
+  your own about what somebody told you this week — and each time, stop and check that you have left the
+  tense alone.</span></div>
+</section>
+
+
+
+
+
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

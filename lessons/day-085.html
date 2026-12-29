@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 85 — Ochrona przeciwpożarowa w maszynowni: CO₂, mgła wodna i pompa pożarowa</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 85 — Ochrona przeciwpożarowa w maszynowni: CO₂, mgła wodna i pompa pożarowa <span class="en">/ Fire protection in the engine room: CO₂, water mist and the fire pump</span></h1>
+  <div class="meta">Cykl: <b>Marine/Ocean Engineering</b> · Sesja <b>85</b> · Gramatyka: <b>procedura awaryjna w trzech głosach — tryb rozkazujący l.mn. (<i>opuśćcie, odetnijcie</i>) vs bezokolicznik (<i>opuścić</i>) vs <i>należy / nie wolno</i>; aspekt w każdym kroku (D8, D22, D28 reaktywowane); <i>gasić</i> + Biernik + Narzędnik środka, <i>do gaszenia</i> + Dop., przymiotniki <i>przeciw-…-owy</i> i <i>ognio-</i></b> · Quiz: <b>nie</b> (następny na sesji 87, Dni 85–86)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+<p>A fire in the engine room is the emergency every marine engineer trains for: hot surfaces, fuel and lubricating oil under pressure, and a closed steel box full of air. Today we look at the three layers of defence. First, <b>detection</b> — smoke and flame detectors that raise the alarm. Second, <b>local attack</b> — portable extinguishers, the <b>fire pump</b> with hoses and hydrants, and a <b>water-mist</b> system aimed at the most dangerous spots (engine, boiler, fuel separator) that can work while people are still in the room. Third, the <b>last resort</b> — the fixed <b>CO₂ system</b>, which floods the whole space with gas and is therefore deadly to anyone left inside. The grammar is the grammar of every fire plan: the same procedure said <b>three ways</b> — shouted to the crew (imperative), printed on the placard (infinitive), and written in the regulation (<i>należy / nie wolno</i>) — and the language of <b>what you fight a fire with</b> (<i>gasić</i> + Narzędnik).</p>
+<p>Polish: <i>Dzisiaj uczymy się, czym gasić pożar w maszynowni i dlaczego przed uruchomieniem CO₂ należy opuścić maszynownię.</i></p>
+<div class="card"><b>What was verified by search on 2026-11-22, and what was not.</b> A helper agent read the UK government text of SOLAS II-2 <i>Regulation 10 – Fire-fighting</i> (assets.publishing.service.gov.uk), IMO resolution <b>MSC.206(81)</b> (amendments to the FSS Code, chapter 5), two Wärtsilä encyclopedia entries (local-application system; emergency fire pump) and a Siemens page on water mist, and reported only what they state.
+<ul>
+<li><b>Fire pumps.</b> Cargo ships of <b>1,000 gross tonnage and upwards</b>: at least <b>two independently driven</b> fire pumps. An <b>emergency fire pump</b> is required when a fire in one compartment could put all the pumps out of action; it and its sea connection must be <b>outside the machinery space</b> (Reg. 10).</li>
+<li><b>Local application (water-based) systems.</b> Passenger ships ≥ 500 GT and cargo ships ≥ 2,000 GT, in category A machinery spaces <b>above 500 m³</b>. They protect the fire-hazard parts of <b>internal-combustion engines</b> (propulsion and power generation), <b>boiler fronts</b>, <b>incinerators</b> and <b>purifiers for heated fuel oil</b>, and must work <b>without engine shutdown, evacuation or sealing of the space</b> (Reg. 10). Water mist is one permitted type (Wärtsilä). The build-date threshold was <b>not found</b>, so the lesson gives none.</li>
+<li><b>Water mist, how it works</b> (Siemens, a vendor page — treat as a manufacturer’s claim): droplets of about <b>10–200 µm</b> evaporate almost at once into steam, <b>cool</b> the fire and <b>displace oxygen locally</b>, using much less water than traditional systems (no figure given).</li>
+<li><b>Fixed CO₂ system</b> (FSS Code ch. 5 as amended by MSC.206(81)): <b>85 % of the gas within 2 minutes</b>; <b>two separate controls</b> — the first opens the valve to the protected space and sets off the alarm, the second releases gas from the cylinders, and they can only be operated in that order; an audible and visual <b>pre-discharge alarm</b> for as long as evacuation needs, <b>never less than 20 seconds</b>; gas quantity at least <b>40 %</b> of the gross volume of the largest machinery space (or 35 % including the casing).</li>
+<li><b>Recalled, not verified today:</b> the fire triangle (fuel, oxygen, heat); the drill sequence “evacuate, close doors and dampers, stop fans, shut off fuel, count the crew, then release”; the rule not to put a water jet on burning oil or live electrical equipment; Polish terms <i>gaśnica proszkowa / pianowa / śniegowa</i>, <i>prądownica</i>, <i>klapa przeciwpożarowa</i>; every etymology marked RECALLED/PROBABLE. <b>Invented:</b> Anna, Marek and the dialogue.</li>
+</ul></div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Fourteen table entries (about 35 words). <b>Three debts closed:</b> <i>pożar</i> (met inside <i>alarm pożarowy</i> D25, <i>straż pożarna</i>, <i>opanować pożar</i>, never tabled), <i>ogień</i> (named inside the <i>ogniwo</i> entry), <i>płomień</i> (flagged “jeszcze nienauczone” at D36 and D58). Links to old material: <i>prąd</i> D71 → <i>prądownica</i>; <i>rozdzielnica, prądnica</i> D71 → <i>gaśnica</i> (-nica); <i>dopuścić</i> D63 → <i>opuścić</i>; <i>wypór</i> D8 → <i>wypierać</i>; <i>rozpylać</i> D83 → <i>mgła wodna</i>; <i>wąski / węższy</i> → <i>wąż / węża</i>; <i>bezpieczny</i> D71 → <i>niebezpieczny</i>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pożar · pożarowy · przeciwpożarowy</span><span class="e">fire (a destructive one) · fire- · fire-protection</span><span class="tag">rzecz. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>pożar</b> (m. nieżyw.): Dop. <b>pożaru</b> · Cel. pożarowi · Narz. <b>pożarem</b> · Miejsc. <b>pożarze</b> (r → rz, like <i>alarm → alarmie</i> works with m → mi) · l.mn. <b>pożary</b>, Dop. <b>pożarów</b>. <b>pożarowy</b> “of/for a fire”: <i>pompa pożarowa, alarm pożarowy</i> (D25). <b>przeciwpożarowy</b> “against fire”: <i>ochrona przeciwpożarowa, drzwi przeciwpożarowe, klapa przeciwpożarowa</i>. Also <i>straż pożarna</i> (the fire brigade — fixed phrase with -ny).</dd><dt>Rozbiór</dt><dd><b>po-</b> + <b>żar</b> “glow, blaze” — a <i>pożar</i> is “what spreads the heat over everything”. <b>przeciw-</b> “against” (the preposition <i>przeciw(ko)</i>) + <b>pożar</b> + <b>-owy</b>: preposition + noun + adjective suffix fused into one adjective, exactly Spanish <i>contra·incendio·s</i> (§3B).</dd><dt>Wymowa</dt><dd>[ˈpɔʐar] — <b>ż</b> = [ʐ], stress PO-żar; <b>w pożarze</b> [fpɔˈʐaʐɛ] (w devoiced before p). <b>przeciwpożarowy</b>: six syllables, one stress on the penultimate: prze-ciw-po-ża-<b>RO</b>-wy [pʂɛt͡ɕifpɔʐaˈrɔvɨ] — the <b>w</b> of <i>przeciw</i> is devoiced to [f] before p.</dd><dt>Etymologia</dt><dd>po- + <i>żar</i> ← psł. <i>*žarъ</i> “heat, glow”, from the root of <i>*gorěti</i> (<i>gorący</i>) ← PIE <i>*gʷʰer-</i> “hot”, the root of Gk <i>thermós</i> — <b>RECALLED</b>. <b>DŁUG ZAMKNIĘTY:</b> <i>pożar</i> has appeared inside <i>alarm pożarowy</i> (D25), <i>straż pożarna</i> and <i>opanować pożar</i> but never had its own entry.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>po·ŻAR</b> — the <b>ż</b> of <i>żar</i> and the <i>therm-</i> of <i>termómetro</i> are the same PIE word. <i>Incendio</i> = <b>pożar</b>; <i>contraincendios</i> = <b>przeciwpożarowy</b>, morpheme for morpheme.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ogień · ognioodporny</span><span class="e">fire (the phenomenon) · fire-resistant</span><span class="tag">rzecz. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ogień</b> (m. nieżyw., <b>ruchome e</b>): Dop. <b>ognia</b> (-a, not -u!) · Cel. ogniowi · Narz. <b>ogniem</b> · Miejsc. <b>ogniu</b> · l.mn. <b>ognie</b>, Dop. <b>ogni</b>. Phrases: <i>trójkąt ognia</i>, <i>źródło ognia</i>, <i>Ogień!</i> (shout). <b>ognioodporny</b> “fire-resistant”: <i>materiał ognioodporny</i>. <b>ogień vs pożar:</b> <i>ogień</i> is fire as such (a flame, the fire in a boiler); <i>pożar</i> is a fire that is out of control and must be fought. <i>W kotle pali się ogień</i> is normal; <i>w maszynowni wybuchł pożar</i> is an emergency.</dd><dt>Rozbiór</dt><dd><b>ogń-</b> (the stem without the fleeting e) + <b>-o-</b> (linking vowel, as in <i>prąd·o·twórczy</i> D71) + <b>odporny</b> “resistant” (<i>od-</i> “back” + <i>por-</i> “push” + <i>-ny</i>: “pushing back”). The same <i>-por-</i> sits in <i>zapora</i> (D84) and <i>wypór</i> (D8).</dd><dt>Wymowa</dt><dd>[ˈɔɡʲɛɲ] — final <b>ń</b> [ɲ]; Dop. <b>ognia</b> [ˈɔɡɲa]: the cluster <b>gń</b> keeps g voiced. <b>ognioodporny</b> [ɔɡɲɔɔtˈpɔrnɨ]: two o’s in a row are both pronounced (o-od), and <b>d</b> before p devoices to [t].</dd><dt>Etymologia</dt><dd>← psł. <i>*ognь</i> ← PIE <i>*h₁n̥gʷnis</i>, the same word as Latin <b><i>ignis</i></b> and Sanskrit <i>agní</i> — <b>RECALLED</b>. <b>DŁUG ZAMKNIĘTY:</b> named inside the <i>ogniwo</i> entry (<i>*ognivo</i> “fire-striker”) and in the <i>krzesiwo</i> note, never tabled.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>ogień = ignis</b> → Spanish <i>ígneo, ignición</i> (and English <i>ignite</i>). And D36’s <i>zapłon</i> “ignition” is a different Polish root for the same idea.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">płomień · płonąć</span><span class="e">flame · to burn, be in flames</span><span class="tag">rzecz. · czas. ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>płomień</b> (m. nieżyw.): Dop. <b>płomienia</b> (-a, like <i>ognia</i>) · Narz. płomieniem · Miejsc. płomieniu · l.mn. <b>płomienie</b>, Dop. płomieni. <i>czujnik płomienia</i> (flame detector), <i>stanąć w płomieniach</i> “to go up in flames”. <b>płonąć</b> (ndk., -nąć class): płonę, płoniesz, płonie, płoniemy, płoniecie, <b>płoną</b>; przesz. <b>płonął, płonęła</b>, płonęli; no simple perfective partner — use <i>spłonąć</i> “to burn down”, <i>zapłonąć</i> “to catch fire”.</dd><dt>Rozbiór</dt><dd><b>płon-</b> + <b>-ąć</b>: the D16 class of <i>-nąć</i> verbs; in the past the <b>ą</b> of the infinitive reappears as <b>ą</b> in the masc. sg. (<i>płonął</i>) and <b>ę</b> elsewhere (<i>płonęła</i>). <b>zapłon</b> (D36) = za- + płon “the start of burning”.</dd><dt>Wymowa</dt><dd>[ˈpwɔmʲɛɲ] — <b>ł</b> = [w], so <i>pł</i> = [pw]; stress PŁO-mień. <b>płonąć</b> [ˈpwɔnɔɲt͡ɕ]: nasal <b>ą</b> before ć becomes [ɔɲ]; <b>płoną</b> [ˈpwɔnɔ̃] (final ą nasalised, often weak).</dd><dt>Etymologia</dt><dd><i>płomień</i> ← psł. <i>*polmy, *polmene</i>; <i>płonąć</i> ← psł. <i>*polnǫti</i> — <b>RECALLED</b>. Whether <i>palić</i> (D58 <i>paliwo</i>) shares this root through ablaut (<i>*pol-/*pal-</i>) is <b>PROBABLE but not verified</b> (the D58 note left it open). <b>False friend:</b> Spanish <i>llama</i> ← Latin <i>flamma</i> is NOT a cognate. <b>DŁUG ZAMKNIĘTY:</b> flagged as “jeszcze nienauczone” at D36 and D58.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>PŁOmień</b> and <b>zaPŁOn</b> (D36) share <i>płon-</i>: the spark plug makes a little <i>płomień</i>. Do not let <i>llama</i> and <i>płomień</i> look alike to you — they are not.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dym · dymić · czujnik dymu</span><span class="e">smoke · to smoke · smoke detector</span><span class="tag">rzecz. · czas. ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>dym</b> (m. nieżyw.): Dop. <b>dymu</b> · Narz. dymem · Miejsc. <b>dymie</b> (m → mi, like <i>alarmie</i>) · l.mn. dymy. <b>dymić</b> (ndk., -ić): dymię, dymisz, <b>dymi</b>; <i>silnik dymi</i> “the engine is smoking”. <b>czujnik dymu</b> = <i>czujnik</i> (D39) + Dop. <i>dymu</i>; also <i>czujnik płomienia, czujnik temperatury</i>.</dd><dt>Rozbiór</dt><dd><b>czujnik dymu</b>: the D83 pattern “device + what it measures in the Dopełniacz” (<i>tlenek siarki</i>, <i>roztwór mocznika</i>). <i>dymić</i> = <i>dym</i> + verb suffix <i>-ić</i>; m → <b>mi</b> before i keeps the soft ending (<i>dymię</i>).</dd><dt>Wymowa</dt><dd>[dɨm] — <b>y</b> = [ɨ], never [i]: <i>dym</i> ≠ <i>dim</i>. <b>dymie</b> [ˈdɨmʲɛ]: the m is softened before e.</dd><dt>Etymologia</dt><dd>← psł. <i>*dymъ</i> ← PIE <i>*dʰuh₂-mós</i>, the same word as Latin <b><i>fūmus</i></b> — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>dym = fūmus = humo</b> (Latin f → Spanish h). PIE <i>dʰ</i> gave Latin <i>f</i> and Slavic <i>d</i>: <i>dym</i> / <i>fumar</i> / <i>humo</i> are one word.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gasić / zgasić · ugasić · gaszenie</span><span class="e">to extinguish, put out · to put out (fully) · extinguishing</span><span class="tag">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>gasić</b> (ndk., -ić, class II): <b>gaszę</b>, gasisz, gasi, gasimy, gasicie, <b>gaszą</b> (s → <b>sz</b> in 1 sg. and 3 pl., the D9/D57 alternation); przesz. gasił, gasiła; tryb rozk. <b>gaś</b>, gaście. Perfectives: <b>zgasić</b> (a light, an engine, a cigarette, a small flame: <i>zgaś światło</i>) and <b>ugasić</b> (a fire, successfully, to the end: <i>ugasili pożar po godzinie</i>). Rection: <b>gasić + Biernik (what) + Narzędnik (with what)</b> — <i>gasić pożar wodą</i> (§3B). Noun: <b>gaszenie</b> (n., verbal noun): <i>do gaszenia pożarów</i>. Intransitive <i>gasnąć / zgasnąć</i> “to go out” (in passing).</dd><dt>Rozbiór</dt><dd><b>gas-</b> + <b>-ić</b> (causative: “make go out”) beside <b>gas-</b> + <b>-nąć</b> (“go out by itself”) — the D70/D73 pair <i>stygnąć ↔ studzić</i> (itself vs. someone does it). Prefixes: <b>z-</b> = plain completion; <b>u-</b> = completion after effort, the <b>u-</b> of <i>udusić</i> and <i>uratować</i>. <b>gasz-enie</b>: s → sz before the verbal-noun ending.</dd><dt>Wymowa</dt><dd>[ˈɡaɕit͡ɕ] — <b>si</b> = [ɕ]; <b>gaszę</b> [ˈɡaʂɛ] (final ę weakly nasal); <b>gaś</b> [ɡaɕ]; <b>ugasić</b> u-GA-sić.</dd><dt>Etymologia</dt><dd>← psł. <i>*gasiti</i>, causative of <i>*gasnǫti</i> “to go out” — <b>RECALLED</b>; further to PIE <i>*(s)gʷes-</i> “to extinguish” (Gk <i>sbénnymi</i>) — <b>PROBABLE</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> a gas flame <b>gaśnie</b> when you turn the <i>gas</i> off — the coincidence of sound is useful, but it is only a coincidence (the word <i>gas</i> was coined by van Helmont from Greek <i>chaos</i> — RECALLED). <b>Zgaś</b> the light; <b>ugaś</b> the fire.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gaśnica · gaśniczy</span><span class="e">fire extinguisher · extinguishing (adj.)</span><span class="tag">rzecz. · przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>gaśnica</b> (ż., soft -ca): Dop. <b>gaśnicy</b> · Cel./Miejsc. gaśnicy · Biern. <b>gaśnicę</b> · Narz. <b>gaśnicą</b> · l.mn. <b>gaśnice</b>, Dop. <b>gaśnic</b> (zero ending). Types by medium (§3B): <i>gaśnica <b>proszkowa</b></i> (powder), <i>gaśnica <b>pianowa</b></i> (foam), <i>gaśnica <b>śniegowa</b></i> (CO₂ — “snow”, because the gas leaves the horn as white dry-ice snow). <b>gaśniczy</b>: <i>środek gaśniczy</i> (extinguishing agent), <i>instalacja gaśnicza</i>, <i>stała instalacja gaśnicza CO₂</i> (fixed CO₂ system).</dd><dt>Rozbiór</dt><dd><b>gaś-</b> (s softened to ś before n) + <b>-nica</b>, the suffix of devices and places that do the verb: <i>rozdzielnica</i> (D71, switchboard), <i>prądnica</i> (D71), <i>przetwornica</i>. <b>gaś-n-iczy</b>: the same stem with the adjective ending <i>-czy</i> of <i>prądotwórczy</i> (D71).</dd><dt>Wymowa</dt><dd>[ɡaɕˈɲit͡sa] — <b>śn</b> = [ɕɲ], both soft; stress gaś-NI-ca. Narz. <b>gaśnicą</b> [ɡaɕˈɲit͡sɔ̃].</dd><dt>Etymologia</dt><dd>Polish formation from <i>gasić</i> + <i>-nica</i> — <b>RECALLED</b> (transparent).</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>extintor</i> = “the extinguisher”; <b>gaś·nica</b> = “the putting-out device”, built like <b>rozdziel·nica</b> (D71). If you know one -nica, you can guess the next.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">mgła · mgła wodna</span><span class="e">fog, mist · water mist</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>mgła</b> (ż., hard): Dop. <b>mgły</b> · Cel./Miejsc. <b>mgle</b> (ł → l before e) · Biern. mgłę · Narz. <b>mgłą</b> · l.mn. mgły, Dop. <b>mgieł</b> (inserted e in the zero ending: m-g-ł → mgieł). <b>mgła wodna</b> (adjective after the noun: a classifying term, D56) — <i>instalacja mgły wodnej</i> (Dop. f.: <i>-ej</i>), <i>gasić mgłą wodną</i> (Narz.). Weather: <i>we mgle</i> “in fog” (note <b>we</b>, D55: <i>w</i> + cluster).</dd><dt>Rozbiór</dt><dd>Root noun, no suffix. <b>wodna</b> = <i>woda</i> + <i>-ny</i>: the d stays (<i>wodny</i>), compare <i>podwodny</i>.</dd><dt>Wymowa</dt><dd>[mɡwa] — one syllable with <b>three consonants</b> before the vowel; do not insert a vowel (*[mə-gwa]). <b>we mgle</b> [vɛˈmɡlɛ]; <b>mgieł</b> [mɡʲɛw].</dd><dt>Etymologia</dt><dd>← psł. <i>*mьgla</i> ← PIE <i>*h₃meygʰ-</i> “mist, drizzle”; English <b><i>mist</i></b> (through Germanic) and Greek <i>omíkhlē</i> come from the same root — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>M-G-Ł-A</b> ≈ <b>M-ist</b>: both start with m from the same root. And a ship <i>we mgle</i> (D81’s echo-sounder day) needs radar; an engine room <i>pod mgłą wodną</i> needs no evacuation.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kropla · kropelka</span><span class="e">drop · droplet</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kropla</b> (ż., soft -la): Dop. <b>kropli</b> · Cel./Miejsc. kropli · Biern. <b>kroplę</b> · Narz. kroplą · l.mn. <b>krople</b>, Dop. <b>kropli</b> (same as Dop. sg.!). <b>kropelka</b> (diminutive): Dop. kropelki, Cel./Miejsc. <b>kropelce</b> (k → c), l.mn. <b>kropelki</b>, Dop. <b>kropelek</b>. In technical text <i>kropelki</i> is normal for mist: <i>bardzo małe kropelki wody</i>.</dd><dt>Rozbiór</dt><dd><b>kropl-</b> + diminutive <b>-ka</b> with a fleeting <b>e</b> to break the cluster (<i>*kropl-ka</i> → <i>kropel-ka</i>), the -ek/-ka diminutive of <i>wałek</i> (D2), <i>cząstka</i> (D73).</dd><dt>Wymowa</dt><dd>[ˈkrɔpla]; <b>kropelka</b> kro-PEL-ka [krɔˈpɛlka].</dd><dt>Etymologia</dt><dd>← psł. <i>*kropla</i>, from <i>*kropiti</i> “to sprinkle” (Polish <i>kropić</i>, <i>pokropić</i>) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>kropla</b> sounds like a drop hitting steel: krop! <i>Gota</i> → <i>gotita</i> = <b>kropla</b> → <b>kropelka</b>, the same diminutive move.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wąż (pożarniczy) · prądownica · hydrant</span><span class="e">(fire) hose · branch pipe, hose nozzle · fire hydrant</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wąż</b> (m., ŻYWOTNY as an animal “snake”, but as a hose usually inanimate): Dop. <b>węża</b> (ą → <b>ę</b> in every form except the nominative!) · Cel. wężowi · Narz. <b>wężem</b> · Miejsc. <b>wężu</b> · l.mn. <b>węże</b>, Dop. <b>węży</b>. <i>wąż pożarniczy, wąż strażacki</i>; <i>rozwinąć węże</i> “to run out the hoses”. <b>prądownica</b> (ż.): Dop. prądownicy, Biern. prądownicę, Narz. <b>prądownicą</b>, l.mn. prądownice, Dop. prądownic — the nozzle at the end of the hose that shapes the jet (<i>prąd wody</i>) into a straight stream or a spray. <b>hydrant</b> (m. nieżyw.): Dop. <b>hydrantu</b> · Miejsc. <b>hydrancie</b> (t → ci, like <i>agregacie</i> D71) · l.mn. hydranty — on board, the fire-main valve the hose is coupled to: <i>podłączyć wąż do hydrantu</i> (D71 <i>podłączyć do</i> + Dop.), <i>otworzyć zawór hydrantu</i> (D29).</dd><dt>Rozbiór</dt><dd><b>wąż → węża</b>: the same ą ↔ ę alternation as <i>wąski → węższy</i> (in the index): <b>ą</b> in a closed final syllable, <b>ę</b> when a vowel follows. <b>prąd</b> (D71 “current”) + <b>-ow-nica</b>: “the current-maker” — a stream of water is a <i>prąd</i> too. <i>-nica</i> as in <i>gaśnica</i> (above).</dd><dt>Wymowa</dt><dd>[vɔ̃ʂ] — final <b>ż</b> devoices to [ʂ]; <b>ą</b> before a fricative = nasal [ɔ̃]. <b>węża</b> [ˈvɛ̃ʐa]. <b>prądownica</b> prą-do-WNI-ca [prɔndɔvˈɲit͡sa]: ą before d = [ɔn]. <b>hydrant</b> [ˈxɨdrant]: <b>h</b> = [x], the Spanish <i>j</i>; <b>w hydrancie</b> [fxɨˈdrant͡ɕɛ].</dd><dt>Etymologia</dt><dd><i>wąż</i> ← psł. <i>*ǫžь</i> “snake” — <b>RECALLED</b>; the hose is named by its shape (Spanish <i>manguera</i> ← <i>manga</i> “sleeve” uses a different image). <i>prądownica</i> = Polish formation from <i>prąd</i> — <b>RECALLED</b> (fire-service term). <i>hydrant</i> ← ang. <i>hydrant</i> ← gr. <i>hýdōr</i> “water” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> a fire hose is a <b>snake</b> on deck — <b>wąż</b>. Grab it by its head, the <b>prądownica</b>, which turns the <i>prąd</i> of water on and off; its tail goes into the <b>hydrant</b> (<i>hidrante</i>, said “JY-drant”).</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odcinać / odciąć</span><span class="e">to cut off, shut off (fuel, air, a supply)</span><span class="tag">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>odcinać</b> (ndk., -am): odcinam, odcinasz, odcina, odcinamy, odcinacie, odcinają. <b>odciąć</b> (dk., irregular, stem <b>-tn-</b>): przyszły <b>odetnę</b>, <b>odetniesz</b>, odetnie, odetniemy, odetniecie, <b>odetną</b>; przesz. <b>odciął</b>, <b>odcięła</b>, odcięli; tryb rozk. <b>odetnij! odetnijcie!</b>; im. bierny <b>odcięty</b>; rzecz. <i>odcięcie</i>. Rection: <b>odciąć + Biernik (+ od + Dop.)</b> — <i>odciąć dopływ paliwa</i>, <i>odciąć maszynownię od powietrza</i>.</dd><dt>Rozbiór</dt><dd><b>od-</b> “away from” + <b>ciąć</b> “to cut” (ciąć: tnę, tniesz — the root alternates <b>cią-/cię-</b> in the infinitive and past, <b>tn-</b> in the present/future). The prefix chooses the preposition: <b>od</b>-ciąć <b>od</b> (D71: <i>odłączyć od</i>, D80). In the future <b>od-</b> becomes <b>ode-</b> before the cluster <i>tn</i>: <i>od-tnę</i> → <i>odetnę</i>.</dd><dt>Wymowa</dt><dd>[ˈɔt͡ɕɔɲt͡ɕ] — <b>dc</b> merges: d + ci → [t͡ɕ]; <b>ą</b> before ć = [ɔɲ]. <b>odetnę</b> [ɔˈdɛtnɛ]; <b>odcięła</b> [ɔˈt͡ɕɛwa].</dd><dt>Etymologia</dt><dd><i>ciąć</i> ← psł. <i>*tęti</i>, pres. <i>*tьnǫ</i> ← PIE <i>*temh₁-</i> “to cut”, the root of Gk <i>tomḗ</i>, <i>átomos</i> “uncuttable” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>tomografía</i> = pictures “in cuts”; <b>odetnij</b> paliwo = “cut the fuel off” — the <b>t-n</b> of <i>tnę</i> is the <b>t-m</b> of <i>tomo</i>. Spanish: <i>cortar el suministro</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dusić / udusić (się) · uduszenie</span><span class="e">to choke, smother · to suffocate (oneself) · suffocation</span><span class="tag">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>dusić</b> (ndk., -ić): <b>duszę</b>, dusisz, dusi, dusimy, dusicie, <b>duszą</b> (s → sz, like <i>gasić → gaszę</i>); <b>udusić</b> (dk.): uduszę, udusisz…; przesz. udusił, udusiła. <b>udusić się</b> “to suffocate” (subject = the victim): <i>Człowiek w maszynowni może się udusić.</i> Transitive: <i>CO₂ dusi ogień</i> “CO₂ smothers the fire”. Noun <b>uduszenie</b>: <i>ryzyko uduszenia</i> (Dop.). Kitchen sense: <i>dusić mięso</i> “to stew” (in passing).</dd><dt>Rozbiór</dt><dd><b>dus-</b> (root of <i>duch</i> “breath, spirit”, <i>dusza</i> “soul”, <i>oddech</i>) + <b>-ić</b>: literally “to act on someone’s breath”. <b>u-</b> = completed with a result, as <i>ugasić</i>. <b>się</b> = the D70 self-acting form: the person is both subject and victim.</dd><dt>Wymowa</dt><dd>[ˈduɕit͡ɕ]; <b>uduszenie</b> u-du-SZE-nie [uduˈʂɛɲɛ].</dd><dt>Etymologia</dt><dd>← psł. <i>*dušiti</i>, from <i>*duxъ / *duša</i> “breath, soul” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>ahogar</i> means both “to drown” and “to choke”; Polish splits them: <b>utonąć</b> in water, <b>udusić się</b> without air. Think <b>dusza</b> = breath of life; <b>dusić</b> = take it away.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">opuszczać / opuścić</span><span class="e">to leave, abandon (a place); to lower</span><span class="tag">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>opuszczać</b> (ndk., -am): opuszczam, opuszczasz, opuszcza… opuszczają. <b>opuścić</b> (dk., -ić): przyszły <b>opuszczę</b>, opuścisz, opuści, opuścimy, opuścicie, <b>opuszczą</b>; przesz. opuścił, opuściła, opuścili; tryb rozk. <b>opuść! opuśćcie!</b> Rection: <b>+ Biernik</b> — <i>opuścić maszynownię, opuścić statek</i> (no preposition, unlike <i>wyjść z</i> + Dop.); under negation Dop.: <i>nie opuszczać stanowiska</i>. Second meaning: “to lower” — <i>opuścić szalupę</i> (lower the lifeboat).</dd><dt>Rozbiór</dt><dd><b>o-</b> + <b>puścić</b> “to let go, release” (puszczać/puścić) — the same verb as <b>dopuścić</b> (D63, “to admit, permit”). <b>ść ↔ szcz</b> alternation (D9, D57, D63): <i>ść</i> before i (<i>opuścisz</i>), <i>szcz</i> before a back vowel (<i>opuszczę, opuszczać</i>). <i>wyjść z maszynowni</i> = the physical act of walking out; <i>opuścić maszynownię</i> = to leave it empty behind you (formal, procedural).</dd><dt>Wymowa</dt><dd>[ɔˈpuɕt͡ɕit͡ɕ] — <b>ść</b> = [ɕt͡ɕ]; <b>opuśćcie</b> [ɔˈpuɕt͡ɕt͡ɕɛ]: two ć in a row, both pronounced; <b>opuszczę</b> [ɔˈpuʂt͡ʂɛ].</dd><dt>Etymologia</dt><dd><i>puścić</i> ← psł. <i>*pustiti</i> “let go”, from <i>*pustъ</i> “empty” (Polish <i>pusty</i>) — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>o·PUŚ·cić</b> ~ <b>pusty</b> “empty”: you leave the engine room <b>empty</b>. Spanish <i>abandonar la sala de máquinas</i> = <b>opuścić maszynownię</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">klapa · wentylacja · wentylator</span><span class="e">flap, damper · ventilation · fan</span><span class="tag">rzeczownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>klapa</b> (ż., hard): Dop. klapy · Cel./Miejsc. <b>klapie</b> (p → pi) · Biern. <b>klapę</b> · l.mn. <b>klapy</b>, Dop. <b>klap</b> (zero ending — needed for <i>nie otwierać klap</i>). <i>klapa przeciwpożarowa</i> = fire damper in a ventilation duct. <b>wentylacja</b> (ż., -cja D3): Dop./Cel./Miejsc. <b>wentylacji</b>, Biern. wentylację. <b>wentylator</b> (m.): Dop. <b>wentylatora</b>, Miejsc. wentylatorze (r → rz), l.mn. wentylatory. <i>wyłączyć wentylatory</i> (D71).</dd><dt>Rozbiór</dt><dd><b>wentyl-acja</b> / <b>wentyl-ator</b>: the Latin pair <i>-ātiō</i> (process) / <i>-ātor</i> (agent), the same pair as <i>generator</i> (D71), <i>akumulator</i> (D71), <i>katalizator</i> (D83).</dd><dt>Wymowa</dt><dd><b>wentylacja</b> [vɛntɨˈlat͡sja] — w = [v], y = [ɨ], stress wen-ty-LA-cja; <b>wentylator</b> wen-ty-LA-tor. <b>klapa</b> [ˈklapa].</dd><dt>Etymologia</dt><dd><i>klapa</i> ← niem. <b><i>Klappe</i></b> “flap, valve” — <b>RECALLED</b> (one more German loan in the engine room, like <i>agregat</i>, <i>wachta</i>). <i>wentylacja</i> ← łac. <i>ventilātiō</i> ← <i>ventilāre</i> “to fan” ← <i>ventus</i> “wind” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>ventilación, ventilador</i> — the same Latin, Polish just writes <b>w</b> for [v]. <b>Klapa</b> = German <i>Klappe</i> = it <b>claps</b> shut.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wypierać / wyprzeć</span><span class="e">to displace, force out (oxygen, water)</span><span class="tag">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wypierać</b> (ndk., -am): wypieram, wypierasz, wypiera, wypieramy, wypieracie, <b>wypierają</b>. <b>wyprzeć</b> (dk., irregular like <i>odeprzeć</i>, in the index under <i>atak</i>): przyszły <b>wyprę</b>, wyprzesz, wyprze… wyprą; przesz. <b>wyparł</b>, wyparła, wyparli. Rection: <b>+ Biernik (+ z + Dop.)</b> — <i>CO₂ wypiera tlen z pomieszczenia</i>.</dd><dt>Rozbiór</dt><dd><b>wy-</b> “out” + <b>-pier-/-prz-/-par-</b> “push” — the same root as <b>wypór</b> (D8, buoyancy: water “pushed out” by the hull) and <b>odporny</b> (above), <b>zapora</b> (D84). Archimedes and the CO₂ system say the same thing: a body <b>wypiera</b> water; a gas <b>wypiera</b> oxygen.</dd><dt>Wymowa</dt><dd>[vɨˈpʲɛrat͡ɕ]; <b>wyprzeć</b> [ˈvɨpʂɛt͡ɕ] — <b>prz</b> = [pʂ] (devoiced after p).</dd><dt>Etymologia</dt><dd>← psł. <i>*perti, *pьrǫ</i> “to press, push” — <b>RECALLED</b>.</dd></dl>
+      <div class="hook"><b>Hook:</b> D8’s <b>wypór</b> in reverse: the ship <b>wypiera</b> water and floats; the CO₂ <b>wypiera</b> oxygen and the fire dies — and so does anyone still inside.</div></div></div>
+  </div>
+  <p class="gloss">Met in passing, NOT counted (do not table later as new without a note): <i>piana</i> (foam), <i>proszek</i> (powder), <i>straż pożarna, strażak</i>, <i>gasnąć / zgasnąć</i>, <i>spłonąć, zapłonąć</i>, <i>niebezpieczny, niebezpieczeństwo</i> (← <i>bezpieczny</i> D71), <i>kocioł</i>, <i>drzwi</i>, <i>ćwiczyć</i>, <i>policzyć</i>, <i>potrzebować</i>, <i>w środku</i>, <i>lokalnie</i>, <i>procent</i>, <i>główny</i>.</p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new tense, case or Tablica (still eleven). §3A <b>reactivates D22 and D28</b> (the four ways of giving an order; the instruction manual) and <b>D8</b> (imperative formation) on one real procedure, adding the <b>2nd person plural</b> imperative for a crew and the difference <i>nie wolno</i> / <i>nie należy</i>. §3B is the government of <b>gasić</b> (Biernik + Narzędnik of the means) and the two kinds of compound adjective on every fire plan (<i>przeciwpożarowy, ognioodporny</i>).</p>
+
+<h3>§3A. Jedna procedura, trzy głosy: rozkaz, tablica, przepis</h3>
+<p><b>The mechanism (D22 restated).</b> The <b>imperative</b> has a person, therefore an addressee: it is what the chief engineer shouts at the crew in front of him. The <b>bare infinitive</b> has no person, therefore addresses everybody who will ever read it: it is what is printed on the placard beside the CO₂ release box. <b><i>Należy</i> + infinitive</b> removes the person and adds obligation: it is the voice of the regulation and the safety manual. Same steps, same aspect, three grammars:</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Step</th><th>Rozkaz (to the crew, 2nd pl.)</th><th>Tablica (placard)</th><th>Przepis / instrukcja</th></tr>
+<tr><td>1. leave</td><td><b>Opuśćcie</b> maszynownię!</td><td><b>Opuścić</b> maszynownię.</td><td><b>Należy opuścić</b> maszynownię.</td></tr>
+<tr><td>2. close</td><td><b>Zamknijcie</b> drzwi i klapy!</td><td><b>Zamknąć</b> drzwi i klapy.</td><td><b>Należy zamknąć</b> drzwi i klapy.</td></tr>
+<tr><td>3. stop fans</td><td><b>Wyłączcie</b> wentylatory!</td><td><b>Wyłączyć</b> wentylatory.</td><td><b>Należy wyłączyć</b> wentylatory.</td></tr>
+<tr><td>4. cut fuel</td><td><b>Odetnijcie</b> paliwo!</td><td><b>Odciąć</b> dopływ paliwa.</td><td><b>Należy odciąć</b> dopływ paliwa.</td></tr>
+<tr><td>5. count</td><td><b>Policzcie</b> ludzi!</td><td><b>Sprawdzić</b>, czy wszyscy opuścili maszynownię.</td><td><b>Należy sprawdzić</b>, czy …</td></tr>
+<tr><td>6. prohibition</td><td><b>Nie otwierajcie</b> klap!</td><td><b>Nie otwierać</b> klap.</td><td><b>Nie wolno otwierać</b> klap.</td></tr>
+</table></div>
+<p><b>Forming the 2nd plural imperative (D8 reactivated).</b> Take the <b>3rd person plural</b> of the present (ndk.) or simple future (dk.), cut the ending, and add <b>-cie</b> to what remains (with <b>-ij-</b> after a cluster):</p>
+<div class="scroll"><table class="g tight">
+<tr><th>3rd pl.</th><th>stem</th><th>2nd sg.</th><th>2nd pl.</th><th>note</th></tr>
+<tr><td>opuszcz<b>ą</b></td><td>opuść- (back to ś before the zero ending)</td><td><b>opuść</b></td><td><b>opuśćcie</b></td><td>szcz → ść again in the imperative</td></tr>
+<tr><td>zamkn<b>ą</b></td><td>zamkn- (cluster)</td><td><b>zamknij</b></td><td><b>zamknijcie</b></td><td>-ij after a cluster</td></tr>
+<tr><td>odetn<b>ą</b></td><td>odetn- (cluster)</td><td><b>odetnij</b></td><td><b>odetnijcie</b></td><td>-ij after tn</td></tr>
+<tr><td>wyłącz<b>ą</b></td><td>wyłącz-</td><td><b>wyłącz</b></td><td><b>wyłączcie</b></td><td>bare stem</td></tr>
+<tr><td>uruchom<b>ią</b></td><td>uruchom-</td><td><b>uruchom</b></td><td><b>uruchomcie</b></td><td>i of -ią drops</td></tr>
+<tr><td>gasz<b>ą</b></td><td>gaś-</td><td><b>gaś</b></td><td><b>gaście</b></td><td>sz → ś, like opuść</td></tr>
+</table></div>
+<p><b>Aspect in every step (D8, D22).</b> (1) <b>One act that must be finished before the next step → perfective</b>: <i>opuścić, zamknąć, odciąć, wyłączyć, uruchomić</i>. A placard that said *<i>Zamykać drzwi</i> would describe a habit, not a step. (2) <b>A process to keep going → imperfective</b>: <i>Chłodzić ściany wodą</i> “keep cooling the bulkheads with water” (D57), <i>Obserwować temperaturę</i>. (3) <b>Every prohibition → imperfective</b>, and the object goes into the <b>Dopełniacz</b> (D16): <i>Zamknąć <b>klapy</b></i> (Biern.) but <i>Nie otwierać <b>klap</b></i> (Dop. pl., zero ending); <i>Opuścić <b>maszynownię</b></i> but <i>Nie wchodzić <b>do maszynowni</b></i>. *<i>Nie otworzyć klap</i> is not a Polish instruction.</p>
+<p><b>nie wolno ≠ nie należy.</b> <i>Nie wolno</i> = “it is forbidden” (a hard rule: <i>Nie wolno uruchamiać CO₂, dopóki ktoś jest w maszynowni</i>). <i>Nie należy</i> = “one should not” (advice: <i>Nie należy gasić płonącego oleju wodą</i>). And D15’s trap still holds: <i>nie trzeba</i> = “there is no need”, never “must not”.</p>
+<p><b>Word order on the placard.</b> The condition or time frame comes <b>first</b> (D71, D84: known frame → new instruction): <i><b>W razie pożaru</b> (D28, + Dop.) nacisnąć przycisk alarmu. <b>Przed uruchomieniem</b> instalacji (przed + Narz., D66) opuścić maszynownię.</i> Swap them — <i>Opuścić maszynownię przed uruchomieniem instalacji</i> — and the sentence becomes a correction aimed at someone who was about to stay inside: the stress moves to the end, to <i>przed uruchomieniem</i>. Polish order follows information, not grammar: the case endings already say who does what, so the position is free to say what is new.</p>
+<p><b>Dopiero</b> for a precondition (D25 <i>dopiero wtedy, gdy</i>, D66 <i>po</i> + Miejsc.): <i>CO₂ uruchamia się <b>dopiero po</b> opuszczeniu maszynowni przez całą załogę</i> — “only after, and not a second before”. Spanish says <i>solo después de</i>; Polish <i>dopiero</i> adds “later than you might wish”.</p>
+
+<h3>§3B. Czym gasić? Biernik celu, Narzędnik środka, i przymiotniki z placu boju</h3>
+<p><b>The frame.</b> <b>gasić / ugasić + Biernik (what burns) + Narzędnik (the means)</b>: the Narzędnik is the case of the <b>instrument</b> (D2 <i>kluczem</i>), and an extinguishing agent is an instrument. No preposition: *<i>gasić z wodą</i> is a Spanish calque (<i>apagar con agua</i>).</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Środek (Mian.)</th><th>Narzędnik</th><th>Gaśnica / instalacja</th><th>Example</th></tr>
+<tr><td>woda</td><td><b>wodą</b></td><td>pompa pożarowa, hydrant, wąż</td><td><i>Gasimy pożar <b>wodą</b> z hydrantu.</i></td></tr>
+<tr><td>mgła wodna</td><td><b>mgłą wodną</b></td><td>instalacja mgły wodnej</td><td><i>Silnik gasi się <b>mgłą wodną</b>.</i></td></tr>
+<tr><td>piana</td><td><b>pianą</b></td><td>gaśnica <b>pianowa</b></td><td><i>Paliwo gasi się <b>pianą</b>.</i></td></tr>
+<tr><td>proszek</td><td><b>proszkiem</b> (k → -iem, D84)</td><td>gaśnica <b>proszkowa</b></td><td><i>Ugasił ogień <b>proszkiem</b>.</i></td></tr>
+<tr><td>dwutlenek węgla</td><td><b>dwutlenkiem węgla</b> (only the head declines, D83)</td><td>gaśnica <b>śniegowa</b>; stała instalacja CO₂</td><td><i>Maszynownię gasi się <b>dwutlenkiem węgla</b>.</i></td></tr>
+</table></div>
+<p><b>Purpose: do + Dop. of the verbal noun</b> (D20 <i>w celu</i>, D76 <i>prosić o</i> + verbal noun): <i>pompa <b>do gaszenia</b> pożarów</i>, <i>woda <b>do chłodzenia</b></i>, <i>wąż <b>do podłączenia</b> do hydrantu</i>. Spanish has the same shape: <i>bomba <b>para</b> apagar incendios</i> — but Polish uses a noun (<i>gaszenia</i>, Dop.) where Spanish uses an infinitive.</p>
+<p><b>The negative rule of the engine room</b> uses the same frame: <i>Nie gasić płonącego oleju <b>wodą</b>!</i> — a water jet spreads burning oil; and <i>Nie gasić urządzeń pod napięciem <b>wodą</b></i> (D71 <i>napięcie</i>). Prohibition → ndk. <i>gasić</i>; the Narzędnik does not change under negation (only a Biernik object turns into Dop.: <i>nie gasić <b>pożaru</b></i>).</p>
+<p><b>Two compound adjectives on every fire plan.</b> (1) <b>przyimek + rzeczownik + -owy/-ny</b>: <i>przeciw + pożar + owy → <b>przeciwpożarowy</b></i>, “against-fire-al”; the same machine as <i>podwodny</i> (pod + woda + ny), <i>przybrzeżny</i> (przy + brzeg + ny), and Spanish <i>contraincendios, submarino</i>. (2) <b>rzeczownik + -o- + przymiotnik</b>: <i>ogień + o + odporny → <b>ognioodporny</b></i>, <i>woda + o + szczelny → wodoszczelny</i> (watertight), the D71 linking vowel of <i>prądotwórczy</i>. Rule of thumb: when the first part is a <b>preposition</b> there is no <i>-o-</i>; when it is a <b>noun</b>, <i>-o-</i> glues it to the next word. Both are written <b>as one word</b> and carry one stress, on the penultimate syllable of the whole: <i>przeciwpożaROwy, ognioodPORny</i>.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue. Click a sentence to see the translation and the grammar note. <b>Sentences 4–10</b> carry the facts verified on 2026-11-22 (sources in the card above); sentence 2 (fire triangle) and the drill order in sentence 8 are recalled; Anna, Marek and the <b>dialogue 11–14</b> are invented. Open risk #5 (unshifted present after <i>że</i>): line 11.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż / ukryj tłumaczenia</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. <span class="sp">Pożar</span> w maszynowni jest jednym z największych niebezpieczeństw na statku.</div>
+      <div class="t">A fire in the engine room is one of the greatest dangers on a ship.</div>
+      <div class="n"><b>w maszynowni</b>: w + Miejsc. (D63, -nia → -ni). <b>jest jednym z</b> + Dop. pl.: <i>być</i> + Narzędnik (<i>jednym</i>) for a classification, and <i>z</i> + Dop. = “out of” (D75 <i>X z Y</i>). <b>największych</b>: superlative of <i>wielki/duży</i>, Dop. pl. agreeing with <i>niebezpieczeństw</i> (Dop. pl., zero ending of <i>niebezpieczeństwo</i>, in passing ← <i>bezpieczeństwo</i> D71).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. <span class="sp">Ogień</span> potrzebuje trzech rzeczy: paliwa, tlenu i ciepła — to tak zwany trójkąt <span class="sp">ognia</span>.</div>
+      <div class="t">Fire needs three things: fuel, oxygen and heat — this is the so-called fire triangle.</div>
+      <div class="n"><b>potrzebuje</b> + <b>Dopełniacz</b>: <i>trzech rzeczy</i> (Dop. of <i>trzy</i> + <i>rzecz</i>) and the list <i>paliwa</i> (D58), <i>tlenu</i> (D83), <i>ciepła</i> (D57) all in Dop. after the colon, because they still depend on <i>potrzebuje</i>. <b>trójkąt ognia</b> (D61 + Dop. of <i>ogień</i> with the fleeting e: <i>ognia</i>). <i>tak zwany</i> = “so-called” (in passing; abbreviated <i>tzw.</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Czujniki <span class="sp">dymu</span> i <span class="sp">płomienia</span> wykrywają pożar i automatycznie włączają alarm.</div>
+      <div class="t">Smoke and flame detectors detect the fire and automatically switch on the alarm.</div>
+      <div class="n"><b>czujniki dymu i płomienia</b>: one head (<i>czujniki</i>, D39) with two Dop. complements. <b>wykrywają</b> (D65) and <b>włączają</b> (D71): ndk. present = what the system <b>always</b> does (D71: standing relation). Both objects in <b>Biernik</b>; <i>pożar</i>, <i>alarm</i> are inanimate so Biern. = Mian.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Mały pożar można <span class="sp">ugasić</span> <span class="sp">gaśnicą</span>, ale do dużego potrzebna jest pompa pożarowa z <span class="sp">wężami</span> i <span class="sp">hydrantami</span>.</div>
+      <div class="t">A small fire can be put out with an extinguisher, but a big one needs the fire pump with hoses and hydrants.</div>
+      <div class="n"><b>można</b> + dk. infinitive (D15): one possible act. <b>ugasić</b> + Biern. (<i>mały pożar</i>, fronted as the topic) + <b>Narz.</b> <i>gaśnicą</i> (§3B). <b>do dużego</b> (Dop., <i>pożaru</i> understood): “for a big one”. <b>potrzebna jest</b>: the adjective agrees with <i>pompa</i> (f.), and the subject comes last because it is the news. <b>z wężami i hydrantami</b>: z + Narz. = “together with” (<i>węże → wężami</i>, ę throughout).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Statek towarowy o pojemności brutto co najmniej tysiąca (1000 GT) musi mieć dwie niezależne pompy pożarowe, a często także awaryjną pompę poza maszynownią.</div>
+      <div class="t">A cargo ship of at least 1,000 gross tonnage must have two independent fire pumps, and often also an emergency pump outside the engine room.</div>
+      <div class="n"><b>o pojemności brutto</b>: <i>o</i> + Miejsc. = “of (size)” describing a property (<i>statek o długości 200 m</i>); <i>pojemność brutto</i> = gross tonnage, a measure of <b>volume</b>, not weight (in passing: <i>pojemność</i> ← <i>pojemny</i>). <b>co najmniej tysiąca</b>: <i>co najmniej</i> + Dop. (D75 numbers). <b>dwie niezależne pompy</b>: <i>dwie</i> (f.) + Mian. pl. (2–4 rule, D73); <i>niezależny</i> D28. <b>awaryjną pompę</b>: Biern. after <i>mieć</i>. <b>poza</b> + Narz. = “outside” (D71, in passing). </div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Instalacja <span class="sp">mgły wodnej</span> rozpyla bardzo małe <span class="sp">kropelki</span>, które szybko parują, chłodzą ogień i lokalnie <span class="sp">wypierają</span> tlen.</div>
+      <div class="t">The water-mist system sprays very small droplets, which evaporate quickly, cool the fire and locally displace oxygen.</div>
+      <div class="n"><b>instalacja mgły wodnej</b>: Dop. f. (<i>mgły wodnej</i>). <b>rozpyla</b> (D83) + Biern. pl. <i>kropelki</i>. <b>które</b> (non-virile pl., subject of three verbs) <b>parują</b> (D64) · <b>chłodzą</b> (D57) · <b>wypierają</b> — three ndk. presents for a process that runs while the system works (§3A rule 2). <i>wypierać tlen</i>: D8’s <i>wypór</i> root.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Taka instalacja chroni silnik, kocioł i separator paliwa, a ludzie nie muszą <span class="sp">opuszczać</span> maszynowni.</div>
+      <div class="t">Such a system protects the engine, the boiler and the fuel separator, and people do not have to leave the engine room.</div>
+      <div class="n"><b>chroni</b> (D78 <i>chronić</i>) + Biern. of three inanimate nouns (= Mian.). <b>separator paliwa</b> (D63) — the regulation says “purifiers for heated fuel oil”. <b>nie muszą opuszczać</b>: <i>nie musieć</i> = “not have to” (D72), with a <b>ndk.</b> infinitive (general absence of need) and <b>Dop.</b> <i>maszynowni</i> because of the negation (D16). Compare the CO₂ step: <i>muszą opuścić maszynownię</i> (dk., Biern.).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Jeśli pożar jest duży, uruchamia się stałą instalację CO₂, ale przedtem należy <span class="sp">opuścić</span> maszynownię, zamknąć drzwi i <span class="sp">klapy</span>, wyłączyć <span class="sp">wentylatory</span> i <span class="sp">odciąć</span> paliwo.</div>
+      <div class="t">If the fire is big, the fixed CO₂ system is released, but before that one must leave the engine room, close the doors and dampers, stop the fans and cut off the fuel.</div>
+      <div class="n"><b>uruchamia się</b> + <b>Biernik</b> <i>stałą instalację</i>: the D83 impersonal <i>się</i> (verb frozen in 3 sg., object stays Biern.). <b>przedtem</b> = “before that”. <b>należy</b> + four <b>dk.</b> infinitives: four acts, each completed before the next (§3A rule 1). <i>drzwi</i> is plural-only (in passing).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Dwutlenek węgla <span class="sp">dusi</span> ogień, ale człowiek, który zostanie w środku, może się <span class="sp">udusić</span>.</div>
+      <div class="t">Carbon dioxide smothers the fire, but a person who stays inside may suffocate.</div>
+      <div class="n"><b>dusi ogień</b>: transitive <i>dusić</i> + Biern. (= Mian. <i>ogień</i>). <b>który zostanie</b>: dk. future in a relative clause = “who will (happen to) stay” — one event. <b>może się udusić</b>: modal + dk. infinitive (one event, D72); <i>się</i> moves up next to the modal — <i>może się udusić</i> and <i>może udusić się</i> are both correct, the first is more natural (clitic in second position).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Dlatego instalacja ma dwa osobne urządzenia sterujące, a alarm ostrzega załogę co najmniej dwadzieścia sekund przed uwolnieniem gazu; potem w ciągu dwóch minut wchodzi do pomieszczenia osiemdziesiąt pięć procent gazu.</div>
+      <div class="t">That is why the system has two separate controls, and the alarm warns the crew at least twenty seconds before the gas is released; then, within two minutes, eighty-five per cent of the gas enters the space.</div>
+      <div class="n"><b>dwa osobne urządzenia</b>: 2–4 + Mian. pl. (neuter). <b>ostrzega</b> (D25) + Biern. <i>załogę</i> (D18). <b>co najmniej dwadzieścia sekund przed</b> + Narz. of the verbal noun <i>uwolnieniem</i>: the amount comes before <i>przed</i>, as <i>temu</i> came after the amount on D84. <b>w ciągu dwóch minut</b>: + Dop. (D71). <b>osiemdziesiąt pięć procent gazu</b>: 5+ → the verb in the neuter singular (<i>wchodzi</i>, D69) and <i>gazu</i> in Dop.; the subject is last because it is the number we are waiting for.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">11. <b>Marek:</b> Słyszysz? To alarm próbny. Kapitan powiedział, że dzisiaj ćwiczymy pożar w maszynowni.</div>
+      <div class="t">Marek: Do you hear? It’s a drill. The captain said that today we are practising an engine-room fire.</div>
+      <div class="n"><b>Risk #5:</b> <i>powiedział, że … <b>ćwiczymy</b></i> — the present stays present after a past reporting verb (D77): Spanish would shift to <i>practicábamos</i>; Polish does not. <b>alarm próbny</b> (D25). <b>ćwiczyć</b> + Biern. (in passing).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">12. <b>Anna:</b> Dobrze. <span class="sp">Opuśćcie</span> maszynownię i policzcie ludzi przy wyjściu!</div>
+      <div class="t">Anna: Good. Leave the engine room and count the people at the exit!</div>
+      <div class="n"><b>opuśćcie</b>, <b>policzcie</b>: 2nd pl. imperative of dk. verbs (§3A) — face to face, to a group. <b>ludzi</b>: Biern. of the virile plural <i>ludzie</i> = Dop. form. <b>przy wyjściu</b>: przy + Miejsc. (D67 <i>wyjście</i>).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">13. <b>Marek:</b> Wszyscy są. <span class="sp">Odcięliśmy</span> paliwo i zamknęliśmy klapy.</div>
+      <div class="t">Marek: Everyone is here. We have cut off the fuel and closed the dampers.</div>
+      <div class="n"><b>odcięliśmy</b>: past of <i>odciąć</i>, virile pl. <i>-li</i> + personal ending <i>-śmy</i>; stress stays on the same syllable as without <i>-śmy</i> in careful speech: od-CIĘ-li-śmy. <b>zamknęliśmy klapy</b>: dk. = done, result in place.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">14. <b>Anna:</b> Świetnie. Pamiętaj: CO₂ uruchamia się dopiero wtedy, gdy nikogo nie ma w środku.</div>
+      <div class="t">Anna: Great. Remember: CO₂ is released only when there is nobody inside.</div>
+      <div class="n"><b>dopiero wtedy, gdy</b> (D25): “only then, when”, the precondition rule of §3A. <b>nikogo nie ma</b>: double negation and <i>nie ma</i> + Dop. (D16). <b>pamiętaj</b>: 2nd sg. imperative of <i>pamiętać</i> (D27 <i>pamięć</i>), ndk. — keep it in mind.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one (write the three lines before revealing). Click a question to see the model answer.</p>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">1. Czego potrzebuje ogień i czym gasi się pożar w maszynowni?</div>
+    <div class="qh">Sentences 2, 4, 6 and 8. potrzebować + Dop.; gasić + Narz.</div>
+    <div class="a"><span class="pl">Ogień potrzebuje paliwa, tlenu i ciepła. Pożar w maszynowni gasi się gaśnicą, wodą z hydrantu, mgłą wodną albo dwutlenkiem węgla.</span> <b>potrzebuje</b> + <b>Dopełniacz</b> for all three nouns. <b>gasi się</b> = impersonal <i>się</i> + Biern. <i>pożar</i>; every means in the <b>Narzędnik</b>, without <i>z</i>: *<i>z wodą</i> is a Spanish calque. <i>dwutlenkiem węgla</i>: only the head declines.</div></div>
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Napisz tablicę dla maszynowni (bezokolicznik): (a) <i>Leave the engine room.</i> (b) <i>Cut off the fuel.</i> (c) <i>Do not open the dampers.</i> Potem powiedz (a) jako rozkaz do załogi.</div>
+    <div class="qh">Written. §3A: dk. infinitive for each step; ndk. + Dop. for the prohibition; 2nd pl. imperative.</div>
+    <div class="a"><span class="pl">(a) Opuścić maszynownię. (b) Odciąć paliwo (dopływ paliwa). (c) Nie otwierać klap. — Opuśćcie maszynownię!</span> (a)(b) <b>dk.</b> infinitives: one act each. (c) prohibition → <b>ndk.</b> <i>otwierać</i> and the object in <b>Dop. pl.</b> <i>klap</i> (zero ending). Rozkaz: <i>opuszczą → opuść → <b>opuśćcie</b></i>. Błędy: *<i>Nie otworzyć klap</i> (dk. in a prohibition); *<i>Nie otwierać klapy</i> (that is Dop. sg., one damper); *<i>Opuszczać maszynownię</i> (a habit, not a step).</div></div>
+  <div class="q " onclick="tog(this,'show')"><div class="qt">3. Co powiedział kapitan i dlaczego CO₂ uruchamia się dopiero wtedy, gdy nikogo nie ma w środku?</div>
+    <div class="qh">Lines 9 and 11. Risk #5: no backshift; cause with bo / ponieważ (D78).</div>
+    <div class="a"><span class="pl">Kapitan powiedział, że dzisiaj ćwiczą pożar w maszynowni. CO₂ uruchamia się dopiero wtedy, gdy nikogo nie ma w środku, ponieważ dwutlenek węgla wypiera tlen i człowiek może się udusić.</span> <b>ćwiczą</b>: present kept, only the person changes (<i>my → oni</i>, D77). <b>ponieważ</b> + full clause with a comma before it (D78). <b>wypiera tlen</b>: Biern.; <b>może się udusić</b>: modal + dk.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Fourteen entries (about thirty-five words)</b>: <i>pożar · pożarowy · przeciwpożarowy, ogień · ognioodporny, płomień · płonąć, dym · dymić · czujnik dymu, gasić / zgasić · ugasić · gaszenie, gaśnica · gaśniczy, mgła · mgła wodna, kropla · kropelka, wąż · prądownica · hydrant, odcinać / odciąć, dusić / udusić (się) · uduszenie, opuszczać / opuścić, klapa · wentylacja · wentylator, wypierać / wyprzeć</i>. <b>Three debts closed</b>: pożar, ogień, płomień. Links: <i>prąd</i> D71 → <i>prądownica</i>; <i>-nica</i> (<i>rozdzielnica</i> D71 → <i>gaśnica</i>); <i>dopuścić</i> D63 → <i>opuścić</i>; <i>wypór</i> D8 → <i>wypierać</i>; <i>wąski / węższy</i> → <i>wąż / węża</i>; <i>stygnąć ↔ studzić</i> → <i>gasnąć ↔ gasić</i>.</li>
+<li><b>Grammar §3A:</b> one procedure in three voices — <i>Opuśćcie!</i> (crew) / <i>Opuścić.</i> (placard) / <i>Należy opuścić.</i> (regulation); 2nd pl. imperative from the 3rd pl. (<i>opuszczą → opuśćcie, zamkną → zamknijcie, odetną → odetnijcie, uruchomią → uruchomcie</i>); dk. for each step, ndk. for a sustained process, ndk. + Dop. for every prohibition (<i>Nie otwierać klap</i>); <i>nie wolno</i> (forbidden) vs <i>nie należy</i> (should not); frame first (<i>W razie pożaru…, Przed uruchomieniem…</i>); <i>dopiero po / dopiero wtedy, gdy</i>. <b>§3B:</b> <i>gasić</i> + Biern. + <b>Narz.</b> of the agent (<i>wodą, pianą, proszkiem, dwutlenkiem węgla</i>, never *<i>z</i>); <i>do gaszenia</i> + Dop.; extinguishers by agent (<i>proszkowa, pianowa, śniegowa</i>); compound adjectives <i>przeciw·pożar·owy</i> (preposition, no -o-) vs <i>ogni·o·odporny</i> (noun + -o-).</li>
+<li><b>Facts (verified 2026-11-22):</b> cargo ships ≥ 1,000 GT need two independently driven fire pumps; an emergency fire pump outside the machinery space when one fire could disable all pumps; local water-based systems (passenger ≥ 500 GT, cargo ≥ 2,000 GT, category A spaces > 500 m³) protect engines, boiler fronts, incinerators and heated-fuel purifiers without evacuation; water mist droplets ~10–200 µm cool and displace oxygen locally (vendor claim); fixed CO₂: 85 % within 2 minutes, two separate controls in fixed order, pre-discharge alarm ≥ 20 s, at least 40 % (35 % with casing) of the gross volume.</li>
+<li><b>Difficulty (predicted):</b> (1) <b>dk. in a prohibition</b> (*<i>nie otworzyć</i>) and forgetting the Dop. after <i>nie</i>; (2) <b>*gasić z wodą</b> (Spanish <i>con</i>) instead of the bare Narzędnik; (3) <b>imperatives with clusters</b> (<i>zamknijcie, odetnijcie, opuśćcie</i>); (4) the irregular <b>odciąć → odetnę / odciął</b> and <b>wyprzeć → wyprę / wyparł</b>; (5) <b>ą/ę in wąż → węża</b>; (6) <b>no backshift</b> (risk #5: line 11, Q3); (7) sounds: <b>mgła</b> [mɡwa], <b>przeciwpożarowy</b> (one stress, w → [f]), <b>hydrant</b> with [x], <b>gaśnica</b> [ɕɲ].</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 86, Workplace Polish):</b> <i>Rozmowa kwalifikacyjna i CV / Job interview and CV</i> — how to describe your experience, your strengths and when you can start: <i>pracuję jako</i> + Mianownik (<i>pracuję jako inżynier</i>), <i>od</i> + Dop. + present for “I have been doing it since…” (<i>od pięciu lat pracuję w stoczni</i> — Polish keeps the present where English uses the perfect), and the past for finished jobs. Today’s fire-fighting words come back as experience: <i>prowadziłem ćwiczenia przeciwpożarowe</i>. No quiz tomorrow — the next quiz is at session 87 (Days 85–86), so review today’s imperatives and <i>gasić</i> + Narzędnik.</div>
+</section>
+<script type="application/json" id="lesson-meta">{"day": 85, "level": "A2", "domain": "naval", "topic": "Ochrona przeciwpożarowa w maszynowni: CO₂, mgła wodna i pompa pożarowa", "new_words": ["pożar", "pożarowy", "przeciwpożarowy", "ogień", "ognioodporny", "płomień", "płonąć", "dym", "dymić", "czujnik dymu", "gasić", "zgasić", "ugasić", "gaszenie", "gaśnica", "gaśniczy", "mgła", "mgła wodna", "kropla", "kropelka", "wąż", "prądownica", "hydrant", "odcinać", "odciąć", "dusić", "udusić", "uduszenie", "opuszczać", "opuścić", "klapa", "wentylacja", "wentylator", "wypierać", "wyprzeć"], "recycled_words": ["maszynownia", "statek", "pompa", "czujnik", "alarm", "alarm próbny", "wykrywać", "włączać", "wyłączać", "tlen", "dwutlenek węgla", "paliwo", "ciepło", "trójkąt", "rozpylać", "parować", "chłodzić", "chronić", "separator", "niezależny", "zawór", "sekunda", "w ciągu", "ostrzegać", "załoga", "kapitan", "przepis", "uruchamiać", "uruchomić", "należy", "w razie", "dopiero", "wyjście", "pamięć", "prąd", "napięcie", "wypór", "dopuścić", "bezpieczny", "Anna", "Marek"], "grammar_topics": ["imperative", "aspect", "neg-gen", "case-ins", "case-gen", "case-acc", "modals", "reflexive", "word-order", "reported"], "quiz": false}</script>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>

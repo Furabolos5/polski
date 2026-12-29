@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 49 — Stery strumieniowe i pędniki azymutalne</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 49 — Stery strumieniowe i pędniki azymutalne <span class="en">/ Bow &amp; stern thrusters and azimuth thrusters</span></h1>
+  <div class="meta">Cykl: <b>Marine/Ocean Engineering</b> · Sesja <b>49</b> · Gramatyka: <b>D35's interfiks złożenia reaktywowany (wariant liczebnikowy)</b> · <b>Brak quizu</b> (następny: sesja 51, Dni 49–50)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Opens the second half of the D44–D52 block. Where D35 examined the propeller from the thrust-producing
+  end of a fixed shaft line, today's topic differs from it in <b>kind</b>, not merely size: a ship can now
+  steer, or even hold its position, with no rudder and no fixed propeller shaft at all. Sits on D35
+  (propeller/shaft) and D42 (ballast/stability) without repeating either.</p>
+
+  <p class="gloss">Ten new headwords, four of them debts this course has been carrying — one from D10, one
+  from D20, two buried inside other days' own entries — finally get their own tables today.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Ten entries, thirteen words. <b>Four debts closed</b>: <i>holownik</i> (explicitly flagged
+  "met in passing, not counted" at D20, 29 sessions ago), <i>manewr</i> (buried inside D22's own <i>manewry
+  cumownicze</i>, 27 sessions), <i>elektryczny</i> (buried inside D23's own <i>napęd elektryczny</i>, 26
+  sessions), and <i>kierunek</i> (buried inside D10's own <i>rysunek</i> family list, 39 sessions — and
+  closing it turns up a genuine correction, see below).</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pędnik</span><span class="e">propulsor, thruster unit</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny, WELARNE: Dop. <b>pędnika</b> -a konkretne D2 · Cel. pędnikowi ·
+        Narz. <b>pędnikiem</b> -iem po welarnej D3 · Miejsc. pędniku -u · Nom./Biern. pl. pędniki ·
+        Dop. pl. pędników.<br>
+        <b>PĘDNIK AZYMUTALNY</b> = azimuth thruster/propulsor, <b>pędnik gondolowy</b> = podded propulsor,
+        <b>pędnik śrubowy</b> = D35's ordinary screw propeller, named from the device side rather than the
+        shaft side.</dd>
+        <dt>Rozbiór</dt><dd>PĘD — rzeczownik odsłowny bezprzyrostkowy od PĘDZIĆ "to drive, to speed" ← psł.
+        <b>*pǫditi</b>, met in passing inside D23's own <i>napęd</i> entry ("obok zapęd, spęd, rozpęd,
+        <b>pęd</b>"), still not its own headword — + <b>-nik</b> (D6, Tablica 7), now a visible THREE-MEMBER
+        pattern on three unrelated roots: silnik D1 (si- "power"), wirnik D16 (wir- "whirl"), and today's own
+        pędnik (pęd- "drive") — proof the suffix is a live machine, not a memorised list. Literally "a
+        driver/propeller-thing" — the same root as napęd D23, but naming the physical UNIT, not the abstract
+        system.</dd>
+        <dt>Wymowa</dt><dd>[ˈpɛn.dɲik] — ę przed d = [ɛn], jak napędu D23.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> napęd is the system (propulsion, "what drives"), pędnik is the box that
+      does it (the propulsor) — same root, one abstract, one concrete, exactly like D3's wymiar/wymiarowanie.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">strumień / strumieniowy</span><span class="e">stream, jet; jet- (adj.)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>STRUMIEŃ</b> (m. nieżywotny, miękki temat jak D-owned kamień): Dop.
+        <b>strumienia</b> · Cel. strumieniowi · Narz. strumieniem · Miejsc. strumieniu · Nom. pl. strumienie
+        · Dop. pl. strumieni. <b>STRUMIENIOWY</b> (przym.): m. strumieniowy, f. strumieniowa, n.
+        strumieniowe.<br>
+        <b>STER STRUMIENIOWY</b> = a thruster, literally "a jet rudder" — no rudder blade at all, only a jet
+        of water under pressure, perpendicular to the ship's own axis.</dd>
+        <dt>Rozbiór</dt><dd>strumieniowy ← strumień + -owy (D17/D29's rule: a live technical sense reaches
+        for -owy rather than displacing an inherited -ny word). ← pie. <b>*srew-</b> "płynąć" → prabsł.
+        *sraumen → psł. *strumy → strumień — <b>DOKŁADNIE TEN SAM RDZEŃ CO ANG. STREAM</b> (przez germ.
+        *straumaz), gr. rhein, sanskr. sravati — nie zapożyczenie, tylko wspólne pochodzenie sprzed jakichś
+        pięciu tysięcy lat, jedna z najczystszych par kognatów kursu.</dd>
+        <dt>Wymowa</dt><dd>strumień [ˈstru.mjɛɲ], strumieniowy [strumjɛˈɲɔ.vɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> strumień and English "stream" are, at bottom, the same word — Polish and
+      English cousins that never borrowed from each other, only from one shared ancestor.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">azymut / azymutalny</span><span class="e">azimuth; azimuthal</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>AZYMUT</b> (m. nieżywotny): Dop. <b>azymutu</b> -u D2's abstract/foreign pattern
+        · Cel. azymutowi · Narz. azymutem · MIEJSC. <b>AZYMUCIE</b> t→ć jak D37's kąt/kącie · Nom. pl.
+        azymuty · Dop. pl. azymutów. <b>AZYMUTALNY</b> (przym.): m. azymutalny, f. azymutalna, n. azymutalne.</dd>
+        <dt>Rozbiór</dt><dd>azymutalny ← azymut + -alny (D27/D29) — "zdolny obracać się po azymucie", czyli o
+        pełny kąt poziomy. azymut ← śr.łac. <b>azimut</b> ← st.fr. azimut ← arab. <b>as-sumūt</b> "kierunki",
+        l.mn. od <i>as-samt</i> "kierunek, droga" — <b>DRUGIE ZAPOŻYCZENIE ARABSKIE KURSU</b> po admirale D11
+        (amīr al-), tym razem przez łacinę astronomiczną epoki astrolabium, a nie przez handel czy dowództwo;
+        pierwsze poświadczone użycie angielskie — Chaucer, traktat o astrolabium, lata 90. XIV w.</dd>
+        <dt>Wymowa</dt><dd>azymut [aˈzɨ.mut], azymutalny [azɨmuˈtal.nɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the second Arabic word of the course, hiding inside an entirely modern
+      engineering term — astrolabes and Azipods share one word for "direction".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gondola</span><span class="e">pod, nacelle (also: gondola boat)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., MIĘKKI TEMAT — l NIE ł, klasa jak sala, NIE jak szkoła: Dop./Cel./Miejsc.
+        <b>gondoli</b> · Biern. gondolę · Narz. gondolą · Nom./Biern. pl. gondole · DOP. PL. <b>GONDOLI</b>.<br>
+        Silnik elektryczny pędnika azymutalnego znajduje się WEWNĄTRZ gondoli, zawieszonej pod kadłubem —
+        stąd <i>pędnik gondolowy</i>.</dd>
+        <dt>Rozbiór</dt><dd>← wł. (weneckie) gondola ← st.wł. gondula, <b>POCHODZENIE SPORNE</b> — może
+        zdrobnienie od <i>gonda</i> (nazwa łodzi), może z bizantyjskiej gr. <i>kontoúra</i> "mały statek
+        przybrzeżny", żadna wersja niepewna — FLAGOWANE na tej samej zasadzie co D7's czas i D8's siła. Ta
+        sama metafora kształtu w każdym języku Europy: hiszp. GÓNDOLA to dokładnie to samo słowo, użyte i na
+        wenecką łódź, i na dzisiejszy pędnik.</dd>
+        <dt>Wymowa</dt><dd>[ɡɔnˈdɔ.la] — l = [l] MIĘKKIE, NIGDY [w], w przeciwieństwie do większości ł-słów
+        kursu.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a Venetian boat, an airship's cabin, a cable-car cart, and now an
+      azimuth thruster's housing — one Italian word has been reused for "the hanging thing underneath" for
+      five centuries.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tunel / tunelowy</span><span class="e">tunnel; tunnel- (adj.)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>TUNEL</b> (m. nieżywotny): Dop. <b>tunelu</b> -u · Cel. tunelowi · Narz. tunelem
+        · Miejsc. tunelu · Nom. pl. tunele · Dop. pl. tuneli. <b>TUNELOWY</b> (przym.): m. tunelowy, f.
+        tunelowa, n. tunelowe.<br>
+        <b>TUNEL PRZELOTOWY</b> steru strumieniowego = the thruster's own through-hull tunnel, cut athwartships
+        near the bow or stern.</dd>
+        <dt>Rozbiór</dt><dd>← fr. tunnel ← ang. tunnel ← st.fr. <i>tonnelle</i> "sieć w kształcie beczki",
+        zdrobnienie od <i>tonne</i> "beczka" ← śr.łac. <i>tonna</i>, pochodzenie celtyckie. Słowo
+        PODRÓŻOWAŁO TAM I Z POWROTEM: łacina → starofrancuski → angielski (gdzie w XVI–XVII w. zwęziło się do
+        "rury, przejścia") → z powrotem do francuskiego i innych języków europejskich, łącznie z polskim, już
+        w nowym, inżynierskim sensie w XIX w.</dd>
+        <dt>Wymowa</dt><dd>tunel [ˈtu.nɛl], tunelowy [tunɛˈlɔ.vɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> strumieniowy names the PRINCIPLE (a jet of water), tunelowy names the
+      PLACE (a tunnel through the hull) — two adjectives, one device, the same kind of double naming as D42's
+      trym/przegłębienie.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kierunek</span><span class="e">direction (met in passing, D10)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny, RUCHOME -e-: Dop. <b>kierunku</b> e znika, jak rysunku D10 · Cel.
+        kierunkowi · Narz. <b>kierunkiem</b> -iem po welarnej D3 · Miejsc. kierunku · Nom. pl. kierunki ·
+        Dop. pl. kierunków.<br>
+        <b>KIERUNEK CIĄGU</b> = direction of thrust, set independently for each thruster.</dd>
+        <dt>Rozbiór</dt><dd>MET IN PASSING NA D10's WŁASNYM HAŚLE rysunek ("rodzina kierunek, ratunek,
+        rachunek") — TRZYDZIEŚCI DZIEWIĘĆ SESJI bez własnej tabeli. <b>KOREKTA</b>: D10 zaliczył kierunek do
+        tej samej rodziny co rysunek (rysować + niemiecki sufiks -unek na rodzimym czasowniku) — ale ← niem.
+        <b>KEHRUNG</b> ← śrwniem. <i>kērunge</i> ← stwniem. <i>kērunga</i> (rdzeń <i>kehren</i> "skręcać,
+        zawracać, zamiatać") pokazuje, że kierunek jest CAŁYM zapożyczeniem niemieckim, nie polską derywacją
+        na obcym sufiksie. A skoro tak, D11's własne <b>kierować</b> ("kierować + narzędnik", już znane) jest
+        najpewniej czasownikiem ODRZECZOWNIKOWYM, zbudowanym NA kierunku przez -ować D2 — dokładnie jak D2's
+        wodować ← woda i D22's cumować ← cuma — czyli KIERUNEK BYŁ PIERWSZY, nie kierować: kierunek jednak
+        NIE należy do rysunek/ratunek/rachunek jako formacja, choć wygląda identycznie na papierze.</dd>
+        <dt>Wymowa</dt><dd>[kʲɛˈru.nɛk], dop. [kʲɛˈrun.ku].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a word that sat disguised as a family member for thirty-nine sessions —
+      it only LOOKS like rysunek/ratunek; underneath, it came from German whole, not built inside Polish.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dwukierunkowy</span><span class="e">bidirectional</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Przym. złożony: m. dwukierunkowy, f. dwukierunkowa, n. dwukierunkowe, r.m.os. lm
+        dwukierunkowi, pozostałe lm dwukierunkowe.<br>
+        <b>STER STRUMIENIOWY JEST DWUKIERUNKOWY</b>: pcha statek w lewo LUB w prawo bez zmiany położenia
+        żadnej części urządzenia.</dd>
+        <dt>Rozbiór</dt><dd>D35's Tablica 7, <b>WARIANT LICZEBNIKOWY</b>, reaktywowany po raz drugi po D43's
+        wielostopniowy: <b>dwu-</b> (człon liczebnikowy ze zbioru jedno-/dwu-/trój-/trzy-/cztero-/wielo-) +
+        <b>kierunkowy</b> (← dziś's kierunek + -owy), <b>BEZ INTERFIKSU -o-</b> — bo człon liczebnikowy
+        dostarcza gotowy prefiks, nie łączy dwóch pełnych rzeczowników/przymiotników, dokładnie ta sama
+        różnica, którą D35 przeprowadził między dwuśrubowy (liczebnik, bez łącznika) i wysokoprężny
+        (przysłówek+przymiotnik, z łącznikiem -o-).</dd>
+        <dt>Wymowa</dt><dd>[dvukʲɛrunˈkɔ.vɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same numeral-compounding machine as D43's wielostopniowy, run a
+      second time — proof it is a reusable rule, not a one-off word.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">elektryczny</span><span class="e">electric (met in passing, D23)</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Przym.: m. elektryczny, f. elektryczna, n. elektryczne, r.m.os. lm elektryczni,
+        pozostałe lm elektryczne; przysł. ELEKTRYCZNIE.<br>
+        <b>SILNIK ELEKTRYCZNY</b> wewnątrz gondoli napędza śrubę pędnika azymutalnego przy zmiennej
+        prędkości.</dd>
+        <dt>Rozbiór</dt><dd>MET IN PASSING wewnątrz D23's własnego hasła napęd ("napęd spalinowy/elektryczny/
+        żaglowy") — DWADZIEŚCIA SZEŚĆ SESJI bez własnej tabeli. ← gr. <b>ḗlektron</b> "bursztyn" + łac.
+        -icus → pol. -yczny — TEN SAM RDZEŃ CO D24's elektroda i D45's bursztyn: elektryczność nosi imię
+        bursztynu, bo potarty bursztyn przyciąga pyłki, a bursztyn pochodził z Bałtyku D5.</dd>
+        <dt>Wymowa</dt><dd>[ɛlɛkˈtrɨtʂ.nɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> every Azipod is, at bottom, an amber-word machine — elektryczny,
+      elektroda and bursztyn all point back to one rubbed piece of fossil resin on a Baltic beach.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">manewr</span><span class="e">maneuver (met in passing, D22)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. <b>manewru</b> -u D2 abstrakcyjne · Cel. manewrowi · Narz.
+        manewrem · MIEJSC. <b>MANEWRZE</b> r→rz jak D5's towarze/D23's oporze/D24's odbiorze · Nom./Biern.
+        pl. manewry · Dop. pl. manewrów. Czas. <b>MANEWROWAĆ</b> (ndk., klasa -ować/-uję D2: manewruję/
+        manewrujesz/manewrują).<br>
+        <b>ZDOLNOŚĆ MANEWROWA</b> = maneuverability.</dd>
+        <dt>Rozbiór</dt><dd>MET IN PASSING NA D22's WŁASNYM HAŚLE cumować ("manewry cumownicze") — DWADZIEŚCIA
+        SIEDEM SESJI bez własnej tabeli. ← fr. manœuvre ← śr.łac. <b>manuopera</b> = <i>manus</i> "ręka" +
+        <i>opera</i> "praca" — dosłownie "praca ręką" — wolny kognat hiszp. <b>MANIOBRA</b>, dokładnie ta
+        sama łacińska budowa, tylko inną drogą do polszczyzny.</dd>
+        <dt>Wymowa</dt><dd>manewr [ˈma.nɛvr], manewrować [manɛvˈrɔ.vatɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> manewr and Spanish maniobra are the same Latin phrase, "hand-work" —
+      easy to hear once you know it.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">holownik</span><span class="e">tugboat (met in passing, not counted, D20)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny, WELARNE: Dop. <b>holownika</b> -a konkretne D2 · Cel. holownikowi ·
+        Narz. <b>holownikiem</b> -iem po welarnej D3 · Miejsc. holowniku -u · Nom. pl. holowniki · Dop. pl.
+        holowników.<br>
+        Dwa niezależne pędniki azymutalne pozwalają dziś statkowi zacumować <b>BEZ HOLOWNIKA</b>.</dd>
+        <dt>Rozbiór</dt><dd>DŁUG DWUDZIESTU DZIEWIĘCIU SESJI ZAMKNIĘTY DZIŚ: holownik nazwany, ale wprost
+        WYŁĄCZONY z liczenia w D20's własnym haśle holować ("HOLOWNIK 'tugboat' = -nik dziewiąty członek
+        Tablicy 7") i ponownie na D20's "met in passing, not counted" liście. ← holować D20 + -nik (D6,
+        Tablica 7) — "ten, co holuje" — równolegle do dziś's własnego pędnik (pęd+nik) i D16's wirnik
+        (wir+nik): trzy urządzenia, trzy różne rdzenie, jeden sufiks.</dd>
+        <dt>Wymowa</dt><dd>[xɔˈlɔv.ɲik].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the whole point of today's lesson, named at last — a ship with two
+      azimuth thrusters is precisely a ship that no longer needs this word in its daily vocabulary.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new case, tense, or Tablica today — still eleven, unchanged since D24 — and no word-order instalment,
+  unmentioned since D21. The plan flagged one possible reactivation, and it turned up: a genuine compound
+  adjective.</p>
+
+  <div class="rule"><b>§3A — SŁOWOTWÓRSTWO: PRZYMIOTNIK ZŁOŻONY, WARIANT LICZEBNIKOWY.</b> D35's Tablica 7 row
+  had two mechanisms: (1) [przysłówek/przymiotnik] + interfiks <b>-o-</b> + [przymiotnik] — <i>wysokoprężny,
+  szybkoobrotowy</i>; (2) [człon liczebnikowy: jedno-/dwu-/trój-/trzy-/cztero-/wielo-] + [przymiotnik],
+  <b>BEZ ŁĄCZNIKA</b> — <i>dwuśrubowy</i> D35, <i>wielostopniowy</i> D43. Today's <b>dwukierunkowy</b> is a
+  third instance of variant 2, on a genuinely new base (kierunek → kierunkowy), confirming the rule is a
+  reusable procedure rather than a memorised pair of examples.</div>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Wariant</th><th>Mechanizm</th><th>Przykłady</th></tr>
+    <tr><td>1 — łącznikowy</td><td>przysłówek/przymiotnik + <b>-o-</b> + przymiotnik</td><td>wysokoprężny, szybkoobrotowy (D35)</td></tr>
+    <tr><td>2 — liczebnikowy</td><td>człon liczebnikowy + przymiotnik, BEZ łącznika</td><td>dwuśrubowy (D35), wielostopniowy (D43), <b>dwukierunkowy (D49)</b></td></tr>
+  </table></div>
+
+  <p class="gloss">Beyond this one row, today is pure vocabulary and register — stated explicitly, as the
+  plan required either way.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Nowoczesne statki pasażerskie coraz częściej mają pędnik azymutalny zamiast klasycznego układu wał–śruba–ster, który poznaliśmy na Dniu trzydziestym piątym.</div>
+      <div class="t">Modern passenger ships increasingly have an azimuth thruster instead of the classic shaft–propeller–rudder arrangement we learned about on Day 35.</div>
+      <div class="n">D35's wał/śruba/ster reactivated against today's own pędnik azymutalny.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Pędnik azymutalny może obrócić się o trzysta sześćdziesiąt stopni wokół osi pionowej, więc statek nie potrzebuje osobnego steru.</div>
+      <div class="t">An azimuth thruster can rotate 360 degrees around a vertical axis, so the ship doesn't need a separate rudder.</div>
+      <div class="n">D2's obracać/obrócić and D27's stopień, both reactivated on today's own topic.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Silnik elektryczny znajduje się wewnątrz gondoli zawieszonej pod kadłubem, dlatego cały układ nazywa się pędnikiem gondolowym.</div>
+      <div class="t">The electric motor sits inside a pod suspended beneath the hull, which is why the whole system is called a podded propulsor.</div>
+      <div class="n">D1's silnik and kadłub, today's own elektryczny and gondola, one sentence.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Dziobowy ster strumieniowy pcha wodę przez tunel przelotowy w poprzek kadłuba i jest dwukierunkowy — może obracać dziób w lewo albo w prawo.</div>
+      <div class="t">The bow thruster pushes water through a through-hull tunnel athwartships and is bidirectional — it can turn the bow left or right.</div>
+      <div class="n">D15's dziób/dziobowy, today's own strumieniowy, tunel and dwukierunkowy together.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Rufowy ster strumieniowy działa na tej samej zasadzie co dziobowy, ale rzadziej, bo rufa jest bliżej głównego pędnika i steru.</div>
+      <div class="t">The stern thruster works on the same principle as the bow one, but less often, because the stern is closer to the main propulsor and rudder.</div>
+      <div class="n">D15's rufa/rufowy reactivated against dziobowy.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Kapitan portu powiedział dziś, że statek z dwoma niezależnymi pędnikami azymutalnymi nie potrzebuje pomocy holownika.</div>
+      <div class="t">The harbourmaster said today that a ship with two independent azimuth thrusters doesn't need a tug's help.</div>
+      <div class="n">OPEN RISK #5, serviced outside the quiz: powiedział past, potrzebuje unshifted present. D28's niezależny reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Kierunek ciągu każdego pędnika ustawia się osobno, więc manewr cumowania burtą do nabrzeża trwa dziś krócej niż przy klasycznej śrubie i sterze.</div>
+      <div class="t">The direction of thrust of each propulsor is set separately, so the maneuver of mooring alongside the quay today takes less time than with a classic propeller and rudder.</div>
+      <div class="n">Today's own kierunek and manewr, D18's nabrzeże, D22's cumowanie.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Pierwszy pędnik azymutalny typu Azipod zamontowano w tysiąc dziewięćset dziewięćdziesiątym roku na fińskim stawiaczu pław "Seili".</div>
+      <div class="t">The first Azipod-type azimuth thruster was installed in 1990 on the Finnish buoy-tender "Seili".</div>
+      <div class="n">D13's date system (w + locative on the year) reactivated on a verified fact.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. W przeciwieństwie do sztywnego wału śrubowego z Dnia trzydziestego piątego, gondola azymutalna nie ma ani wału, ani przekładni między silnikiem a śrubą.</div>
+      <div class="t">Unlike the rigid propeller shaft from Day 35, an azimuth pod has neither a shaft nor a gearbox between the motor and the propeller.</div>
+      <div class="n">D32's w przeciwieństwie do reactivated; D35's wał, D23's przekładnia.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Statek bez holownika, z dwoma pędnikami azymutalnymi i balastem wyrównanym co do przegłębienia, może dziś zacumować sam nawet przy silnym wietrze.</div>
+      <div class="t">A ship without a tug, with two azimuth thrusters and ballast trimmed for even keel, can today moor by itself even in strong wind.</div>
+      <div class="n">Closing sentence: today's holownik, D42's balast/przegłębienie/wyrównać, D22's cumować, drawn together.</div></div>
+
+    <h4>Dialog — manewr cumowania</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Czy ten prom ma śrubę i wał, jak statki z Dnia trzydziestego piątego?</div>
+      <div class="t">— Does this ferry have a propeller and a shaft, like the ships from Day 35?</div>
+      <div class="n">Plain question, review framing.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Nie, ma dwa pędniki azymutalne. Każdy może obrócić się o trzysta sześćdziesiąt stopni.</div>
+      <div class="t">— No, it has two azimuth thrusters. Each one can rotate 360 degrees.</div>
+      <div class="n">Today's own pędnik azymutalny, D2's obrócić się, D27's stopień.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— To dlatego cumuje bez holownika?</div>
+      <div class="t">— Is that why it moors without a tug?</div>
+      <div class="n">D22's cumować, today's own holownik.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Właśnie dlatego. Kapitan ustawia kierunek każdego pędnika osobno i sam dociska burtę do nabrzeża.</div>
+      <div class="t">— Exactly. The captain sets the direction of each thruster separately and presses the hull against the quay himself.</div>
+      <div class="n">Today's own kierunek; D18's burta, nabrzeże.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three comprehension questions in Polish. Click to reveal the model answer.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Czym różni się pędnik azymutalny od klasycznego układu wał–śruba–ster (D35), jeśli chodzi o rolę steru?</div>
+    <div class="qh">Sends you back to §4 sentences 1–2 and §2's own pędnik entry.</div>
+    <div class="a"><span class="pl">Pędnik azymutalny sam pełni funkcję steru, bo cała gondola z silnikiem i
+    śrubą obraca się o 360°; klasyczny układ ma osobny, nieruchomy w osi pionowej ster za nieruchomym
+    wałem i śrubą.</span> Różnica jest w RODZAJU rozwiązania, nie tylko w rozmiarze urządzenia.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Dlaczego dziobowy ster strumieniowy nazywamy DWUKIERUNKOWYM, i jaki mechanizm słowotwórczy stoi za tym słowem?</div>
+    <div class="qh">Written. Forces both the fact (§4 sentence 4) and the mechanism (§3) as production.</div>
+    <div class="a"><span class="pl">Bo może pchać wodę, a więc i dziób statku, zarówno w lewo, jak i w
+    prawo, bez zmiany położenia żadnej części urządzenia.</span> Słowo to dwu- (człon liczebnikowy) +
+    kierunkowy (kierunek + -owy), BEZ interfiksu -o- — dokładnie ten sam wariant, którym D43 zbudował
+    wielostopniowy.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Skąd naprawdę pochodzi słowo KIERUNEK, i dlaczego to koryguje założenie kursu z Dnia dziesiątego?</div>
+    <div class="qh">Sends you back to §2's own kierunek entry.</div>
+    <div class="a"><span class="pl">To całe zapożyczenie z niemieckiego Kehrung, a nie polska derywacja
+    na obcym sufiksie -unek, jak D10 zakładał razem z rysunkiem i ratunkiem.</span> A skoro kierunek
+    przyszedł do polszczyzny gotowy, to raczej KIEROWAĆ (D11) zostało zbudowane NA kierunku, a nie
+    odwrotnie — czyli kolejność derywacji jest przeciwna do tej, którą D10 przyjął milcząco.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Ten new headwords, thirteen words — four old debts closed in one day.</b> <i>Holownik</i>
+    (explicitly flagged uncounted at D20, 29 sessions), <i>manewr</i> (buried in D22's own cumować entry,
+    27 sessions), <i>elektryczny</i> (buried in D23's own napęd entry, 26 sessions) and <i>kierunek</i>
+    (buried in D10's own rysunek family list, 39 sessions) all get full tables today — the fifteenth
+    consecutive content/review day with at least one such catch (after D33, D36–D40, D42–D48).</li>
+
+    <li><b>A genuine correction, not just a closure.</b> Kierunek turns out to be a whole German loan
+    (← Kehrung), not a native-verb-plus-suffix formation like its D10 podium-mates rysunek/ratunek —
+    which means kierować (D11) is most naturally the DENOMINAL verb built on kierunek, the reverse
+    derivational direction from what D10 quietly assumed.</li>
+
+    <li><b>One new grammar row, exactly as flagged as a possibility.</b> D35's compound-adjective
+    interfix pattern, numeral variant, run a third time: dwukierunkowy = dwu- + kierunkowy, no linking
+    vowel — confirming the mechanism is reusable, not a one-off pair (dwuśrubowy, wielostopniowy).</li>
+
+    <li><b>Two genuine cognates and one repeat borrowing route flagged.</b> Strumień/stream share PIE
+    *srew- directly (no borrowing, common ancestry); manewr/maniobra share the identical Latin
+    manus+opera route through French; azymut is the course's second Arabic loanword after admirał D11,
+    arriving through medieval astronomy rather than naval command.</li>
+
+    <li><b>No quiz today</b> (49 is not a multiple of three); the next is due at <b>session 51</b>,
+    covering Days 49–50, per the standing quiz_due_every_n_sessions=3 rule and D48's own note — flagged
+    here because PLAN-D44-D52.md's own summary table appears to mislabel this quiz at session 50 rather
+    than 51, an inconsistency worth checking against the header note (which correctly lists 45, 48, 51)
+    before D50 is drafted.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 50.</b> Mechanical Engineering — slot 2. Topic per PLAN-D44-D52.md:
+  <b>Turbosprężarka i doładowanie</b> — the exhaust-driven turbocharger, the natural sequel to D43's
+  shaft-driven piston/screw compressors: same job (compressed charge air), a completely different energy
+  source (exhaust gas rather than the crankshaft). Sits directly on D43 and D36 (diesel cycle) without
+  repeating either. Grammar: D30's <i>liczebnik w technice</i> reactivated a third time on boost-pressure
+  figures; no new form expected. <b>Quiz status to confirm at D50</b> — see the note above.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

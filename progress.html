@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Postępy — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap-wide">
+  <header class="page-head">
+    <div class="eyebrow">Postępy · Panel</div>
+    <h1>Twoja droga do B1</h1>
+    <p class="lead">Każda umiejętność ma osobną miarę — bez jednego „ogólnego procentu”. Najedź (lub dotknij) na miarę, żeby zobaczyć, jak jest liczona.</p>
+  </header>
+
+  <div class="grid g2">
+    <section class="card" aria-labelledby="m-h"><div class="card-head"><h3 id="m-h">Opanowanie umiejętności</h3><span class="label">poziom → B1</span></div><div id="mastery"></div>
+      <details class="more small" style="margin-top:12px"><summary>Jak to jest liczone?</summary><div id="mastery-info" class="muted" style="margin-top:8px"></div></details></section>
+    <section class="card" aria-labelledby="v-h"><div class="card-head"><h3 id="v-h">Słownictwo — stany pamięci</h3><a class="small" href="vocabulary.html">lista →</a></div><div id="vstates"></div></section>
+  </div>
+
+  <section class="section grid g4" id="stats" aria-label="Statystyki"></section>
+
+  <div class="grid g2 section" id="stats-anchor">
+    <section class="card" aria-labelledby="acc-h"><div class="card-head"><h3 id="acc-h">Trafność — ostatnie 7 dni</h3></div><div class="spark" id="acc"></div><div class="spark-l" id="acc-l"></div></section>
+    <section class="card" aria-labelledby="time-h"><div class="card-head"><h3 id="time-h">Czas nauki — ostatnie 7 dni</h3></div><div class="spark" id="time"></div><div class="spark-l" id="time-l"></div></section>
+  </div>
+
+  <div class="grid g2 section" id="detail">
+    <section class="card" aria-labelledby="g-h"><div class="card-head"><h3 id="g-h">Gramatyka — tematy</h3><a class="small" href="grammar.html">wszystkie →</a></div><div id="gram"></div></section>
+    <section class="card" aria-labelledby="w-h"><div class="card-head"><h3 id="w-h">Słabe obszary</h3><a class="small" href="mistakes.html">błędy →</a></div><div id="weak-areas"></div>
+      <h4 style="margin:18px 0 8px">Słabe słowa</h4><div id="weak"></div></section>
+  </div>
+
+  <div class="grid g2 section">
+    <section class="card" aria-labelledby="sk-h"><div class="card-head"><h3 id="sk-h">Mówienie i słuchanie</h3></div><div id="skills"></div></section>
+    <section class="card" aria-labelledby="lv-h"><div class="card-head"><h3 id="lv-h">Poziom ćwiczeń</h3></div>
+      <p class="small muted">Poziom rośnie, gdy trafność na obecnym poziomie przekracza 85% (min. 15 zadań), i spada poniżej 55%. Ćwiczenia dobierają się do poziomu (z małym zapasem w górę).</p><div id="levels"></div></section>
+  </div>
+
+  <section class="section card" id="settings" aria-labelledby="set-h">
+    <div class="card-head"><h3 id="set-h">Ustawienia</h3></div>
+    <div class="grid g3">
+      <label class="field"><span>Czas dziennie (min)</span><select class="input" id="s-min"><option>20</option><option>30</option><option>45</option><option>60</option></select></label>
+      <label class="field"><span>Nowe słowa do powtórek dziennie</span><select class="input" id="s-new"><option>4</option><option>6</option><option>10</option><option>15</option><option>20</option></select></label>
+      <label class="field"><span>Przerobione lekcje: do dnia</span><input class="input" type="number" id="s-day" min="0"></label>
+      <label class="field"><span>Tempo lektora (synteza mowy)</span><select class="input" id="s-rate"><option value="0.75">wolno</option><option value="0.95">normalnie</option><option value="1.1">szybko</option></select></label>
+      <label class="field"><span>Motyw</span><select class="input" id="s-theme"><option value="auto">automatyczny</option><option value="light">jasny</option><option value="dark">ciemny</option></select></label>
+    </div>
+    <p class="small muted" id="voice-info" style="margin-top:12px"></p>
+  </section>
+
+  <section class="section card" id="data" aria-labelledby="data-h">
+    <div class="card-head"><h3 id="data-h">Twoje dane</h3></div>
+    <p class="small">Wszystkie postępy są zapisane <b>tylko w tej przeglądarce</b> (localStorage) — bez kont i serwera. Zrób kopię zapasową, zanim wyczyścisz przeglądarkę albo zmienisz urządzenie.</p>
+    <div class="row">
+      <button class="btn" type="button" id="export">Pobierz kopię postępów (.json)</button>
+      <label class="btn" for="import-file">Wczytaj kopię…</label><input type="file" id="import-file" accept="application/json" class="sr-only">
+      <button class="btn" type="button" id="summary">Podsumowanie dla generatora lekcji</button>
+      <button class="btn" type="button" id="offline">Pobierz wszystkie lekcje offline</button>
+      <button class="btn ghost" type="button" id="reset" style="color:var(--red)">Wyzeruj postępy</button>
+    </div>
+    <p class="small muted" style="margin-top:10px">„Podsumowanie dla generatora lekcji” to mały plik (słabe słowa, kategorie błędów, poziomy). Zapisz go jako <code>progress/learner-summary.json</code> w folderze kursu — generator lekcji użyje go, żeby wplatać Twoje słabe słowa w nowe lekcje (30% starszego materiału) i dopasować liczbę nowych słów. Folder <code>progress/</code> nie jest publikowany.</p>
+  </section>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E;
+  function download(name, obj) {
+    var blob = new Blob([JSON.stringify(obj, null, 1)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function spark(elId, lblId, vals, fmt) {
+    var max = Math.max.apply(null, vals.map(function (v) { return v[1] || 0; }).concat([1]));
+    $(elId).innerHTML = vals.map(function (v) { return '<div class="b" title="' + fmt(v[1]) + '"><i style="height:' + (v[1] === null ? 0 : 100 * v[1] / max) + '%"></i></div>'; }).join("");
+    $(lblId).innerHTML = vals.map(function (v) { return "<span>" + v[0] + "<br>" + (v[1] === null ? "—" : fmt(v[1])) + "</span>"; }).join("");
+  }
+  function render() {
+    $("#mastery").innerHTML = PDI.ui.masteryMeters();
+    $("#mastery-info").innerHTML = Object.keys(PDI.ui.MASTERY_INFO).map(function (k) { return "<p><b>" + PDI.ui.MASTERY_INFO[k][0] + ":</b> " + esc(PDI.ui.MASTERY_INFO[k][1]) + "</p>"; }).join("");
+    var vs = E.vocabStats(), order = ["MASTERED", "STRONG", "FAMILIAR", "LEARNING", "WEAK", "LAPSED", "NEW"];
+    $("#vstates").innerHTML = '<div class="bar" style="height:16px;display:flex">' + order.map(function (k) {
+      var col = { MASTERED: "var(--green)", STRONG: "color-mix(in srgb,var(--green) 55%,transparent)", FAMILIAR: "var(--violet)", LEARNING: "var(--navy-2)", WEAK: "var(--ochre)", LAPSED: "var(--red)", NEW: "transparent" }[k];
+      return '<i style="width:' + (100 * vs.counts[k] / vs.total) + "%;background:" + col + ';border-radius:0"></i>';
+    }).join("") + "</div>" + '<div class="grid g4" style="margin-top:14px">' + order.map(function (k) {
+      return '<div><span class="badge state-' + k + '">' + E.STATE_LABELS[k] + '</span><div class="serif" style="font-size:22px;margin-top:4px">' + vs.counts[k] + "</div></div>";
+    }).join("") + "</div>" + '<p class="small muted" style="margin-top:10px">Średnie opanowanie przećwiczonych słów: <b>' + vs.mastery + "%</b> · kurs: " + vs.course + " słów + " + (vs.total - vs.course) + " terminów technicznych.</p>";
+    $("#stats").innerHTML = PDI.ui.stats();
+    var D = E.col("days"), acc = [], tm = [];
+    for (var i = 6; i >= 0; i--) {
+      var k = E.addDays(E.today(), -i), d = D[k], lbl = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"][new Date(k + "T12:00").getDay()];
+      acc.push([lbl, d && d.n ? Math.round(100 * d.ok / d.n) : null]); tm.push([lbl, d ? Math.round(d.sec / 60) : 0]);
+    }
+    spark("#acc", "#acc-l", acc, function (v) { return v + "%"; });
+    spark("#time", "#time-l", tm, function (v) { return v + "′"; });
+    var T = E.grammarTopics().slice().sort(function (a, b) { return b.mastery - a.mastery; });
+    var tried = T.filter(function (t) { return t.rec; });
+    $("#gram").innerHTML = (tried.length ? tried.slice(0, 12) : T.slice(0, 8)).map(function (t) {
+      return '<div class="meter"><a class="t" href="grammar.html#' + t.id + '">' + esc(t.title) + "</a>" + PDI.bar(t.mastery) + '<span class="n">' + t.mastery + "%</span></div>";
+    }).join("") + '<p class="small muted">' + tried.length + " z " + T.length + " tematów przećwiczonych · " + T.filter(function (t) { return t.mastery >= 80; }).length + " opanowanych (≥ 80%).</p>";
+    var cats = E.mistakeCategories(true).slice(0, 5);
+    $("#weak-areas").innerHTML = cats.length ? cats.map(function (c) { return '<span class="badge red" style="margin:0 6px 6px 0">' + esc(c.label) + " · " + c.n + "</span>"; }).join("") : '<p class="small muted">Brak — ćwicz dalej, a słabe obszary pokażą się tutaj.</p>';
+    $("#weak").innerHTML = PDI.ui.weakList(5);
+    var Sp = E.col("speaking"), Dd = E.col("days"), sp = 0, li = 0, wr = 0;
+    Object.keys(Dd).forEach(function (k2) { var s = Dd[k2].skills; if (s.speaking) sp += s.speaking[0] + s.speaking[1]; if (s.listening) li += s.listening[0] + s.listening[1]; if (s.writing) wr += s.writing[0] + s.writing[1]; });
+    $("#skills").innerHTML = '<div class="kv"><dt>Zadania mówione</dt><dd>' + sp + "</dd><dt>Rozmowy i swobodne mówienie</dt><dd>" + Sp.length + "</dd><dt>Zadania ze słuchu</dt><dd>" + li + "</dd><dt>Zadania pisemne</dt><dd>" + wr + " (+" + E.col("writing").length + " dłuższych tekstów)</dd></div>";
+    var L = E.col("learner").level, names = { vocab: "Słownictwo", grammar: "Gramatyka", reading: "Czytanie", listening: "Słuchanie", speaking: "Mówienie", writing: "Pisanie" };
+    $("#levels").innerHTML = '<div class="grid g3">' + Object.keys(names).map(function (k2) { return '<div class="card tint stat"><div class="k">' + names[k2] + '</div><div class="v">' + (L[k2] || "A1") + "</div></div>"; }).join("") + "</div>";
+  }
+  function settings() {
+    var s = E.settings();
+    $("#s-min").value = String(s.dailyMinutes || 30); $("#s-new").value = String(s.newPerDay || 10);
+    $("#s-day").value = E.studiedThrough(); $("#s-day").max = E.data.lessons.length ? E.data.lessons[E.data.lessons.length - 1].day : 0;
+    $("#s-rate").value = String(s.ttsRate || 0.95); $("#s-theme").value = PDI.getTheme();
+    $("#s-min").onchange = function () { E.setSetting("dailyMinutes", +this.value); };
+    $("#s-new").onchange = function () { E.setSetting("newPerDay", +this.value); };
+    $("#s-day").onchange = function () { E.setSetting("studiedThroughDay", +this.value); E.setSetting("placementDone", true); PDI.toast("Zapisano"); };
+    $("#s-rate").onchange = function () { E.setSetting("ttsRate", +this.value); PDI.speech.speak("Dzień dobry, sprawdzam tempo mowy."); };
+    $("#s-theme").onchange = function () { PDI.setTheme(this.value); };
+    var v = PDI.speech.plVoice();
+    var clips = PDI.speech.clipCount();
+    $("#voice-info").textContent = !PDI.speech.canSpeak() ? "Synteza mowy niedostępna w tej przeglądarce." : (clips ? "Nagrania neuronowe (Zofia, Marek): " + clips + " klipów — używane w pierwszej kolejności. Reszta tekstów: " : "") + (v ? "głos polski: " + v.name + "." : "nie znaleziono polskiego głosu — przeglądarka użyje domyślnego. W Windows/Android/iOS można doinstalować głos polski w ustawieniach systemu.");
+    $("#voice-info").textContent = $("#voice-info").textContent.charAt(0).toUpperCase() + $("#voice-info").textContent.slice(1);
+    if (PDI.speech.canListen()) $("#voice-info").textContent += " Rozpoznawanie mowy: dostępne.";
+    else $("#voice-info").textContent += " Rozpoznawanie mowy: niedostępne (użyj Chrome lub Edge).";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    PDI.boot(["light"]).then(function (eng) {
+      E = eng; render(); settings();
+      $("#export").onclick = function () { download("polski-postepy-" + E.today() + ".json", E.exportAll()); };
+      $("#summary").onclick = function () { download("learner-summary.json", E.learnerSummary()); };
+      $("#import-file").onchange = function () {
+        var f = this.files[0]; if (!f) return;
+        var r = new FileReader();
+        r.onload = function () { try { E.importAll(JSON.parse(r.result)); PDI.toast("Wczytano kopię postępów"); setTimeout(function () { location.reload(); }, 700); } catch (e) { PDI.toast(e.message); } };
+        r.readAsText(f);
+      };
+      $("#offline").onclick = function () {
+        if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) { PDI.toast("Tryb offline działa po zainstalowaniu aplikacji z opublikowanej strony (https)."); return; }
+        navigator.serviceWorker.addEventListener("message", function (ev) { if (ev.data && ev.data.type === "cache-progress" && (ev.data.done === ev.data.total || ev.data.done % 10 === 0)) PDI.toast("Lekcje offline: " + ev.data.done + " / " + ev.data.total); });
+        navigator.serviceWorker.controller.postMessage({ type: "cache-lessons", files: E.data.lessons.map(function (l) { return l.file; }) });
+      };
+      $("#reset").onclick = function () { if (confirm("Na pewno wyzerować wszystkie postępy w tej przeglądarce? Tej operacji nie można cofnąć (chyba że masz kopię).")) { E.reset(); location.reload(); } };
+      if (location.hash) { var el = document.querySelector(location.hash === "#stats" ? "#stats-anchor" : location.hash); if (el) el.scrollIntoView(); }
+    }).catch(function (e) { $("#mastery").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 35 — Śruba napędowa, wał śrubowy i dławnica</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 35 — Śruba napędowa, wał śrubowy i dławnica <span class="en">/ The propeller, the propeller shaft and the stern tube seal</span></h1>
+  <div class="meta">Cykl: <b>Marine/Ocean Engineering</b> (pierwszy dzień czwartego bloku) · Sesja <b>35</b> · Gramatyka: <b>słowotwórstwo — przymiotnik złożony</b> · Brak quizu (35 nie dzieli się przez 3; quiz wraca na sesji 36)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>First, the open item this block was told to check before anything else.</b> Day 34 asked, for the
+  first time in this course, for a written self-assessment — an open textarea with no reveal button. That
+  lesson is a static HTML file with no submission channel back into this record, so there is, and can be, no
+  answer to read: nothing was silently skipped, there is simply nowhere for a reply to have gone. Per
+  PLAN‑D35‑D43.md's own instruction, this is noted plainly, once, and the course does not ask the question
+  again inside this block.</p>
+
+  <p><b>Today opens the new block</b>, and moves to the other end of the shaft line from where D28 left it.
+  D28 covered the steering end — the rudder, the tiller, the steering gear. Today covers the
+  <b>thrust-producing end</b>: the propeller itself, the shaft that turns it, and the one component that has
+  to let that shaft spin forever while keeping the sea outside the ship — the <b>dławnica</b>. This sits on
+  D16's vibration/resonance work, D23's reduction gear and thrust bearing, D28's steering-gear machinery, and
+  D29's cavitation physics, now examined from the blade that causes the cavitation rather than the pump
+  impeller that suffered it.</p>
+
+  <div class="rule"><b>ALREADY OWNED, REACTIVATED TODAY.</b> <b>śruba</b> — "screw; śruba okrętowa =
+  propeller" (D1). <b>wał</b> — "shaft" (D2). <b>kawitacja</b> — cavitation (D29). <b>obrót</b> —
+  rotation (D23). <b>przekładnia</b>, <b>łożysko</b> — reduction gear, bearing (D2, D23). None of these
+  are re-taught below; today builds the seal, the pitch, the blades and the hub around them.</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Twelve entries. Four of them (<b>wysokoprężny, szybkoobrotowy, dwuśrubowy</b>, and the
+  antonyms named in passing) exist mainly to feed §3's grammar point, so vocabulary and grammar are one
+  lesson today rather than two. <b>dławnica</b> and <b>dławić</b> are taught together deliberately: the seal
+  is named for what it does.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dławić / zdławić</span><span class="e">to choke, to throttle → dławnica</span><span class="tag v">ndk. / dk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>dławić</b> (ndk., conj. II: <i>dławię, dławisz, dławi, dławimy, dławicie,
+        dławią</i>) / <b>zdławić</b> (dk., same paradigm shifted to future). Past: <i>dławił/dławiła/
+        dławili</i>. Reflexive <b>dławić się</b> = "to choke [on something]" (a person, an engine flooding
+        with fuel). Technical sense: <b>dławić przepływ</b> = "to throttle a flow" — restrict it without
+        stopping it, exactly what a valve or this lesson's seal does to water.</dd>
+        <dt>Rodzina</dt><dd><b>dławik</b> — an electrical choke/inductor, or a throttle valve — built on the
+        same root with the agent/device suffix <i>-ik</i> (D6's <i>silnik</i> class). Today's own
+        <b>dławnica</b> is the third member.</dd>
+        <dt>Rozbiór</dt><dd>← historically a <b>contamination</b> (mixing) of two separate Old Polish verbs:
+        <b>dawić</b> "to press, squeeze, strangle" (← PSl <span class="mono">*daviti</span>, cognate with
+        Russian <i>давить</i>) and <b>dłabić</b> "to gouge, to hollow out" — the two blended into one modern
+        verb, <i>dławić</i>, with the old simple <i>dawić</i> largely displaced. <span class="gloss">No
+        secure PIE root is asserted for <i>*daviti</i> in the sources checked, and no Latin or Spanish
+        cognate exists — another "no free ride" word, joining the D6/D17/D22/D33 set (<i>umowa, hartować,
+        dryfować, czołg</i>).</span></dd>
+        <dt>Wymowa</dt><dd>[ˈdwavitɕ] — <b>ł=[w]</b>, <b>wi=[vʲi]</b>. <i>zdławić</i> [ˈzdwavitɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a <i>dławik</i> chokes an electric current, a <i>dławnica</i> chokes a
+      leak — the same idea, restraining a flow without stopping it, wired into three different words.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dławnica</span><span class="e">stern tube seal, stuffing box → dławić</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, <b>-ica</b> class — declines exactly like D5's <b>granica</b>: Dop./
+        Miejsc. <b>dławnicy</b> · Biern. <b>dławnicę</b> · Narz. <b>dławnicą</b> · Nom./Biern. pl.
+        <b>dławnice</b> · Dop. pl. <b>dławnic</b> (zero). <b>dławnica wału śrubowego</b> = the propeller
+        shaft's stern tube seal; <b>uszczelnienie dławnicowe</b> (adj.) is the general engineering register
+        for the same device on any rotating shaft, not only a ship's.</dd>
+        <dt>Rozbiór</dt><dd><b>dław-</b> (see previous entry) + <b>-nica</b>, a device/apparatus-forming
+        suffix — a genuinely new row for Tablica 7 (D17), sitting beside <i>-nia</i> (a PLACE, D6's
+        <i>stocznia</i>) and <i>-arka</i> (a MACHINE, D19's <i>wciągarka</i>): <i>-nica</i> names a device
+        built specifically to DO the verb's action to something passing through it — met in passing
+        elsewhere in Polish in <i>strzelnica</i> "a shooting range" (← <i>strzelać</i>) and
+        <i>cukiernica</i> "a sugar bowl" (← <i>cukier</i>), neither counted today. A <b>dławnica</b> is,
+        transparently, "the thing that throttles [the leak]".</dd>
+        <dt>Wymowa</dt><dd>[dwavˈɲitsa]. <b>dław=[dwaf]</b> before the voiceless <i>n</i>? — no, note the
+        cluster stays voiced here: [dwavˈɲitsa], stress on -NI-.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the seal doesn't stop the shaft from turning — it throttles the water
+      trying to get in around it, exactly the sense <i>dławić</i> already gave you.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tuleja</span><span class="e">sleeve, bushing</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, the <b>-eja</b> class — a genuinely new declension shape for this course,
+        shared with <i>nadzieja</i> "hope" and <i>kolej</i>'s old-style relatives: Mian. <b>tuleja</b> ·
+        <b>DOP./CEL./MIEJSC. TULEI</b> — three cases, one form, exactly D23's <i>awaria</i> pattern but with
+        <i>-ei</i> instead of <i>-ii</i> · Biern. <b>tuleję</b> · Narz. <b>tuleją</b> · Nom./Biern. pl.
+        <b>tuleje</b> · Dop. pl. <b>tulei</b>. <b>tuleja dławnicy</b> = the stern tube bushing, the
+        replaceable sleeve the shaft actually runs inside; <b>tulejka</b> (dim.) = a small bushing, e.g. in a
+        bicycle or a bearing housing.</dd>
+        <dt>Rozbiór</dt><dd>← PSl <span class="mono">*tuliti</span> "to hide, to conceal, to cover" (the
+        same root that gives modern <b>tulić</b> "to hug, to cuddle, to nestle [something] against oneself"
+        — the sense has softened over time from "conceal" to "hold close", but the image is the same: a
+        <i>tuleja</i> is a covering that ENCLOSES the shaft the way an embrace encloses what it holds).
+        Suffix <b>-eja</b>, the same formation as <i>kolej</i> and <i>wierzeja</i> "a gate-leaf".</dd>
+        <dt>Wymowa</dt><dd>[tuˈlɛ.ja]. Dop. <b>tulei</b> [ˈtu.lɛi̯].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the word for "to cuddle" and the word for "a bushing" are the same
+      Slavic root — both are about wrapping closely around something and holding it there.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">skok (śruby)</span><span class="e">pitch (of a propeller/screw)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>skoku</b> -u (abstract/technical sense, D2) · Cel.
+        <b>skokowi</b> · Narz. <b>skokiem</b> · Miejsc. <b>skoku</b> · Nom./Biern. pl. <b>skoki</b> · Dop. pl.
+        <b>skoków</b>. General sense "a jump, a leap, a stride"; technical sense <b>skok śruby</b> = pitch,
+        <b>skok gwintu</b> (today's <i>gwint</i>) = thread pitch, <b>skok tłoka</b> = piston stroke (D9's
+        <i>tłok</i>, reactivated) — one word covering three different machines' geometry.</dd>
+        <dt>Rozbiór</dt><dd>Zero-suffix deverbal noun from <b>skoczyć/skakać</b> "to jump" — the eighth
+        member of D23/D30/D31/D32's family (<i>obrót, opór, otwór, przedział, wyścig, rozstaw, tor</i>). ←
+        PSl <span class="mono">*skokъ</span>; <span class="gloss">the deeper PIE root is not securely
+        established in the sources checked, so none is asserted here, on the same policy as <i>czas</i>
+        (D7) and <i>grzbiet</i> (D15).</span></dd>
+        <dt>Fakt</dt><dd>The pitch is defined as the theoretical distance the propeller WOULD advance in one
+        full turn if the water offered no resistance at all — see next entry.</dd>
+        <dt>Wymowa</dt><dd>[skɔk].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a propeller's pitch is literally its theoretical "jump" forward per
+      turn — the same <i>skok</i> as a jump in athletics, just measured in millimetres of water instead of
+      metres of sand.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">poślizg</span><span class="e">slip (of a propeller) → ślizgać się</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>poślizgu</b> · Cel. <b>poślizgowi</b> · Narz.
+        <b>poślizgiem</b> · Miejsc. <b>poślizgu</b> · Nom./Biern. pl. <b>poślizgi</b>. <b>poślizg śruby</b> =
+        propeller slip, expressed as a percentage: the gap between the theoretical distance §skok promises
+        and the distance the ship actually advances.</dd>
+        <dt>Rozbiór</dt><dd><b>po-</b> + zero-suffix deverbal noun from <b>poślizgnąć się</b> "to slip" ←
+        <b>ślizgać się</b> — the NINTH member of the D23/D30/D31/D32 zero-suffix family, and the first one
+        built on a reflexive verb. ← PSl <span class="mono">*slizgati</span>, related to <b>śliski</b>
+        "slippery" ← PSl <span class="mono">*slizъkъ</span> "covered in mucus, slick" — same family as
+        <b>śluz</b> "mucus, slime" (not yet taught). <span class="gloss">No secure PIE root asserted beyond
+        Balto-Slavic, on the same flagging policy as the previous entry.</span></dd>
+        <dt>Fakt</dt><dd>Real propeller slip typically runs <b>20–40%</b>: water is not a solid nut and the
+        blade does not "screw into" it perfectly — some of the water is simply pushed sideways and
+        backwards rather than accelerated straight astern.</dd>
+        <dt>Wymowa</dt><dd>[ˈpɔɕlisk], final devoicing g→[k]; Dop. <b>poślizgu</b> [pɔˈɕlizɡu], voiced again
+        before the vowel.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same root that makes ice "śliskie" (slippery) is sitting inside the
+      word for how much a propeller fails to grip the water — both are about something refusing to hold
+      still under you.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">łopata (śruby)</span><span class="e">blade → łopatka, D29</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, hard stem (the <i>brama/farba</i> class): Dop. <b>łopaty</b> · Cel./
+        Miejsc. <b>łopacie</b> (t→ci) · Biern. <b>łopatę</b> · Narz. <b>łopatą</b> · Nom./Biern. pl.
+        <b>łopaty</b> · Dop. pl. <b>łopat</b> (zero). <b>skrzydło</b> "wing" is used as a free synonym for
+        the same part; <b>piasta</b> (next entry) is what the blades are mounted on.</dd>
+        <dt>Granica</dt><dd><b>łopata</b> = the FULL-SIZE blade of a propeller, a rudder, or an oar — the
+        working-size part. <b>łopatka</b> (D29), its own diminutive, is reserved for the small VANE inside a
+        pump or a centrifugal impeller. Same root, size decides the job: a propeller does not have
+        <i>łopatki</i>, and a pump does not have <i>łopaty</i>.</dd>
+        <dt>Rozbiór</dt><dd>Reactivating D29's own etymology rather than re-deriving it: ← PSl
+        <span class="mono">*lopata</span>, a substantivised adjective <span class="mono">*lopatъ</span>
+        "flat" ← <span class="mono">*lopъ</span> "something flat, a broad leaf" (family: <i>łopian</i>
+        "burdock"), with cognates in Gothic <i>lōfa</i> and Old Norse <i>lófi</i>, both "the palm of a
+        hand" — a shovel, a burdock leaf, a propeller blade and an open palm are one image across four
+        branches of the family.</dd>
+        <dt>Wymowa</dt><dd>[wɔˈpa.ta]. Miejsc. <b>łopacie</b> [wɔˈpa.tɕɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a shovel, an open hand and a propeller blade are, underneath, the same
+      Proto-Indo-European idea — something flat enough to push against a resisting medium.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">piasta</span><span class="e">hub</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Feminine, hard stem: Dop. <b>piasty</b> · <b>CEL./MIEJSC. PIAŚCIE</b> (t→ci
+        exactly like D22's <i>burta/burcie</i>) · Biern. <b>piastę</b> · Narz. <b>piastą</b> · Nom./Biern.
+        pl. <b>piasty</b> · Dop. pl. <b>piast</b> (zero). <b>piasta śruby</b> = the propeller hub the blades
+        are cast onto or bolted to; <b>piasta koła</b> = a wheel hub — the same word for a car, a bicycle
+        and a ship.</dd>
+        <dt>Rozbiór</dt><dd>← PSl <span class="mono">*pěstъ</span> ← Balto-Slavic
+        <span class="mono">*póištum</span> ← PIE <span class="mono">*poys-tom</span>, from the root
+        <span class="mono">*peys-</span> "to pound, to crush" — the original image is a MORTAR-AND-PESTLE:
+        a wagon-wheel's hub, wobbling around its axle, was compared to a pestle moving inside a mortar while
+        grinding grain. <span class="gloss">The same PIE root, by a well-attested path, gives Latin
+        <i>pinsere</i> "to pound" → <i>pistillum</i> → English <i>pestle</i>; a link to French/Sp.
+        <i>pistón/pistón</i> "piston" (D9's own <i>tłok</i>) is sometimes suggested but is flagged here as
+        less certain than the pestle connection.</span> The legendary first Piast dynasty's own name is
+        traditionally connected to this same word family, via <i>piastować</i> "to hold, to wield [power]".</dd>
+        <dt>Wymowa</dt><dd>[ˈpjasta]. Miejsc. <b>piaście</b> [ˈpjaɕtɕɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the hub at the centre of a ship's propeller and the mortar-and-pestle
+      that ground Poland's Bronze Age grain are, etymologically, the same turning motion — and, by
+      tradition, the same word that named the country's first ruling house.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">uszczelnienie</span><span class="e">a seal (device) → uszczelka, D21</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Neuter, <b>-enie</b> class (D9's <i>ciśnienie</i> pattern): Dop.
+        <b>uszczelnienia</b> · Cel./Miejsc. <b>uszczelnieniu</b> · Narz. <b>uszczelnieniem</b> · Nom./Biern.
+        pl. <b>uszczelnienia</b> · Dop. pl. <b>uszczelnień</b>.</dd>
+        <dt>Granica</dt><dd><b>uszczelka</b> (D21) is a single physical GASKET, a flat ring you can hold in
+        your hand. <b>uszczelnienie</b> is the whole SEALING SYSTEM or the abstract fact of being sealed —
+        a <i>dławnica</i> IS an <i>uszczelnienie</i>, but it is built from several parts, only one of which
+        might be an <i>uszczelka</i>. The fifth and final member of D21's <i>uszczelka</i> family, closing a
+        boundary the course has been building since Day 21.</dd>
+        <dt>Rozbiór</dt><dd>Verbal noun in <b>-enie</b> from <b>uszczelnić</b> ← <b>u-</b> + <b>szczelny</b>
+        "tight, leak-proof" (D28's <i>szczelność</i> family, reactivated) + <b>-ić</b>.</dd>
+        <dt>Wymowa</dt><dd>[uʂt͡ʂɛlˈɲɛɲɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> every <i>uszczelka</i> you've met since D21 was a PART; today's word is
+      the WHOLE JOB that part is doing — the difference between "a gasket" and "a seal".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gwint</span><span class="e">screw thread → śruba, D1</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Masculine inanimate: Dop. <b>gwintu</b> -u (abstract/technical D2) · Cel.
+        <b>gwintowi</b> · Narz. <b>gwintem</b> · Miejsc. <b>gwincie</b> t→ci · Nom./Biern. pl.
+        <b>gwinty</b> · Dop. pl. <b>gwintów</b>. Verb <b>gwintować</b> "to thread, to tap [a hole]" (D2's
+        <i>-ować</i> class).</dd>
+        <dt>Granica</dt><dd>Closes a boundary D1 left open: <b>śruba</b> names BOTH a fastening bolt AND (in
+        the phrase <i>śruba okrętowa</i>) the propeller — but only the bolt has a <b>gwint</b>. A propeller
+        has a <i>piasta</i>, <i>łopaty</i>, a <i>skok</i> and a <i>poślizg</i>; it has no thread of its own,
+        though the NUT that locks it onto the tapered end of the shaft certainly does.</dd>
+        <dt>Rozbiór</dt><dd>← Ger. <b>Gewinde</b> ← <b>winden</b> "to wind, to twist" ← PGmc
+        <span class="mono">*windaną</span> — the SAME Germanic root as English <i>wind, winding, wend</i>.
+        No Spanish cognate at all (Sp. <i>rosca, hilo de rosca</i> come from unrelated images); a loan to
+        learn as new, like D32's <i>ładować</i>.</dd>
+        <dt>Wymowa</dt><dd>[ɡvint]. Miejsc. <b>gwincie</b> [ˈɡvin.tɕɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> German <i>winden</i> "to wind" and Polish <i>gwint</i> "a thread" are
+      the same word — a thread is, literally, a wound groove.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wysokoprężny</span><span class="e">high-compression (diesel) → wysoki + prężny</span><span class="tag">przymiotnik złożony</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>wysokoprężny</b> · f. <b>wysokoprężna</b> · n. <b>wysokoprężne</b> · virile
+        pl. <b>wysokoprężni</b> · non-virile pl. <b>wysokoprężne</b> — inflects ONLY at the end, exactly
+        like any simple adjective; the first half never changes. <b>silnik wysokoprężny</b> = a diesel
+        engine (the standard technical term, more precise than the everyday <i>silnik diesla</i>).</dd>
+        <dt>Rozbiór</dt><dd><b>wysoko</b> (adverbial/combining form of <i>wysoki</i> "high", D3) + interfix
+        <b>-o-</b> (D19's compounding glue, first met in <i>lodołamacz, wodospad, parowóz</i> — today it
+        joins two ADJECTIVES rather than a noun and a verb, the same device doing a new job) + <b>prężny</b>
+        "tense, resilient" ← <i>prężyć</i>, the <b>SIXTH</b> sighting of the <span class="mono">*pręg-/
+        *prąż-</span> tension family after <i>sprężyna</i> (D9), <i>naprężenie</i> (D17), <i>sprzęgło</i>
+        (D23), <i>rozprężać się</i> and <i>sprzężony</i> (D31). Literally "high-tension" — a diesel
+        compresses air to a far higher pressure before ignition than a petrol engine does.</dd>
+        <dt>Wymowa</dt><dd>[vɨsɔkɔˈprɛnʐnɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a "high-pressure" engine and a "spring under tension" are built from
+      the same Polish root — both are about a system holding more force than it wants to release at once.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szybkoobrotowy</span><span class="e">high-speed(-turning) → szybki + obrót, D23</span><span class="tag">przymiotnik złożony</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>szybkoobrotowy</b> · f. <b>szybkoobrotowa</b> · n. <b>szybkoobrotowe</b> —
+        same inflection pattern as the previous entry. Antonym, met in passing and not counted:
+        <b>wolnoobrotowy</b>/<b>niskoobrotowy</b>, describing the low-speed two-stroke main engines D23
+        already told you are bolted straight to the shaft with no gearbox.</dd>
+        <dt>Rozbiór</dt><dd><b>szybko</b> (adv. of <i>szybki</i> "fast") + interfix <b>-o-</b> +
+        <b>obrotowy</b> "rotational" ← <b>obrót</b> (D23's own zero-suffix noun, "rotation") + <i>-owy</i>.
+        Cheap: every piece was already owned before today.</dd>
+        <dt>Wymowa</dt><dd>[ʂɨpkɔɔbrɔˈtɔvɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> exactly D19's compounding glue, exactly D23's own noun for
+      "rotation" — today's word is two lessons from six days apart, welded together with one connecting
+      vowel.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dwuśrubowy</span><span class="e">twin-screw → dwa + śruba, D1</span><span class="tag">przymiotnik złożony</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>dwuśrubowy</b> · f. <b>dwuśrubowa</b> · n. <b>dwuśrubowe</b>.
+        <b>statek dwuśrubowy</b> = a twin-screw ship. Antonym, met in passing: <b>jednośrubowy</b>
+        "single-screw", the ordinary case for most merchant ships.</dd>
+        <dt>Rozbiór</dt><dd><b>dwu-</b>, the numeral-combining form of <b>dwa</b> "two" — NOT the interfix
+        <i>-o-</i> this time, but a small closed set of its own (<i>jedno-, dwu-, trój-/trzy-, cztero-,
+        wielo-</i> "multi-"), already met once before in D20/D33's <i>dwuaspektowy</i> "biaspectual" — + no
+        further vowel needed before a consonant-initial second element + <b>śrubowy</b> ← <b>śruba</b> (D1)
+        + <i>-owy</i>.</dd>
+        <dt>Wymowa</dt><dd>[dvuɕruˈbɔvɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same <i>dwu-</i> that made a verb "biaspectual" back on D20 now
+      makes a ship "twin-screwed" — one small numeral-prefix system doing grammar and engineering both.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — SŁOWOTWÓRSTWO: PRZYMIOTNIK ZŁOŻONY (the compound technical adjective)</h3>
+  <p>No new case, no new tense, no new Tablica — a DERIVATION PATTERN, filed as a new row under the existing
+  Tablica 7 (D17), exactly as the block's structural note predicted. Polish technical vocabulary is full of
+  adjectives built from two pieces welded into one word with a connecting vowel, and by today you already
+  own every piece that goes into the three worked examples in §2 — the only genuinely new thing is the
+  welding mechanism itself.</p>
+
+  <div class="rule"><b>THE MECHANISM.</b> [adverb/adjective combining form] + <b>-o-</b> + [full adjective],
+  OR [numeral combining form] + [full adjective] with no vowel needed before a consonant. The SECOND element
+  carries all the inflection — gender, number, case — exactly as if it were the only word there; the first
+  element freezes into an invariant combining form and never changes no matter what the whole compound is
+  doing in the sentence.
+  <table class="g tight">
+    <tr><th>Złożenie</th><th>Pierwszy człon</th><th>Łącznik</th><th>Drugi człon</th></tr>
+    <tr><td>wysokoprężny</td><td>wysoko- (← wysoki)</td><td>-o-</td><td>prężny (← prężyć, D9/D17/D23/D31)</td></tr>
+    <tr><td>szybkoobrotowy</td><td>szybko- (← szybki)</td><td>-o-</td><td>obrotowy (← obrót, D23)</td></tr>
+    <tr><td>dwuśrubowy</td><td>dwu- (← dwa)</td><td>—</td><td>śrubowy (← śruba, D1)</td></tr>
+  </table></div>
+
+  <p><b>The interfix -o- is not new.</b> D19 already introduced it as Polish's general compounding glue,
+  demonstrated on noun+verb compounds — <i>lodo-łamacz</i> "ice-breaker", <i>wodo-spad</i> "waterfall",
+  <i>paro-wóz</i> "steam-[vehicle], locomotive". Today's contribution is narrow and specific: the SAME
+  connecting vowel joins two ADJECTIVES (or an adverb-shaped first half and an adjective second half) just
+  as readily as it joins a noun to a verb — Polish does not need a different glue for a different part of
+  speech, only a different pair of pieces.</p>
+
+  <p><b>The numeral-combining set is smaller and closed.</b> <i>jedno-, dwu-, trój-/trzy-, cztero-,
+  wielo-</i> ("multi-") attach directly to an adjective, sometimes with the connecting <i>-o-</i>
+  (<i>cztero-suwowy</i>, previewing D36's own four-STROKE engine) and sometimes without it before a
+  consonant cluster that doesn't need one (<i>dwu-śrubowy</i>). You met this set once already, in passing,
+  on D20/D33 with <i>dwuaspektowy</i> "biaspectual" — today gives it its first full explanation.</p>
+
+  <div class="card"><table class="g">
+    <tr><th>Wzór</th><th>Przykład</th></tr>
+    <tr><td>wysoko + -o- + prężny</td><td><b>silnik wysokoprężny</b> — a diesel (high-compression) engine</td></tr>
+    <tr><td>szybko + -o- + obrotowy</td><td><b>wał szybkoobrotowy</b> — a high-speed(-turning) shaft</td></tr>
+    <tr><td>dwu- + śrubowy</td><td><b>statek dwuśrubowy</b> — a twin-screw ship</td></tr>
+    <tr><td>jedno- + śrubowy</td><td><b>statek jednośrubowy</b> — a single-screw ship (the common case)</td></tr>
+  </table></div>
+
+  <p class="gloss">No word-order instalment; that thread closed at instalment 21 on D21 and stays closed. No
+  new Tablica; this is a new row on Tablica 7, alongside D17's original suffix list, D19's <i>-acz</i> and
+  interfix, and today's own <i>-nica</i> (§2, <i>dławnica</i>).</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for: every new headword
+  from §2 used at least once; one unshifted present inside reported speech (sentence 8 — open risk #5); and
+  two verified historical dates (sentences 6–7).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. <span class="sp">Wał śrubowy</span> łączy silnik z <span class="sp">piastą</span> śruby napędowej i, obracając się, przenosi na nią cały moment obrotowy silnika.</div>
+      <div class="t">The propeller shaft connects the engine to the propeller's hub and, as it rotates, transmits the engine's entire torque to it.</div>
+      <div class="n"><b>wał</b> (D2), <b>obracając się</b> (D23's <i>obrót</i> family), <b>przenosi</b> (D23,
+      reactivated) — three D2/D23 reactivations opening the lesson before a single new noun appears.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Śruba ma zwykle trzy, cztery albo pięć <span class="sp">łopat</span>, osadzonych na <span class="sp">piaście</span> pod stałym albo zmiennym kątem.</div>
+      <div class="t">A propeller usually has three, four or five blades, mounted on the hub at a fixed or adjustable angle.</div>
+      <div class="n"><b>łopat</b> — genitive plural (zero ending) after the numerals <i>trzy, cztery,
+      pięć</i>, D5's counting system reactivated on a brand-new noun.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. <span class="sp">Skok</span> śruby to teoretyczna droga, jaką pokonałaby ona w wodzie podczas jednego pełnego obrotu, gdyby nie było żadnego <span class="sp">poślizgu</span>.</div>
+      <div class="t">The pitch of a propeller is the theoretical distance it would cover in the water during one full rotation if there were no slip at all.</div>
+      <div class="n"><b>gdyby nie było</b> — conditional, reactivated without comment; <b>to</b> as the
+      equative copula (D19's guardrail), defining one technical term with another.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. W rzeczywistości <span class="sp">poślizg</span> wynosi zwykle od dwudziestu do czterdziestu procent, bo woda „ucieka" spod <span class="sp">łopat</span> zamiast być pchana idealnie do tyłu.</div>
+      <div class="t">In reality the slip usually runs 20 to 40 percent, because the water "escapes" from under the blades instead of being pushed straight astern.</div>
+      <div class="n"><b>od…do</b> + dop. — D30's range formula, reactivated on a percentage rather than a
+      tolerance.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Tam, gdzie <span class="sp">wał śrubowy</span> wychodzi z kadłuba pod wodę, znajduje się <span class="sp">dławnica</span> — <span class="sp">uszczelnienie</span>, które <span class="sp">dławi</span> przepływ wody, nie dławiąc obrotu wału.</div>
+      <div class="t">Where the propeller shaft exits the hull under water there is the stern tube seal — a seal that throttles the flow of water without throttling the shaft's rotation.</div>
+      <div class="n"><b>nie dławiąc</b> — negated adverbial participle (<i>imiesłów przysłówkowy</i>, met
+      earlier in the course), the cleanest way to say "without doing X" in this register.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Najstarsze łożyska <span class="sp">wału śrubowego</span> robiono z drewna gwajakowego, opatentowanego w tysiąc osiemset pięćdziesiątym drugim roku, które służyło jeszcze na pierwszym okręcie podwodnym o napędzie atomowym, „Nautilusie".</div>
+      <div class="t">The oldest propeller shaft bearings were made of lignum vitae, patented in 1852, still in service aboard the first nuclear-powered submarine, the Nautilus.</div>
+      <div class="n"><b>opatentowanego</b> — passive participle, genitive agreeing with <i>drewna</i>.<br>
+      <b>Fact, verified:</b> lignum vitae bearings, in service over three centuries, first patented 1852; the
+      material's own natural oil lubricates the shaft without any external system.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Szwedzka firma Cedervall twierdzi, że w tysiąc osiemset osiemdziesiątym szóstym roku wprowadziła pierwszą na świecie <span class="sp">dławnicę</span> wału śrubowego.</div>
+      <div class="t">The Swedish company Cedervall claims that in 1886 it introduced the world's first propeller shaft seal.</div>
+      <div class="n"><b>twierdzić</b> (D19's family, reactivated) + <b>że</b>-clause — a hedge, exactly
+      §3B... no §3B today, but the same attribution habit D33 built at length.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Mechanik zgłosił kapitanowi, że <span class="sp">dławnica</span> <span class="sp">przecieka</span> i że trzeba ją dokręcić przed wyjściem z portu.</div>
+      <div class="t">The mechanic reported to the captain that the seal is leaking and that it needs to be tightened before leaving port.</div>
+      <div class="n"><b>przecieka</b> — PRESENT, unshifted, even though <i>zgłosił</i> is past (open risk
+      #5): Polish reported speech never backshifts, D33's rule reactivated cold, with no reminder box this
+      time.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Silniki <span class="sp">wysokoprężne</span>, w przeciwieństwie do dawnych silników parowych, są zwykle wolnoobrotowe i łączą się z wałem śrubowym bezpośrednio, bez <span class="sp">przekładni</span> redukcyjnej.</div>
+      <div class="t">Diesel engines, in contrast to old steam engines, are usually low-speed and connect to the propeller shaft directly, without a reduction gear.</div>
+      <div class="n"><b>w przeciwieństwie do</b> + dop. — D32's connector, reactivated cold.<br>
+      <b>przekładni</b> — D23's word, genitive after <i>bez</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Statek <span class="sp">dwuśrubowy</span> ma dwa niezależne wały i dwie śruby, co daje większe bezpieczeństwo, bo <span class="sp">awaria</span> jednej z nich nie unieruchamia całego napędu.</div>
+      <div class="t">A twin-screw ship has two independent shafts and two propellers, which gives greater safety, because a failure of one of them does not immobilize the entire propulsion system.</div>
+      <div class="n"><b>awaria</b> — D23's word, reactivated as the sentence's own turning point.</div></div>
+
+    <h4>Dialog — na przeglądzie w doku</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Proszę sprawdzić</span> <span class="sp">gwint</span> na nakrętce śruby i powiedzieć, czy nie jest zerwany.</div>
+      <div class="t">— Please check the thread on the propeller nut and tell me whether it's stripped.</div>
+      <div class="n"><b>proszę + bezokolicznik</b> — the standard default when addressing a person, used
+      naturally without comment since D33 allowed it to lapse from explicit flagging.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Gwint</span> jest cały, ale <span class="sp">tuleja</span> <span class="sp">dławnicy</span> ma widoczne wżery po kawitacji.</div>
+      <div class="t">— The thread is intact, but the seal's bushing has visible pitting from cavitation.</div>
+      <div class="n"><b>kawitacji</b> — D29's word, genitive after <i>po</i> "[marks/traces] from".</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— To znaczy, że trzeba wymienić całą <span class="sp">tuleję</span>, a nie tylko <span class="sp">uszczelnienie</span>?</div>
+      <div class="t">— Does that mean the whole bushing has to be replaced, not just the seal?</div>
+      <div class="n">Contrast <i>a nie tylko</i> — "and not just", a light connector worth noting but not a
+      new headword.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Tak, bo sama <span class="sp">tuleja</span> jest częścią pasowania z wałem — jeśli jest uszkodzona, nowe <span class="sp">uszczelnienie</span> i tak nie będzie szczelne.</div>
+      <div class="t">— Yes, because the bushing itself is part of the fit with the shaft — if it's damaged, a new seal won't be tight anyway.</div>
+      <div class="n"><b>pasowania</b> (D30) and <b>szczelne</b> (D28's <i>szczelność</i> family) both
+      reactivated, closing the dialogue on two register threads from earlier in the block.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension questions</h2>
+  <p class="gloss">Three questions. Q1 sends you back through §2's own definitions of <i>skok</i> and
+  <i>poślizg</i>. Q2 runs Tablica 10's decomposition procedure on §3A's own mechanism. <b>Q3 is written</b>
+  and produces open risk #5 cold, without the reading passage's example to copy.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Jaka jest różnica między <b>skokiem</b> śruby a jej <b>poślizgiem</b>?</div>
+    <div class="qh">Sends you back through §2's two propeller-geometry entries.</div>
+    <div class="a"><span class="pl"><b>Skok</b> to teoretyczna droga, jaką śruba pokonałaby w jednym pełnym
+    obrocie, gdyby woda stawiała zerowy opór — wartość geometryczna, stała dla danej śruby. <b>Poślizg</b>
+    to RÓŻNICA między tą drogą a drogą rzeczywistą, wyrażona w procentach (zwykle 20–40%) — wartość, która
+    zmienia się z prędkością i obciążeniem statku.</span><br>
+    <b>Grammar in the answer:</b> <i>to</i> as equative copula (D19), used twice to define two technical
+    terms in one register.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Rozłóż <b>wysokoprężny</b> na trzy części (Procedura 1, D21) i podaj drugi przykład z §3A zbudowany tym samym wzorem.</div>
+    <div class="qh">Runs the five-step decomposition procedure on a word built entirely from owned pieces.</div>
+    <div class="a"><b>wysoko-</b> (od <i>wysoki</i>) + <b>-o-</b> (interfiks, D19) + <b>prężny</b> (od
+    <i>prężyć</i>). <b>Drugi przykład tym samym wzorem:</b> <i>szybkoobrotowy</i> = <i>szybko-</i> + <i>-o-</i>
+    + <i>obrotowy</i>. (<i>dwuśrubowy</i> NIE pasuje do wzoru — łączy się bez interfiksu <i>-o-</i>, bo
+    pierwszy człon jest liczebnikiem, nie przysłówkiem.)</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Translate into Polish: "The mechanic said that the seal is leaking." Use reported speech with NO backshift.</div>
+    <div class="qh">Written. Open risk #5, produced cold rather than copied from sentence 8.</div>
+    <div class="a"><span class="pl">Przykładowa odpowiedź: <b>Mechanik powiedział, że dławnica
+    przecieka.</b></span><br>
+    The verb <i>przecieka</i> stays PRESENT tense, exactly as it would have been in the mechanic's own
+    original utterance — Spanish would backshift here (<i>dijo que goteaba</i>), Polish never does. Any
+    answer that shifts the reported verb to a past tense is the error this item exists to catch.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The D34 self-assessment request produced nothing retrievable — and that is not a failure to
+    chase.</b> Day 34's textarea has no submission channel; there is no answer sitting anywhere to be read.
+    Noted once, per PLAN-D35-D43.md's own instruction, and not raised again this block.</li>
+
+    <li><b>New block, new end of the shaft line.</b> D28 covered the rudder (the steering end); today
+    covers the propeller (the thrust end) — the hub, the blades, the pitch, the slip, and the seal that
+    lets the shaft spin forever while keeping the sea out.</li>
+
+    <li><b>No new form — one derivation pattern.</b> Compound technical adjectives weld two owned pieces
+    with D19's interfix <i>-o-</i> (now shown to work on adjective pairs, not only noun+verb) or with a
+    small closed numeral-combining set (<i>jedno-, dwu-, trój-, cztero-, wielo-</i>), met once before in
+    <i>dwuaspektowy</i> and given its first full explanation today.</li>
+
+    <li><b>One new Tablica-7 suffix.</b> <b>-nica</b> names a device built to perform its root verb's action
+    on something passing through it — <i>dławnica</i>, "the thing that throttles [the leak]" — sitting
+    beside D6's place-suffix <i>-nia</i> and D19's machine-suffix <i>-arka</i>.</li>
+
+    <li><b>Two facts, verified.</b> Lignum vitae stern-bearings were first patented in <b>1852</b> and
+    remained in naval service, including aboard USS <i>Nautilus</i>, for over a century after. The Swedish
+    firm Cedervall & Söner dates its own first propeller shaft seal to <b>1886</b>.</li>
+
+    <li><b>A ninth zero-suffix deverbal noun.</b> <b>poślizg</b> extends the D23/D30/D31/D32 family
+    (<i>obrót, opór, otwór, przedział, wyścig, rozstaw, tor, skok</i>) to a ninth member — and the first
+    built on a reflexive verb, <i>ślizgać się</i>.</li>
+
+    <li><b>The łopata/łopatka boundary, finally drawn explicitly.</b> A propeller has full-size <i>łopaty</i>;
+    a pump or impeller has small <i>łopatki</i> (D29) — one root, two sizes, two jobs, never confused once
+    the rule is stated.</li>
+
+    <li><b>Open risk #5 (backshifting) serviced twice</b> — reading sentence 8 and Q3, the latter a cold
+    production task with no example to copy from, ahead of its required retest at next session's quiz.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 36: Silnik wysokoprężny — cykl czterosuwowy.</b> Slot 2, Mechanical
+  Engineering. Topic: the four-stroke diesel cycle (<i>ssanie, sprężanie, praca, wydech</i>) and why marine
+  main engines are almost always diesel rather than petrol — sitting directly on today's own
+  <i>wysokoprężny</i>. Grammar: D28's sequencing adverbs (<i>najpierw/następnie/na końcu</i>) applied to a
+  four-step mechanical cycle instead of a written procedure; no new form. <b>REVIEW QUIZ IS DUE</b> —
+  session 36 is a multiple of three, covering Days 34–35, though D34 itself carried no new content to test.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polski techniczny — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap-wide">
+  <header class="page-head">
+    <div class="eyebrow">Materiały · Polski techniczny</div>
+    <h1>Polski techniczny <span class="en">— statki, maszyny, projekty</span></h1>
+    <p class="lead">Terminy z budowy okrętów, mechaniki i komunikacji zawodowej — zawsze w zdaniu. Dodaj grupę do powtórek, a terminy wrócą jako zdania do uzupełnienia, tłumaczenia i dyktanda, nie tylko fiszki.</p>
+  </header>
+  <div class="grid g3" id="stats" style="margin-bottom:18px"></div>
+  <div class="toolbar">
+    <input class="input" id="q" type="search" placeholder="Szukaj terminu (np. zawór, flange, kadłub)…" aria-label="Szukaj terminu">
+    <select class="input" id="dom" aria-label="Dziedzina"><option value="">wszystkie dziedziny</option><option value="naval">okrętownictwo i offshore</option><option value="mech">mechanika i obliczenia</option><option value="work">komunikacja zawodowa</option></select>
+  </div>
+  <div id="groups"></div>
+  <section id="play"></section>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/exercise-ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E, T, termVid = {};
+  function vidOf(t) { return t.course || t.vid || termVid[t.pl.toLowerCase()]; }
+  function stateBadge(id) {
+    var r = id && E.word(id); if (!r) return '<span class="badge outline">nowe</span>';
+    var s = E.wordState(r); return '<span class="badge state-' + s + '">' + E.STATE_LABELS[s] + "</span>";
+  }
+  function render() {
+    var term = PDI.plain($("#q").value.trim()), dom = $("#dom").value;
+    var total = 0, inSrs = 0;
+    $("#groups").innerHTML = T.groups.filter(function (g) { return !dom || g.dom === dom; }).map(function (g) {
+      var terms = g.terms.filter(function (t) { return !term || PDI.plain(t.pl + " " + t.en + " " + (t.ex || "")).indexOf(term) >= 0; });
+      if (!terms.length) return "";
+      total += terms.length;
+      terms.forEach(function (t) { if (E.word(vidOf(t))) inSrs++; });
+      return '<section class="section" id="' + g.id + '"><div class="section-title"><h2>' + esc(g.title) + '</h2><span class="muted small">' + esc(g.en) + '</span><span class="label">' + terms.length + " terminów</span></div>" +
+        '<div class="row" style="margin-bottom:10px"><button class="btn small primary" type="button" data-practice="' + g.id + '">Ćwicz w zdaniach</button><button class="btn small" type="button" data-add="' + g.id + '">Dodaj grupę do powtórek</button></div>' +
+        '<div class="list">' + terms.map(function (t) {
+          var id = vidOf(t);
+          return '<div class="li" id="' + (id || "") + '" style="align-items:flex-start"><div class="main-col"><div class="row" style="gap:8px"><span class="t serif" style="font-size:19px">' + esc(t.pl) + "</span>" +
+            (t.g ? '<span class="gtag">' + t.g + "</span>" : "") + '<span class="muted">— ' + esc(t.en) + "</span>" + stateBadge(id) + (t.course ? '<span class="badge outline">z kursu</span>' : "") + "</div>" +
+            (t.ex ? '<div class="small" style="margin-top:4px"><span class="serif" style="font-size:16px">' + esc(t.ex) + '</span><br><span class="muted">' + esc(t.exEn) + "</span></div>" : "") + "</div>" +
+            PDI.sayButton(t.ex || t.pl, "") + "</div>";
+        }).join("") + "</div></section>";
+    }).join("") || PDI.emptyState("Nic nie znaleziono", "Spróbuj innego słowa — możesz też szukać po angielsku.", "technical");
+    var all = 0, srs = 0; T.groups.forEach(function (g) { g.terms.forEach(function (t) { all++; if (E.word(vidOf(t))) srs++; }); });
+    $("#stats").innerHTML = '<div class="card stat"><div class="k">Terminy</div><div class="v">' + all + '</div><div class="d">w ' + T.groups.length + ' grupach</div></div>' +
+      '<div class="card stat"><div class="k">W powtórkach</div><div class="v">' + srs + '</div><div class="d">terminów ma swoją pamięć</div></div>' +
+      '<div class="card stat"><div class="k">Priorytet</div><div class="v" style="font-size:20px">okrętownictwo</div><div class="d">słowa morskie mają wyższą wagę w powtórkach</div></div>';
+  }
+  function groupItems(g) {
+    var B = E.builders, items = [];
+    E.shuffle(g.terms.slice()).forEach(function (t, i) {
+      var v = E.data.byId[vidOf(t)];
+      if (!v) return;
+      var s = E.data.sentences.filter(function (x) { return x.pl === t.ex; })[0];
+      var it = null;
+      if (s && i % 3 === 0) it = B.translate(s, [v.id]);
+      else if (s && i % 3 === 1) it = B.controlled(v) || B.recall(v);
+      else it = B.recall(v);
+      if (it) { it.words = [v.id]; items.push(it); }
+    });
+    return items.slice(0, 12);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    Promise.all([PDI.boot(), PDI.load("technical")]).then(function (r) {
+      E = r[0]; T = r[1].technical;
+      E.data.vocab.forEach(function (v) { if (v.src === "technical") termVid[v.l.toLowerCase()] = v.id; });
+      render();
+      $("#q").addEventListener("input", render); $("#dom").onchange = render;
+      $("#groups").onclick = function (e) {
+        var a = e.target.closest("[data-add]"), p = e.target.closest("[data-practice]");
+        var g = (a || p) && T.groups.filter(function (x) { return x.id === (a || p).getAttribute(a ? "data-add" : "data-practice"); })[0];
+        if (a && g) { var n = E.queueWords(g.terms.map(vidOf).filter(Boolean)); PDI.toast(n ? n + " terminów dodano do dzisiejszych powtórek" : "Te terminy są już w powtórkach"); render(); }
+        if (p && g) {
+          var items = groupItems(g);
+          if (!items.length) { PDI.toast("Brak zadań."); return; }
+          $("#groups").classList.add("hidden"); window.scrollTo(0, 0);
+          PDI.player($("#play"), items, { backHref: "technical.html#" + g.id, backLabel: "Wróć do glosariusza", onQuit: function () { location.reload(); } });
+        }
+      };
+      if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+    }).catch(function (e) { $("#groups").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

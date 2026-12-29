@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 4 — Zboże i Wisła</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 4 — Zboże i Wisła <span class="en">/ Grain and the Vistula</span></h1>
+  <div class="meta">Cykl: <b>Maritime History</b> · Sesja <b>4</b> · Gramatyka: <b>czas przeszły + biernik</b></div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Three days of machinery, all of it in the present tense. Today the rotation turns to history,
+  and history cannot be told in the present: you need the <b>czas przeszły</b>. That is §3A, and it
+  is the strangest tense you will meet in Polish, because the verb agrees with the
+  <i>gender</i> of its subject. <i>Statek płynął</i> but <i>śruba obracała się</i>. There is nothing
+  like it in Spanish or English, and there is a good historical reason for it, which you will get.</p>
+  <p>§3B finally formalises the <b>biernik</b> (accusative). You have now seen it three times in
+  passing — <i>średnicę</i>, <i>tolerancję</i>, and every genitive-of-negation on Day 2 was a
+  converted accusative. It is overdue, and it comes with one feature that will feel oddly familiar:
+  Polish marks animate direct objects differently from inanimate ones, which is exactly what Spanish
+  does with the <i>a personal</i>. Two unrelated languages, one solution.</p>
+  <p>The subject is the <b>Vistula grain trade</b> — the economic engine of the Polish–Lithuanian
+  Commonwealth, and the reason Gdańsk existed. But there is a second, sneakier reason to put this
+  lesson here. Look at today's word list: <span class="pl">handel</span>,
+  <span class="pl">spichlerz</span>, <span class="pl">żagiel</span>. All three are German loans, and
+  they join <span class="pl">śruba</span> (Day 1) and <span class="pl">smar</span> (Day 2). The
+  Hanseatic trade route is not merely today's topic — it is <i>physically present in the
+  vocabulary</i>. When you learn Polish commercial and workshop words, you are reading a map of
+  medieval Baltic shipping.</p>
+  <p class="gloss">Recycled without comment today: statek, port, morze, woda, silnik, wał, śruba,
+  stal, handel-adjacent genitives, bez, nie ma, dużo, więc, bo, ciężki, duży, gładki, tarcie,
+  narzędzie, pomiar, wymiar, sprawdzać, mierzyć, pracować, jest, to jest. Supporting words used but
+  not drilled: <b>mieć</b> (to have — past <i>miał / miała / mieli / miały</i>),
+  <b>wtedy</b> (then, at that time), <b>potem</b> (afterwards), <b>przez</b> (+ acc. — through;
+  because of), <b>wielki</b> (great, large), <b>stary</b> (old), <b>maszyna</b> (machine, ← Latin
+  <i>machina</i>, Spanish <i>máquina</i>), <b>drewno</b> (timber, ← PSl <span class="mono">*drěvo</span>
+  "tree", cognate with English <i>tree</i>), <b>piętnasty</b> (fifteenth), <b>dlaczego</b> (why),
+  <b>już</b> (already, any more).</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab" id="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rzeka</span><span class="e">river</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>rzeka</b> · Gen. sg. <b>rzeki</b> · <b>Biern. sg. rzekę</b> · Narz. sg. <b>rzeką</b> · Miejsc. sg. <b>rzece</b> · Nom. pl. <b>rzeki</b> · Gen. pl. <b>rzek</b> (zero ending) · Narz. pl. <b>rzekami</b></dd>
+        <dt>Uwaga</dt><dd>The paradigm is a straight repeat of Day 3's <i>suwmiarka</i>, and you should feel that: gen. <b>-i</b> (never <i>-y</i>, because <b>k</b> forbids it), locative <b>rzece</b> with <b>k → c</b> before <b>-e</b> — the second velar palatalisation, exactly as in <i>suwmiarce</i>, <i>ręka → w ręce</i>, <i>Polska → w Polsce</i>. Today adds the accusative <b>rzekę</b>. Hold <i>rzeką</i> (instr., "by river") and <i>rzekę</i> (acc., the object) side by side — that minimal pair is the whole of §3B in two words.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*rěka</span>. Most etymologists connect it to PIE <span class="mono">*h₃reyH-</span> "to flow, to set in motion", the root behind Latin <b>rīvus</b> "stream" → Spanish <b>río, arroyo</b>-adjacent vocabulary, <i>rival</i> (Latin <i>rīvālis</i>, "one who shares a stream with you" — the original property dispute), and English <i>run</i>. A competing account links it instead to Slavic <span class="mono">*rinǫti</span> "to gush"; either way, the word means "the flowing thing".</dd>
+        <dt>Rodzina</dt><dd><span class="pl">rzeczny</span> = fluvial, river- (adj.) · <span class="pl">rzeczka</span> = a small river (diminutive <b>-ka</b>) · <span class="pl">porzecze</span> = a river basin (<i>po-</i> "along" + <i>rzek-</i>). Do <b>not</b> confuse with <span class="pl">rzecz</span> "thing" — a different word entirely, from <i>rzec</i> "to say".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈʐɛ.ka]</span> — ZHE-ka. <b>rz</b> = [ʐ], the Day 1 sound, and here it opens the word, which is harder: do not let a Spanish <i>r</i> escape. Locative <b>rzece</b> = <span class="mono">[ˈʐɛ.tsɛ]</span>, with <b>c</b> = [ts].</dd>
+      </dl><div class="hook"><b>Hook:</b> rzeka ~ <b>río</b>, both from the flowing root. And the accusative is the one you already half-know: Spanish <i>-a</i> nouns keep <i>-a</i>, Polish <i>-a</i> nouns swap to <b>-ę</b>. <i>la rueda → rzekę.</i></div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">Wisła</span><span class="e">the Vistula</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. <b>Wisła</b> · Gen. <b>Wisły</b> · <b>Biern. Wisłę</b> · Narz. <b>Wisłą</b> · Miejsc. <b>Wiśle</b> · Adj. <b>wiślany</b></dd>
+        <dt>Uwaga</dt><dd>The locative is the item to notice: <b>Wisła → nad Wisłą</b> (instr., "on the Vistula") but <b>w Wiśle</b> (loc., "in the Vistula"), where <b>ł → l</b> and the preceding <b>s</b> softens to <b>ś</b>. This is the same <b>-e</b>-triggered palatalisation that gave you <i>port → w porcie</i> on Day 1; <b>ł</b> simply happens to soften to <b>l</b> rather than to a new letter. Since <i>ł</i> = [w] and <i>l</i> = [l], the sound change is audible, not just orthographic.</dd>
+        <dt>Etymologia</dt><dd>The name is older than Poland by a thousand years. Pliny the Elder records it as <b>Visula</b> in the <i>Naturalis Historia</i> (1st century AD); Jordanes writes <i>Vistla</i>. Most reconstructions trace it to a Proto-Indo-European root <span class="mono">*weys-</span> / <span class="mono">*ueis-</span> "to flow, to ooze" — the same family that produced the crowd of European river names beginning <i>Vis-, Weis-, Wis-</i>. German calls it <b>die Weichsel</b>, which is the same name run through German sound history.</dd>
+        <dt>Fakt</dt><dd>1,047 km, entirely within Poland, rising in the Beskids and reaching the Baltic at Gdańsk. For four centuries it was not scenery but <i>infrastructure</i>: grain from estates as far away as Ukraine and Lithuania was floated downstream on flat-bottomed barges to a single outlet. Polish still says <span class="pl">Wisłą</span> — bare instrumental, Day 3's route function — to mean "by way of the Vistula".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈvi.swa]</span> — VEE-swa. Two Day 1 traps in four letters: <b>W</b> = [v], <b>ł</b> = [w]. English speakers say "VIS-tu-la" and get nowhere; the Polish word has no [t] and no [l].</dd>
+      </dl><div class="hook"><b>Hook:</b> Wisła = [VEE-swa]. If you can hear that the <i>ł</i> is an English <i>w</i>, you can say almost any Polish river.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zboże</span><span class="e">grain, cereal crop</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>zboże</b> · Gen. sg. <b>zboża</b> · <b>Biern. sg. zboże</b> <span class="gloss">(= nom., as always for neuters)</span> · Narz. sg. <b>zbożem</b> · Miejsc. sg. <b>zbożu</b> · Nom. pl. <b>zboża</b> · Gen. pl. <b>zbóż</b></dd>
+        <dt>Uwaga</dt><dd>Genitive plural <b>zbóż</b> is worth a moment: the ending is <i>zero</i>, which closes the final syllable, which triggers the <b>o → ó</b> lengthening fossil. This is Day 2's <i>obrót/obrotu</i> and <i>kół/koła</i> mechanism running in the other direction — you have now seen the alternation appear <i>and</i> disappear, and both times the trigger was the same: a closed final syllable.</dd>
+        <dt>Morfologia</dt><dd>Proto-Slavic <span class="mono">*sъbožьje</span> = <span class="mono">*sъ-</span> (a collective prefix) + <span class="mono">*bogъ</span> + <span class="mono">*-ьje</span> (a collective suffix). And <span class="mono">*bogъ</span> did not originally mean "god": it meant <b>share, portion, allotted wealth</b>, from PIE <span class="mono">*bʰag-</span> "to apportion, to distribute" (Sanskrit <i>bhaga</i> "portion, lord", Avestan <i>baga</i>, Greek <i>phageîn</i> "to eat" i.e. to take one's share). So <b>zboże literally means "the goods, the wealth"</b>, and only later narrowed to "grain".</dd>
+        <dt>Fakt</dt><dd>That narrowing is not a linguistic accident, it is today's history lesson compressed into one word. In the Commonwealth grain <i>was</i> the wealth. In 1618, the peak year, Gdańsk exported roughly <b>118,000 łasztów</b> of grain — a Gdańsk <i>łaszt</i> held about 2,900–3,000 litres, so that is on the order of 250,000 tonnes — and grain made up something like 70% of everything leaving the port. The same root gives <span class="pl">bogaty</span> (below) and <span class="pl">Bóg</span>: the wealth, the wealthy, and the one who apportions.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈzbɔ.ʐɛ]</span> — ZBO-zhe. Initial <b>zb-</b> is a voiced cluster; both consonants sound. <b>ż</b> = [ʐ], the same sound as <b>rz</b> in <i>rzeka</i> — two spellings, one sound, and the spelling tells you the history, not the pronunciation.</dd>
+      </dl><div class="hook"><b>Hook:</b> zboże — bogaty — Bóg. Grain, rich, God: one root, <span class="mono">*bogъ</span> "the share". Learn the three as a family and you get three words for the price of one etymology.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">handel</span><span class="e">trade, commerce</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>handel</b> · Gen. sg. <b>handlu</b> · <b>Biern. sg. handel</b> <span class="gloss">(= nom., masc. inanimate)</span> · Narz. sg. <b>handlem</b> · Miejsc. sg. <b>handlu</b></dd>
+        <dt>Uwaga</dt><dd>A <b>fleeting -e-</b>, exactly like <i>statek → statku</i> from Day 1: the vowel exists only in the bare nominative and vanishes the instant an ending is attached. <i>hand<u>e</u>l</i> but <i>handlu, handlem, handlowy</i>. Genitive <b>-u</b>, as Day 2's tendency predicts for an abstraction. You will meet three more fleeting <i>-e-</i> nouns in today's list alone (<i>kupiec, żagiel</i>), which is not a coincidence — the pattern is everywhere in masculine nouns ending <i>-el, -ek, -ec, -eń</i>.</dd>
+        <dt>Etymologia</dt><dd>Middle High German <b>handel</b> "dealing, business", from <i>handeln</i> "to act, to deal", from <i>Hand</i>. A pure Hanseatic-era loan: Polish had native words for exchange, but the word for organised commerce came in with the German merchant towns, along with the merchants. Compare <i>śruba</i> (Day 1, MHG <i>schrūbe</i>) and <i>smar</i> (Day 2, MHG <i>smër</i>) — the layer is consistent and it is dateable.</dd>
+        <dt>Rodzina</dt><dd><span class="pl">handlować</span> (impf., <b>-uję/-ujesz</b> — Day 2's class) = to trade · <span class="pl">handlowy</span> = commercial · <span class="pl">handlarz</span> = a dealer (suffix <b>-arz</b>, an agent suffix ultimately from Latin <i>-ārius</i>, the same as Spanish <i>-ero</i>) · <span class="pl">handel zagraniczny</span> = foreign trade.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈxan.dɛl]</span> — HAN-del, but the <b>h</b> is the raspy velar [x] of Spanish <i>jota</i> (<i>jamón</i>), not the soft English <i>h</i>. You already own this sound; use it.</dd>
+      </dl><div class="hook"><b>Hook:</b> German <i>Handel</i>, from <i>Hand</i> — commerce as what changes hands. Spanish keeps the same image in <i>manejar</i>, <i>mano a mano</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kupiec</span><span class="e">merchant, trader</span><span class="tag">m. żywotny</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>kupiec</b> · Gen. sg. <b>kupca</b> · <b>Biern. sg. kupca</b> <span class="gloss">(= genitive!)</span> · Narz. sg. <b>kupcem</b> · Miejsc. sg. <b>kupcu</b> · Woł. <b>kupcze</b> · Nom. pl. <b>kupcy</b> · Gen. pl. <b>kupców</b> · Narz. pl. <b>kupcami</b></dd>
+        <dt>Uwaga</dt><dd>Your first <b>masculine animate</b> noun, and therefore your first accusative that is not equal to the nominative: <i>widzę kupc<b>a</b></i>, "I see the merchant" — the accusative borrows the genitive form. §3B explains exactly why, and the reason will please you. Two more things: the fleeting <b>-e-</b> again (<i>kupi<u>e</u>c → kupca</i>), and the nominative plural <b>kupcy</b>, a <b>męskoosobowy</b> (virile) plural — a form reserved for male human beings, which will matter enormously in §3A.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*kupьcь</span>, an agent noun in <b>-ьcь</b> from <span class="mono">*kupiti</span> "to buy". And <span class="mono">*kupiti</span> is itself an early Germanic loan — Gothic <i>kaupōn</i> "to trade" — which Germanic had in turn taken from Latin <b>caupō</b> "innkeeper, petty trader". The same Latin word, travelling north instead of east, gave German <b>kaufen</b>, English <i>cheap</i> (Old English <i>cēap</i> "a bargain"), and the place names <i>Chepstow</i>, <i>Cheapside</i> and <b>Copenhagen</b> (Old Norse <i>Kaupmannahǫfn</i>, "merchants' harbour" — a Hanseatic name for a Hanseatic city).</dd>
+        <dt>Rodzina</dt><dd><span class="pl">kupić / kupować</span> = to buy (pf./impf. — and note the <b>direction</b> of this pair: the perfective is the short one and the imperfective is built by suffixing <b>-ow-</b>, precisely the third step of Day 3's aspect cycle) · <span class="pl">zakup</span> = a purchase (zero-suffix noun, Day 3) · <span class="pl">sklep</span> = a shop <span class="gloss">(unrelated — it means "vault, cellar")</span>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈku.pjɛts]</span> — KOO-pyets. Final <b>-c</b> = [ts]; <b>pie</b> = [pjɛ], one syllable. Gen. <b>kupca</b> <span class="mono">[ˈkup.tsa]</span>.</dd>
+      </dl><div class="hook"><b>Hook:</b> kupiec ~ German <i>kaufen</i> ~ English <i>cheap</i> ~ Copenhagen. Latin <i>caupō</i> sailed north and came back east as a Polish merchant.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">spichlerz</span><span class="e">granary, grain warehouse</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>spichlerz</b> · Gen. sg. <b>spichlerza</b> · <b>Biern. sg. spichlerz</b> · Narz. sg. <b>spichlerzem</b> · Miejsc. sg. <b>spichlerzu</b> · Nom./Biern. pl. <b>spichlerze</b> · Gen. pl. <b>spichlerzy</b></dd>
+        <dt>Uwaga</dt><dd>Genitive <b>-a</b>, not <i>-u</i> — a building is a concrete, graspable object, so Day 2's tendency points the right way here. Note also the locative <b>spichlerzu</b> in <b>-u</b>: stems ending in <b>rz, ż, sz, cz, c, dz, l, j</b> are functionally soft and take <b>-u</b> rather than the palatalising <b>-e</b>. That is why <i>w spichlerzu</i> but <i>w porcie</i>. A common variant spelling is <span class="pl">spichrz</span>.</dd>
+        <dt>Etymologia</dt><dd>This one is a gift. Old High German <b>spīhhāri</b> (→ modern German <b>Speicher</b>) ← Latin <b>spīcārium</b> "grain store" ← Latin <b>spīca</b> "ear of grain". So the Polish word for a granary is, five removes later, still <i>the ear of wheat</i> — and Spanish kept the parent word untouched: <b>espiga</b>. Note the route: Latin → German → Polish. This is the standard path for Polish building and commercial terminology, and it is the third example in today's list.</dd>
+        <dt>Fakt</dt><dd><b>Wyspa Spichrzów</b>, Granary Island, sits in the Motława between the Old Town and the shipyards. In the sixteenth century it carried on the order of three hundred granaries; a 1643 count put 315 in the port of Gdańsk as a whole. They were deliberately built on an island, cut off by water, because a granary fire in a timber city was a civic catastrophe. The island was almost entirely levelled in 1945 and has been rebuilt only in the last two decades.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈspix.lɛʂ]</span> — SPEEKH-lesh. <b>ch</b> = [x], the same jota sound as the <i>h</i> in <i>handel</i>. Final <b>-rz</b> devoices to <b>[ʂ]</b>, i.e. it sounds like <i>sz</i>, because of Day 1's word-final devoicing rule. But add an ending and the voicing returns: <i>spichlerz<b>a</b></i> = [spixˈlɛ.ʐa].</dd>
+      </dl><div class="hook"><b>Hook:</b> spichlerz ← <i>spīcārium</i> ← <b>spīca</b> = Spanish <b>espiga</b>. The building is named after what is inside it, and the name survived Latin, German and a thousand years.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żuraw</span><span class="e">crane (the bird — and the machine)</span><span class="tag">m. żyw./nieżyw.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>żuraw</b> · Gen. sg. <b>żurawia</b> · Narz. sg. <b>żurawiem</b> · Miejsc. sg. <b>żurawiu</b> · Nom. pl. <b>żurawie</b> · Gen. pl. <b>żurawi</b><br><b>Biernik:</b> the bird is animate → <i>widzę żurawi<b>a</b></i>. The machine is inanimate → <i>widzę żuraw</i>. One noun, two accusatives, decided by what you mean. <span class="gloss">(Colloquial Polish is busily extending the animate <b>-a</b> to machines and devices — <i>mam laptopa</i>, <i>kupił forda</i> — so you will hear both. Standard written usage keeps the machine inanimate.)</span></dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*žeravjь</span> ← PIE <span class="mono">*gerh₂-</span> "to cry hoarsely", an onomatopoeia for the bird's call. The cognates are a roll-call: Latin <b>grūs</b>, Greek <i>géranos</i>, German <b>Kranich</b>, English <b>crane</b>, Lithuanian <i>gérvė</i>, Spanish <b>grulla</b>.</dd>
+        <dt>Fakt</dt><dd>Both Polish and Spanish named the lifting machine after the long-necked bird, independently: Polish <b>żuraw</b>, Spanish <b>grúa</b> (from Catalan <i>grua</i>, "crane bird"). English and German did the same. The metaphor is irresistible and apparently universal. Gdańsk's <b>Żuraw</b> is the concrete case: a crane is first mentioned there in 1367, it burned in 1442, and the surviving structure was built <b>1442–1444</b>. Two pairs of treadwheels about 6 m across, walked by four men each, lifted around <b>4 tonnes to 11 m</b>; the upper pair reached some 25 m, enough to step a mast. It was the largest port crane in Europe, and it doubled as a city gate.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈʐu.raf]</span> — ZHOO-raf. Final <b>-w</b> devoices to <b>[f]</b> — Day 1's rule, and a good test of it. Then gen. <b>żurawia</b> <span class="mono">[ʐuˈra.vja]</span>, where the <b>w</b> is voiced [v] again because it is no longer final. Same letter, two sounds, one rule.</dd>
+      </dl><div class="hook"><b>Hook:</b> żuraw = <b>grulla</b> = <b>grúa</b>. Spanish gives you both halves of the Polish word: the bird and the machine, and the fact that they are the same word.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">żagiel</span><span class="e">sail</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>żagiel</b> · Gen. sg. <b>żagla</b> · <b>Biern. sg. żagiel</b> · Narz. sg. <b>żaglem</b> · Miejsc. sg. <b>żaglu</b> · Nom./Biern. pl. <b>żagle</b> · Gen. pl. <b>żagli</b></dd>
+        <dt>Uwaga</dt><dd>Fleeting <b>-e-</b> for the third time today: <i>żagi<u>e</u>l → żagla</i>. Genitive <b>-a</b> (a concrete object). Note the phrase <span class="pl">pod żaglami</span> "under sail" — <i>pod</i> + instrumental plural, Day 3's static-position function, and it is the normal Polish way to say a ship was sailing rather than steaming.</dd>
+        <dt>Etymologia</dt><dd>Borrowed from Middle High German <b>segel</b> (modern German <i>Segel</i>), itself from a Germanic root also behind English <i>sail</i>. The initial <b>ż-</b> where you would expect <i>s-</i> or <i>z-</i> is irregular and not fully explained; that kind of unexplained substitution is itself a signature of an <i>old</i> loan, one that passed through many mouths before it was ever written down. The fourth German maritime loan in today's list.</dd>
+        <dt>Rodzina</dt><dd><span class="pl">żaglowiec</span> = a sailing ship (<i>żagl-</i> + <b>-owiec</b>, the same object-forming suffix as in <i>lodowiec</i> glacier, <i>parowiec</i> steamer) · <span class="pl">żeglarz</span> = a sailor · <span class="pl">żegluga</span> = navigation, shipping · <span class="pl">żeglować</span> = to sail. Note the vowel: <i>żagiel</i> but <i>żegl-</i> throughout the derived family — an old <b>a/e</b> alternation of the same type you will meet in <i>miasto/mieście</i> below.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈʐa.ɟɛl]</span> — ZHA-gyel. The <b>gie</b> is a softened [ɡʲ], not a hard [ɡɛ] — Polish cannot say <i>ge</i>, which is exactly the constraint that produced Day 3's instrumental <b>-iem</b> and Day 1's velar locative <b>-u</b>. Third appearance of one phonological fact.</dd>
+      </dl><div class="hook"><b>Hook:</b> żagiel ~ German <i>Segel</i> ~ English <i>sail</i>. And <i>żeglarz</i> the sailor is one suffix away, so learn them together.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">miasto</span><span class="e">city, town</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>miasto</b> · Gen. sg. <b>miasta</b> · <b>Biern. sg. miasto</b> · Narz. sg. <b>miastem</b> · <b>Miejsc. sg. mieście</b> · Nom. pl. <b>miasta</b> · Gen. pl. <b>miast</b> · Miejsc. pl. <b>miastach</b></dd>
+        <dt>Uwaga</dt><dd>The locative <b>w mieście</b> is the most important irregular form you have met so far, and it is not really irregular. Two things happen at once. (1) The palatalising <b>-e</b> ending turns <b>st → ść</b>. (2) That soft ending also reverses an old sound law: Polish had a rule (the <i>przegłos</i>, or Lechitic vowel shift) turning <b>e → a</b> before a hard dental — hence <i>mi<b>a</b>sto</i> — which does not apply before a soft one, so the original <b>e</b> resurfaces: <i>mi<b>e</b>ście</i>. The same pair shows up in <i>las → w lesie</i> (forest), <i>wiara → w wierze</i> (faith), <i>gwiazda → o gwieździe</i> (star). Learn the pattern once and it explains dozens of words, including today's <i>żagiel/żeglarz</i>.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*město</span> meant simply <b>"place"</b> — and still does in Russian (<i>место</i>). Polish shifted it to "town" as a <b>calque of German <i>Stadt</i></b>, which is itself the old word for "place" (compare German <i>Statt, Stätte</i>, and <i>anstatt</i> "instead of"). When German law and German charters founded or re-founded Polish towns in the 13th–14th centuries, they brought the word's meaning with them. Polish then needed a new word for "place" and built <span class="pl">miejsce</span> from the same root.</dd>
+        <dt>Rodzina</dt><dd><span class="pl">miejsce</span> = place · <span class="pl">miejski</span> = urban · <span class="pl">miasteczko</span> = a small town · <span class="pl">Stare Miasto</span> = the Old Town · <span class="pl">mieszczanin</span> = a burgher — the class of people who ran Gdańsk. And the case name <span class="pl">miejscownik</span> (locative) is built from <i>miejsce</i>, just as <i>narzędnik</i> was built from <i>narzędzie</i> on Day 3.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈmja.stɔ]</span> — MYA-sto, two syllables; <b>mia</b> = [mja]. Locative <span class="mono">[ˈmjɛɕ.tɕɛ]</span> — MYESH-che, with <b>ść</b> = [ɕtɕ], the soft cluster you already met inside <i>część</i> and <i>-ość</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>miasto</i> is a place that got promoted. Russian kept "place", Polish borrowed German's promotion, and left <i>miejsce</i> behind to do the old job.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wiek</span><span class="e">century; age (of a person)</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>wiek</b> · Gen. sg. <b>wieku</b> · <b>Biern. sg. wiek</b> · Narz. sg. <b>wiekiem</b> <span class="gloss">(-iem after k)</span> · <b>Miejsc. sg. wieku</b> <span class="gloss">(-u after k)</span> · Nom. pl. <b>wieki</b> · Gen. pl. <b>wieków</b></dd>
+        <dt>Uwaga</dt><dd>Three velar effects in one tiny word, and you have now seen all three rules: locative <b>-u</b> because <b>k</b> is velar (Day 1); instrumental <b>-iem</b> because Polish cannot say <i>ke</i> (Day 3); plural <b>-i</b> because <b>k</b> cannot be followed by <i>y</i> (Day 3). If you can produce <i>w wieku · wiekiem · wieki</i> without thinking, the velar rules are yours.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*věkъ</span> ← PIE <span class="mono">*weyk-</span> "strength, life-force"; the closest surviving relative is Lithuanian <b>viẽkas</b> "strength, life". The semantic path is: vital force → the span a life lasts → an age → a hundred years. English does the same with <i>age</i>, which is Latin <i>aetās</i> ← <i>aevum</i> "lifetime" → Spanish <b>edad</b>. Two languages, one metaphor: the century is measured in human lives.</dd>
+        <dt>Użycie</dt><dd>Centuries take <b>Roman numerals</b> and an ordinal adjective in the locative: <span class="pl">w XV wieku</span>, read aloud as <span class="pl">w piętnastym wieku</span> = "in the fifteenth century". You may also write <i>w wieku XV</i>. And <span class="pl">wiek</span> is also a person's age: <i>W jakim wieku?</i> "At what age?" Also: <span class="pl">wieczny</span> = eternal · <span class="pl">na wieki</span> = forever · <span class="pl">Średniowiecze</span> = the Middle Ages (<i>średni</i> "middle" — Day 3's <i>średnica</i> root — plus <i>wiek</i>).</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[vjɛk]</span> — vyek, one syllable. <b>w</b> = [v], <b>wie</b> = [vjɛ]. Final <b>k</b> is already voiceless, so nothing devoices.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>Średniowiecze</i> = średni + wiek = "middle age(s)". You can now decompose the name of an entire historical period, and you learned <i>średni</i> yesterday inside <i>średnica</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wojna</span><span class="e">war</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>wojna</b> · Gen. sg. <b>wojny</b> · <b>Biern. sg. wojnę</b> · Narz. sg. <b>wojną</b> · Miejsc. sg. <b>wojnie</b> · Nom. pl. <b>wojny</b> · Gen. pl. <b>wojen</b> <span class="gloss">(an inserted fleeting -e-)</span></dd>
+        <dt>Uwaga</dt><dd>Locative <b>wojnie</b>: hard <b>n</b> softens to <b>ni</b> [ɲ] before the palatalising <b>-e</b>, precisely as <i>t → ci</i> in <i>porcie</i> and <i>d → dzi</i> in <i>wodzie</i> on Day 1. The genitive plural <b>wojen</b> goes the other way from <i>zbóż</i>: instead of altering the vowel, Polish <i>inserts</i> one to break up the impossible cluster <i>*wojn</i>. Both are the same instinct — the zero ending closes the syllable, and the syllable has to be pronounceable.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*vojьna</span>, derived from <span class="mono">*vojь</span> "warrior" ← PIE <span class="mono">*weyh₁-</span> "to pursue, to chase after". Latin took the same root to <b>vēnārī</b> "to hunt", whose participle <i>vēnātus</i> gave Spanish <b>venado</b> "deer" — literally "the hunted one". War, in the Indo-European imagination, is a hunt.</dd>
+        <dt>Rodzina</dt><dd><span class="pl">wojsko</span> = army <span class="gloss">(with the <b>-sko</b> suffix — the same collective/place suffix as in Day 2's <i>łożysko</i>)</span> · <span class="pl">wojownik</span> = warrior · <span class="pl">wojenny</span> = of war, wartime · <span class="pl">wojewoda</span> = <i>woj</i> "warriors" + <i>wodzić</i> "to lead" = the war-leader, hence the title <i>voivode</i>, hence <span class="pl">województwo</span>, the Polish province — an administrative unit still named after a medieval military command.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈvɔj.na]</span> — VOY-na. <b>w</b> = [v], <b>j</b> = [j] as in Spanish <i>y</i>. Accusative <b>wojnę</b> <span class="mono">[ˈvɔj.nɛ]</span> — the final <b>ę</b> is barely nasal in ordinary speech; word-finally most Poles say a plain [ɛ]. Do not over-nasalise it.</dd>
+      </dl><div class="hook"><b>Hook:</b> wojna → wojewoda → województwo. Every Polish province is named after a warlord, and you can now see it in the word.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">bogaty</span><span class="e">rich, wealthy</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. <b>bogaty</b> · F. <b>bogata</b> · N. <b>bogate</b> · M. pl. virile <b>bogaci</b> <span class="gloss">(t → ci!)</span> · non-virile pl. <b>bogate</b><br>Narz. <b>bogatym / bogatą</b> · Biern. f. <b>bogatą</b> · Comparative <b>bogatszy</b> · Adverb <b>bogato</b></dd>
+        <dt>Uwaga</dt><dd>Note the accusative feminine <b>bogatą</b> — identical to the instrumental. Adjectives do <i>not</i> copy the noun's <b>-ę</b>: you say <span class="pl">bogatą rzekę</span>, never <i>*bogatę rzekę</i>. This is the single most common beginner error in the accusative and it is worth ten repetitions. The virile plural <b>bogaci</b> shows <b>t → ci</b>, the same softening as <i>port → porcie</i>, now doing morphological work.</dd>
+        <dt>Etymologia</dt><dd><span class="mono">*bogatъ</span> = <span class="mono">*bogъ</span> "share, portion, wealth" + the possessive adjective suffix <b>-atъ</b> — the same suffix you met in Day 2's <b>zębaty</b> "toothed". So <i>bogaty</i> is literally "having a share", exactly as <i>zębaty</i> is "having teeth". And <span class="mono">*bogъ</span> is the root of <b>zboże</b> above, of <b>Bóg</b> "God", and — with the privative prefix <b>u-</b> — of <span class="pl">ubogi</span> "poor", i.e. "shareless".</dd>
+        <dt>Rodzina</dt><dd><span class="pl">bogactwo</span> = wealth (suffix <b>-stwo</b>, abstract) · <span class="pl">wzbogacić się</span> = to grow rich · <span class="pl">ubogi / biedny</span> = poor. Historical use: <span class="pl">bogate miasto</span>, <span class="pl">bogaty kupiec</span> — both phrases you will meet in any account of Hanseatic Gdańsk.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[bɔˈɡa.tɨ]</span> — bo-GA-ty, stress penultimate. The <b>g</b> is hard [ɡ], never the Spanish soft fricative between vowels — Polish keeps its stops crisp. Final <b>y</b> = [ɨ].</dd>
+      </dl><div class="hook"><b>Hook:</b> zboże (the grain) made the city bogate (rich), because both words are the same root: <span class="mono">*bogъ</span>, "the share". The etymology <i>is</i> the history.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">płynąć / popłynąć</span><span class="e">to sail, to flow (one directed voyage)</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>płynąć</b> = niedokonany · <b>popłynąć</b> = dokonany, formed with the prefix <b>po-</b>, which here means "set off and go" — the standard perfectiviser for motion verbs (<i>iść → pójść</i>, <i>jechać → pojechać</i>). Day 1 promised you this word and did not deliver it; here it is.</dd>
+        <dt>Determinowany</dt><dd>This is the important half. Polish motion verbs come in <b>pairs of imperfectives</b>: <b>płynąć</b> is <i>determinate</i> — one voyage, one direction, happening now or on a specific occasion. <b>pływać</b> (Day 1) is <i>indeterminate</i> — habitually, repeatedly, in no particular direction, or as a general ability.<br>· <span class="pl">Statek płynie do Gdańska.</span> — The ship is sailing to Gdańsk (this trip, this direction).<br>· <span class="pl">Statek pływa po Bałtyku.</span> — The ship sails the Baltic (that is what it does).<br>· <span class="pl">Drewno pływa.</span> — Wood floats (a property).<br>Spanish has no grammatical equivalent; the closest feel is <i>ir</i> versus <i>andar</i>. This distinction cuts across aspect: both verbs are imperfective, and each has its own perfective.</dd>
+        <dt>Odmiana</dt><dd>Conjugation <b>I</b> (<b>-ę / -iesz</b>): <i>płynę · płyniesz · płynie · płyniemy · płyniecie · płyną</i>. Your first verb outside conjugation II and the <i>-ować</i> class. <b>Czas przeszły:</b> <i>płynął · płynęła · płynęło · płynęli · płynęły</i> — see §3A for why the masculine has <b>ą</b> and everything else has <b>ę</b>.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*plynǫti</span> ← PIE <span class="mono">*plew-</span> "to flow, to swim, to sail" — one of the great roots. Greek <i>pleîn</i> "to sail"; Latin <b>pluere</b> "to rain" → <i>pluvia</i> → Spanish <b>lluvia</b>; English <i>flow, float, fleet</i>; German <i>fließen</i>. The Vistula and the rain and the fleet are all the same word.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈpwɨ.nɔɲtɕ]</span> — PWI-nonch. <b>pł</b> = [pw], a cluster Spanish never makes — think of the English <i>pw</i> in "upward" and start there. <b>ą</b> before <b>ć</b> = [ɔɲ], nasal onto a soft consonant. Past m. <b>płynął</b> = <span class="mono">[ˈpwɨ.nɔw]</span>, ending in two [w] sounds.</dd>
+      </dl><div class="hook"><b>Hook:</b> płynąć ~ <b>lluvia</b> ~ <i>flow</i>. All from PIE *plew-. And keep the pair straight by asking one question: <i>one trip, or what it generally does?</i></div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">budować / zbudować</span><span class="e">to build</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>budować</b> = niedokonany · <b>zbudować</b> = dokonany, with the "empty" prefix <b>z-</b> — the <i>robić/zrobić</i> and <i>mierzyć/zmierzyć</i> pattern, now your default expectation. <i>Budowali spichlerz</i> = they were building a granary (process, background). <i>Zbudowali spichlerz</i> = they built it (and it stood there afterwards).</dd>
+        <dt>Odmiana</dt><dd>The <b>-ować → -uję</b> class from Day 2, third member after <i>smarować</i> and <i>pracować</i>: <i>buduję · budujesz · buduje · budujemy · budujecie · budują</i>. <b>Czas przeszły:</b> <i>budował · budowała · budowało · budowali · budowały</i>. Note that the past tense is built on the <b>infinitive</b> stem <i>budowa-</i>, not the present stem <i>buduj-</i> — Polish verbs have two stems and the past always uses the first one. Same in <i>pracować → pracował</i>, <i>smarować → smarował</i>.</dd>
+        <dt>Etymologia</dt><dd>A denominal verb from <span class="pl">buda</span> "hut, booth, shed", which is usually taken as a Middle High German loan (<i>buode</i> → German <b>Bude</b>; the same word reached English as <i>booth</i> via Old Norse). Behind the Germanic sits PIE <span class="mono">*bʰuH-</span> "to be, to grow, to dwell" — the root of Latin <b>fuī</b> → Spanish <b>fue, fuiste</b>, of Greek <i>phýein</i>, and of English <i>be</i> and <i>build</i>. To build is to cause to be.</dd>
+        <dt>Rodzina</dt><dd><span class="pl">budowa</span> = construction, a building site (zero-suffix noun) · <span class="pl">budynek</span> = a building · <span class="pl">budowniczy</span> = a builder · <span class="pl">przebudowa</span> = a rebuild, conversion · <span class="pl">odbudowa</span> = reconstruction — the word for what Poland did to Gdańsk and Warsaw after 1945, and you can read it: <b>od-</b> "back" + <i>budowa</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[buˈdɔ.vatɕ]</span> — boo-DO-vach. Stress penultimate throughout the paradigm except the past plurals with clitics: <i>bu-do-WA-li</i> but <i>zbu-do-WA-liś-my</i> — stress on the antepenult. §3A explains that oddity, and it is the best evidence for the whole theory.</dd>
+      </dl><div class="hook"><b>Hook:</b> budować ~ Latin <i>fuī</i> ~ Spanish <b>fue</b>. And <b>odbudowa</b> — "re-building" — is the single most Polish noun of the twentieth century.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>A. Czas przeszły — the past tense</h3>
+  <p>Polish has one past tense. Not three, as Spanish effectively has; one. All the work that Spanish
+  splits between <i>construía</i> and <i>construyó</i> is done in Polish by <b>aspect</b>, which you
+  already own. That is the good news, and it is very good news.</p>
+  <p>The bad news, or rather the strange news, is that the Polish past tense agrees with the
+  <b>gender</b> of its subject. <i>Statek płynął</i> but <i>śruba płynęła</i> but <i>zboże płynęło</i>.
+  Verbs do not do this in Spanish or English. To use the tense confidently you need to know why it
+  happens, because the reason predicts every irregularity.</p>
+
+  <div class="rule"><b>The mechanism: it is not a tense, it is an adjective plus a hidden verb.</b>
+  Proto-Slavic had no simple past. It expressed the perfect with a participle — the
+  <b>l-participle</b>, an adjective in <b>-ł-</b> meaning roughly "having done" — plus the present
+  tense of <i>to be</i>: <span class="mono">*byłъ jesmь</span>, "I am [one who has] been". Being an
+  adjective, the participle agreed with its subject in gender and number. Polish then lost the
+  auxiliary as a separate word: <i>jesm, jeś, jesmy, jeście</i> shrank to the endings
+  <b>-m, -ś, -śmy, -ście</b> and fused onto the participle. The third person had no auxiliary at all,
+  which is why <b>3rd person forms carry no personal ending</b> — <i>był</i>, <i>była</i>, <i>byli</i>,
+  full stop.
+  <br><br>Everything follows from this. The gender agreement is participle agreement. The missing
+  third-person ending is a missing auxiliary. And the endings are still <b>clitics</b>, not real
+  endings — which you can prove, and Poles do, three ways below.</div>
+
+  <h4>The forms</h4>
+  <p>Take the infinitive, drop <b>-ć</b>, add <b>-ł-</b>, then the gender/number marker, then the
+  person clitic. <span class="mono">budowa|ć → budowa + ł + a + m → budowałam</span>.</p>
+  <table class="g">
+    <tr><th>Osoba</th><th>Rodzaj męski</th><th>Rodzaj żeński</th><th>Rodzaj nijaki</th></tr>
+    <tr><td>ja</td><td>budowa<b>łem</b></td><td>budowa<b>łam</b></td><td>—</td></tr>
+    <tr><td>ty</td><td>budowa<b>łeś</b></td><td>budowa<b>łaś</b></td><td>—</td></tr>
+    <tr><td>on / ona / ono</td><td>budowa<b>ł</b></td><td>budowa<b>ła</b></td><td>budowa<b>ło</b></td></tr>
+  </table>
+  <table class="g">
+    <tr><th>Liczba mnoga</th><th>Męskoosobowy <span class="gloss">(virile)</span></th><th>Niemęskoosobowy <span class="gloss">(everything else)</span></th></tr>
+    <tr><td>my</td><td>budowa<b>liśmy</b></td><td>budowa<b>łyśmy</b></td></tr>
+    <tr><td>wy</td><td>budowa<b>liście</b></td><td>budowa<b>łyście</b></td></tr>
+    <tr><td>oni / one</td><td>budowa<b>li</b></td><td>budowa<b>ły</b></td></tr>
+  </table>
+  <p><b>być</b>, which you need most: <i>byłem/byłam · byłeś/byłaś · był/była/było · byliśmy/byłyśmy ·
+  byliście/byłyście · byli/były</i>. And <i>nie ma</i> "there is no" has the past <b>nie było</b>,
+  invariable, still governing the genitive: <span class="pl">nie było handlu</span>.</p>
+
+  <div class="rule"><b>Męskoosobowy — the virile plural.</b> Polish splits the plural in two, and the
+  line is not masculine/feminine but <b>"at least one male human"</b> versus <b>everything else in the
+  universe</b>. <i>Kupcy budowa<b>li</b></i> — merchants, male humans. <i>Statki płynę<b>ły</b></i>
+  — ships. <i>Kobiety budowa<b>ły</b></i> — women, non-virile. <i>Żurawie pracowa<b>ły</b></i> —
+  cranes, whether birds or machines. A single man in a group of a thousand women takes the virile
+  form. There is no analogue in Spanish; it is not politeness or logic, it is a grammatical class,
+  and it will follow you into the nominative plural (<i>kupcy</i> vs <i>statki</i>) and the
+  adjectives (<i>bogaci kupcy</i> vs <i>bogate miasta</i>).</div>
+
+  <h4>Three proofs that the endings are clitics</h4>
+  <p><b>1. They move.</b> The personal ending can detach from the verb and attach to almost any
+  earlier word in the clause: <i>Gdzie <b>byłeś</b>?</i> = <i>Gdzie<b>ś</b> był?</i>; <i>Czy już
+  zrobiłeś?</i> = <i>Czyś już zrobił?</i>. A real inflectional ending cannot do that. The mobile
+  version is old-fashioned or literary today, but it is fully grammatical and you will meet it.</p>
+  <p><b>2. They are invisible to stress.</b> Polish stresses the penultimate syllable — always.
+  Except: <i>bu-do-<b>WA</b>-liś-my</i>, <i>zro-<b>BI</b>-liś-cie</i>, stressed on the
+  <i>ante</i>penultimate. The clitic is not counted, because phonologically it is still a separate
+  little word riding on the back of the participle. This exception is not a quirk to memorise; it is
+  a thousand-year-old fingerprint.</p>
+  <p><b>3. The conditional splits them apart.</b> <i>zrobił<b>by</b>m</i> "I would do" — the
+  conditional particle <b>by</b> wedges itself <i>between</i> the participle and the person clitic.
+  Only a clitic could be pushed aside like that.</p>
+
+  <div class="rule"><b>Aspect in the past — your Spanish is an asset here, with one warning.</b>
+  <br>· <span class="pl">Kupcy budowali spichlerze.</span> — The merchants were building / used to
+  build granaries. Background, process, habit. ≈ <i>construían</i>.
+  <br>· <span class="pl">Kupcy zbudowali spichlerz.</span> — The merchants built a granary. A single
+  completed event. ≈ <i>construyeron</i>.
+  <br>Narration works exactly as in Spanish: imperfective lays down the scenery, perfective moves the
+  plot. <b>The warning:</b> in Spanish this contrast lives only in the past tense and is carried by
+  the endings. In Polish it lives in the <i>verb itself</i>, in every tense, and is carried by a
+  different word. That is why you had to learn aspect on Day 2 before you could have a past tense at
+  all — and it is why <i>zbudowali</i> is not "a past form of budować" but the past of a
+  <i>different verb</i>.</div>
+
+  <h4>The -nąć verbs and the ą/ę alternation, third sighting</h4>
+  <p><b>płynąć</b> gives <i>płyn<b>ął</b> · płyn<b>ęła</b> · płyn<b>ęło</b> · płyn<b>ęli</b> ·
+  płyn<b>ęły</b></i>. Same nasal vowel, two shapes, and the distribution is the one you already know
+  from <i>ząb/zęba</i> (Day 2) and <i>błąd/błędu</i> (Day 3): <b>ą in a closed final syllable,
+  ę before a following vowel</b>. In <i>płynął</i> the syllable is closed by <b>-ł</b> and word-final;
+  in <i>płynęła</i> a vowel follows. This is now three independent confirmations of one rule. Treat
+  it as a rule, not a list.</p>
+  <p class="gloss">Pronunciation footnote: after a consonant, a final masculine <b>-ł</b> often
+  disappears in speech — <i>mógł</i> is said [muk], <i>niósł</i> is said [ɲus]. After a vowel, as in
+  <i>był</i> [bɨw] and <i>płynął</i> [ˈpwɨnɔw], it is fully pronounced as [w].</p>
+
+  <h3>B. Biernik — the accusative</h3>
+  <p>The accusative is the direct object: what the verb does its work on. It answers
+  <b>kogo? co?</b> — "whom? what?" — and it is the case Polish uses least
+  interestingly and most often. Three of its four ending patterns are "do nothing", which is why it
+  has been safe to postpone. The fourth is the interesting one.</p>
+
+  <table class="g">
+    <tr><th>Rodzaj</th><th>Biernik = ?</th><th>Przykłady</th></tr>
+    <tr><td>żeński w -a</td><td><b>-ę</b></td><td>rzeka → rzek<b>ę</b> · wojna → wojn<b>ę</b> · śruba → śrub<b>ę</b> · suwmiarka → suwmiark<b>ę</b> · tolerancja → tolerancj<b>ę</b></td></tr>
+    <tr><td>żeński spółgłoskowy</td><td>= mianownik</td><td>stal · moc · część · długość <span class="gloss">(nothing happens)</span></td></tr>
+    <tr><td>nijaki</td><td>= mianownik</td><td>zboże · miasto · koło · morze · narzędzie <span class="gloss">(nothing happens, ever)</span></td></tr>
+    <tr><td>męski <b>nieżywotny</b></td><td>= mianownik</td><td>statek · handel · spichlerz · żagiel · wymiar · port</td></tr>
+    <tr><td>męski <b>żywotny</b></td><td>= <b>dopełniacz</b></td><td>kupiec → kupc<b>a</b> · inżynier → inżynier<b>a</b> · żuraw <span class="gloss">(bird)</span> → żurawi<b>a</b></td></tr>
+    <tr><td>przymiotnik</td><td>f. <b>-ą</b> · n. <b>-e</b> · m. inan. <b>-y/-i</b> · m. anim. <b>-ego</b></td><td>bogat<b>ą</b> rzekę · wielk<b>ie</b> miasto · now<b>y</b> spichlerz · bogat<b>ego</b> kupca</td></tr>
+  </table>
+
+  <div class="rule"><b>Why animate masculines steal the genitive — and why you already know this
+  trick.</b> In Proto-Slavic the masculine nominative singular <span class="mono">*-ъ</span> and the
+  accusative singular <span class="mono">*-ъ</span> fell together. For a ship or a granary this is
+  harmless: word order sorts it out, which is exactly the point Day 2 made about SVO becoming
+  obligatory where the endings go silent. But for a <i>merchant</i> it is dangerous, because a
+  merchant can plausibly be either the one doing or the one done to. So Slavic reached for the
+  nearest distinct form — the genitive — and pressed it into service as an accusative for animates.
+  <br><br>Linguists call this <b>differential object marking</b>: marking objects that are high on
+  the animacy scale differently from objects that are low on it. And Spanish did the very same thing
+  from a completely independent starting point: <i>Veo la casa</i> but <i>Veo <b>a</b> Juan</i>. The
+  <i>a personal</i> and the Polish animate accusative are the same idea in different clothing. When
+  you feel the urge to put <i>a</i> before a person, put the noun in the genitive instead.</div>
+
+  <div class="rule"><b>The one confusion to prevent: -ę versus -ą.</b> Feminine <i>-a</i> nouns take
+  <b>-ę</b> in the accusative and <b>-ą</b> in the instrumental. The letters look alike and the
+  cases are both frequent, so build the contrast as a pair from the start:
+  <br>· <span class="pl">Mierzę śrub<b>ę</b>.</span> — I am measuring the screw. <i>(object)</i>
+  <br>· <span class="pl">Mierzę śrub<b>ą</b>.</span> — I am measuring with the screw. <i>(instrument)</i>
+  <br>· <span class="pl">Zboże płynęło rzek<b>ą</b>.</span> — The grain travelled by river.
+  <br>· <span class="pl">Kupcy znali rzek<b>ę</b>.</span> — The merchants knew the river.
+  <br>Both endings are nasal vowels: <b>ę</b> is a nasalised [ɛ], <b>ą</b> a nasalised [ɔ]. In careful
+  speech the difference is unmissable. In ordinary speech final <b>-ę</b> loses most of its nasality
+  and becomes plain [ɛ], which actually makes the two <i>easier</i> to distinguish, not harder.
+  Adjectives, remember, use <b>-ą</b> for both: <i>bogatą rzekę</i>.</div>
+
+  <h4>What else triggers the accusative</h4>
+  <p><b>przez</b> + biernik. Two senses, both in today's reading. Spatial: <i>przez morze</i>
+  "across / through the sea". Causal: <i>przez wojnę</i> "because of the war" — and note that Polish
+  reserves <i>przez</i> for causes with a <b>negative</b> flavour, where a neutral cause would take
+  <i>z powodu</i> + genitive.</p>
+  <p><b>Motion versus position.</b> This closes a loop opened on Day 1. The prepositions <i>w</i> and
+  <i>na</i> take the <b>locative</b> for a static "where?" and the <b>accusative</b> for a dynamic
+  "where to?":</p>
+  <table class="g">
+    <tr><th>Pytanie</th><th>Przypadek</th><th>Przykład</th></tr>
+    <tr><td>gdzie? <span class="gloss">where</span></td><td>miejscownik</td><td>Statek jest <b>w porcie</b>. · Zboże jest <b>na statku</b>.</td></tr>
+    <tr><td>dokąd? <span class="gloss">where to</span></td><td>biernik</td><td>Statek płynie <b>w morze</b>. · Kupiec idzie <b>na statek</b>.</td></tr>
+    <tr><td>skąd? <span class="gloss">where from</span></td><td>dopełniacz</td><td>Statek płynie <b>z portu</b>. · <b>do Gdańska</b>.</td></tr>
+  </table>
+  <p><b>And negation undoes it.</b> Day 2 told you that <i>nie</i> converts an object to the
+  genitive; now you can see what it converts <i>from</i>. <span class="pl">Kupcy budowali
+  spichlerz</span> (acc.) → <span class="pl">Kupcy nie budowali spichlerz<b>a</b></span> (gen.).
+  <span class="pl">Miasto miało handel</span> → <span class="pl">Miasto nie miało handl<b>u</b></span>.
+  The accusative is the only case negation touches; a genitive or instrumental stays exactly as it
+  is.</p>
+
+  <div class="rule"><b>Word order, fourth instalment.</b> You now have four cases with distinct
+  endings, and the consequence is that Polish sentences are reorderable for emphasis with almost no
+  loss. <i>Kupcy budowali spichlerze</i> · <i>Spichlerze budowali kupcy</i> ("it was the merchants
+  who built the granaries") · <i>Budowali kupcy spichlerze</i> (marked, archaic, poetic). All three
+  are parseable because <i>kupcy</i> can only be nominative plural and <i>spichlerze</i> can only be
+  accusative-or-nominative plural of an inanimate — and if <i>kupcy</i> has claimed the subject slot,
+  nothing is left for <i>spichlerze</i> but the object. The default remains
+  <b>known information first, new information last</b>. In the reading below, count how many
+  sentences end on the word that carries the news.</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Six sentences, all in the past tense. Every noun in them is either from today or
+  from Days 1–3. Read aloud first, then click.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. W piętnastym wieku Gdańsk był bogatym miastem.</div>
+      <div class="t">In the fifteenth century Gdańsk was a rich city.</div>
+      <div class="n">Three days of grammar in seven words. <b>W piętnastym wieku</b> — locative, and <b>wieku</b> takes <b>-u</b> because <i>k</i> is velar (Day 1); the ordinal agrees, <i>piętnastym</i>. <b>był</b> — past of <i>być</i>, masculine, because <i>Gdańsk</i> is masculine; no personal ending, because the third person never had an auxiliary to shrink. <b>bogatym miastem</b> — <i>być</i> + noun predicate takes the <b>instrumental</b> (Day 3, job 4), and the adjective goes into the instrumental with it. If you wrote <i>*był bogate miasto</i>, that is the Day 3 error resurfacing.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Wisła to długa rzeka — zboże płynęło rzeką do portu.</div>
+      <div class="t">The Vistula is a long river — the grain travelled down to the port by river.</div>
+      <div class="n">The <b>to</b> construction, and note it takes the <b>nominative</b>: <i>Wisła to długa rzeka</i>, not <i>*długą rzeką</i>. This is the same guardrail as <i>to jest</i> from Day 3, with <i>jest</i> omitted — a very common Polish equative. Then <b>płynęło</b>: neuter, because <i>zboże</i> is neuter, and <b>ę</b> not <b>ą</b> because a vowel follows. <b>rzeką</b> is a bare instrumental of route (Day 3, job 5) — English needs "by", Polish needs nothing. <b>do portu</b> is genitive (Day 2).</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Kupcy budowali wielkie spichlerze nad rzeką.</div>
+      <div class="t">The merchants built great granaries beside the river.</div>
+      <div class="n"><b>Kupcy … budowali</b> — the virile plural, both in the noun (<i>kupcy</i>, not <i>*kupce</i>) and in the verb (<i>-li</i>, not <i>-ły</i>), because merchants are male humans. Compare sentence 4. <b>wielkie spichlerze</b> is the accusative plural, identical to the nominative because the noun is masculine inanimate — nothing happens, as promised. <b>nad rzeką</b> is <i>nad</i> + instrumental, Day 3's static-position function. Imperfective <i>budowali</i>: this is scenery, a practice sustained over generations, not one event.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Statek ze zbożem popłynął przez morze — statki miały wtedy tylko żagle.</div>
+      <div class="t">A ship laden with grain sailed off across the sea — ships had only sails in those days.</div>
+      <div class="n"><b>ze zbożem</b> — <i>z</i> + instrumental for accompaniment (Day 3), and the preposition appears as <b>ze</b> because <i>zbożem</i> opens with the cluster <i>zb-</i>; Polish inserts the vowel to keep the cluster sayable, exactly as in <i>ze stali</i> (Day 1). <b>popłynął</b> — perfective, one completed departure, masculine, with <b>ą</b> in the closed final syllable. <b>przez morze</b> — <i>przez</i> + accusative, and <i>morze</i> is neuter so it does not change. <b>statki miały</b> — non-virile plural <i>-ły</i>, because ships are not men. Set this beside <i>kupcy budowali</i> in the line above; that contrast is the whole virile system.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Wtedy żuraw w porcie pracował bez silnika, bo to była maszyna z drewna.</div>
+      <div class="t">In those days the crane in the port worked without an engine, because it was a machine made of wood.</div>
+      <div class="n"><b>pracował bez silnika</b> — Day 2's genitive after <i>bez</i>, and Day 2's <i>-ować</i> verb now in the past on its infinitive stem. <b>to była maszyna</b> — the past of <i>to jest</i>, and it keeps the <b>nominative</b>: <i>maszyna</i>, not <i>*maszyną</i>. But notice that <i>była</i> is feminine, agreeing with <i>maszyna</i> and not with the invariable <i>to</i> — the participle looks past the dummy pronoun to the real predicate. <b>z drewna</b> is <i>z</i> + genitive, "made of" — set it against <i>ze zbożem</i> in the previous sentence and you have Day 3's minimal pair in consecutive lines.</div></div>
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Przez wojnę nie było już handlu, ale potem inżynierowie zbudowali nowy port.</div>
+      <div class="t">Because of the war there was no more trade, but afterwards engineers built a new port.</div>
+      <div class="n"><b>Przez wojnę</b> — <i>przez</i> + accusative in its causal sense, and <i>wojna → wojnę</i> is today's feminine ending doing real work. <b>nie było handlu</b> — the past of <i>nie ma</i>: invariably neuter <i>było</i> (there is no subject for it to agree with) and still governing the genitive, <i>handlu</i> with the fleeting <i>-e-</i> gone. <b>zbudowali</b> — perfective, virile (<i>inżynierowie</i>), one completed act closing the narrative; the imperfective <i>budowali</i> here would say they were busy building and tell you nothing about whether a port exists. And the sentence ends on <b>nowy port</b>, the new information, as Day 1 predicted it would.</div></div>
+  </div>
+  <p class="gloss">Click any sentence to reveal its translation and grammar note.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <p class="gloss">Three questions, three different cases in the question word. Say the full answer
+  aloud before revealing it.</p>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Czym był Gdańsk w piętnastym wieku?</div>
+    <div class="qh">What was Gdańsk in the fifteenth century?</div>
+    <div class="a"><span class="pl">Gdańsk był bogatym miastem.</span> — <b>Czym</b> is the instrumental of <i>co</i> (Day 3), and it is asking about a <i>być</i> + noun predicate, so the answer must also be instrumental: <i>miasto → miastem</i>, with the adjective dragged along, <i>bogaty → bogatym</i>. The verb is <b>był</b>, masculine singular, agreeing with <i>Gdańsk</i> — not with <i>miastem</i>. In Polish the past participle always agrees with the <b>subject</b>, never with the predicate noun. Worth saying twice.</div></div>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Co budowali kupcy nad rzeką?</div>
+    <div class="qh">What did the merchants build beside the river?</div>
+    <div class="a"><span class="pl">Kupcy budowali wielkie spichlerze nad rzeką.</span> — <b>Co</b> is the accusative of <i>co</i> — identical to its nominative, because <i>co</i> is inanimate; had the question been about people it would have been <b>kogo budowali?</b>, genitive-shaped. The answer keeps <i>spichlerze</i> unchanged for the same reason, and the verb stays <b>-li</b> because the subject is male humans. Note the question word order: Polish puts the interrogative first and is then free with the rest, so <i>Co kupcy budowali…?</i> is equally correct and slightly more neutral.</div></div>
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Czego nie było przez wojnę?</div>
+    <div class="qh">What was there none of because of the war?</div>
+    <div class="a"><span class="pl">Przez wojnę nie było handlu.</span> — Two cases pulling in opposite directions in one short sentence. <b>Czego</b> is the genitive of <i>co</i> (Day 2), forced by <i>nie było</i> — negation takes the genitive in the past exactly as it does in the present. <b>Przez wojnę</b>, meanwhile, is accusative, because <i>przez</i> demands it and negation has no power over a prepositional phrase. And <i>było</i> is neuter regardless of everything, because impersonal <i>nie ma / nie było</i> has no subject at all. Compare Day 3's <i>Bez pomiaru nie ma tolerancji</i> — the same construction, one tense later.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The past tense is a participle, not a tense.</b> Stem + <b>-ł-</b> + gender/number + a person clitic descended from <i>jestem</i>. That single fact explains the gender agreement, the missing third-person ending, the mobile <i>-ś</i>, and the antepenultimate stress in <i>zrobiliśmy</i>.</li>
+    <li><b>Aspect carries what Spanish puts in the endings.</b> <i>budowali</i> ≈ <i>construían</i>, <i>zbudowali</i> ≈ <i>construyeron</i> — but in Polish these are two different verbs, and the distinction runs through every tense, not just the past.</li>
+    <li><b>Męskoosobowy.</b> Polish plurals split into "at least one male human" and "everything else": <i>kupcy budowali</i> against <i>statki płynęły</i>. This is new, it has no Spanish equivalent, and it will reappear in every plural you meet.</li>
+    <li><b>The accusative does nothing three times out of four</b> — neuters, consonant-final feminines and masculine inanimates are unchanged. Learn the two that act: feminine <b>-a → -ę</b>, and masculine animate <b>= genitive</b>.</li>
+    <li><b>Animate objects take the genitive</b> because nominative and accusative had fallen together and the language needed to keep the doer apart from the done-to. This is Spanish's <i>a personal</i>, arrived at independently. <i>Widzę kupca</i> = <i>Veo a Juan</i>.</li>
+    <li><b>-ę is the object, -ą is the tool.</b> <i>Mierzę śrubę</i> / <i>mierzę śrubą</i>. Adjectives take <b>-ą</b> for both, so <i>bogatą rzekę</i> is correct and <i>*bogatę</i> does not exist.</li>
+    <li><b>w / na now have two cases:</b> locative for <i>gdzie?</i>, accusative for <i>dokąd?</i>. Add <b>przez</b> + accusative for "across" and for "because of (something bad)".</li>
+    <li><b>Negation converts the accusative to the genitive</b> — and you can finally see the case it converts <i>from</i>. <i>nie ma</i> → past <b>nie było</b>, still + genitive.</li>
+    <li><b>Alternations held, again.</b> <i>płynął / płynęła</i> is <i>ząb / zęba</i> is <i>błąd / błędu</i>: <b>ą</b> in the closed final syllable, <b>ę</b> before a vowel. Three sightings, one rule. New today: <b>zboże → zbóż</b> (o→ó in the zero-ending genitive plural) and <b>wojna → wojen</b> (a vowel inserted instead) — two different repairs for the same problem.</li>
+    <li><b>The German layer is a historical document.</b> <i>handel, spichlerz, żagiel</i> today; <i>śruba</i> on Day 1, <i>smar</i> on Day 2. Polish commercial, maritime and workshop vocabulary is a stratum deposited by the Hanseatic towns, and <i>spichlerz</i> carries a Latin word (<i>spīca</i>, Spanish <b>espiga</b>) inside the German one.</li>
+    <li><b>And one root ran the whole lesson:</b> <span class="mono">*bogъ</span> "share" → <b>zboże</b> (grain) → <b>bogaty</b> (rich) → <b>Bóg</b>. Gdańsk in 1618 shipped about 118,000 <i>łasztów</i> of grain, roughly a quarter of a million tonnes, some 70% of everything that left the port. Three hundred granaries stood on one island for one reason, and the Polish language wrote that reason into the word for grain.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 5:</b> the rotation reaches <b>geopolitics</b>, and it
+  picks up exactly where today stopped. If a landlocked grain economy has to export through one river
+  mouth, then whoever holds that river mouth holds the country — which is the story of the Baltic
+  from the Sound Dues at Elsinore to the Nord Stream pipelines, and the reason a modern Poland built
+  <b>Gdynia</b> from an empty fishing village in the 1920s. Grammar will slow down deliberately after
+  two heavy days: the <b>plural</b>, properly — nominative plural for all genders, the
+  <i>męskoosobowy</i> split you met today given its full treatment, and the genitive plural, which is
+  where Polish keeps its worst irregularities and which you cannot avoid because <b>numerals from
+  five upwards demand it</b> (<i>pięć milimetrów</i>, <i>sto lat</i>). Expect numbers, countries and
+  directions. Tonight, drill production: conjugate <i>był</i> and <i>zbudował</i> through all six
+  persons in both genders, and say the pair <i>mierzę śrubę / mierzę śrubą</i> until choosing between
+  <b>-ę</b> and <b>-ą</b> costs you nothing.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

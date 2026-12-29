@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dziennik dni — Polski dla inżynierów</title>
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main id="main" class="main">
+<div class="wrap-wide">
+  <header class="page-head">
+    <div class="eyebrow">Nauka · Dziennik dni</div>
+    <h1>Każdy dzień kursu</h1>
+    <p class="lead">Pełny dziennik: temat, nowe słownictwo, gramatyka, fakty, etymologia, co było trudne i co dalej. Kliknij dzień, aby go rozwinąć.</p>
+  </header>
+  <div class="grid g4" id="stats"></div>
+  <div class="toolbar section" style="margin-bottom:12px">
+    <input class="input" id="q" type="search" placeholder="Szukaj w dzienniku (słowo, temat, gramatyka)…" aria-label="Szukaj w dzienniku">
+    <select class="input" id="cat" aria-label="Temat"><option value="all">wszystkie tematy</option></select>
+    <button class="btn" type="button" id="order">Najnowsze najpierw</button>
+    <button class="btn" type="button" id="expand">Rozwiń wszystko</button>
+  </div>
+  <div class="small muted" id="count"></div>
+  <div id="list"></div>
+</div>
+</main>
+<script src="assets/evaluate.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PDI = window.PDI, $ = PDI.$, esc = PDI.esc, E, days = [], newest = true, expanded = false;
+  var MAIN = ["Topic", "Review quiz", "New vocabulary", "Grammar covered", "Facts learned", "Etymology", "Difficulty assessment", "Next session focus"];
+  var LBL = { "Topic": "Temat", "Review quiz": "Quiz powtórkowy", "New vocabulary": "Nowe słownictwo", "Grammar covered": "Gramatyka", "Facts learned": "Fakty",
+    "Etymology": "Etymologia", "Difficulty assessment": "Trudności", "Next session focus": "Następna sesja" };
+  var CATS = { marine: "Technika morska", mechanical: "Mechanika", general: "Inżynieria ogólna", maritime: "Historia morska", geo: "Geopolityka", polish: "Historia Polski", review: "Powtórka" };
+  function md(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(„"])\*([^*\n]+)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>"); }
+  function body(d) {
+    var f = d.fields.slice().sort(function (a, b) { return MAIN.indexOf(a.label) - MAIN.indexOf(b.label); });
+    return f.map(function (x) { return '<div style="margin-top:12px"><div class="label">' + (LBL[x.label] || esc(x.label)) + '</div><div class="small" style="margin-top:3px;line-height:1.6">' + md(x.text) + "</div></div>"; }).join("") +
+      '<div class="row" style="margin-top:14px"><a class="btn small primary" href="lesson.html?d=' + d.day + '">Otwórz lekcję →</a><a class="btn small" href="vocabulary.html?d=' + d.day + '">Słownictwo tego dnia</a><a class="btn small" href="exercises.html?day=' + d.day + '">Ćwiczenia z tej lekcji</a></div>';
+  }
+  function render() {
+    var term = PDI.plain($("#q").value.trim()), c = $("#cat").value;
+    var rows = days.filter(function (d) { var L = E.data.lByDay[d.day] || {}; return (c === "all" || L.cat === c) && (!term || d.search.indexOf(term) >= 0); });
+    if (newest) rows = rows.slice().reverse();
+    $("#count").textContent = rows.length + " / " + days.length + " dni";
+    var html = "", last = null;
+    rows.forEach(function (d) {
+      var L = E.data.lByDay[d.day] || {}, blk = Math.floor((d.day - 1) / 7);
+      if (blk !== last) { html += '<div class="label" style="margin:26px 0 8px">Dni ' + (blk * 7 + 1) + "–" + (blk * 7 + 7) + "</div>"; last = blk; }
+      html += '<div class="card" style="padding:0;margin:10px 0;overflow:hidden" id="d' + d.day + '"><button type="button" class="li" style="padding:14px 18px" aria-expanded="' + expanded + '" data-day="' + d.day + '">' +
+        '<span class="num-col">' + d.day + '</span><span class="main-col"><span class="t serif" style="font-size:18px;display:block">' + esc(L.pl || "") + ' <span class="muted" style="font-weight:400;font-family:var(--sans);font-size:14px">/ ' + esc(L.en || "") + "</span></span>" +
+        '<span class="s">' + PDI.fmtDate(d.date) + " · sesja " + d.session + (L.cat ? " · " + (CATS[L.cat] || L.cat) : "") + (L.quiz ? " · quiz" : "") + "</span></span>" + PDI.icon("arrow") + "</button>" +
+        '<div class="' + (expanded ? "" : "hidden") + '" data-body style="padding:0 18px 18px;border-top:1px solid var(--line)">' + (expanded ? body(d) : "") + "</div></div>";
+    });
+    $("#list").innerHTML = html || PDI.emptyState("Brak wyników", "", "backlog");
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    Promise.all([PDI.boot(["light"]), PDI.load("sessions")]).then(function (r) {
+      E = r[0]; days = r[1].sessions;
+      days.forEach(function (d) { var L = E.data.lByDay[d.day] || {}; d.search = PDI.plain(d.day + " " + (L.pl || "") + " " + (L.en || "") + " " + d.fields.map(function (f) { return f.text; }).join(" ")); });
+      var quiz = E.data.lessons.filter(function (l) { return l.quiz; }).length;
+      $("#stats").innerHTML = [["Dni w dzienniku", days.length], ["Pierwszy dzień", days.length ? PDI.fmtDate(days[0].date) : "—"], ["Ostatni dzień", days.length ? PDI.fmtDate(days[days.length - 1].date) : "—"], ["Dni z quizem", quiz]]
+        .map(function (s) { return '<div class="card stat"><div class="k">' + s[0] + '</div><div class="v" style="font-size:22px">' + s[1] + "</div></div>"; }).join("");
+      Object.keys(CATS).forEach(function (k) { $("#cat").insertAdjacentHTML("beforeend", '<option value="' + k + '">' + CATS[k] + "</option>"); });
+      render();
+      $("#list").onclick = function (e) {
+        var b = e.target.closest("[data-day]"); if (!b) return;
+        var d = days.filter(function (x) { return x.day === +b.getAttribute("data-day"); })[0], box = b.nextElementSibling;
+        if (!box.innerHTML) box.innerHTML = body(d);
+        var open = box.classList.toggle("hidden") === false; b.setAttribute("aria-expanded", open);
+      };
+      $("#q").addEventListener("input", render); $("#cat").onchange = render;
+      $("#order").onclick = function () { newest = !newest; this.textContent = newest ? "Najnowsze najpierw" : "Od pierwszego dnia"; render(); };
+      $("#expand").onclick = function () { expanded = !expanded; this.textContent = expanded ? "Zwiń wszystko" : "Rozwiń wszystko"; render(); };
+      if (location.hash) { var el = document.querySelector(location.hash); if (el) { el.querySelector("[data-day]").click(); el.scrollIntoView(); } }
+    }).catch(function (e) { $("#list").innerHTML = PDI.errorState(e.message); });
+  });
+})();
+</script>
+</body>
+</html>

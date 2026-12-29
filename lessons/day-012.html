@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 12 — Gaz i rurociąg</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 12 — Gaz i rurociąg <span class="en">/ Gas and the pipeline</span></h1>
+  <div class="meta">Cykl: <b>Geopolityka</b> · Sesja <b>12</b> · Gramatyka: <b>tryb przypuszczający + <i>żeby</i></b> · <b>QUIZ</b> (Dni 10–11)</div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Powtórka / Review quiz — Dni 10–11</h2>
+  <p class="gloss">Eight items over the passive, the impersonal, the relative pronoun and the
+  conjunctions. Say each answer aloud before clicking. If more than three fail, skip §3 today, re-read
+  Day 11's §3A, and rewrite yesterday's six sentences with the relative clauses split out.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Przetłumacz oba: „The valve is closed" i „The valve was closed by the operator".</div>
+    <div class="a"><span class="pl">Zawór jest zamknięty.</span> <span class="gloss">— stan; hiszp. <i>está cerrado</i></span><br><span class="pl">Zawór został zamknięty przez operatora.</span> <span class="gloss">— zdarzenie; hiszp. <i>fue cerrado</i></span><br><b>być</b> for the state, <b>zostać</b> for the event, exactly as Spanish splits <i>estar</i> from <i>ser</i>. The agent takes <b>przez + BIERNIK</b>, and <i>operator</i> is masculine personal, so its accusative is the genitive form <i>operatora</i>.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Zamień na bezosobnik: <i>Robotnicy zbudowali statek.</i> Potem zaprzecz.</div>
+    <div class="a"><span class="pl">Zbudowano statek.</span> → <span class="pl">Nie zbudowano statku.</span><br><b>zbudowano</b> is invariable — no gender, no number, no subject — and <i>statek</i> stays an <b>accusative object</b>, which is the strange and essential point. Then negation converts it to the <b>dopełniacz</b>, as it converts every accusative. <span class="gloss">Check yourself: the plural is <i>zbudowano statki</i>, with the verb unchanged. Spanish must say <i>se construyeron</i>.</span></div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Wstaw <i>który</i> we właściwej formie: okręt, ___ dowodził Dickmann · okręt, na ___ walczyli · flota, ___ zwyciężyła · żołnierze, ___ walczyli.</div>
+    <div class="a"><span class="pl">okręt, <b>którym</b> dowodził Dickmann</span> <span class="gloss">(narzędnik — <i>dowodzić czymś</i>)</span><br><span class="pl">okręt, <b>na którym</b> walczyli</span> <span class="gloss">(miejscownik — <i>na</i> + miejsc.; przyimek PRZED zaimkiem)</span><br><span class="pl">flota, <b>która</b> zwyciężyła</span> <span class="gloss">(rodzaj żeński, mianownik)</span><br><span class="pl">żołnierze, <b>którzy</b> walczyli</span> <span class="gloss">(mianownik męskoosobowy)</span><br>Gender and number from the antecedent; case from its own clause. Four items, four cases, one rule.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">4. Jaka jest różnica: <i>statek</i> czy <i>okręt</i>?</div>
+    <div class="a"><b>statek</b> = any vessel — merchantman, ferry, tanker. <b>okręt</b> = a <b>warship</b>. English has no equivalent distinction and Polish will not let you avoid it: <i>statek handlowy</i> against <i>okręt wojenny</i>. And Day 1's <i>śruba <b>okrętowa</b></i> is built on the second, which is why the whole discipline is <i>teoria okrętu</i> even when the subject is a bulk carrier.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">5. Gdzie postawisz przecinek? <i>Wiem że okręt zatonął</i> · <i>Chociaż zwyciężyli stracili admirała</i>.</div>
+    <div class="a"><span class="pl">Wiem<b>,</b> że okręt zatonął.</span> · <span class="pl">Chociaż zwyciężyli<b>,</b> stracili admirała.</span><br>A comma before <b>every</b> subordinate clause, with no exceptions — and if the subordinate clause comes first, the comma goes at its end. There is no restrictive/non-restrictive judgement to make, unlike English and Spanish.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">6. <i>Bo</i> czy <i>ponieważ</i>? Which can begin a sentence?</div>
+    <div class="a">Only <b>ponieważ</b> (and <i>gdyż</i>). <i>Bo</i> is conversational and can stand only <b>after</b> the main clause. <span class="pl">Ponieważ Szwedzi blokowali port, król kupił statki.</span> — correct. <span style="color:var(--accent)">*Bo Szwedzi blokowali port, król kupił statki.</span> — not.<br>Also worth checking: <b>że</b> reports a fact, <b>czy</b> reports a question. <i>Wiem, że zatonął</i> against <i>Nie wiem, czy zatonął</i>.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">7. Dwa przeczenia, dwa różne wyniki. Wyjaśnij: <i>Projekt nie został przyjęty, bo nie obliczono powierzchni.</i></div>
+    <div class="a"><b>projekt</b> is untouched — it is the <b>subject</b> of a passive, in the mianownik, and negation has no power over subjects.<br><b>powierzchni</b> has moved — it is the <b>object</b> of the impersonal <i>obliczono</i>, a real accusative, so negation converts it to the <b>dopełniacz</b>.<br>One sentence, two negations, opposite outcomes, and the difference is entirely whether the noun is a subject or an object.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">8. <b>Priorytet.</b> <i>Zawór jest zamknięty</i> — dlaczego nie <i>*zamkniętym</i>?</div>
+    <div class="a">Because a <b>participle is an adjective</b>, and <i>być</i> + a bare adjective takes the <b>MIANOWNIK</b>. The instrumental appears only with a noun-phrase predicate. This is the same rule that governs <i>statek jest stateczny</i>, <i>praca była ciężka</i>, <i>to jest trudny język</i> — now on its fifteenth rehearsal since Day 3, and today extended to participles, which is where beginners most often let it slip.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Yesterday: a country on the Baltic whose economy ran through a harbour mouth that a foreign fleet
+  could sit in. Today: the same problem, four centuries on, with the cargo running the other way and
+  underground.</p>
+  <p>Poland's post-1989 energy position was straightforward and uncomfortable — nearly all of its
+  natural gas and most of its crude arrived from one direction, through pipelines built when the
+  supplier and the customer were in the same bloc. The two projects that changed it are both maritime:
+  the <b>LNG terminal at Świnoujście</b>, opened in 2015, which lets gas arrive by sea from anywhere
+  with a liquefaction plant, and <b>Baltic Pipe</b>, opened on 27 September 2022 and running at full
+  capacity from 30 November that year, which brings Norwegian shelf gas across the Danish straits — the
+  same straits that Day 5's Sound Dues were levied in.</p>
+  <p>So today's vocabulary is the vocabulary of dependence and supply, and it reuses more of your own
+  than any lesson so far: <i>rurociąg</i> is Day 9's <i>rura</i>, <i>złoże</i> is Day 2's <i>łoże</i>,
+  <i>dostawa</i> is Day 10's <i>stawiać</i>, <i>bezpieczeństwo</i> was named in Day 9.</p>
+  <p>The grammar is the <b>last mood in the language</b>. You have had the indicative since Day 1 and
+  the imperative since Day 8; today is the <b>tryb przypuszczający</b>, the conditional — <i>bym, byś,
+  by</i> — which lets you say what would happen, what would have happened, and, far more usefully,
+  <i>chciałbym</i>: "I would like". And with it comes <b>żeby</b>, the purpose conjunction that Day 11
+  deliberately held back, because the two are made of the same peculiar ingredient — <b>a past-tense
+  form with no past meaning whatsoever</b>.</p>
+  <p class="gloss">Day 4 showed you <i>zrobiłbym</i> once, as evidence that the past-tense person
+  endings are clitics rather than inflections. Eight days later, that throwaway example becomes the
+  lesson.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Fourteen items. Two flagged: <b>rurociąg</b> was given inside Day 9's entry for
+  <i>rura</i>, and <b>bezpieczeństwo</b> inside Day 9's reading. Both are given properly here.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gaz</span><span class="e">gas</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>gaz</b> · Dop. sg. <b>gazu</b> <span class="gloss">(-u)</span> · Cel. sg. <b>gazowi</b> · Narz. sg. <b>gazem</b> · <b>Miejsc. sg. gazie</b> <span class="gloss">(z → zi)</span> · Nom. pl. <b>gazy</b> · Dop. pl. <b>gazów</b> · Adj. <b>gazowy</b> · Compound <b>gazociąg</b></dd>
+        <dt>Uwaga</dt><dd>The locative <b>gazie</b> adds <b>z → zi</b> [ʑ] to your palatalisation series — the voiced partner of the <i>s → si</i> you got from <i>czas / czasie</i> on Day 7. The set of dental softenings is now complete: <i>t→ci, d→dzi, s→si, z→zi, n→ni, ł→l, r→rz</i>.<br>Phrases: <span class="pl">gaz ziemny</span> "natural gas" (from <i>ziemia</i> "earth") · <span class="pl">gaz skroplony</span> "liquefied gas", i.e. LNG — and <i>skroplony</i> is a passive participle from Day 9, built on <i>kropla</i> "a drop" · <span class="pl">dostawy gazu</span>.</dd>
+        <dt>Etymologia</dt><dd>A word with a known inventor. The Flemish chemist <b>Jan Baptist van Helmont</b> coined it around 1650, from Greek <b>kháos</b> — the primordial void — to name the wild spirit released from burning charcoal. It went into every European language essentially unchanged: Spanish <b>gas</b>, French <i>gaz</i>, German <i>Gas</i>, Polish <i>gaz</i>. There are very few words in this course whose author is known; this is one.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ɡas]</span> — note the <b>final devoicing</b>: written <i>gaz</i>, said "gas", identical to the Spanish word. The genitive <b>gazu</b> = <span class="mono">[ˈɡa.zu]</span> restores the [z].</dd>
+      </dl><div class="hook"><b>Hook:</b> invented by van Helmont around 1650, out of Greek <i>kháos</i>. And <i>gaz</i> is pronounced exactly like Spanish <b>gas</b>, because Polish devoices final consonants.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ropa</span><span class="e">crude oil</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>ropa</b> · Dop. sg. <b>ropy</b> · <b>Cel./Miejsc. sg. ropie</b> <span class="gloss">(p → pi)</span> · Biern. sg. <b>ropę</b> · Narz. sg. <b>ropą</b> · Adj. <b>ropny</b> · Compound <b>ropociąg</b> "oil pipeline"</dd>
+        <dt>Uwaga</dt><dd>The full term is <b>ropa naftowa</b>, "crude oil" — with the classifying adjective following, Day 2's rule — but in ordinary use <i>ropa</i> alone means crude, and confusingly it <b>also</b> means diesel fuel at a filling station. Refined products are <i>paliwo</i> "fuel", <i>benzyna</i> "petrol", <i>olej napędowy</i> "diesel" formally.<br><b>The other sense is medical:</b> <i>ropa</i> is <b>pus</b>. This is not a coincidence or a homonym — it is the original meaning, and the oil sense grew out of it, because the first Polish crude anyone saw was the thick seepage in the Carpathian foothills of Galicia. <span class="gloss">Ignacy Łukasiewicz distilled kerosene from that seepage in 1853 and lit the first street lamp with it in Lwów; the world's first commercial oil well was drilled at Bóbrka in 1854, five years before Titusville.</span> Poland named the industry after what the stuff looked like coming out of the ground.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈrɔ.pa]</span> — RO-pa, tapped <i>r</i> exactly as in Spanish <i>ropa</i>, which of course means clothing and is entirely unrelated. A rare and useful false friend to be aware of.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>ropa</b> means <b>pus</b> — and crude oil, because that is what the Galician seepage looked like. Not the Spanish <i>ropa</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">złoże</span><span class="e">deposit, field (geological)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>złoże</b> · Dop. sg. <b>złoża</b> · Cel. sg. <b>złożu</b> · Narz. sg. <b>złożem</b> · Miejsc. sg. <b>złożu</b> <span class="gloss">(temat miękki → -u)</span> · Nom./Biern. pl. <b>złoża</b> · <b>Dop. pl. złóż</b> <span class="gloss">(o → ó)</span></dd>
+        <dt>Uwaga</dt><dd>Declines exactly like Day 4's <b>zboże</b> — same shape, same soft <i>ż</i>, same <b>o → ó</b> repair in the genitive plural (<i>zbóż / złóż</i>). Two neuter nouns, one paradigm, eight days apart.<br><b>And the root is Day 2's.</b> <i>Złoże</i> is <b>z-</b> + <b>łoże</b> "a bed" — the same <i>łoże</i> that gave you <b>łożysko</b>, the bearing, which Day 2 explained as "bed" + the place-suffix <i>-ysko</i>, and which also means a riverbed. So a geological deposit is "a laid-down bed", which is precisely what a stratum is. Bearing, riverbed, placenta and gas field are one word.<br>Phrases: <span class="pl">złoża gazu na Szelfie Norweskim</span> · <span class="pl">złoża węgla</span> "coal deposits", which is tomorrow's subject.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈzwɔ.ʐɛ]</span> — ZWO-zhe. The initial <b>zł</b> = [zw] is a cluster Spanish forbids entirely. Genitive plural <b>złóż</b> = <span class="mono">[zwuʂ]</span> — one syllable, and the final <b>ż devoices to [ʂ]</b>, so it rhymes with nothing in Spanish at all.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>łoże</i> = a bed. Day 2's <b>łożysko</b> is a bearing; today's <b>złoże</b> is a stratum. Both are beds — one for a shaft, one for gas.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rurociąg</span><span class="e">pipeline</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>rurociąg</b> · Dop. sg. <b>rurociągu</b> · Cel. sg. <b>rurociągowi</b> · Narz. sg. <b>rurociągiem</b> · Miejsc. sg. <b>rurociągu</b> · Nom. pl. <b>rurociągi</b> · Dop. pl. <b>rurociągów</b> · Siblings <b>gazociąg</b>, <b>ropociąg</b>, <b>wodociąg</b></dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Honest bookkeeping: given inside Day 9's entry for <i>rura</i> as a model compound. Here it is properly, with its family.</span><br>A compound with the linking <b>-o-</b>: <i>rur-</i> + <b>-o-</b> + <i>ciąg</i>, from <b>ciągnąć</b> "to pull, to draw", so a pipeline is "a pipe-run". The second element is fully productive, and the set is worth learning as a block because you can then read any of them on sight:<br><b>rurociąg</b> pipeline (generic) · <b>gazociąg</b> gas pipeline · <b>ropociąg</b> oil pipeline · <b>wodociąg</b> water main, plumbing · <b>ciąg</b> alone "a sequence; a draught (in a chimney); thrust".<br>Note the <b>ą/ę</b> behaviour: <i>ciąg</i> keeps <b>ą</b> throughout the noun (<i>ciągu, ciągi</i>) because the nasal is not in a closed final syllable of an alternating type — but the verb shows <i>ciągnąć / ciągnę</i>. Fourteenth sighting, and this time a non-application.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ru.rɔˈtɕɔŋk]</span> — ru-ro-CHONK. The <b>ą</b> before <i>g</i> is realised [ɔŋ], with a velar nasal — a third realisation to add to [ɔn] before dentals and [ɔm] before labials. And the final <b>g devoices to [k]</b>. So the written <i>-ciąg</i> is said "-chonk".</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>-ciąg</i> = a run, from <i>ciągnąć</i>, to pull. <b>rurociąg, gazociąg, ropociąg, wodociąg</b> — four words, one suffix, and you can now read all of them.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">szelf</span><span class="e">continental shelf</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>szelf</b> · Dop. sg. <b>szelfu</b> · Narz. sg. <b>szelfem</b> · Miejsc. sg. <b>szelfie</b> <span class="gloss">(f → fi)</span> · Nom. pl. <b>szelfy</b> · Adj. <b>szelfowy</b></dd>
+        <dt>Uwaga</dt><dd>A straight English loan — <i>shelf</i> — spelled phonetically, which is what Polish does to almost every twentieth-century borrowing: <i>szelf, komputer, dżinsy, biznes, lider, mecz</i>. Compare the older loans, which came through German and kept German shapes (<i>ster, waga, rura</i>). The spelling tells you the century.<br>The locative <b>szelfie</b> gives you <b>f → fi</b>, completing the labial series alongside <i>p → pi</i>, <i>b → bi</i>, <i>w → wi</i>, <i>m → mi</i>. All five labials now have a data point.<br>Phrases: <span class="pl">Szelf Norweski</span> "the Norwegian Shelf", where Baltic Pipe's gas comes from · <span class="pl">szelf kontynentalny</span> · <span class="pl">wydobycie na szelfie</span> "offshore extraction", with tomorrow's <i>wydobycie</i>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ʂɛlf]</span> — one syllable, with <b>sz</b> = [ʂ], the hard retroflex, which is why it is spelled <i>sz</i> and not <i>ś</i>. Do not soften it.</dd>
+      </dl><div class="hook"><b>Hook:</b> a phonetic English loan — and the spelling dates it. <i>Ster</i> and <i>rura</i> came from German centuries ago; <i>szelf</i>, <i>komputer</i> and <i>mecz</i> came from English last century.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dostawa</span><span class="e">delivery, supply</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>dostawa</b> · Dop. sg. <b>dostawy</b> · <b>Cel./Miejsc. sg. dostawie</b> <span class="gloss">(w → wi)</span> · Biern. sg. <b>dostawę</b> · Narz. sg. <b>dostawą</b> · <b>Nom. pl. dostawy</b> · Dop. pl. <b>dostaw</b> · Agent <b>dostawca</b> "supplier"</dd>
+        <dt>Uwaga</dt><dd>Usually plural in this field: <span class="pl">dostawy gazu</span> "gas supplies", <span class="pl">dywersyfikacja dostaw</span> "diversification of supply", <span class="pl">przerwać dostawy</span> "to cut off supplies".<br>The root is Day 10's: <b>do-</b> + <b>stawa</b> ← <b>stawiać</b> "to place" ← <b>stać</b> "to stand" — the same root as Day 1's <i>statek</i>, Day 8's <i>stateczność</i> and Day 10's <i>przedstawiać</i>. A delivery is "a placing-at". Note that <i>dostawca</i> "supplier" is another <b>-ca</b> agent noun of the <i>dowódca</i> and <i>kierowca</i> class, declining with feminine endings in the singular and virile agreement in the plural.<br>Also from <i>stać</i>: <b>dostęp</b> "access", <b>dostateczny</b> "sufficient", <b>dostatek</b> "plenty" — which Day 8 gave you as evidence that <i>statek</i> once meant property.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[dɔˈsta.va]</span> — do-STA-va. Genitive plural <b>dostaw</b> = <span class="mono">[ˈdɔ.staf]</span>, with final devoicing.</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>stać</i> → <i>stawiać</i> → <b>dostawa</b>, "a placing-at". The same root as <i>statek</i>, <i>stateczność</i>, <i>przedstawiać</i>, <i>dostatek</i> — five days of vocabulary on one verb.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dostarczać / dostarczyć</span><span class="e">to supply, to deliver</span><span class="tag v">para aspektowa</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd><b>dostarczać</b> (ndk., III): dostarczam · dostarczasz · <b>dostarczają</b><br><b>dostarczyć</b> (dk., II): dostarczę · dostarczysz · <b>dostarczą</b> → rozkaz. <b>dostarcz!</b><br>Imiesłów bierny: <b>dostarczony</b> · Bezosobnik: <b>dostarczono</b></dd>
+        <dt>Rekcja</dt><dd><b>dostarczać CZEGOŚ (dop.) KOMUŚ (cel.)</b> — or, increasingly in modern usage, <i>coś</i> in the accusative. Both are current; the genitive is the traditional norm and still the safer choice in writing.<br><span class="pl">Norwegia dostarcza gazu Polsce.</span> — genitive <i>gazu</i>, dative <i>Polsce</i>. Note <i>Polsce</i> is the dative of <i>Polska</i>, an adjective-shaped country name, and it is identical to the locative, as every feminine dative is (Day 6).<br>This is the sixth verb on your government list: <i>uczyć się</i> + dop., <i>żądać</i> + dop., <i>wymagać</i> + dop., <i>potrzebować</i> + dop., <i>dziękować</i> + cel., <i>sterować</i>/<i>dowodzić</i> + narz., and now <i>dostarczać</i> taking two cases at once.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[dɔˈstar.tʂatɕ]</span> — do-STAR-chach, with the hard <b>cz</b>, hence <i>dostarczysz</i> with <i>-ysz</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> two cases at once — <i>dostarczać <b>gazu</b> (dop.) <b>Polsce</b> (cel.)</i>. Same double frame as Day 6's <i>dać komuś coś</i>, but with a genitive where you expect an accusative.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zależeć</span><span class="e">to depend <i>(od + genitive)</i></span><span class="tag v">czasownik ndk.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Odmiana</dt><dd>Czas teraź.: <b>zależę · zależysz · zależy · zależymy · zależycie · zależą</b> <span class="gloss">(koniugacja II)</span><br>Przeszły: <b>zależał / zależała / zależały</b> · Imiesłów czynny <b>zależący</b><br>Most often used impersonally in the third person: <b>to zależy</b> "it depends" — one of the most-used phrases in the language.</dd>
+        <dt>Rekcja</dt><dd><b>zależeć OD + DOPEŁNIACZ.</b> <span class="pl">Polska zależała od jednego dostawcy.</span> "Poland depended on one supplier."<br>Note the preposition: <b>od</b>, "from", not <i>na</i>. Spanish says <i>depender <b>de</b></i> and English says "depend <b>on</b>" — and Polish agrees with Spanish, which is the piece of luck. Day 7 named <i>depender de</i> as the model for why verb government must be learned with the verb; here is the case where the two languages happen to match.<br>Contrast <b>polegać na</b> + <b>miejscownik</b> "to rely on", where the preposition <i>is</i> "on". Two near-synonyms, two different prepositions, two different cases.</dd>
+        <dt>Morfologia</dt><dd><b>za-</b> + <b>leżeć</b> "to lie" ← Proto-Slavic <span class="mono">*ležati</span> ← PIE <span class="mono">*legʰ-</span> "to lie down" — the root of English <i>lie</i>, German <i>liegen</i>, and, through Latin <i>lectus</i>, Spanish <b>lecho</b> "a bed".<br>Which closes a circle with today's <i>złoże</i>: <i>łoże</i> "bed" and <i>leżeć</i> "to lie" are the same PIE root in two grades, exactly as yesterday's <i>ciec</i> and <i>toczyć</i> were. So <b>łożysko</b> (D2), <b>złoże</b> (today) and <b>zależeć</b> (today) are one family, and Spanish <i>lecho</i> is a cousin. To depend on something is to lie behind it.<br>Family: <b>leżeć</b>, <b>położenie</b> "position", <b>zależność</b> (below), <b>niezależność</b> "independence", <b>należeć</b> "to belong", <b>przynależność</b>.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[zaˈlɛ.ʐɛtɕ]</span> — za-LE-zhech. Third person <b>zależy</b> = <span class="mono">[zaˈlɛ.ʐɨ]</span>, with <i>-y</i> [ɨ] after the hard <i>ż</i>.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>zależeć od</b> = <i>depender <b>de</b></i> — for once the two languages use the same preposition. And <i>leżeć</i> is PIE <b>*legʰ-</b>, the root of <i>lecho</i> and of Day 2's <b>łożysko</b>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zależność</span><span class="e">dependence; a relationship (math.)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>zależność</b> · Dop./Cel./Miejsc. sg. <b>zależności</b> · Narz. sg. <b>zależnością</b> · Nom. pl. <b>zależności</b> · Adj. <b>zależny</b> · Antonym <b>niezależność</b> "independence"</dd>
+        <dt>Uwaga</dt><dd>Your eighth <b>-ość</b> noun, so the declension costs nothing. Two senses, both useful.<br><b>Political:</b> <i>zależność energetyczna</i> "energy dependence", <i>uzależnienie od gazu</i> — and note that <b>niezależność</b>, "independence", is the word on every Polish monument between 1918 and 1989. It is built with the negative prefix <i>nie-</i> fused to an adjective, exactly as Day 9 described for <i>niezamknięty</i>.<br><b>Mathematical:</b> <i>zależność</i> is the standard word for a functional relationship — <i>zależność ciśnienia od temperatury</i>, "the dependence of pressure on temperature", which is how a Polish textbook labels a graph. Note the double genitive, and note the preposition <i>od</i> carrying over from the verb.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[zaˈlɛʐ.nɔɕtɕ]</span> — za-LEZH-noshch. The middle <b>żn</b> = [ʐn] and the ending <b>-ość</b> = [ɔɕtɕ]: a hard fricative and then two soft consonants, which is a good drill for the hard/soft contrast.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>niezależność</b> — the word on every Polish monument. And in a textbook, <i>zależność y od x</i> is simply the graph's caption.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">bezpieczeństwo</span><span class="e">security, safety</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>bezpieczeństwo</b> · Dop. sg. <b>bezpieczeństwa</b> · Cel. sg. <b>bezpieczeństwu</b> · Narz. sg. <b>bezpieczeństwem</b> · Miejsc. sg. <b>bezpieczeństwie</b> · Adj. <b>bezpieczny</b> · Adv. <b>bezpiecznie</b></dd>
+        <dt>Uwaga</dt><dd><span class="gloss">Honest bookkeeping: given inside Day 9's reading in <i>zawór bezpieczeństwa</i>, and taken apart there only briefly.</span><br>Another <b>-stwo</b> abstract, the seventh of the course after <i>państwo, towarzystwo, bogactwo, językoznawstwo, zwycięstwo, dowództwo</i>.<br><b>The morphology is the interest.</b> <b>bez-</b> "without" (Day 2's preposition, fused as a prefix) + <b>piecz-</b> + <b>-eństwo</b>. The root is <b>piecza</b>, an old word for "care, custody", from Proto-Slavic <span class="mono">*peča</span> ← <span class="mono">*pekti</span> — which is also the verb <b>piec</b> "to bake". The semantic bridge is "to burn" → "to be burned up about something" → "to worry" → "to take care of", the same path English took from <i>care</i> ← Old English <i>caru</i> "sorrow". So security is literally <b>"the state of being without worry"</b>.<br>Family: <b>opieka</b> "care, guardianship", <b>opiekun</b> "a guardian", <b>piec</b> "to bake", <b>piekarz</b> "a baker", <b>piekło</b> "hell" — the burning place.<br>Phrases: <span class="pl">bezpieczeństwo energetyczne</span> "energy security", the phrase this whole lesson exists to teach · <span class="pl">Rada Bezpieczeństwa</span> "the Security Council" · <span class="pl">ze względów bezpieczeństwa</span> "for safety reasons".</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[bɛs.pjɛˈtʂɛɲ.stfɔ]</span> — bes-pye-CHEN-stfo, five syllables. Note <b>bez-</b> devoices to [bɛs] before the voiceless <i>p</i>, exactly as Day 2's <i>bez smaru</i> [bɛs] did. And <b>stw</b> = [stf].</dd>
+      </dl><div class="hook"><b>Hook:</b> <i>piecza</i> = care, from <i>piec</i>, "to bake" — worry as burning. So <b>bezpieczeństwo</b> is "the state of having nothing burning at you".</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">cena</span><span class="e">price</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom. sg. <b>cena</b> · Dop. sg. <b>ceny</b> · <b>Cel./Miejsc. sg. cenie</b> <span class="gloss">(n → ni)</span> · Biern. sg. <b>cenę</b> · Narz. sg. <b>ceną</b> · Nom. pl. <b>ceny</b> · Dop. pl. <b>cen</b> · Verb <b>cenić</b> "to value" · Adj. <b>cenny</b> "valuable"</dd>
+        <dt>Uwaga</dt><dd>A regular hard feminine, identical in shape to <i>godzina</i> and <i>ściana</i>. Phrases: <span class="pl">cena gazu</span> · <span class="pl">ceny rosną / spadają</span> "prices rise / fall" · <span class="pl">za wszelką cenę</span> "at any price" — <i>za</i> + biernik, the fifth <i>za</i> you have met and the same "in exchange for" sense as Day 5's <i>płacić za towar</i>.</dd>
+        <dt>Etymologia</dt><dd>Proto-Slavic <span class="mono">*cěna</span> ← PIE <span class="mono">*kʷeh₁y-</span> "to pay, to atone, to value". The cognates are unexpectedly moral: Greek <i>timḗ</i> "honour, price", Avestan <i>kaēnā</i> "revenge", and Latin <b>poena</b> "a penalty" — which gives Spanish <b>pena</b>, <i>penal</i>, <i>penalidad</i>, and, through French, English <i>pain</i>.<br>So <b>cena</b> and <b>pena</b> are the same PIE root: what a thing costs and what you pay for a wrong were one idea. And Day 5's <i>płacić</i> — from <i>płat</i>, "a piece of cloth" — shows the other way of naming money, by the object rather than the obligation.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈtsɛ.na]</span> — TSE-na. The initial <b>c</b> is [ts], never [s] and never [θ] — this is the rule Spanish speakers break most often, since <i>cena</i> in Spanish begins with [θ] or [s]. Two identical spellings, two different first sounds, and one of the best pronunciation drills in the course.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>cena</b> and Spanish <b>pena</b> are one PIE root — price and penalty were the same idea. But the Polish word begins [ts], not [s]: <i>TSE-na</i>.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rynek</span><span class="e">market; a town square</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>rynek</b> · <b>Dop. sg. rynku</b> <span class="gloss">(fleeting -e-, jedenaste wystąpienie)</span> · Cel. sg. <b>rynkowi</b> · Narz. sg. <b>rynkiem</b> · Miejsc. sg. <b>rynku</b> · Nom. pl. <b>rynki</b> · Dop. pl. <b>rynków</b> · Adj. <b>rynkowy</b></dd>
+        <dt>Uwaga</dt><dd><b>Two senses, and the second is on every Polish postcard.</b> Economically a <i>rynek</i> is a market: <i>rynek gazu</i>, <i>gospodarka rynkowa</i> "market economy", <i>ceny rynkowe</i>. Physically, <b>Rynek</b> with a capital letter is <b>the main square</b> of a Polish town — <i>Rynek Główny</i> in Kraków is the largest medieval town square in Europe, and every town chartered on German law has one.<br>That is not two words but one history: the square <i>was</i> the market, and the abstraction was named after the place, exactly as English "market" does both.</dd>
+        <dt>Etymologia</dt><dd>From Middle High German <b>rinc / ring</b> — the same word as German <i>Ring</i> and English <i>ring</i> — because a chartered town's market place was the <i>ring</i> at its centre, the open space the burgher plots were laid out around. It came in with the wave of town charters on <i>prawo magdeburskie</i>, Magdeburg law, from the thirteenth century onward, which is the same wave that brought Day 4's <i>handel</i>, <i>spichlerz</i> and <i>miasto</i>-as-a-calque-of-<i>Stadt</i>.<br>This is the <b>fourteenth German loan</b> of the course, and it is the most visible one: it is painted on street signs in every Polish old town.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[ˈrɨ.nɛk]</span> — RY-nek. Genitive <b>rynku</b> = <span class="mono">[ˈrɨn.ku]</span>. <i>Na rynku</i> means both "on the square" and "on the market", and only context decides.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>Rynek</b> = German <b>Ring</b>. The market square was the ring the town was built around — and the economic sense was named after the place.</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">surowiec</span><span class="e">raw material</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>surowiec</b> · <b>Dop. sg. surowca</b> <span class="gloss">(fleeting -e-)</span> · Cel. sg. <b>surowcowi</b> · Narz. sg. <b>surowcem</b> · Miejsc. sg. <b>surowcu</b> · <b>Nom. pl. surowce</b> <span class="gloss">(-e: miękkie c)</span> · Dop. pl. <b>surowców</b> · Adj. <b>surowy</b> "raw; severe"</dd>
+        <dt>Uwaga</dt><dd>The suffix <b>-ec</b> forms a noun meaning "the one characterised by X" and always drops its <i>-e-</i> — the same pattern as Day 4's <b>kupiec / kupca</b>, and as <i>chłopiec / chłopca</i>, <i>Niemiec / Niemca</i>, <i>starzec</i>. So <i>surowiec</i> is "the raw one".<br>The adjective <b>surowy</b> covers "raw" (of material or food), "crude" and "severe, harsh" (of a person, a climate, a judgement) — the same spread as Spanish <i>crudo</i> against <i>severo</i>, but in one word.<br>Phrases: <span class="pl">surowce energetyczne</span> "energy raw materials", the standard collective term for coal, oil and gas · <span class="pl">surowce naturalne</span> · <span class="pl">ceny surowców</span>, with the genitive plural.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[suˈrɔ.vjɛts]</span> — su-RO-vyets, ending in [ts]. Genitive <b>surowca</b> = <span class="mono">[suˈrɔf.tsa]</span> — and note the <b>w devoices to [f]</b> once the <i>-e-</i> drops out and it lands next to the voiceless <i>c</i>. The fleeting vowel changes the pronunciation of the consonant in front of it, which is a nice demonstration that the two rules interact.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>-ec</b> = "the one that is X", and it always loses its <i>-e-</i>: <i>kupiec/kupca</i> (D4), <i>surowiec/surowca</i>. So a raw material is simply "the raw one".</div></div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">terminal</span><span class="e">terminal</span><span class="tag">m. inan.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Nom./Biern. sg. <b>terminal</b> · Dop. sg. <b>terminalu</b> · Cel. sg. <b>terminalowi</b> · Narz. sg. <b>terminalem</b> · Miejsc. sg. <b>terminalu</b> <span class="gloss">(l miękkie → -u)</span> · Nom. pl. <b>terminale</b> <span class="gloss">(-e)</span> · Dop. pl. <b>terminali</b></dd>
+        <dt>Uwaga</dt><dd>A soft-stem masculine because it ends in <b>l</b>, which Polish counts as soft — hence locative <b>-u</b>, plural <b>-e</b>, genitive plural <b>-i</b>. Compare <i>szpital / szpitale</i>, <i>hotel / hotele</i>. This is the same softness that made Day 10's <i>skala</i> take <i>-i</i> everywhere.<br><span class="pl">terminal LNG w Świnoujściu</span> — note the locative <i>Świnoujściu</i>, a compound place name (<i>Świna</i>, the river + <i>ujście</i>, "a river mouth") which is itself worth taking apart: <b>ujście</b> is <i>u-</i> + <i>iść</i> "to go" + <i>-cie</i>, "the going-out", and it is the standard word for an estuary. The terminal is formally named after President Lech Kaczyński and opened in 2015; the first expansion stage was completed in 2022, taking annual capacity to about 6.2 bcm with further work under way.</dd>
+        <dt>Etymologia</dt><dd>Latin <b>terminālis</b> ← <b>terminus</b> "a boundary stone, an end" — the Roman god <i>Terminus</i> was the boundary marker itself. Spanish <b>terminal</b>, <i>término</i>, <i>terminar</i>, <i>determinar</i>, <i>exterminar</i> are all the same stone. Polish took the word in the twentieth century through international usage, which is why it kept its Latin shape rather than being calqued.</dd>
+        <dt>Wymowa</dt><dd><span class="mono">[tɛrˈmi.nal]</span> — ter-MEE-nal, stress penultimate, with the clear front <b>l</b>. Note this differs from Spanish <i>terminal</i>, which stresses the last syllable — Polish moves the stress because Polish always does.</dd>
+      </dl><div class="hook"><b>Hook:</b> <b>terminus</b> was a Roman boundary stone, and a god. Hence <i>término</i>, <i>terminar</i>, <i>exterminar</i> — and the LNG jetty at Świnoujście.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+
+  <h3>§3A — Tryb przypuszczający / The conditional</h3>
+  <p>Polish has three moods. You have had the <b>indicative</b> since Day 1 and the <b>imperative</b>
+  since Day 8. This is the third and last, and once you have it there is no mood left in the language
+  to learn.</p>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>Formation: take the past tense and wedge <span class="mono">by</span>
+    in between the participle and the person ending.</b></p>
+    <p style="margin:6px 0"><i>zrobił</i> + <b>by</b> + <i>-m</i> → <b>zrobiłbym</b> "I would do".</p>
+    <p style="margin:6px 0">That is all. There is no new stem, no new suffix, no new paradigm — you are
+    reusing the l-participle you have had since Day 4.</p>
+  </div>
+
+  <div class="scroll">
+  <table class="g tight">
+    <tr><th>Osoba</th><th>Rodzaj męski</th><th>Rodzaj żeński</th><th>Znaczenie</th></tr>
+    <tr><td>ja</td><td><b>zrobiłbym</b></td><td><b>zrobiłabym</b></td><td>I would do</td></tr>
+    <tr><td>ty</td><td>zrobiłbyś</td><td>zrobiłabyś</td><td>you would do</td></tr>
+    <tr><td>on / ona / ono</td><td>zrobiłby</td><td>zrobiłaby · zrobiłoby</td><td>he/she/it would do</td></tr>
+    <tr><td>my</td><td>zrobilibyśmy <span class="gloss">(mos.)</span></td><td>zrobiłybyśmy <span class="gloss">(nmos.)</span></td><td>we would do</td></tr>
+    <tr><td>wy</td><td>zrobilibyście</td><td>zrobiłybyście</td><td>you would do</td></tr>
+    <tr><td>oni / one</td><td>zrobiliby</td><td>zrobiłyby</td><td>they would do</td></tr>
+  </table>
+  </div>
+
+  <p><b>Day 4 showed you this once and did not explain it.</b> When the past tense was introduced, three
+  proofs were given that <i>-em, -eś, -śmy</i> are <b>clitics</b> rather than real endings: they move
+  (<i>Gdzieś był?</i>), they are invisible to stress (<i>zro-BI-liś-my</i>), and — the third proof —
+  <b>something can be wedged in front of them</b>. That something was <i>by</i>. You have been carrying
+  the evidence for eight days; today it becomes the rule.</p>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b><span class="mono">by</span> is itself a clitic, and it detaches.</b>
+    It likes second position in the clause (Wackernagel again, Day 6), and when it moves it takes the
+    person ending with it:</p>
+    <p style="margin:6px 0"><i>Zrobił<b>bym</b> to chętnie.</i> ~ <i>Chętnie <b>bym</b> to zrobił.</i>
+    ~ <i>To <b>bym</b> zrobił.</i> — all three are correct and mean the same thing.</p>
+    <p style="margin:6px 0">And this is why the conjunctions look the way they do: <b>gdyby</b> is
+    <i>gdy</i> + <i>by</i>, <b>żeby</b> is <i>że</i> + <i>by</i>, <b>aby</b> is <i>a</i> + <i>by</i>,
+    <b>oby</b> is <i>o</i> + <i>by</i>. The particle simply attached itself to whatever came first.</p>
+  </div>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">Conditional sentences</h4>
+  <table class="g tight">
+    <tr><th>Typ</th><th>Zdanie</th><th>Uwaga</th></tr>
+    <tr><td><b>Realny</b></td><td><b>Jeśli</b> mamy własny gaz, płacimy mniej.</td><td>oznajmujący — bez <i>by</i></td></tr>
+    <tr><td><b>Realny, przyszły</b></td><td><b>Jeśli</b> zbudujemy terminal, będziemy niezależni.</td><td>dokonany = przyszłość</td></tr>
+    <tr><td><b>Nierzeczywisty</b></td><td><b>Gdyby</b>śmy mieli własny gaz, płacili<b>by</b>śmy mniej.</td><td><i>by</i> w OBU zdaniach</td></tr>
+    <tr><td><b>Nierzeczywisty, przeszły</b></td><td><b>Gdyby</b>śmy zbudowali terminal wcześniej, zapłacili<b>by</b>śmy mniej.</td><td>TA SAMA forma</td></tr>
+  </table>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>Here is where Polish is dramatically easier than Spanish.</b> Spanish
+    needs two entirely different constructions — <i>si tuviéramos… pagaríamos</i> for the present and
+    <i>si hubiéramos tenido… habríamos pagado</i> for the past — and getting them wrong is a standard
+    learner error. <b>Polish uses one form for both</b> and lets the context or an adverb
+    (<i>wcześniej</i>, "earlier") say which is meant. There is an archaic past conditional with an
+    extra <i>był</i> (<i>byłbym zrobił</i>), and you will meet it in older prose, but it is dead in
+    modern speech.</p>
+    <p style="margin:6px 0"><b>Note also that <i>by</i> appears in BOTH clauses</b> — in the
+    <i>gdyby</i> and in the main verb — which is exactly what Spanish does not do. <i>Gdybyśmy mieli,
+    płacilibyśmy</i>: two <i>by</i>, one sentence.</p>
+  </div>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">What you will actually use it for</h4>
+  <p>Conditional sentences are the textbook case. <b>Politeness is the real one.</b> The conditional is
+  how Polish softens a request, an opinion or a refusal, and these four phrases are worth more than the
+  whole paradigm:</p>
+  <p class="card" style="margin:10px 0"><span class="pl">Chciałbym…</span> / <span class="pl">Chciałabym…</span>
+  <span class="gloss">— "I would like…" — <i>Chciałbym zobaczyć rysunek.</i> The single most useful conditional in the language, and note it is gendered.</span><br>
+  <span class="pl">Czy mógłbyś…?</span> / <span class="pl">Czy mógłby pan…?</span>
+  <span class="gloss">— "Could you…?" — from <i>móc</i>, and note the polite version puts <i>pan</i> in and the verb in the third person, Day 7's rule.</span><br>
+  <span class="pl">Wolałbym…</span> <span class="gloss">— "I'd rather…"</span><br>
+  <span class="pl">Powiedziałbym, że…</span> <span class="gloss">— "I'd say that…", the hedge that makes an opinion an opinion.</span></p>
+  <p>Compare Day 8's blunt imperative <i>sprawdź!</i> with <i>czy mógłby pan sprawdzić?</i> — the same
+  request, two registers apart. Spanish does the identical thing with <i>¿podrías…?</i> and
+  <i>querría…</i>, so the instinct transfers directly.</p>
+
+  <h3>§3B — <i>żeby</i> i zdania celowe / Purpose clauses</h3>
+  <p>Day 11 listed nine subordinating conjunctions and deliberately left one out. Here it is, and it
+  behaves unlike any of them, because it contains the <i>by</i> you have just learned — which means it
+  <b>forces the verb into a past-tense form that carries no past meaning at all</b>.</p>
+
+  <div class="rule">
+    <p style="margin:4px 0"><b>The rule that decides everything:</b></p>
+    <p style="margin:6px 0"><b>Same subject → <span class="mono">żeby</span> + BEZOKOLICZNIK.</b><br>
+    <i>Król kupił statki, <b>żeby walczyć</b> ze Szwecją.</i> — the king bought, the king fights.</p>
+    <p style="margin:6px 0"><b>Different subject → <span class="mono">żeby</span> + FORMA PRZESZŁA.</b><br>
+    <i>Król kupił statki, <b>żeby flota mogła</b> walczyć.</i> — the king bought, the fleet fights.</p>
+    <p style="margin:6px 0">And the person endings attach to <i>żeby</i> itself, exactly as they attach
+    to <i>gdyby</i>: <b>żebym, żebyś, żeby, żebyśmy, żebyście, żeby</b>.<br>
+    <i>Napisałem to, <b>żebyś</b> zrozumiał.</i> "I wrote this so that you would understand."</p>
+  </div>
+
+  <p><b>If you know the Spanish subjunctive, you know this.</b> Spanish makes precisely the same cut:
+  <i>compró barcos <b>para luchar</b></i> (same subject, infinitive) against <i>compró barcos
+  <b>para que la flota pudiera</b> luchar</i> (different subject, subjunctive). Polish uses a
+  past-form where Spanish uses a subjunctive, but the <b>trigger is identical</b>, and if your instinct
+  for <i>para</i> versus <i>para que</i> is sound then your instinct for <i>żeby</i> will be too.</p>
+
+  <p><b>Verbs that require <i>żeby</i>.</b> A group of verbs of wanting, asking and requiring cannot
+  take <i>że</i> and must take <i>żeby</i> — because what follows is not a fact but a desired state:</p>
+  <table class="g tight">
+    <tr><th>Czasownik</th><th>Przykład</th></tr>
+    <tr><td><b>chcieć, żeby</b></td><td>Chcę, <b>żebyś</b> sprawdził zawór.</td></tr>
+    <tr><td><b>prosić, żeby</b></td><td>Proszę, <b>żeby</b> pan przedstawił projekt.</td></tr>
+    <tr><td><b>wymagać, żeby</b> <span class="gloss">(D10)</span></td><td>Norma wymaga, <b>żeby</b> rysunek był podpisany.</td></tr>
+    <tr><td><b>żądać, żeby</b> <span class="gloss">(D6)</span></td><td>Robotnicy żądali, <b>żeby</b> władza podpisała umowę.</td></tr>
+    <tr><td><b>bać się, żeby nie</b></td><td>Boję się, <b>żeby</b> rura <b>nie</b> pękła.</td></tr>
+  </table>
+  <p class="gloss">Contrast the pair directly: <i>Wiem, <b>że</b> zawór jest zamknięty</i> — I know a
+  fact. <i>Chcę, <b>żeby</b> zawór był zamknięty</i> — I want a state that does not yet obtain. The
+  first takes a plain indicative; the second takes the past-form <i>był</i> with no past meaning.
+  Exactly <i>sé que está</i> against <i>quiero que esté</i>.</p>
+
+  <h4 style="margin:22px 0 4px;font-size:16px">Word order, instalment twelve</h4>
+  <p>The conditional is the clearest demonstration yet of what Polish word order actually is. Because
+  <b>by</b> is a clitic and hunts for second position, moving it around the clause changes <b>which
+  element is emphasised</b> without changing the meaning of the sentence at all:
+  <i>Zrobiłbym to jutro</i> (neutral) · <i>Jutro bym to zrobił</i> (tomorrow, as opposed to today) ·
+  <i>To bym zrobił</i> (this, as opposed to something else). The endings hold the grammar steady while
+  the clitic marks the topic. That is the whole system, and it has now been demonstrated with the past
+  tense (Day 4), the reflexive <i>się</i> (Day 2), the dative pronouns (Day 6) and the conditional
+  particle — four different clitics, one rule.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Six sentences on Poland's gas position, then four lines of an argument about it.
+  Every sentence carries a conditional, a purpose clause or both.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Przez wiele lat Polska zależała od jednego dostawcy, który dostarczał gazu rurociągiem ze wschodu.</div>
+      <div class="t">For many years Poland depended on a single supplier, which delivered gas by pipeline from the east.</div>
+      <div class="n"><b>zależała od</b> + <b>dopełniacz</b> — <i>jednego dostawcy</i>, with both the numeral-adjective <i>jeden</i> and the noun in the genitive, and note <i>dostawcy</i> is the genitive of an <i>-a</i> noun of the <i>kolega</i> class. <b>który</b> is yesterday's relative: masculine singular from <i>dostawca</i>, nominative from its own clause. <b>dostarczał gazu</b> — the genitive government of today's verb. <b>rurociągiem</b> is a <b>bare instrumental of route</b>, Day 3's fifth function, exactly like <i>Wisłą</i> on Day 7 — "by way of the pipeline", with no preposition at all. <b>ze wschodu</b> — <i>z</i> + genitive, "from", with <i>ze</i> before the cluster.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Gdyby Polska miała własne złoża, nie zależałaby od nikogo.</div>
+      <div class="t">If Poland had its own deposits, it would not depend on anyone.</div>
+      <div class="n">The unreal conditional in its textbook shape, and note <b>by appears twice</b>: once fused into <b>Gdyby</b>, once inside <b>zależałaby</b>. Spanish puts its conditional marking only in the main clause; Polish marks both. Both verbs are feminine singular, agreeing with <i>Polska</i> — which is itself an adjective in origin, hence its adjectival declension. <b>od nikogo</b> is the genitive of <i>nikt</i> "nobody", and it is worth noticing that Polish requires the double negative here — <i>nie zależałaby od nikogo</i>, literally "would not depend on nobody" — exactly as Spanish requires <i>no depende de nadie</i>. <span class="gloss">The full negation system arrives on Day 16.</span></div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Dlatego zbudowano terminal w Świnoujściu, żeby gaz mógł przypływać statkami z całego świata.</div>
+      <div class="t">That is why the terminal at Świnoujście was built, so that gas could arrive by ship from all over the world.</div>
+      <div class="n">Two days of grammar in one line. <b>zbudowano</b> is Day 10's impersonal — no subject, invariable — with <b>terminal</b> as its accusative object. <b>żeby gaz mógł</b> is today's purpose clause with a <b>different subject</b>, so it takes the past-form <i>mógł</i>, which carries no past meaning: the sense is "so that gas <i>could</i>", not "so that gas <i>had been able</i>". <b>przypływać</b> is one of Day 9's six prefixed forms of <i>pływać</i> — <i>przy-</i>, "toward". <b>statkami</b> is another bare instrumental of route, this time plural. And note <i>statkami</i>, not <i>okrętami</i>: these are merchant LNG carriers, not warships.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Baltic Pipe otwarto we wrześniu 2022 roku, żeby dostarczać gaz ze Szelfu Norweskiego przez Danię.</div>
+      <div class="t">Baltic Pipe was opened in September 2022, in order to deliver gas from the Norwegian Shelf via Denmark.</div>
+      <div class="n"><b>otwarto</b> — the impersonal of the irregular participle <i>otwarty</i>, which Day 9 flagged as the one to memorise. <b>żeby dostarczać</b> — this time the purpose clause has the <b>same subject</b> as the main clause (or rather, no expressed subject in either), so it takes the <b>infinitive</b>, not a past-form. Hold sentences 3 and 4 against each other: <i>żeby gaz mógł</i> versus <i>żeby dostarczać</i>. That is the whole rule of §3B, demonstrated twice in two lines. <b>przez Danię</b> — <i>przez</i> + biernik, the spatial "across, via" of Day 4. <b>we wrześniu</b> — locative, and note <i>we</i> rather than <i>w</i> before the cluster <i>wrz-</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Gdyby ceny gazu nie rosły, nikt nie budowałby terminali ani gazociągów.</div>
+      <div class="t">If gas prices were not rising, nobody would build terminals or gas pipelines.</div>
+      <div class="n"><b>Gdyby … nie rosły</b> — the conditional of a negated verb, with <i>rosły</i> non-virile plural agreeing with <i>ceny</i>. <b>nie budowałby</b> — the <i>by</i> here is written together with the verb, but you could equally say <i>nikt by nie budował</i>, moving the clitic to second position; both are standard. <b>terminali ani gazociągów</b> — two genitive plurals, because negation converted the accusative, and <b>ani</b> is the negative "or", which is required rather than <i>lub</i> once the clause is negative. Note <i>terminali</i> with <b>-i</b>, the soft-stem genitive plural, against <i>gazociągów</i> with the hard <b>-ów</b>: two masculine nouns, two endings, decided entirely by whether the stem ends soft.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Chociaż surowce są droższe niż dawniej, bezpieczeństwo energetyczne jest ważniejsze niż cena.</div>
+      <div class="t">Although raw materials are more expensive than before, energy security is more important than price.</div>
+      <div class="n">Day 8's comparative, still working. <b>droższe</b> — the <b>first palatalisation</b> <i>g → ż</i> from <i>drogi</i>, in the non-virile plural agreeing with <i>surowce</i>. <b>ważniejsze</b> — the <i>-ejszy</i> form, because the stem ends in the cluster <i>żn</i>, with <i>n → ń</i>. Both take <b>niż</b> rather than <i>od</i>, and both must: <i>niż dawniej</i> is followed by an adverb, which has no genitive to give, and <i>niż cena</i> keeps the nominative. <b>Chociaż</b> opens a concessive clause with its comma at the end. And <i>są droższe</i> and <i>jest ważniejsze</i> are both <b>mianownik</b> — adjectival predicates, the sixteenth rehearsal of the guardrail.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p" style="margin-top:16px"><span class="sp">Spór / An argument</span></div>
+      <div class="t">&nbsp;</div><div class="n">&nbsp;</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Chciałbym wiedzieć, ile kosztowałby gaz, gdybyśmy nie mieli terminalu.</div>
+      <div class="t">— I'd like to know what gas would cost if we didn't have the terminal.</div>
+      <div class="n"><b>Chciałbym</b> — the most useful conditional in the language, and masculine, so a woman would say <i>chciałabym</i>. <b>ile kosztowałby</b> — a conditional inside an embedded question, with <i>by</i> attached to the verb; <i>ile by kosztował</i> would be equally correct. <b>gdybyśmy nie mieli</b> — the person ending <b>-śmy</b> attached to <i>gdyby</i>, not to the verb, which is the clitic doing exactly what Day 4 predicted it could. And <i>terminalu</i> is genitive after the negated <i>mieli</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Kosztowałby więcej. Ale gdyby nie było wojny, ceny by spadły.</div>
+      <div class="t">— It would cost more. But if there were no war, prices would fall.</div>
+      <div class="n"><b>więcej</b> is Day 8's adverb comparative of <i>dużo</i>, and it would take a genitive if it governed a noun. <b>gdyby nie było wojny</b> — the conditional of Day 6's impersonal negative existential: <i>nie ma</i> → <i>nie było</i> → <i>nie byłoby</i>, always with the <b>dopełniacz</b>. <b>ceny by spadły</b> — and here the clitic has detached completely and sits alone in second position, which is the form you should be able to recognise even if you always produce the attached version. <i>Ceny spadłyby</i> means precisely the same.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Właśnie dlatego zbudowano rurociąg — żeby cena nie zależała od jednego rynku.</div>
+      <div class="t">— That is exactly why the pipeline was built — so that the price would not depend on a single market.</div>
+      <div class="n">A purpose clause with a <b>different subject</b> (<i>cena</i>), therefore a past-form: <b>zależała</b>, feminine, with no past meaning. Compare it directly against sentence 4's <i>żeby dostarczać</i>: same conjunction, two constructions, and the only thing that decided was whether the subject changed. <b>od jednego rynku</b> — genitive after <i>od</i>, on today's <i>rynek</i> with its fleeting <i>-e-</i> gone.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Może. Wolałbym jednak, żebyśmy mieli własne złoża.</div>
+      <div class="t">— Perhaps. Still, I would rather we had our own deposits.</div>
+      <div class="n"><b>Wolałbym</b> — "I'd rather", the second of the four politeness conditionals. <b>żebyśmy mieli</b> — the purpose conjunction with the person clitic attached (<i>żeby</i> + <i>-śmy</i>) and the verb in the virile past-form, because the subject has changed from "I" to "we". <span class="gloss">This is exactly Spanish <i>preferiría que tuviéramos</i> — main verb conditional, subordinate verb subjunctive, subject switched. The machinery is different; the logic is identical.</span> <b>jednak</b> "however, still" is a common discourse adverb worth taking whole.</div></div>
+
+  </div>
+  <p class="gloss">Click any sentence to reveal its translation and grammar note.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Comprehension</h2>
+  <p class="gloss">Three questions: one unreal conditional, one purpose clause with a changed subject,
+  one polite request.</p>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">1. Co by było, gdyby Polska nie miała terminalu?</div>
+    <div class="qh">What would happen if Poland did not have the terminal?</div>
+    <div class="a"><span class="pl">Gdyby Polska nie miała terminalu, gaz kosztowałby więcej i Polska zależałaby od jednego dostawcy.</span> — Three conditionals in one answer and <b>by must appear in every clause that is hypothetical</b>: in <i>gdyby</i>, in <i>kosztowałby</i>, in <i>zależałaby</i>. Spanish would mark only the main clauses; Polish marks all of them.<br><b>terminalu</b> is genitive because <i>nie miała</i> is negated. <b>zależałaby od jednego dostawcy</b> — genitive again, this time governed by <i>od</i>. And note the gender agreement running through: <i>miała</i>, <i>zależałaby</i>, both feminine for <i>Polska</i>, while <i>kosztowałby</i> is masculine for <i>gaz</i>. The conditional carries gender exactly as the past tense does, because it <b>is</b> the past tense with a wedge in it.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">2. Po co zbudowano Baltic Pipe?</div>
+    <div class="qh">What was Baltic Pipe built for?</div>
+    <div class="a"><span class="pl">Baltic Pipe zbudowano, żeby dostarczać gaz ze Szelfu Norweskiego.</span> <span class="gloss">(albo: <i>…, żeby Polska mogła kupować gaz od Norwegii.</i>)</span> — The two versions test the rule from both sides. The first has <b>no change of subject</b>, so <i>żeby</i> takes the <b>infinitive</b>. The second introduces <i>Polska</i> as a new subject, so <i>żeby</i> takes the <b>past-form</b> <i>mogła</i> — feminine, and carrying no past meaning whatever.<br>Getting this backwards produces <i>*żeby dostarczał</i> with no subject, which is ungrammatical, or <i>*żeby Polska móc</i>, which is worse. <span class="gloss">If in doubt, ask the Spanish question: would I say <i>para</i> or <i>para que</i>? The answer transfers exactly.</span><br><b>Po co?</b> "what for?" is the purpose question word — <i>po</i> + <i>co</i> in the accusative — and it is the natural trigger for a <i>żeby</i> answer.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. Poproś uprzejmie inżyniera, żeby sprawdził ceny.</div>
+    <div class="qh">Politely ask the engineer to check the prices.</div>
+    <div class="a"><span class="pl">Czy mógłby pan sprawdzić ceny?</span> <span class="gloss">— the politest, and the one to default to</span><br><span class="pl">Proszę, żeby pan sprawdził ceny.</span> <span class="gloss">— formal, with the żeby-clause</span><br><span class="pl">Chciałbym, żeby pan sprawdził ceny.</span> <span class="gloss">— softest of all</span><br>Three registers, and all three use the conditional or <i>żeby</i> because a bare imperative (<i>sprawdź ceny!</i>) would be blunt to the point of rudeness with someone you do not know — exactly as <i>comprueba los precios</i> would be in Spanish.<br>Note the machinery in the second and third: <b>żeby pan sprawdził</b> — a changed subject, therefore the past-form <i>sprawdził</i>; and <i>pan</i> with a <b>third person</b> verb, Day 7's rule, still holding. Compare Day 8's <i>niech pan sprawdzi</i>, which is a fourth way of saying the same thing and sits between the imperative and the conditional in politeness.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>The conditional is the past tense with <span class="mono">by</span> wedged in.</b>
+    <i>zrobił</i> + <i>by</i> + <i>-m</i> = <b>zrobiłbym</b>. No new stem, no new paradigm — and Day 4
+    handed you this eight days ago as proof that the person endings are clitics. Today the proof
+    becomes the lesson.</li>
+    <li><b><i>by</i> detaches and hunts for second position</b>, taking the person ending with it:
+    <i>zrobiłbym to</i> ~ <i>chętnie bym to zrobił</i> ~ <i>to bym zrobił</i>. Which is also why
+    <b>gdyby</b>, <b>żeby</b>, <b>aby</b> and <b>oby</b> look the way they do — they are just
+    <i>gdy/że/a/o</i> with the particle stuck on.</li>
+    <li><b>Polish has ONE conditional where Spanish has two.</b> <i>Gdybyśmy mieli, płacilibyśmy</i>
+    serves for both <i>si tuviéramos… pagaríamos</i> and <i>si hubiéramos tenido… habríamos pagado</i>.
+    Context or an adverb decides. But note that <i>by</i> appears in <b>both</b> clauses, which Spanish
+    never does.</li>
+    <li><b>The four phrases worth more than the paradigm:</b> <i>Chciałbym…</i> "I'd like",
+    <i>Czy mógłby pan…?</i> "Could you…?", <i>Wolałbym…</i> "I'd rather", <i>Powiedziałbym, że…</i>
+    "I'd say that". The conditional is how Polish is polite, exactly as in Spanish.</li>
+    <li><b><i>żeby</i>: same subject → infinitive; different subject → past-form.</b>
+    <i>…, żeby dostarczać gaz</i> against <i>…, żeby gaz mógł przypływać</i>. This is precisely the
+    Spanish <i>para</i> / <i>para que</i> cut, and if your instinct there is sound it transfers whole.
+    The past-form carries <b>no past meaning at all</b>.</li>
+    <li><b>Some verbs demand <i>żeby</i> and cannot take <i>że</i>:</b> <i>chcieć, prosić, żądać,
+    wymagać, bać się</i>. The test is whether what follows is a fact or a wish. <i>Wiem, że jest</i>
+    against <i>Chcę, żeby był</i> — <i>sé que está</i> against <i>quiero que esté</i>.</li>
+    <li><b>Today's vocabulary was mostly your own, reassembled.</b> <i>Rurociąg</i> is Day 9's
+    <i>rura</i> plus <i>ciąg</i>, and gives you <i>gazociąg, ropociąg, wodociąg</i> free. <i>Złoże</i>
+    is Day 2's <i>łoże</i> — so a bearing and a gas field are both beds. <i>Dostawa</i> is Day 10's
+    <i>stawiać</i>, from the <i>stać</i> that gave you <i>statek</i> on Day 1. And <i>zależeć</i> turns
+    out to share its PIE root with <i>łoże</i>, so <b>łożysko</b>, <b>złoże</b> and <b>zależeć</b> are
+    one family — to depend on something is to lie behind it.</li>
+    <li><b>Three etymologies worth keeping.</b> <b>Gaz</b> was invented by van Helmont around 1650 out
+    of Greek <i>kháos</i> — one of the few words in this course with a known author. <b>Ropa</b> means
+    <i>pus</i>, and named crude oil after what the Galician seepage looked like, where Łukasiewicz
+    distilled kerosene in 1853. And <b>cena</b> shares a PIE root with Spanish <b>pena</b>: price and
+    penalty were once one idea.</li>
+    <li><b>Two pronunciation traps in one lesson.</b> <i>Gaz</i> is said [ɡas], because final consonants
+    devoice — identical to Spanish <i>gas</i>. And <i>cena</i> is said <b>[ˈtsɛna]</b>, not [ˈsena]:
+    Polish <i>c</i> is always [ts], and this is the rule Spanish speakers break most often.</li>
+    <li><b>The geopolitics, in one line.</b> A country that spent three centuries watching foreign
+    fleets sit in its approaches spent the 2010s and 2020s building two ways around a single land
+    supplier: an LNG terminal at Świnoujście, open since 2015, and Baltic Pipe from the Norwegian
+    shelf, opened 27 September 2022 and at its full ~10 bcm from 30 November. Both routes run through
+    the same Danish straits that levied the Sound Dues on Day 5.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow — Dzień 13:</b> slot 6, <b>Polish History (industrial)</b>, and
+  the other end of the same energy story — <b>węgiel i Śląsk</b>, coal and Silesia: the 1921 plebiscite
+  and the three Silesian uprisings, and the <b>magistrala węglowa</b>, the coal trunk railway opened on
+  1 March 1933, which ran roughly 460 km from the Upper Silesian coalfield to the brand-new port at
+  Gdynia so that Polish coal could reach the sea without crossing German territory. It joins Day 5's
+  Gdynia to today's supply lines across a single railway line. Grammar takes the two things the last
+  five days have kept deferring: the <b>virile and collective numerals</b> (<i>dwóch, pięciu, dwoje,
+  pięcioro</i>), promised as a preview back on Day 5, and the full system of <b>dates and years</b> —
+  which will finally let you read <i>w tysiąc dziewięćset dwudziestym pierwszym roku</i> instead of
+  taking it as a chunk. <span class="gloss">Tonight: take five sentences you can already say and
+  rewrite each as an unreal conditional. Then write three <i>żeby</i> clauses — two with the same
+  subject, one with a different one — and check which took the infinitive.</span></div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 54 — Szczecin i Odra po 1945</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 54 — Szczecin i Odra po 1945 <span class="en">/ Szczecin and the Oder after 1945</span></h1>
+  <div class="meta">Cykl: <b>Polish History (industrial/maritime)</b> · Sesja <b>54</b> · Gramatyka: <b>tylko reaktywacja — bez nowej formy</b> · Quiz: <b>tak</b> (Dni 52–53)</div>
+</header>
+
+<section>
+  <h2><span class="num">0</span>Quiz — powtórka Dni 52–53</h2>
+  <div class="quizbox">
+  <p class="gloss">Due this session (54 is a multiple of three — the first of this block's three quizzes, per
+  PLAN-D53-D61.md: 54, 57, 60). Seven items, <b>four marked NAPISZ</b> — write the answer down before revealing
+  it. Item 6 is the standing retest of <b>open risk #5</b> (no backshifting in reported speech), on a fresh
+  sentence combining D52's and D53's vocabulary. Standing rule: more than three clear failures → re-read D52
+  §2–§3 and D53 §2–§3 tonight before D55.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q0','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">1. <b>NAPISZ.</b> Podaj miejscownik liczby pojedynczej: <b>gwiazda</b> i <b>węzeł</b> (oba D52).</div>
+    <div class="qh">Written. Two hidden alternations in two short words.</div>
+    <div class="a"><span class="pl">o gwieździe · o węźle.</span> <i>Gwiazda → gwieździe</i>: przegłos a→e wraca
+    przed miękką spółgłoską (jak miasto → mieście D4), a <i>zd → źdz</i> to palatalizacja przed -e. <i>Węzeł →
+    węźle</i>: ruchome -e- znika (węzła), a <i>z → ź</i> przed miękkim -le.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">2. D52 — uzupełnij: „Na statku było jedno <b>astrolabium</b>, a w muzeum w Lizbonie widzieliśmy kilka ______."</div>
+    <div class="qh">Recall: which half of this noun declines?</div>
+    <div class="a"><span class="pl">kilka astrolabiów.</span> Rzeczowniki na <i>-um</i> są w liczbie pojedynczej
+    <b>nieodmienne</b> (jedno astrolabium, o astrolabium, z astrolabium), ale w liczbie mnogiej odmieniają się
+    normalnie: <i>kilka</i> + dop. l.mn. → <b>astrolabiów</b> (D19).</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Przeczytaj na głos (napisz słowami) współrzędne Szczecina: <b>53°26′ N, 14°33′ E</b>.</div>
+    <div class="qh">Written. D52's coordinates aloud — D19's 2–4 / 5+ rule inside a genitive chain.</div>
+    <div class="a"><span class="pl">pięćdziesiąt trzy stopnie dwadzieścia sześć minut szerokości geograficznej
+    północnej, czternaście stopni trzydzieści trzy minuty długości geograficznej wschodniej.</span> Ostatnia cyfra
+    decyduje: <i>trzy → stopnie</i>, <i>trzydzieści trzy → minuty</i> (mian. l.mn.); <i>sześć → minut</i>,
+    <i>czternaście → stopni</i> (liczby „naście" zawsze jak 5+ → dop. l.mn.). <i>Wschodniej</i> to dzisiejsze
+    słowo — w D52 spotkane tylko mimochodem.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">4. <b>NAPISZ.</b> Napisz słowami: „W pierwszej połowie 2025 roku przez Bab al-Mandab płynęło <b>4,2 mln</b> baryłek dziennie, a przez Malakkę <b>23 mln</b>."</div>
+    <div class="qh">Written. D53's decimal millions against whole millions.</div>
+    <div class="a"><span class="pl">…płynęło cztery i dwie dziesiąte miliona baryłek dziennie, a przez Malakkę
+    dwadzieścia trzy miliony.</span> Po ułamku: <b>dopełniacz liczby pojedynczej</b> (<i>miliona</i>), jak
+    <i>półtora roku</i>; po 23 (ostatnia cyfra 3): <b>mianownik liczby mnogiej</b> (<i>miliony</i>). Czasownik
+    <i>płynęło</i> — nijaki l.poj., bo podmiot jest liczebnikowy.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">5. D53 — zaprzecz obu zdaniom: „Statki <b>omijają</b> cieśninę." · „Piraci <b>zagrażają</b> statkom."</div>
+    <div class="qh">The negation test from D53 §3B.</div>
+    <div class="a"><span class="pl">Statki nie omijają cieśniny. · Piraci nie zagrażają statkom.</span>
+    Tylko <b>biernik</b> (dopełnienie bliższe) przechodzi po przeczeniu w dopełniacz: <i>cieśninę → cieśniny</i>.
+    Celownik (<i>statkom</i>) oznacza stronę, ku której skierowana jest akcja — przeczenie go nie rusza.</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">6. <b>NAPISZ — OTWARTE RYZYKO #5.</b> Przetłumacz bez cofania czasu: "The captain said that the chronometer is five seconds slow and that the tanker is bypassing the strait."</div>
+    <div class="qh">Written. The direct retest due every third session — a fresh sentence combining D52 and D53.</div>
+    <div class="a"><span class="pl">Kapitan powiedział, że chronometr spóźnia się o pięć sekund i że tankowiec
+    omija cieśninę.</span> <b>Oba czasowniki w teraźniejszym, nieprzesunięte</b> (D18/D33/D40/D47/D53).
+    <i>*Spóźniał się</i> i <i>*omijał</i> przesunęłyby fakt w przeszłość: „kiedyś się spóźniał, już nie". I
+    jeszcze D19: <i>o</i> + biern. = różnica, <i>pięć sekund</i> (5+ → dop. l.mn.).</div></div>
+
+  <div class="q q0" onclick="tog(this,'show')"><div class="qt">7. D53 — dlaczego w 2024 roku wielu armatorów wybrało trasę wokół Przylądka Dobrej Nadziei?</div>
+    <div class="qh">Recall of D53's facts, with one comparison connector if you can.</div>
+    <div class="a"><span class="pl">Bo od listopada 2023 roku rebelianci Huti atakowali statki na Morzu Czerwonym
+    i w Cieśninie Bab al-Mandab, a ubezpieczenie było tam za drogie.</span> Trasa wokół przylądka jest dłuższa o
+    tysiące kilometrów (o + biern.), ale nic na niej statkom nie zagraża (zagrażać + cel.).</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Yesterday's lesson asked what a trade system depends on when a few straits close. Today's asks the Polish
+  version of that question: what happens to a country's access to the sea when its coast is <i>redrawn</i>?
+  Before 1939 Poland had a short strip of Baltic coast and one big port — Gdynia (D47). In 1945 the whole
+  country was <b>przesunięta na zachód</b>, shifted west: it lost its eastern lands to the Soviet Union and
+  received, as compensation, German territory up to the Oder and the Lusatian Neisse. The coast grew to more
+  than five hundred kilometres, and with it came the biggest prize of all: <b>Szczecin</b> (German Stettin),
+  the port at the mouth of the Oder, and <b>Świnoujście</b> (Swinemünde), its gateway to the open sea.</p>
+
+  <p>The Soviet army took Szczecin on 26 April 1945; after two false starts, the Polish administration took the
+  city over for good on <b>5 July 1945</b>. The Potsdam Conference (summer 1945) placed the land east of the
+  Oder–Neisse line, explicitly including Szczecin and Świnoujście, under Polish administration — but only
+  <b>pending a peace settlement</b>. That one word, <i>tymczasowy</i>, "provisional", shaped forty-five years of
+  diplomacy. The German population was expelled; Polish settlers arrived, many of them from the lost eastern
+  territories. Then the engineering: a port 60-odd kilometres from the sea, reached through a lagoon and a
+  canal dug in 1880, and a shipyard built on the ruins of a German one.</p>
+
+  <p class="gloss">Thirteen new entries. <b>Six close standing debts</b>: <i>brzeg</i> (inside D5's
+  <i>wybrzeże</i> family and D26's <i>od brzegu</i>), <i>zalew</i> (D42's <i>zalewać</i> family: "Zalew
+  Wiślany"), <i>zachód/wschód</i> (D52's <i>szerokość</i> entry: "wschodnia/zachodnia"), <i>przesuwać</i> (the
+  gloss of D36's <i>suw</i> and the course's own "akcent przesuwa się"), <i>Niemcy</i> (D14's etymology note,
+  "Niemcy ← niemy") and <i>mieszkać</i> (D14's note "żyć ≠ mieszkać", closed inside <i>mieszkaniec</i>). Six ties the
+  record set by D42 and matched by D52. All dates and figures were checked on 26 September
+  2026.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Thirteen entries. Click a row to open it. Debt closures are marked <b>DŁUG</b>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ujście</span><span class="e">mouth (of a river), outlet</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., temat miękki (jak życie D14): Dop. <b>ujścia</b> · Cel./Miejsc. <b>ujściu</b> ·
+        Narz. ujściem · l.mn. Mian./Biern. ujścia · Dop. l.mn. <b>UJŚĆ</b> (zero) · Miejsc. l.mn. ujściach.<br>
+        <b>UJŚCIE ODRY</b> · <b>u ujścia</b> + dop. = "at the mouth of" (<i>u</i> + dopełniacz, D2) · <b>w
+        ujściu</b> rzeki = inside the estuary · ujście do morza / do zalewu. Też technicznie: ujście rury, ujście
+        spalin = outlet.</dd>
+        <dt>Rozbiór</dt><dd><b>u-</b> („od, precz") + <b>-jś-</b> (rdzeń czasownika <b>iść</b> D14 w stopniu
+        zerowym, jak w <i>wejście, wyjście, przejście</i>) + <b>-cie</b> (rzeczownik odsłowny, D2). Czasownik
+        bazowy <b>ujść</b> = "wyjść, uciec": ujście to dosłownie „miejsce, którędy woda uchodzi". Rzeka
+        <i>uchodzi do morza</i> — ten sam czasownik w słowniku geografii.</dd>
+        <dt>Etymologia</dt><dd>iść ← psł. <b>*jьti</b> ← PIE <b>*h₁ey-</b> „iść" — TEN SAM RDZEŃ co łac.
+        <b>īre</b> → hiszp. <b>IR</b> — i dalej <i>éxito</i> (← łac. <i>exitus</i> „wyjście"): łac.
+        <b>exitus</b> = ex- + i-tus jest dokładnym morfologicznym bliźniakiem <b>u-jś-cie</b>.</dd>
+        <dt>Wymowa</dt><dd>[ˈuj.ɕt͡ɕɛ] — śc to dwie miękkie spółgłoski obok siebie, [ɕ]+[t͡ɕ]; akcent na
+        <i>uj-</i>; dop. l.mn. ujść [ujɕt͡ɕ] — cztery spółgłoski na końcu, i wszystkie bezdźwięczne.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>éxito</i> was once a "way out" (<i>exitus</i>); Polish
+      <i>ujście</i> is the same "going-out", built from the same PIE verb — the way the Oder <i>goes out</i>
+      into the lagoon. Spanish geography says <i>desembocadura</i>; Polish looks at the water leaving, not at the
+      mouth.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">brzeg</span><span class="e">shore, bank (of a river), edge</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny, temat welarny: Dop. <b>brzegu</b> · Cel. brzegowi · Narz. brzegiem
+        (g+i) · Miejsc. <b>BRZEGU</b> (welarne -u, jak silnik D1) · l.mn. <b>brzegi</b> · Dop. l.mn. brzegów.<br>
+        <b>na brzegu</b> (gdzie?) · <b>na brzeg</b> (dokąd?) · <b>z brzegu</b> (skąd?) · <b>nad brzegiem</b>
+        morza · <b>po obu brzegach</b> Świny · lewy/prawy brzeg Odry (patrząc z prądem). Też „krawędź": brzeg
+        stołu.</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: <i>brzeg</i> stał w rodzinie D5's <i>wybrzeże</i>
+        (wy-brzeg-e, g→ż) i w D26's formule <i>w odległości stu mil od brzegu</i> — bez własnej tabeli przez
+        czterdzieści dziewięć sesji.</dd>
+        <dt>Etymologia</dt><dd>← psł. <b>*bergъ</b> ← PIE <b>*bʰerǵʰ-</b> „wysoki" — TEN SAM RDZEŃ co niem.
+        <b>Berg</b> „góra" i <i>Burg</i>. Znaczenie „wysoki brzeg, skarpa" przeszło w „brzeg" w ogóle.
+        Polskie <i>brze-</i> z psł. <i>*ber-</i> to regularna przestawka płynnych (metateza *er → re, potem r → rz
+        przed e) — ta sama, która dała <i>brzoza</i> ← *berza (niem. Birke).</dd>
+        <dt>Wymowa</dt><dd>[bʐɛk] — rz=[ʐ], ale po b jest dźwięczne; końcowe -g ubezdźwięcznia się → [k]. W
+        dop. brzegu [ˈbʐɛ.ɡu] g wraca.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>brzeg</i> = German <i>Berg</i> with the letters shuffled: a riverbank
+      is the little "mountain" you climb out of the water onto. And you already own the whole family:
+      <i>wy-brzeż-e</i> is just "the stretch of shore".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zalew</span><span class="e">lagoon, bay (shallow, behind a spit)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. <b>zalewu</b> · Cel. zalewowi · Narz. zalewem · Miejsc.
+        <b>ZALEWIE</b> (w→wi, jak odbudowie D40) · l.mn. zalewy · Dop. l.mn. zalewów.<br>
+        <b>ZALEW SZCZECIŃSKI</b> (niem. Stettiner Haff) · Zalew Wiślany (D42) · <b>na zalewie</b> (powierzchnia
+        wody, D1's <i>na</i>) · przez zalew · <b>do Zalewu Szczecińskiego</b>.</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: D42's hasło <i>zalewać/zalać</i> podało „rodzina zalew
+        ‚zalew, laguna' (Zalew Wiślany)" — rzeczownik bez tabeli, dwanaście sesji.</dd>
+        <dt>Rozbiór</dt><dd><b>za-</b> + <b>lew</b> (rdzeń <i>lać/lewać</i> D42, rzeczownik bezprzyrostkowy
+        jak D36's <i>suw</i> ← suwać) — dosłownie „to, co zalane": nisko położony teren, który morze zalało.
+        Psł. *liti/*lьjati; głębsza etymologia PIE niepewna — zaznaczone wprost, jak w D42.</dd>
+        <dt>Wymowa</dt><dd>[ˈza.lɛf] — końcowe w → [f]; w miejsc. na zalewie [na.zaˈlɛ.vjɛ] w wraca jako [v].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the German <i>Haff</i> and the Spanish <i>laguna</i> (← <i>lacuna</i>,
+      "a gap, a pool") describe a shape; Polish describes a <i>process</i> — the sea <i>zalało</i> the land. You
+      met the verb in D42's flooded compartments; today the same verb floods a coastline.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wyspa</span><span class="e">island</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Ż., temat twardy (klasa brama): Dop. <b>wyspy</b> · Cel./Miejsc. <b>WYSPIE</b> (p→pi)
+        · Biern. wyspę · Narz. wyspą · l.mn. wyspy · Dop. l.mn. <b>WYSP</b> (zero) · Miejsc. l.mn. wyspach.<br>
+        <b>NA wyspie</b>, nie *w wyspie — wyspa to powierzchnia (D1's rozróżnienie w/na) · na wyspę · z wyspy ·
+        <b>na wyspach Uznam i Wolin</b> (nazwy w mianowniku, jako apozycja).</dd>
+        <dt>Etymologia</dt><dd>Staropolskie <i>wysep/wyspa</i>, tradycyjnie wywodzone od <b>wy- + sypać</b>
+        („wysypać") — „to, co woda usypała": łacha piasku. Ten sam <i>sypać</i> co w D31's <i>nasyp</i>
+        (poznane mimochodem). Inne języki słowiańskie mają <b>ostrov</b> — polski też go miał: <i>ostrów</i>
+        (Ostrów Tumski w Poznaniu i Wrocławiu). Brak kognatu łacińskiego (<i>īnsula</i> → hiszp. <i>isla</i> to
+        zupełnie inny rdzeń).</dd>
+        <dt>Wymowa</dt><dd>[ˈvɨ.spa] — w=[v], y=[ɨ]; na wyspie [na ˈvɨ.spjɛ] — pi = [pj].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> an island is "poured out" — <i>wy-sypana</i> — like a heap of sand. And
+      Świnoujście is a city <i>na wyspach</i>: it stands on several islands, mainly Uznam and Wolin, split by the
+      Świna.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zachód · zachodni / wschód · wschodni</span><span class="e">west · western / east · eastern</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>zachód</b>, m. nieżyw.: Dop. <b>ZACHODU</b> (ó→o, jak D14's chód/chodzić) ·
+        Miejsc. <b>ZACHODZIE</b> (d→dzi) · Narz. zachodem. <b>wschód</b>: Dop. <b>wschodu</b> · Miejsc.
+        <b>wschodzie</b>.<br>
+        Przym. miękkie: <b>zachodni</b>, zachodnia, zachodnie; m-os. l.mn. zachodni; <b>wschodni</b> tak samo.
+        Pomorze Zachodnie · Niemcy Zachodnie · ziemie wschodnie.<br>
+        <b>na zachód</b> (dokąd? — biern.) · <b>na zachodzie</b> (gdzie? — miejsc.) · <b>z zachodu</b> (skąd?
+        — dop.) — dokładnie trójka D52's <i>południe</i>. Też: <b>zachód słońca</b> = sunset, <b>wschód
+        słońca</b> = sunrise.</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: D52's hasło <i>szerokość</i> podało „północna/południowa,
+        wschodnia/zachodnia" — dwa kierunki z czterech miały tabele (północ D5, południe D52), dwa nie.</dd>
+        <dt>Rozbiór</dt><dd><b>za-</b> („za coś, poza") + <b>chód</b> (← chodzić D14) = „odejście za
+        [horyzont]": słońce <i>zachodzi</i>. <b>w(z)-</b> („w górę") + <b>chód</b> = „wejście w górę": słońce
+        <i>wschodzi</i>. Kierunki świata nazwane od ruchu słońca, nie od wiatru czy od morza.</dd>
+        <dt>Etymologia</dt><dd>Łacina zrobiła DOKŁADNIE to samo: <b>occidēns</b> „zachodzące" (← occidere „upaść,
+        zajść") i <b>oriēns</b> „wschodzące" (← orīrī „wznieść się") → hiszp. <b>OCCIDENTE / ORIENTE</b>.
+        Polski przetłumaczył obraz, tak jak D52's <i>południk</i> przetłumaczył <i>merīdiānus</i>.</dd>
+        <dt>Wymowa</dt><dd>zachód [ˈza.xut] — ó=[u], końcowe d→[t]; zachodu [zaˈxɔ.du]; wschód [fsxut] — w
+        ubezdźwięcznia się przed s → [f]: trzy spółgłoski na początku, [fsx].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>zachód = occidente</i>, <i>wschód = oriente</i> — both languages watch
+      the sun go down and come up. And the ó/o switch is D14's own: <i>chód → chodu</i>, <i>zachód →
+      zachodu</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przesuwać / przesunąć · przesunięcie</span><span class="e">to shift, to move (along) · shift</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>przesuwać</b> (ndk., klasa I -am/-asz: przesuwam, przesuwasz, przesuwają) /
+        <b>przesunąć</b> (dk., klasa <b>-nąć</b>: przesunę, przesuniesz, przesunie, przesuniemy, przesuniecie,
+        przesuną; przeszły <b>przesunął / przesunęła / przesunęli</b> — ą w męskim, ę w pozostałych, jak
+        D-owned <i>minąć/minął/minęła</i>). Zwrotnie: <b>przesunąć się</b> — granica przesunęła się.<br>
+        Rząd: przesunąć <b>COŚ</b> (biern.) <b>NA</b> + biern. (kierunek) <b>O</b> + biern. (odległość, D19):
+        <i>przesunąć granicę na zachód o około dwieście kilometrów</i>. Rzeczownik: <b>przesunięcie</b> (n.,
+        dop. przesunięcia) — -ęcie od imiesłowu <i>przesunięty</i>.</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: <i>przesuwać</i> służył kursowi jako glosa (D36's <i>suw</i>:
+        „od suwać ‚przesuwać'") i w komentarzach o akcencie („akcent przesuwa się"), a <i>przesunięcie</i>
+        pojawiło się w D-owned opisie łożyska — nigdy z własną tabelą.</dd>
+        <dt>Rozbiór</dt><dd><b>prze-</b> („przez, z miejsca na miejsce") + <b>suw-</b> (psł. *sovati/*sunǫti
+        „pchać") + <b>-ać</b> / <b>-nąć</b>. TEN SAM rdzeń co D3's <b>suwmiarka</b> (ruchoma szczęka się
+        <i>suwa</i>) i D36's <b>suw</b> tłoka. Klasa -nąć to typowy wzór dokonany „jednym ruchem" (jak kopnąć,
+        minąć); ndk. ma przyrostek -ać bez wymiany samogłoski.</dd>
+        <dt>Wymowa</dt><dd>[pʂɛˈsu.nɔɲt͡ɕ] — prz = [pʂ] (rz ubezdźwięcznione po p); ą przed ć → [ɔɲ];
+        przesunęła [pʂɛ.suˈnɛ.wa] — ę przed ł traci nosowość, ł=[w].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same <i>suw-</i> that slides the jaw of a <i>suwmiarka</i> and drives
+      a piston through its <i>suw</i> slid a whole country two hundred-odd kilometres west. Mechanical verb,
+      geopolitical object.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">Niemcy · Niemiec · niemiecki</span><span class="e">Germany / Germans · a German · German</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>Niemiec</b> (m. osobowy, ruchome -e-): Dop./Biern. <b>Niemca</b> · Cel. Niemcowi ·
+        Narz. Niemcem · l.mn. <b>NIEMCY</b> · Dop./Biern. l.mn. <b>NIEMCÓW</b>.<br>
+        <b>Niemcy</b> = także nazwa KRAJU — <i>pluralia tantum</i>, ze starą odmianą: Dop. <b>NIEMIEC</b>
+        (do Niemiec, z Niemiec) · Cel. Niemcom · Miejsc. <b>W NIEMCZECH</b> (c→cz, stara końcówka -ech) ·
+        Narz. Niemcami. Uwaga: <i>do Niemiec</i> (kraj) ≠ <i>do Niemców</i> (ludzie).<br>
+        <b>niemiecki</b>, -a, -e · m-os. l.mn. <b>NIEMIECCY</b> (k→c, jak polski/polscy) · po niemiecku.
+        Niemiecka Republika Demokratyczna (NRD) · Niemcy Zachodnie (RFN).</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: D14's etymologiczna nota (słowo/sława) podała „Niemcy ← niemy
+        ‚niemy' — pewne", a przymiotnik pojawiał się mimochodem w etymologiach (dolnoniemiecki) — nigdy z tabelą.</dd>
+        <dt>Rozbiór</dt><dd><b>niem-y</b> („niemy, bez mowy") + <b>-ec</b> (sufiks osobowy, jak D31's
+        <i>chłopiec</i>) = „ten, który nie mówi [po naszemu]". Psł. <b>*němьcь</b>; ta sama nazwa w całej
+        Słowiańszczyźnie (czes. Němec, ros. немец) — i pożyczona dalej: węg. <i>német</i>, tur. dawniej
+        <i>nemçe</i> „Austria".</dd>
+        <dt>Wymowa</dt><dd>Niemiec [ˈɲɛ.mjɛt͡s] · w Niemczech [vˈɲɛm.t͡ʂɛx] · niemieccy [ɲɛˈmjɛt͡s.t͡sɨ] — dwa
+        [t͡s] obok siebie, oba wymawiane.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> Spanish calls them after one tribe (<i>alemanes</i> ← Alamanni); Polish
+      calls them "the mute ones" — neighbours whose speech you can't understand. Remember the country's odd
+      locative through a place you'll hear on the news: <i>w Niemczech</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">tymczasowy</span><span class="e">provisional, temporary</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. tymczasowy · f. tymczasowa · n. tymczasowe · m-os. l.mn. tymczasowi · Dop.
+        tymczasowego · Miejsc. f. tymczasowej. Przysł. <b>tymczasowo</b>. Rzecz. <i>tymczasowość</i>.<br>
+        <b>tymczasowa administracja</b> · <b>tymczasowa granica</b> · rząd tymczasowy · rozwiązanie tymczasowe
+        (inżynierskie „temporary fix") — ANTONIMY: <b>stały</b> (D-owned), <b>ostateczny</b>.</dd>
+        <dt>Rozbiór</dt><dd>Zrost z przysłówka <b>tymczasem</b> „na razie, w międzyczasie": <b>tym</b> (narz. od
+        <i>ten</i>, D3) + <b>czas</b> (D7) + sufiks przymiotnikowy <b>-owy</b> (Tablica 7). Dosłownie „tym
+        czasem" — „na ten czas". Fraza przyimkowa zamarzła w jedno słowo, a potem dostała sufiks, jak D35's
+        wodoszczelny, tylko bez interfiksu, bo pierwsza część to już gotowa forma przypadka.</dd>
+        <dt>Etymologia</dt><dd>Rodzime. Łacina powiedziała to samo inaczej: <i>prōvīsiō</i> „przewidywanie" →
+        hiszp. <b>PROVISIONAL</b> — rozwiązanie „na razie, zanim przyjdzie właściwe". Hiszp. <i>temporal</i> (←
+        <i>tempus</i> „czas") jest bliższy polskiemu obrazowi: czas w środku słowa.</dd>
+        <dt>Wymowa</dt><dd>[tɨm.t͡ʂaˈsɔ.vɨ] — m przed cz się nie asymiluje; cz=[t͡ʂ]; akcent na
+        <i>-so-</i>.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>tym-czas-owy</i> = <i>temporal</i> with a demonstrative stuck on:
+      "for-this-time". Potsdam made Poland's western border <i>tymczasowa</i> — and it took until 1990 for
+      "this time" to end.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ludność</span><span class="e">population, people (of a place)</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Ż., klasa -ość (D2): Dop./Cel./Miejsc. <b>ludności</b> · Biern. ludność · Narz.
+        <b>ludnością</b>. Praktycznie tylko liczba pojedyncza — rzeczownik zbiorowy.<br>
+        <b>ludność niemiecka / polska</b> · <b>liczba ludności</b> · <b>wymiana ludności</b> · Czasownik po
+        nim w l.poj. ż.: <i>ludność musiała opuścić miasto</i>.</dd>
+        <dt>Rozbiór</dt><dd><b>lud</b> („lud, naród"; ten sam rdzeń co <b>ludzie</b>, supletywna l.mn. od
+        człowiek D14) + <b>-n-</b> (przymiotnik <i>ludny</i> „zaludniony") + <b>-ość</b> (D2). Czyli
+        rzeczownik abstrakcyjny od przymiotnika: „zaludnienie", jak <i>wielkość</i> od <i>wielki</i>.</dd>
+        <dt>Etymologia</dt><dd>← psł. <b>*ljudъ</b> ← PIE <b>*h₁lewdʰ-</b> „ludzie, wzrastać" — ten sam rdzeń co
+        niem. <b>Leute</b> i łac. <b>līber</b> „wolny" (pierwotnie „należący do ludu", nie niewolnik) → hiszp.
+        <b>LIBRE, libertad</b>. Hiszp. <i>población</i> ← <i>populus</i> to inny rdzeń.</dd>
+        <dt>Wymowa</dt><dd>[ˈlud.nɔɕt͡ɕ] — d przed n zostaje dźwięczne; -ść = [ɕt͡ɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>ludzie</i> are people; <i>ludność</i> is people counted. And the Latin
+      cousin is surprising: a free man, <i>liber</i>, was simply "one of the people".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">mieszkaniec · mieszkać</span><span class="e">inhabitant, resident · to live (somewhere)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>mieszkaniec</b> (m. osobowy, ruchome -e-, jak Niemiec): Dop./Biern.
+        <b>mieszkańca</b> (n→ń przed c) · Cel. mieszkańcowi · Narz. mieszkańcem · l.mn. <b>MIESZKAŃCY</b> ·
+        Dop. l.mn. <b>mieszkańców</b>. Ż. <b>mieszkanka</b>.<br>
+        <b>mieszkać</b> (ndk., klasa I: mieszkam, mieszkasz, mieszkają) — mieszkać <b>W</b> + miejsc. / <b>NA</b>
+        + miejsc. (mieszkam w Szczecinie, na wyspie). Rzecz. <b>mieszkanie</b> = flat, apartment.</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: D14's hasło <i>życie</i> ostrzegło „żyć ≠ mieszkać — mieszkam w
+        Gdańsku" — czasownik czterdzieści sesji bez tabeli.</dd>
+        <dt>Rozbiór</dt><dd><b>mieszka-</b> (temat czasownika) + <b>-niec</b> (-n- imiesłowowe + osobowy
+        <b>-ec</b>, jak Niemiec) = „ten, który mieszka".</dd>
+        <dt>Etymologia</dt><dd>← psł. <b>*měšьkati</b> „zwlekać, ociągać się" — czes. <i>meškat</i> do dziś
+        znaczy „spóźniać się". Rozwój znaczenia: „zatrzymać się, zostać dłużej" → „mieszkać". Hiszp.
+        <i>morar</i> (← łac. <i>morārī</i> „zwlekać") przeszedł <b>dokładnie tę samą drogę</b> — por. D-owned
+        uwagę przy <i>moratorium</i>.</dd>
+        <dt>Wymowa</dt><dd>[mjɛʂˈka.ɲɛt͡s] · mieszkańcy [mjɛʂˈkaɲ.t͡sɨ]. mie = [mjɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>mieszkać = morar</i> — both once meant "to linger, to delay". To live
+      somewhere is just to be late leaving. In 1945 Szczecin's <i>mieszkańcy</i> changed almost completely.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wysiedlać / wysiedlić · wysiedlenie</span><span class="e">to expel, to deport (a population) · expulsion</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>wysiedlać</b> (ndk., klasa I: wysiedlam, wysiedlasz, wysiedlają) — proces, np.
+        przez kilka lat / <b>wysiedlić</b> (dk., klasa II -ę/-isz: <b>wysiedlę, wysiedlisz</b>, wysiedlą;
+        przeszły wysiedlił/wysiedliła/wysiedlili) — jednorazowe zdarzenie. Para przez przyrostek -ać/-ić, jak
+        D53's <i>skraplać/skroplić</i>, ale bez wymiany o→a.<br>
+        Rząd: wysiedlić <b>KOGO</b> (biern.) <b>Z</b> + dop. (skąd): <i>wysiedlić ludność z miasta</i>. Strona
+        bierna: <b>zostali wysiedleni</b> (D-owned zostać + imiesłów). Rzecz. <b>wysiedlenie</b> (n., dop.
+        wysiedlenia, l.mn. wysiedlenia).</dd>
+        <dt>Rozbiór</dt><dd><b>wy-</b> („na zewnątrz") + <b>siedl-</b> (← <i>siedlić</i> „osadzać"; por. <i>siedlisko</i>
+        „siedziba", <i>siodło</i> „to, na czym się siedzi") + <b>-ić</b>. TEN SAM rdzeń co D47's <b>osiedle</b> (o-siedl-e):
+        osiedle to miejsce, gdzie ktoś <i>osiadł</i>; wysiedlić to wypchnąć go z tego miejsca. Pokrewne:
+        <i>przesiedlić</i> „przenieść gdzie indziej", <i>osiedlić się</i> „zamieszkać na stałe".</dd>
+        <dt>Etymologia</dt><dd>Rdzeń ← psł. *sěd-/*sed- ← PIE <b>*sed-</b> „siedzieć" = łac. <b>sedēre</b> →
+        hiszp. <b>SEDE</b>, <i>sedentario</i>, i dalej <i>asiento</i>. Wysiedlić = dosłownie „wy-sadzić z
+        siedziby".</dd>
+        <dt>Wymowa</dt><dd>[vɨˈɕɛd.litɕ] — si=[ɕ]; dl zostaje dźwięczne; wysiedlenie [vɨ.ɕɛdˈlɛ.ɲɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> an <i>osiedle</i> (D47) is where people sit down to live; <i>wy-siedlić</i>
+      is to make them stand up and leave. Spanish <i>sede</i> sits in the middle of both.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">osadnik · osada</span><span class="e">settler · settlement (also: settling tank)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>osadnik</b> (m. osobowy): Dop./Biern. <b>osadnika</b> · Narz. osadnikiem · l.mn.
+        <b>OSADNICY</b> (k→c, jak rybak/rybacy D47) · Dop./Biern. l.mn. <b>osadników</b>.<br>
+        <b>osada</b> (ż., klasa brama): Dop. osady · Miejsc. <b>osadzie</b> (d→dzi) · Dop. l.mn. osad.<br>
+        <b>TECHNICZNIE</b>: <b>osadnik</b> (m. nieżywotny!) = settling tank / sedimentation tank — w oczyszczalni,
+        w instalacji paliwowej statku; Dop. l.mn. osadników, ale Biern. l.poj. = Mian. (<i>widzę osadnik</i>).
+        <b>osad</b> = sediment, deposit.</dd>
+        <dt>Rozbiór</dt><dd><b>o-</b> + <b>sad-</b> (← <i>sadzić</i> „posadzić", przyczynowe od
+        <i>siedzieć</i>: „sprawić, że ktoś siedzi") + <b>-a</b> → <i>osada</i> „miejsce, gdzie kogoś osadzono";
+        + <b>-nik</b> (Tablica 7) → <i>osadnik</i> „ten z osady". Wymiana <b>e/o</b> (sied- / sad-) to stara
+        indoeuropejska apofonia: *sed- „siedzieć" / *sod- „sadzać".</dd>
+        <dt>Etymologia</dt><dd>PIE <b>*sed-/*sod-</b>, ten sam rdzeń co <i>wysiedlić</i> wyżej — i co łac.
+        <b>sedimentum</b> → hiszp. <b>SEDIMENTO</b>. Dlatego to samo słowo znaczy „settler" i „settling tank":
+        osadnik to w obu wypadkach to, co <i>osiada</i>.</dd>
+        <dt>Wymowa</dt><dd>[ɔˈsad.ɲik] — ni=[ɲ]; osadnicy [ɔ.sadˈɲi.t͡sɨ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> English does the same pun: people <i>settle</i>, sediment <i>settles</i>.
+      Polish <i>osadnik</i> is both the man from central Poland who arrived in 1946 and the tank in the engine
+      room where the sludge <i>osiada</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pogłębiać / pogłębić · pogłębianie</span><span class="e">to deepen, to dredge · dredging</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Aspekt</dt><dd><b>pogłębiać</b> (ndk., klasa I: pogłębiam, pogłębiasz, pogłębiają) /
+        <b>pogłębić</b> (dk., klasa II: <b>pogłębię, pogłębisz</b>, pogłębią; przeszły pogłębił/pogłębiła;
+        bezosobowo <b>pogłębiono</b> — D-owned forma -no/-to). Rząd: pogłębić <b>COŚ</b> (biern.) <b>DO</b> +
+        dop. (docelowa głębokość) / <b>O</b> + biern. (różnica): <i>pogłębić tor do dwunastu i pół metra, o dwa
+        metry</i>.<br>
+        Rzecz. <b>pogłębianie</b> (proces — ndk.!) · <i>pogłębiarka</i> = dredger (poznane mimochodem, -arka
+        jak D43's sprężarka). Przenośnie: pogłębiać wiedzę.</dd>
+        <dt>Rozbiór</dt><dd><b>po-</b> + <b>głęb-</b> (D46's <i>głęboki / głębia</i>, bez sufiksu -ok-) +
+        <b>-ić</b>. Czasownik odprzymiotnikowy „uczynić głębszym" — ten sam wzór co np. <i>wydłużyć</i> ←
+        długi. Ndk. przez -ać bez wymiany samogłoski.</dd>
+        <dt>Etymologia</dt><dd>← psł. <b>*globokъ</b>; głębsze pochodzenie niepewne — dokładnie jak zaznaczył
+        D46. Brak kognatu hiszpańskiego: <i>dragar</i> (← ang. <i>drag</i>) to inny świat.</dd>
+        <dt>Wymowa</dt><dd>[pɔˈɡwɛm.bjatɕ] — ę przed b = [ɛm]; ł=[w]; bi = [bj].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>głęboki</i> (deep) + <i>po-</i> = "make deep". Remember the engineering
+      sentence: <i>tor pogłębiono o dwa metry, do dwunastu i pół metra</i> — D19's <i>o</i> for the difference,
+      <i>do</i> for the target.</div>
+      </div>
+    </div>
+
+  </div>
+  <p class="gloss">Met in passing, NOT counted: <i>konferencja, radziecki, administracja, pokojowy, zjednoczony,
+  pogłębiarka, przesiedlić, osiedlić się, osad, dziadek, Kresy</i>.</p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new case, tense, form or Tablica (still eleven) and no word-order instalment — as PLAN-D53-D61.md
+  predicted. Two existing tools are reactivated because a story about borders and rivers needs them.</p>
+
+  <div class="rule"><b>§3A — GDZIE? · DOKĄD? · SKĄD? NA MAPIE (D1, D2, D52), JEDNA SIATKA DLA KIERUNKÓW,
+  WYSP I RZEK.</b> Every place word in today's story has three forms, and the case is chosen by the <i>question
+  the sentence answers</i>, not by the noun. Static location → <b>miejscownik</b>; motion towards → <b>biernik</b>;
+  motion away → <b>dopełniacz</b> (after z/ze, od, znad). The preposition pair (w/na, nad/pod) is fixed by the
+  <i>noun</i> — D1's bounded interior vs surface — and then stays the same across all three questions.</div>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Rzeczownik</th><th>Gdzie? (miejsc./narz.)</th><th>Dokąd? (biern.)</th><th>Skąd? (dop.)</th></tr>
+    <tr><td>zachód</td><td>na zachodzie</td><td>na zachód</td><td>z zachodu</td></tr>
+    <tr><td>wyspa</td><td>na wyspie</td><td>na wyspę</td><td>z wyspy</td></tr>
+    <tr><td>zalew</td><td>na zalewie</td><td>na zalew</td><td>z zalewu</td></tr>
+    <tr><td>Niemcy (kraj)</td><td>w Niemczech</td><td>do Niemiec</td><td>z Niemiec</td></tr>
+    <tr><td>Odra (rzeka)</td><td>nad Odrą (+ narz.)</td><td>nad Odrę (+ biern.)</td><td>znad Odry (+ dop.)</td></tr>
+    <tr><td>ujście</td><td>u ujścia (+ dop.)</td><td>do ujścia</td><td>od ujścia</td></tr>
+  </table></div>
+
+  <p><b>Three things to see in the table.</b> (1) <b>Nad</b> takes two cases, exactly like D1's <i>w/na</i>:
+  <i>instrumental</i> for "beside" (<i>mieszkam nad Odrą</i>) and <i>accusative</i> for "to beside"
+  (<i>jadę nad Odrę</i>) — the same static/dynamic split, only the static case is instrumental because
+  <i>nad</i> historically meant "above" and all the "position relative to" prepositions (nad, pod, przed, za,
+  między — D-owned) share it. <i>Znad</i> = z + nad, "from beside". (2) Countries that are plural nouns
+  (<i>Niemcy</i>) take <b>w/do</b>, not <i>na</i>, and keep an archaic locative <i>-ech</i>: w Niemczech, like
+  w Węgrzech. (3) <b>u + dop.</b> is the pure "at, next to" — <i>u ujścia Odry</i> — with no dynamic partner;
+  movement goes to <i>do</i>.</p>
+
+  <div class="card">
+    <p><span class="pl">Plus D19's o + biern. and do + dop. on today's two "shift" verbs:</span></p>
+    <p><i>Granica przesunęła się <b>na</b> zachód</i> (kierunek, biern.) · <i>Tor pogłębiono <b>o</b> dwa
+    metry</i> (różnica, biern.) · <i>… <b>do</b> dwunastu i pół metra</i> (cel, dop.). Three prepositions,
+    three jobs; the numeral machinery underneath is unchanged — <i>dwa metry</i> (2–4, mian./biern. l.mn.),
+    <i>dwunastu i pół metra</i> (dop. after <i>do</i>; after a fraction the noun is genitive singular, D53).</p>
+  </div>
+
+  <div class="rule"><b>§3B — MOWA ZALEŻNA (D18/D33/D40/D47), PIĄTA REAKTYWACJA: TREŚĆ UMOWY W CZASIE
+  TERAŹNIEJSZYM.</b> Open risk #5 on a real historical position. Polish reports what someone <i>said,
+  decided or claimed</i> in the tense it had for them at the time: a present-tense claim stays present, a future
+  stays future, even when the reporting verb is past.</div>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Co powiedziano (wtedy)</th><th>Mowa zależna (dziś, po polsku)</th><th>Czas w zdaniu podrzędnym</th></tr>
+    <tr><td>„Szczecin przejdzie pod polską administrację."</td><td>W Poczdamie postanowiono, że Szczecin <b>przejdzie</b> pod polską administrację.</td><td>przyszły — zostaje</td></tr>
+    <tr><td>„Ta granica jest tymczasowa."</td><td>Niemcy Zachodnie twierdziły, że granica <b>jest</b> tymczasowa.</td><td>teraźniejszy — zostaje</td></tr>
+    <tr><td>„Tu wszystko jest obce."</td><td>Moja mama mówiła, że tu wszystko <b>jest</b> obce.</td><td>teraźniejszy — zostaje</td></tr>
+  </table></div>
+
+  <p><b>Why this matters in history.</b> English turns <i>"the border is provisional"</i> into <i>they claimed
+  the border <b>was</b> provisional</i> — ambiguous: was it provisional then, or did they think it had been? The
+  Polish <i>twierdziły, że granica <b>jest</b> tymczasowa</i> reports the claim itself, word for word in tense;
+  <i>*że granica <b>była</b> tymczasowa</i> would mean they claimed it <i>had been</i> provisional at some
+  earlier time — a different (and historically wrong) statement. The time of the claim is carried by the main
+  verb alone.</p>
+
+  <p><b>Word order:</b> <i>W Poczdamie postanowiono, że…</i> puts the known frame (place) first and the content
+  last — D1's rule. The impersonal <b>postanowiono</b> (-no/-to, D-owned) hides the decision-makers, which is
+  what historians do when "the Allies" is understood.</p>
+  <p class="gloss">No new closed grammatical class beyond D26's standing exception, <i>powinien</i>.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Click a sentence for translation and note.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Przed drugą wojną światową polskie wybrzeże miało mniej niż sto pięćdziesiąt kilometrów, a jedynym dużym polskim portem była Gdynia.</div>
+      <div class="t">Before the Second World War the Polish coast was less than a hundred and fifty kilometres long, and the only big Polish port was Gdynia.</div>
+      <div class="n">przed + NARZ.: <b>drugą wojną światową</b>. mieć + biern. for a length (D19). Predicate with <i>być</i> in the INSTRUMENTAL (D4): <b>jedynym dużym polskim portem</b>; the subject <i>Gdynia</i> comes last because it is the new information (D47's port).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. W 1945 roku granice Polski przesunęły się na zachód: kraj stracił ziemie wschodnie, a w zamian dostał niemieckie ziemie aż do Odry i Nysy Łużyckiej.</div>
+      <div class="t">In 1945 Poland's borders shifted west: the country lost its eastern lands and, in exchange, received German lands all the way to the Oder and the Lusatian Neisse.</div>
+      <div class="n">§3A: <b>na zachód</b> = direction, accusative. <b>przesunęły się</b> — dk., the event; non-personal plural -ły (granice). <i>w zamian</i> (D-owned, from wymienić). aż do + DOP.: <b>Odry, Nysy</b>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Wojsko radzieckie weszło do Szczecina 26 kwietnia 1945 roku, ale polska administracja przejęła miasto na stałe dopiero 5 lipca.</div>
+      <div class="t">The Soviet army entered Szczecin on 26 April 1945, but the Polish administration took over the city for good only on 5 July.</div>
+      <div class="n">wejść DO + dop.: <b>Szczecina</b> (m. inan. in -a, like a town name). D40's <b>przejąć</b> + biern. <i>na stałe</i> = permanently (D-owned stały). <i>dopiero</i> = "not until" — the event came later than expected.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Na konferencji w Poczdamie postanowiono, że Szczecin i Świnoujście przejdą pod polską administrację, ale tylko tymczasowo, do traktatu pokojowego.</div>
+      <div class="t">At the Potsdam Conference it was decided that Szczecin and Świnoujście would pass to Polish administration — but only provisionally, until a peace treaty.</div>
+      <div class="n">§3B: impersonal <b>postanowiono</b> + reported FUTURE <b>przejdą</b> kept unshifted. przejść POD + biern. (motion "under" authority). <b>tymczasowo</b> — adverb of today's tymczasowy. <i>traktat</i> (D-owned) + <i>pokojowy</i> (met in passing, ← pokój "peace").</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Niemiecką ludność wysiedlano z miasta przez kilka lat, a na jej miejsce przyjeżdżali polscy osadnicy, często ze wschodu.</div>
+      <div class="t">The German population was expelled from the city over several years, and in its place came Polish settlers, often from the east.</div>
+      <div class="n"><b>wysiedlano</b> — impersonal -no of the IMPERFECTIVE: a process over years (PRZEZ + biern., D38). Object fronted: <b>niemiecką ludność</b> (biern.). <b>osadnicy</b> (k→c), subject after the verb = new. §3A: <b>ze wschodu</b> (skąd?).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Szczecin nie leży nad samym morzem, tylko około sześćdziesięciu kilometrów od niego, u ujścia Odry do Zalewu Szczecińskiego.</div>
+      <div class="t">Szczecin does not lie right on the sea but about sixty kilometres from it, at the mouth of the Oder into the Szczecin Lagoon.</div>
+      <div class="n">§3A: <b>nad</b> + NARZ. <b>samym morzem</b> (static). nie … tylko = "not … but rather". około + DOP. <b>sześćdziesięciu kilometrów</b> (D19). <b>u ujścia</b> + dop.; <b>do Zalewu</b> + dop.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Statki płyną z Bałtyku przez Świnoujście, które leży na wyspach Uznam i Wolin, potem Kanałem Piastowskim i przez zalew, a na końcu w górę Odry.</div>
+      <div class="t">Ships sail from the Baltic through Świnoujście, which lies on the islands of Usedom and Wolin, then along the Piast Canal and across the lagoon, and finally up the Oder.</div>
+      <div class="n">§3A: <b>na wyspach</b> (miejsc. l.mn.; names in apposition, nominative). Bare INSTRUMENTAL of the route: <b>Kanałem Piastowskim</b> (D3, like D53's <i>tą samą drogą</i>). The canal — German <i>Kaiserfahrt</i> — was opened in 1880.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. W latach 2020–2022 tor wodny ze Świnoujścia do Szczecina pogłębiono o dwa metry, do dwunastu i pół metra, więc do portu mogą wpływać statki o zanurzeniu jedenastu metrów.</div>
+      <div class="t">In 2020–2022 the fairway from Świnoujście to Szczecin was deepened by two metres, to twelve and a half metres, so ships with an eleven-metre draught can now enter the port.</div>
+      <div class="n">Impersonal <b>pogłębiono</b> (dk., the finished project). §3A card: <b>o</b> dwa metry / <b>do</b> dwunastu i pół metra. D32's <i>tor</i>, D8's <b>zanurzenie</b>; statek <b>o</b> + miejsc. = "with (a property)". Dredging: ~24 mln m³, about 62 km of channel.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Stocznia Szczecińska powstała w 1948 roku na miejscu niemieckiej stoczni Vulcan i przez pół wieku budowała statki nad Odrą, ale w 2009 roku upadła.</div>
+      <div class="t">The Szczecin Shipyard was founded in 1948 on the site of the German Vulcan shipyard and for half a century built ships on the Oder, but in 2009 it collapsed.</div>
+      <div class="n">D6's <b>stocznia</b>, dop. <b>stoczni</b>. na miejscu + dop. <b>budowała</b> (ndk., background over half a century) vs <b>powstała, upadła</b> (dk., events) — D31's tło a wydarzenie in miniature. §3A: <b>nad Odrą</b>. It fell after EU rulings against its state aid.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Już w 1950 roku NRD uznała granicę na Odrze i Nysie, natomiast Niemcy Zachodnie jeszcze długo twierdziły, że ta granica jest tylko tymczasowa — ostatecznie uznały ją zjednoczone Niemcy w 1990 roku.</div>
+      <div class="t">As early as 1950 East Germany recognised the border on the Oder and Neisse, whereas West Germany long claimed that this border was only provisional — it was finally recognised by united Germany in 1990.</div>
+      <div class="n"><b>OPEN RISK #5:</b> twierdziły (past) + <b>jest</b> (unshifted present). D53's <b>natomiast</b>. <i>Niemcy</i> as a country is plural, so the verbs are plural: <b>twierdziły, uznały</b> (non-personal plural -ły, because it is a country, not people). Treaty of Zgorzelec 1950; German–Polish border treaty, 14 November 1990.</div></div>
+
+    <h4>Dialog — na nabrzeżu w Szczecinie, wnuczka i dziadek</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Dziadku, skąd przyjechałeś do Szczecina?</div>
+      <div class="t">— Grandpa, where did you come to Szczecin from?</div>
+      <div class="n">Vocative <b>dziadku</b> (velar stem → -u, like synu). §3A question word <b>skąd?</b> → answer in the genitive.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Ze wschodu, w 1946 roku. Moja mama mówiła, że tu wszystko jest obce, nawet nazwy ulic.</div>
+      <div class="t">— From the east, in 1946. My mother used to say that everything here was foreign, even the street names.</div>
+      <div class="n"><b>ze wschodu</b> (z → ze before a cluster). Open risk #5 again: mówiła + <b>jest</b>. <i>obcy</i> (D-owned).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A ty? Co robiłeś tutaj przez całe życie?</div>
+      <div class="t">— And you? What did you do here all your life?</div>
+      <div class="n">przez całe życie (D14) — ndk. <b>robiłeś</b> for a whole span.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Przez trzydzieści lat budowałem statki w stoczni, na brzegu Odry.</div>
+      <div class="t">— For thirty years I built ships at the shipyard, on the bank of the Oder.</div>
+      <div class="n">przez + biern. <b>trzydzieści lat</b> (5+ → dop. l.mn.). <b>na brzegu</b> — velar locative in -u, and <b>Odry</b> genitive of possession.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three comprehension questions in Polish. Click to reveal the model answer.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Gdzie leży Szczecin i jak statki dopływają do niego z Bałtyku?</div>
+    <div class="qh">Sends you back to sentences 6–7.</div>
+    <div class="a"><span class="pl">Szczecin leży około sześćdziesięciu kilometrów od morza, u ujścia Odry do
+    Zalewu Szczecińskiego. Statki płyną z Bałtyku przez Świnoujście, Kanałem Piastowskim i przez zalew, a potem w
+    górę Odry.</span> Grammar: <i>u</i> + dop. (static), <i>z</i> + dop. (from), bare instrumental for the
+    route; <i>około</i> + dop.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> O ile i do jakiej głębokości pogłębiono tor wodny w latach 2020–2022? Co to zmieniło dla portu?</div>
+    <div class="qh">Written. Needs o + biern. and do + dop. in one sentence.</div>
+    <div class="a"><span class="pl">Tor wodny pogłębiono o dwa metry, do dwunastu i pół metra. Dzięki temu do
+    Szczecina mogą wpływać statki o zanurzeniu jedenastu metrów.</span> Grammar: <b>o</b> = the difference
+    (accusative), <b>do</b> = the target (genitive); after <i>i pół</i> the noun is genitive singular
+    (<i>metra</i>). <i>dzięki</i> + CELOWNIK: <i>dzięki temu</i>.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. Co twierdziły Niemcy Zachodnie o granicy na Odrze i Nysie?</div>
+    <div class="qh">Sends you back to sentence 10 — open risk #5.</div>
+    <div class="a"><span class="pl">Niemcy Zachodnie twierdziły, że ta granica jest tylko tymczasowa.</span> The
+    main verb is past (<i>twierdziły</i>), the reported verb stays present (<i>jest</i>): Polish does not
+    backshift. <i>*była tymczasowa</i> would report a different claim — that it had been provisional earlier.
+    And the verb is non-personal plural (<i>-ły</i>) because <i>Niemcy</i> here is a country.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Thirteen new entries — six standing debts closed, tying the D42/D52 record</b>: <i>brzeg</i> (D5/D26),
+    <i>zalew</i> (D42), <i>zachód/wschód</i> (D52), <i>przesuwać</i> (D36 gloss), <i>Niemcy</i> (D14),
+    <i>mieszkać</i> (D14, inside <i>mieszkaniec</i>).</li>
+
+    <li><b>Gifts for a Spanish speaker:</b> <i>zachód/wschód</i> = <i>occidente/oriente</i> (the sun going down
+    and coming up); <i>mieszkać</i> = <i>morar</i> (both once meant "to linger"); <i>ujście</i> is built like
+    Latin <i>exitus</i> → <i>éxito</i>; <i>osadnik</i> and <i>wysiedlić</i> share the root of <i>sede</i> and
+    <i>sedimento</i>.</li>
+
+    <li><b>Root families that grew today:</b> <i>suw-</i> (suwmiarka D3 → suw D36 → <b>przesunąć</b>);
+    <i>siedl-/sad-</i> (osiedle D47 → <b>wysiedlić, osadnik</b>); <i>głęb-</i> (głęboki D46 →
+    <b>pogłębić</b>); <i>chód</i> (chodzić D14 → <b>zachód, wschód</b>); <i>lew-</i> (zalać D42 →
+    <b>zalew</b>).</li>
+
+    <li><b>No new grammar.</b> §3A: one grid for gdzie?/dokąd?/skąd? — na zachodzie/na zachód/z zachodu, nad
+    Odrą/nad Odrę/znad Odry, w Niemczech/do Niemiec, u ujścia. §3B: mowa zależna, fifth reactivation, on
+    Potsdam and on West Germany's position. Open risk #5 in sentence 10, the dialogue and Question 3; the quiz
+    retested it directly.</li>
+
+    <li><b>The facts:</b> Szczecin taken by the Soviet army on 26 April 1945, handed to the Polish administration
+    for good on 5 July 1945; Świnoujście in October 1945. Potsdam: Polish administration pending a peace
+    settlement. Border recognised by the GDR (Zgorzelec, 1950) and finally by united Germany (1990). Fairway
+    deepened 10.5 → 12.5 m (2020–2022); Piast Canal (Kaiserfahrt) opened 1880; Szczecin Shipyard 1948–2009, on
+    the site of AG Vulcan; LNG terminal in Świnoujście since 2016 — D53's <i>skroplony gaz</i> arriving on
+    Poland's own shore.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 55.</b> Review/Mixed — slot 7: <b>Blok szósty, pierwsza część, na jednej
+  stronie</b> — consolidation of D52 (navigation), D53 (chokepoints) and D54 (Szczecin and the Oder): Latin
+  calques, the three-verbs-three-cases negation test, decimal millions, the gdzie/dokąd/skąd grid and unshifted
+  reported speech, side by side. No new vocabulary except one flagged debt if a clean one appears — today's
+  candidates met in passing are <i>konferencja</i> and <i>pogłębiarka</i>. No quiz (next at session 57,
+  covering Days 55–56).</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

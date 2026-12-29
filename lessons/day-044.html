@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 44 — Klasyfikacja statków i nadzór klasowy</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 44 — Klasyfikacja statków i nadzór klasowy <span class="en">/ Classification societies and class surveillance</span></h1>
+  <div class="meta">Cykl: <b>General Engineering</b> · Sesja <b>44</b> · Gramatyka: <b>D26's rejestr prawny reaktywowany na certyfikacji prywatnej</b> · Otwierający dzień bloku <b>D44–D52</b> · <b>BRAK QUIZU</b> (następny na sesji 45, DUE, Dni 43–44)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p><b>D10 gave you drawing standards, D17 gave you materials and stress, D24 gave you weld inspection,
+  D30 gave you tolerances — four days of technical control, and none of them ever asked WHO checks that a
+  ship, as a whole, is fit to sail, or why that checker is a private company rather than the state.</b>
+  Today answers that: a <b>towarzystwo klasyfikacyjne</b> — a classification society — writes the technical
+  rules a ship is built to, surveys her against them from the drawing board through her working life, and
+  issues the certificates that make her insurable, chartered and allowed into port. The flag state still
+  regulates the ship by law; class is a private, technical layer sitting alongside it, not replacing it.</p>
+
+  <p>This also opens the new <b>D44–D52 block</b>. Nothing today repeats D24's weld-inspection vocabulary or
+  D30's tolerance vocabulary — today's own words describe the <i>institution</i> above all of it: the body,
+  its oversight, its register, its certificates, and what keeps them valid.</p>
+
+  <div class="rule"><b>TWO DEBTS CLOSED TODAY, BOTH FROM D24, TWENTY SESSIONS OLD.</b> <b>towarzystwo</b>
+  ("a society") and <b>świadectwo</b> ("a certificate") were both named in D24's own weld-inspection lesson
+  — <i>towarzystwo klasyfikacyjne</i> and <i>świadectwo</i> both sat in that lesson's "met in passing, not
+  counted" list — and neither ever got a headword of its own until today.</p></div>
+
+  <p class="gloss">Genuinely new roots today: <b>klasyfikacja</b>, <b>dozór/dozorować</b>, <b>nadzór</b>,
+  <b>rejestr</b>, <b>zdatność</b>, <b>wyposażenie</b>, <b>ważność</b>, <b>przedłużać/przedłużyć</b>. Two more
+  close old debts (<b>towarzystwo</b>, <b>świadectwo</b>, both D24), and one more (<b>utrzymywać/utrzymać</b>)
+  closes a debt seventeen sessions old, since D17's own <i>wytrzymywać</i> entry named <i>utrzymać</i> in its
+  family list without ever giving it a table.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Twelve entries: three close standing debts (towarzystwo, świadectwo — both D24; utrzymywać/
+  utrzymać — D17), and two (dozór, nadzór) are taught as a matched pair on one root, the same shape as D43's
+  tłokowy/śrubowy.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">klasyfikacja</span><span class="e">classification</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., klasa -CJA (D3): Dop./Cel./Miejsc. <b>klasyfikacji</b> — trzy przypadki jedna
+        forma · Biern. <b>klasyfikację</b> · Narz. <b>klasyfikacją</b> · Nom./Biern. l.mn. <b>klasyfikacje</b>
+        · Dop. l.mn. <b>klasyfikacji</b>.<br>
+        <b>przystąpić do klasyfikacji</b>, <b>klasyfikacja statku</b>, <b>utrata klasyfikacji</b> = loss of
+        class.</dd>
+        <dt>Rozbiór</dt><dd><b>klasa</b> (D30, ← łac. <i>classis</i>) + międzynarodowy sufiks <b>-(yfi)kacja</b>
+        ← łac. <i>-ficātiō</i> ← <i>facere</i> „robić" — dosłownie „robienie klas", ten sam wzorzec, który
+        D32's <i>konkurencja/konkurować</i> i D25's <i>konwencja</i> już pokazały dla łac. <i>-tiō</i>: każdy
+        łaciński rzeczownik na <i>-ficātiō</i> wchodzi do polskiego jako żeńskie <b>-YFIKACJA</b> (klasyfikacja,
+        certyfikacja, weryfikacja) — wolny kognat: hiszp. <i>clasificación</i>, ta sama łacińska maszyna.</dd>
+        <dt>Wymowa</dt><dd>[kla.sɨ.fiˈka.tsja], akcent na -KA-.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> klasa (D30) + facere "to make" = "class-making" — exactly like Spanish
+      clasificación, from the same two Latin pieces.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">towarzystwo</span><span class="e">a society, company (met in passing, D24)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., klasa -STWO (D25's śledztwo, D12's bezpieczeństwo, D40's przedsiębiorstwo):
+        Dop. <b>towarzystwa</b> · Cel./Miejsc. <b>towarzystwu</b> · Narz. <b>towarzystwem</b> · Nom./Biern.
+        l.mn. <b>towarzystwa</b> · Dop. l.mn. <b>towarzystw</b> zero.<br>
+        <b>TOWARZYSTWO KLASYFIKACYJNE</b> = classification society (D24's own exact phrase, unglossed for
+        twenty sessions); towarzystwo ubezpieczeniowe, towarzystwo akcyjne.</dd>
+        <dt>Rozbiór</dt><dd><b>towarzysz</b> (D5, "the man you share goods with", ← <i>towar</i> "goods" ←
+        Turkic <i>tavar</i>) + <b>-STWO</b>, sufiks abstrakcyjny stanu/zbiorowości — dosłownie „bycie
+        towarzyszami", czyli fellowship, company. <b>NAMED, NOT TAUGHT, AT D24</b>: the exact phrase
+        <i>towarzystwo klasyfikacyjne</i> sat in that lesson's own "met in passing, not counted" list,
+        twenty sessions without a table.</dd>
+        <dt>Wymowa</dt><dd>[tɔvaˈʐɨstfɔ] — towarz-YSTWO ubezdźwięcznione zbitki jak D25's śledztwo.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> towarzysz "companion" (from sharing towar, "goods") + -stwo "-hood" —
+      a towarzystwo is literally a "companion-hood", same shape as English "company" from Latin com- + panis
+      "bread".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">świadectwo</span><span class="e">a certificate (met in passing, D24)</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., klasa -STWO: Dop. <b>świadectwa</b> · Cel./Miejsc. <b>świadectwu</b> · Narz.
+        <b>świadectwem</b> · Nom./Biern. l.mn. <b>świadectwa</b> · Dop. l.mn. <b>świadectw</b> zero.<br>
+        <b>świadectwo klasy</b> = certificate of class, <b>WYDAĆ ŚWIADECTWO</b> = to issue a certificate,
+        <b>świadectwo zdatności do żeglugi</b> (below).</dd>
+        <dt>Rozbiór</dt><dd><b>świadek</b> "a witness" ← <b>świadczyć</b> "to testify, to attest" ← psł.
+        <i>*sьvěděti</i> — <b>TEN SAM PSŁ. RDZEŃ CO D6's WIEDZIEĆ</b> "to know", z przedrostkiem <i>sь-</i>
+        „razem" skamieniałym w środku — świadek to dosłownie „ten, kto wie razem [z tobą, co się stało]" +
+        <b>-STWO</b>. A certificate is literally "the product of attesting/witnessing" — a document that
+        <i>knows together with you</i> that something is true.</dd>
+        <dt>Wymowa</dt><dd>[ɕfjaˈdɛtstfɔ], ŚW=[ɕf] jak D39's światłowód.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> świadek "witness" shares its root with D6's wiedzieć "to know" — a
+      certificate is a witnessed, known-together fact put on paper.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dozór</span><span class="e">technical supervision, oversight</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. <b>dozoru</b> · Cel. <b>dozorowi</b> · Narz. <b>dozorem</b> ·
+        Miejsc. <b>dozorze</b> r→rz.<br>
+        <b>dozór techniczny</b> = technical supervision (the phrase behind the state agency UDT, Urząd
+        Dozoru Technicznego), <b>pod dozorem</b> + dop. = under supervision.</dd>
+        <dt>Rozbiór</dt><dd>RZECZOWNIK ODSŁOWNY BEZPRZYROSTKOWY od <b>dozorować</b> (below): <b>do-</b>
+        „aż do, dokładnie" + <b>-zór</b> ← <b>zrzeć</b> „patrzeć" ← psł. <i>*zьrěti</i> „widzieć" — TEN SAM
+        RDZEŃ, który D39's <i>podejrzenie</i> entry already met in passing (<i>spojrzeć, ujrzeć, wejrzenie,
+        źrenica</i>), never given its own headword until today. Dozór is literally "a looking-right-up-to
+        [something]" — a close watching.</dd>
+        <dt>Wymowa</dt><dd>[ˈdɔ.zur], w dozorze [vdɔˈzɔ.ʐɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same "-zrzeć/see" root as D39's podejrzenie family — dozór is
+      "watching closely", nadzór (next) is "watching from above".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">dozorować</span><span class="e">to supervise, to survey</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>Ndk., D2's -ować/-uję: <b>dozoruję/dozorujesz/dozorują</b>, przeszły dozorował/-a/
+        -li; brak zwykłego dokonanego partnera — <b>JEDENASTY człon listy czasowników niedokonanych bez
+        pary</b> po D21's sterować/musieć/mieć/kosztować/zależeć/wyglądać, D22's dryfować, D26's obowiązywać/
+        przysługiwać, D30's pasować i D32's konkurować.<br>
+        RZĄD: <b>DOZOROWAĆ COŚ + BIERNIK</b> — dozorować budowę statku.</dd>
+        <dt>Rozbiór</dt><dd><b>do-</b> + <b>zór-</b> (patrz dozór, powyżej) + <b>-ować</b>. Rodzina buduje się
+        prefiksem: DOZÓR (patrz komuś na ręce z bliska) przeciw <b>NADZÓR</b> (poniżej, patrz z góry, z
+        pozycji władzy) — dwa przedrostki, jeden rdzeń, jedna granica.</dd>
+        <dt>Wymowa</dt><dd>[dɔzɔˈrɔvatɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> dozorować is what a surveyor does hands-on, up close — a night watchman
+      (dozorca) does the same verb at a building's gate.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">nadzór</span><span class="e">supervision, oversight (from a position of authority)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. <b>nadzoru</b> · Cel. <b>nadzorowi</b> · Narz. <b>nadzorem</b> ·
+        Miejsc. <b>nadzorze</b> r→rz.<br>
+        <b>nadzór klasyfikacyjny</b> = the classification society's own oversight over a ship's whole life;
+        <b>PODLEGAĆ NADZOROWI</b> + celownik (Tablica 11, D26) — statek podlega nadzorowi towarzystwa.</dd>
+        <dt>Rozbiór</dt><dd><b>nad-</b> „ponad, z góry" (D43's <i>nadciśnienie</i> reaktywowane, ten sam
+        przedrostek) + <b>-zór</b> (patrz dozór). <b>GRANICA WEWNĄTRZ JEDNEJ RODZINY, DOKŁADNIE JAK D43's
+        tłokowy/śrubowy</b>: <b>dozór</b> = nadzór z bliska, techniczny, rzeczoznawca chodzi po pokładzie;
+        <b>nadzór</b> = szerszy, instytucjonalny, "z góry" — obejmuje cały system, nie jedną inspekcję.
+        Prawnie: statek jest pod <i>dozorem</i> konkretnego rzeczoznawcy podczas przeglądu, ale pod
+        <i>nadzorem</i> towarzystwa klasyfikacyjnego przez całe życie.</dd>
+        <dt>Wymowa</dt><dd>[ˈnad.zur], w nadzorze [vnadˈzɔ.ʐɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> nad- "over, above" + the same -zór "seeing" root as dozór — nadzór
+      literally means "over-seeing", exactly parallel to the English word "supervision" (super- + videre).</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rejestr</span><span class="e">a register</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. inan.: Dop. <b>rejestru</b> · Cel. <b>rejestrowi</b> · Narz. <b>rejestrem</b> ·
+        Miejsc. <b>rejestrze</b> r→rz · Nom./Biern. l.mn. <b>rejestry</b> · Dop. l.mn. <b>rejestrów</b>.<br>
+        <b>POLSKI REJESTR STATKÓW</b> (PRS) = the Polish classification society's own name (below); <b>wpis
+        do rejestru</b> = registration; czas. <b>rejestrować/zarejestrować</b>.</dd>
+        <dt>Rozbiór</dt><dd>← łac. <b>regestum</b> (l.mn. nijaki od <i>regestus</i>, imiesłowu od
+        <b>regerere</b> „odnosić z powrotem, zapisywać" ← <i>re-</i> + <i>gerere</i> „nosić, prowadzić") —
+        wolny kognat hiszp. <b>registro</b>, ta sama droga łacińska; <i>gerere</i> daje też ang. <i>gesture,
+        register, gerund</i>.</dd>
+        <dt>Wymowa</dt><dd>[ˈrɛ.jɛstr], miejsc. [rɛˈjɛs.tʂɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> rejestr = registro — the same Latin word for "carrying back [into a
+      record]", almost unchanged across nine centuries and two languages.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zdatność (do żeglugi)</span><span class="e">(sea)worthiness</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., -OŚĆ, klasa część D2: Nom./Biern. <b>zdatność</b> · Dop./Cel./Miejsc.
+        <b>zdatności</b> · Narz. <b>zdatnością</b>.<br>
+        <b>ŚWIADECTWO ZDATNOŚCI DO ŻEGLUGI</b> = certificate of seaworthiness (fixing today's świadectwo,
+        rejestr and zdatność into one legal phrase); przym. <b>ZDATNY</b> DO + dop.</dd>
+        <dt>Rozbiór</dt><dd><b>zdatny</b> ← z- + <b>dat-</b> + -ny — TEN SAM RDZEŃ CO D6's DAĆ/DAWAĆ, przez
+        pośrednika <i>zdać się</i> „przydać się, być użytecznym"; rodzina już częściowo posiadana:
+        <b>PRZYDATNY</b> „useful" (przy- + dat- + ny), <b>DATEK</b> „a donation" — coś <i>zdatne</i> to
+        dosłownie coś, co <i>daje się</i> [użyć do celu], „givable, fit to be used" + <b>-OŚĆ</b> (D2).</dd>
+        <dt>Wymowa</dt><dd>[ˈzdat.nɔɕtɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> zdatny shares its root with dać "to give" (D6) — something "fit for
+      purpose" is literally something that "gives itself" to the job.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wyposażenie</span><span class="e">equipment, outfit</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., klasa -ENIE jak ciśnienie D9: Dop. <b>wyposażenia</b> · Cel./Miejsc.
+        <b>wyposażeniu</b> · Narz. <b>wyposażeniem</b> · Dop. l.mn. <b>wyposażeń</b>.<br>
+        <b>wyposażenie ratunkowe</b> = life-saving equipment, <b>wyposażenie nawigacyjne</b>, czas.
+        <b>wyposażyć/wyposażać</b> + BIERNIK + W + BIERNIK — wyposażyć statek W szalupy.</dd>
+        <dt>Rozbiór</dt><dd><b>wy-</b> + <b>posaż-</b> ← <b>POSAG</b> „dowry" ← psł. <i>*sadъ</i> (rodzina
+        <i>sadzić/sadzać</i> „to seat, to plant, to endow") + <b>-yć</b> + <b>-enie</b> — <b>ZASKAKUJĄCE
+        POKREWIEŃSTWO</b>: wyposażyć kogoś i wyposażyć statek to JEDNO SŁOWO — obdarowanie panny młodej
+        posagiem i obładowanie statku sprzętem to ta sama metafora „wyposażenia, dania czegoś na drogę".</dd>
+        <dt>Wymowa</dt><dd>[vɨ.pɔ.saˈʐɛ.ɲɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same root as posag "a dowry" — equipping a ship and endowing a
+      bride are, historically, the same act of "giving someone what they need to set out".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">utrzymywać / utrzymać</span><span class="e">to maintain (met in passing, D17)</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>utrzymywać</b> (ndk., -ywa- D6: utrzymuję/utrzymujesz) / <b>utrzymać</b> (dk.,
+        III: utrzymam/utrzymasz).<br>
+        RZĄD: <b>UTRZYMAĆ STATEK W KLASIE</b> — to keep a ship in class; utrzymać porządek, utrzymać
+        równowagę (D8's <i>równowaga</i> reaktywowana).</dd>
+        <dt>Rozbiór</dt><dd><b>u-</b> + <b>TRZYMAĆ</b> „to hold" — TEN SAM RDZEŃ CO D17's <i>wytrzymywać/
+        wytrzymać</i> ("to withstand"), gdzie <i>utrzymać</i> siedziało w rodzinnej liście (<i>trzymać się,
+        utrzymać, zatrzymać, powstrzymać</i>) SIEDEMNAŚCIE SESJI bez własnej tabeli — dziś ją dostaje po raz
+        pierwszy. wy- „na zewnątrz" (wytrzymać = przetrzymać nacisk) przeciw u- „w stanie posiadania"
+        (utrzymać = nie puścić, zachować) — dwa przedrostki na jednym rdzeniu, jak dziś's dozór/nadzór.</dd>
+        <dt>Wymowa</dt><dd>utrzymywać [utʂɨˈmɨ.vatɕ], utrzymać [uˈtʂɨ.matɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> the same trzymać "to hold" as D17's wytrzymać "to withstand" — utrzymać
+      is "to keep holding onto", wytrzymać is "to hold out against".</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ważność</span><span class="e">validity</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., -OŚĆ, klasa część D2: Nom./Biern. <b>ważność</b> · Dop./Cel./Miejsc.
+        <b>ważności</b> · Narz. <b>ważnością</b>.<br>
+        <b>OKRES WAŻNOŚCI</b> = period of validity, <b>ŚWIADECTWO TRACI WAŻNOŚĆ</b> = the certificate loses
+        validity/expires, <b>PRZEDŁUŻYĆ WAŻNOŚĆ</b> (poniżej).</dd>
+        <dt>Rozbiór</dt><dd><b>ważny</b> (D14, „important; valid" ← <i>waga</i> D8, niem. <i>Wāge</i> —
+        "important" jest dosłownie "ważki") + <b>-OŚĆ</b> (D2). D14 dał już DRUGIE ZNACZENIE „valid" bez
+        rzeczownika odpowiadającego — dziś dostaje go.</dd>
+        <dt>Wymowa</dt><dd>[ˈvaʐ.nɔɕtɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> ważny already meant both "important" and "valid" since D14 — today just
+      gives that second sense its own noun.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przedłużać / przedłużyć</span><span class="e">to extend, to prolong (a certificate)</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>przedłużać</b> (ndk., III: przedłużam/przedłużasz) / <b>przedłużyć</b> (dk., II:
+        przedłużę/przedłużysz).<br>
+        RZĄD: <b>PRZEDŁUŻYĆ COŚ + BIERNIK</b> — przedłużyć ważność świadectwa O + BIERNIK (o trzy miesiące).</dd>
+        <dt>Rozbiór</dt><dd><b>prze-</b> „na wskroś, poza miarę" + <b>DŁUGI</b> „long" (D3) + <b>-yć</b>, z
+        PIERWSZĄ PALATALIZACJĄ <b>g→ż</b> (D7's reguła, jak drogi→droższy w D14's <i>ważny</i> entry) —
+        dosłownie „uczynić dłuższym". ASPEKT SPOSOBEM 2 jak naprawić/naprawiać D21: dokonane przedłużyć jest
+        bazą, niedokonane przedłużać dorobione przez -a-.</dd>
+        <dt>Wymowa</dt><dd>przedłużać [pʂɛdˈwu.ʐatɕ], przedłużyć [pʂɛdˈwu.ʐɨtɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> długi "long" (D3) + g→ż — the same mutation as drogi→droższy — a
+      "lengthening" of a certificate's own life.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new case, tense, form or Tablica today — still eleven, unchanged since D24. D26's legal-prose
+  register is reactivated on a <b>private-certification context</b> — a class rule and a certificate,
+  not a state law — exactly as PLAN-D44-D52.md predicted for this session.</p>
+
+  <h3>§3 — Rejestr prawny D26 reaktywowany: kto nadaje klasę, i jak zniknąć z tego zdania</h3>
+  <p>D26 gave four registers for removing the agent from a sentence: strona bierna, bezosobnik -no/-to,
+  bezosobowe się, and nominalizacja. Class rules and survey reports are written in exactly this register —
+  a class society speaks about itself the way a state speaks about a law:</p>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Rejestr (D26)</th><th>Dziś, na klasyfikacji</th></tr>
+    <tr><td>STRONA BIERNA</td><td><b>Klasa zostaje przyznana</b> po pomyślnym przeglądzie — "class is
+    granted", sprawcę (towarzystwo) da się dopisać przez <i>przez</i> + biernik, gdyby trzeba było go
+    nazwać</td></tr>
+    <tr><td>BEZOSOBOWE SIĘ</td><td><b>Świadectwo wydaje się na okres pięciu lat</b> — the rule-writer's
+    present, D26's "prawo mówi w wiecznym teraz"</td></tr>
+    <tr><td>NOMINALIZACJA</td><td><b>UTRATA KLASY następuje</b> w przypadku poważnego uszkodzenia (D39's
+    <i>uszkodzenie</i> reaktywowane) — the heaviest register, an event turned into a noun</td></tr>
+  </table></div>
+
+  <div class="rule"><b>NOWY RZĄD DOPISANY DO TABLICY 11 (D24): PODLEGAĆ + CELOWNIK, reaktywowany z D26 na
+  nowym rzeczowniku.</b> D26 dał <i>podlegać jurysdykcji</i>; dziś ten sam czasownik rządzi dzisiejszym
+  własnym rzeczownikiem: <b>STATEK PODLEGA NADZOROWI TOWARZYSTWA KLASYFIKACYJNEGO</b> — the ship is subject
+  to the classification society's oversight, celownik na <i>nadzorowi</i>, dopełniacz na <i>towarzystwa</i>
+  jako określenie rzeczownikowe.</div>
+
+  <p class="gloss">Osobno, reaktywowane bez zmiany: D25's rozróżnienie <b>WEJŚĆ W ŻYCIE</b> (zdarzenie —
+  klasa wchodzi w życie w dniu wydania świadectwa) przeciw <b>OBOWIĄZYWAĆ</b> (stan — świadectwo obowiązuje
+  przez pięć lat), dziś zastosowane do certyfikatu prywatnego zamiast do konwencji międzynarodowej. No new
+  Tablica, no word-order instalment — the syllabus of new structure remains closed since D16, exactly as
+  PLAN-D44-D52.md predicted for this, its own opening session.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Watch for <b>dozór</b> against
+  <b>nadzór</b> (sentences 2–3), D26's register in production (sentences 5, 7), and one unshifted present in
+  reported speech (sentence 8, open risk #5).</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Każdy statek morski musi przejść <span class="sp">klasyfikację</span> w jednym z <span class="sp">towarzystw</span> zrzeszonych w IACS, zanim armator może go ubezpieczyć.</div>
+      <div class="t">Every seagoing ship must undergo classification at one of the societies grouped in IACS before the shipowner can insure her.</div>
+      <div class="n">D18's <i>armator</i> reactivated as the party who actually needs class; <i>zanim</i> D-owned temporal conjunction.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Podczas budowy <span class="sp">rzeczoznawca</span> towarzystwa <span class="sp">dozoruje</span> każdy etap w stoczni, od kadłuba po instalację elektryczną.</div>
+      <div class="t">During construction, the society's surveyor supervises every stage in the shipyard, from the hull to the electrical installation.</div>
+      <div class="n">D24's <i>rzeczoznawca</i> reactivated in its own natural habitat; D6's <i>stocznia</i> reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. Po wodowaniu statek pozostaje przez całe życie pod <span class="sp">nadzorem</span> tego samego towarzystwa, które <span class="sp">wydało</span> jego pierwsze <span class="sp">świadectwo</span>.</div>
+      <div class="t">After launching, the ship remains for her whole life under the oversight of the same society that issued her first certificate.</div>
+      <div class="n">§3's own <i>podlegać/pozostawać pod nadzorem</i> + celownik; <i>wodowanie</i> D31 reactivated.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. <span class="sp">Przegląd</span> okresowy sprawdza <span class="sp">wyposażenie</span> ratunkowe, przeciwpożarowe i nawigacyjne co dwanaście miesięcy.</div>
+      <div class="t">The periodic survey checks life-saving, firefighting and navigational equipment every twelve months.</div>
+      <div class="n">D21's <i>przegląd</i> reactivated by name, exactly the collocation its own entry already listed (<i>przegląd okresowy</i>).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. <span class="sp">Świadectwo</span> <span class="sp">zdatności</span> do żeglugi <span class="sp">wydaje się</span> zwykle na okres pięciu lat i wpisuje do <span class="sp">rejestru</span> statku.</div>
+      <div class="t">A certificate of seaworthiness is usually issued for a period of five years and entered into the ship's register.</div>
+      <div class="n"><b>§3 in production</b> — bezosobowe się (D26) on today's own certificate phrase.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Właściciel musi <span class="sp">utrzymać</span> statek w klasie, czyli usuwać każdą wadę, zanim przerodzi się w poważną awarię.</div>
+      <div class="t">The owner must keep the ship in class, that is, remove every defect before it turns into a serious breakdown.</div>
+      <div class="n">D24's <i>wada</i> and D23's <i>awaria</i> both reactivated, alongside D24's own defect/breakdown boundary.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Jeżeli <span class="sp">przegląd</span> wykryje poważne uszkodzenie, <span class="sp">utrata</span> klasy <span class="sp">następuje</span> natychmiast, a świadectwo <span class="sp">traci</span> <span class="sp">ważność</span>.</div>
+      <div class="t">If a survey detects serious damage, loss of class follows immediately, and the certificate loses validity.</div>
+      <div class="n">§3's nominalizacja (<i>utrata klasy następuje</i>) beside D39's <i>uszkodzenie</i>, D14's <i>ważny</i> reactivated as today's own <i>ważność</i>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Inspektor <span class="sp">powiedział</span>, że świadectwo <span class="sp">jest</span> ważne jeszcze przez dwa miesiące i że armator <span class="sp">powinien</span> zamówić przegląd wcześniej.</div>
+      <div class="t">The inspector said that the certificate is still valid for two more months and that the owner should book a survey earlier.</div>
+      <div class="n"><b>OPEN RISK #5.</b> <i>powiedział</i> past, <b>jest</b> unshifted present; D26's <i>powinien</i>
+      reactivated in the same breath.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Na wniosek armatora towarzystwo może <span class="sp">przedłużyć</span> ważność świadectwa o trzy miesiące, jeśli statek stoi akurat daleko od stoczni.</div>
+      <div class="t">At the shipowner's request, the society can extend the certificate's validity by three months, if the ship happens to be far from a shipyard.</div>
+      <div class="n">Today's own perfective verb in production, with <i>o</i> + biernik marking the extension's size.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Bez ważnego świadectwa klasy żaden port nie wpuści statku, a żadne towarzystwo ubezpieczeniowe go nie ubezpieczy.</div>
+      <div class="t">Without a valid certificate of class, no port will let a ship in, and no insurance company will insure her.</div>
+      <div class="n">Closing sentence — the whole lesson's own logic in one line, <i>towarzystwo</i> reactivated in its other everyday sense.</div></div>
+
+    <h4>Dialog — biuro armatora</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Kiedy <span class="sp">traci</span> ważność świadectwo naszego zbiornikowca?</div>
+      <div class="t">— When does our tanker's certificate lose validity?</div>
+      <div class="n">D24's <i>zbiornikowiec</i> reactivated (from D9's <i>zbiornik</i> family).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Za dwa miesiące, więc trzeba już teraz zamówić <span class="sp">przegląd</span> u <span class="sp">rzeczoznawcy</span>.</div>
+      <div class="t">— In two months, so a survey needs to be booked with the surveyor right away.</div>
+      <div class="n">D21's <i>przegląd</i> and D24's <i>rzeczoznawca</i> both reactivated together.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— A czy <span class="sp">towarzystwo</span> może <span class="sp">przedłużyć</span> termin, jeśli statek jest w rejsie?</div>
+      <div class="t">— And can the society extend the deadline if the ship is on a voyage?</div>
+      <div class="n">D18's <i>rejs</i> reactivated; today's own perfective verb, in a question.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— <span class="sp">Proszę</span> <span class="sp">złożyć</span> wniosek do towarzystwa, a ono <span class="sp">wyda</span> decyzję w ciągu tygodnia.</div>
+      <div class="t">— Please submit an application to the society, and it will issue a decision within a week.</div>
+      <div class="n"><i>proszę</i> + bezokolicznik, unflagged since D33; D23's <i>ciąg</i> reactivated in <i>w ciągu tygodnia</i>.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three comprehension questions in Polish. Click to reveal the model answer.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Czym różni się <b>dozór</b> od <b>nadzoru</b> w kontekście klasyfikacji statku?</div>
+    <div class="qh">Sends you back to §2 (dozór, nadzór) and §4 sentences 2–3.</div>
+    <div class="a"><span class="pl">Dozór to bliska, techniczna kontrola konkretnego etapu przez
+    rzeczoznawcę (np. podczas budowy); nadzór to szersza, instytucjonalna opieka towarzystwa nad statkiem
+    przez całe jego życie.</span> Ten sam rdzeń -zór, dwa przedrostki, jedna granica — jak D43's tłokowy/
+    śrubowy.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. Co się dzieje ze <b>świadectwem</b> klasy, jeśli <b>przegląd</b> wykryje poważne uszkodzenie?</div>
+    <div class="qh">Sends you back to §4 sentence 7.</div>
+    <div class="a"><span class="pl">Utrata klasy następuje natychmiast, a świadectwo traci ważność.</span>
+    §3's nominalizacja (<i>następuje</i>) na dziś's własnym rzeczowniku <i>utrata</i>.</div></div>
+
+  <div class="q" onclick="tog(this,'show')"><div class="qt">3. <b>NAPISZ.</b> Przetłumacz, bez cofania czasu: "The inspector said that the certificate is valid."</div>
+    <div class="qh">Written. Forces production of open risk #5 on a fresh sentence, not just recognition in §4.</div>
+    <div class="a"><span class="pl">Inspektor powiedział, że świadectwo jest ważne.</span>
+    <i>powiedział</i> przeszły, <b>jest</b> nieprzesunięte teraźniejsze — polski nie cofa czasu (D18/D33/D40/
+    D42/D43/D44), niezależnie od tego, kiedy inspektor to powiedział.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Twelve new headwords, three of them debts closed.</b> <i>towarzystwo</i> and <i>świadectwo</i>
+    (both D24, twenty sessions old) and <i>utrzymywać/utrzymać</i> (D17, seventeen sessions old) all finally
+    get their own tables.</li>
+
+    <li><b>One matched pair on a single root.</b> <i>dozór</i> (close, hands-on supervision) against
+    <i>nadzór</i> (broad, institutional oversight) — the same "two prefixes, one root, one boundary" shape
+    as D43's tłokowy/śrubowy.</li>
+
+    <li><b>One grammar reactivation, on a new domain.</b> D26's legal-prose register (strona bierna,
+    bezosobowe się, nominalizacja) and Tablica 11's <i>podlegać</i> + celownik, both applied to a private
+    classification certificate instead of a state law or international convention — no new form.</li>
+
+    <li><b>No new Tablica, case, tense or word-order instalment</b> — the syllabus of new structure remains
+    closed since D16, exactly as PLAN-D44-D52.md predicted for this, its own opening session.</li>
+
+    <li><b>Open risk #5 (backshifting) serviced in the reading (sentence 8) and retested in writing</b>
+    (Question 3), on fresh sentences built from today's own vocabulary.</li>
+
+    <li><b>The D44–D52 block has opened.</b> Five genuinely new topics ahead: the Hanseatic League, deep-sea
+    mining, the founding of Gdynia, azimuth thrusters, turbochargers, composite hulls and Age-of-Discovery
+    navigation.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 45.</b> Maritime History — slot 4. Topic per PLAN-D44-D52.md:
+  <b>Hanza i średniowieczny handel bałtycki</b> — the Hanseatic League, Gdańsk as a Hanse city, the kontor
+  system, and the five-century-older ancestor of D4/D5's grain-and-timber trade. A genuinely new period: no
+  prior day has reached the medieval Baltic. Grammar: D31's TŁO A WYDARZENIE and historic present
+  reactivated a third time, on the course's oldest historical material yet. <b>QUIZ IS DUE</b> (45 is a
+  multiple of three, covering Days 43–44) and must retest open risk #5 directly.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 53 — Cieśniny jako wąskie gardła</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 53 — Cieśniny jako wąskie gardła <span class="en">/ Straits as chokepoints</span></h1>
+  <div class="meta">Cykl: <b>Geopolitics (sea-focused)</b> · Sesja <b>53</b> · Gramatyka: <b>tylko reaktywacja — bez nowej formy</b> · Quiz: <b>nie</b> (następny: sesja 54, Dni 52–53)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+  <p>Yesterday's navigators made the ocean crossable. Five centuries later the result is a global trade
+  system that still funnels through a handful of narrow straits — places where a few kilometres of water
+  decide what a barrel of oil costs in Tokyo or a container costs in Rotterdam. Polish, like English, calls
+  them <b>wąskie gardła</b>, "narrow throats": bottlenecks.</p>
+
+  <p>Today: three of them. <b>Cieśnina Ormuz</b> (Hormuz) — about 20 million barrels of oil a day in 2025,
+  roughly a quarter of all seaborne oil, plus almost a fifth of the world's LNG trade, and closed to most
+  shipping since the US–Israeli war on Iran began on 28 February 2026. <b>Cieśnina Malakka</b> (Malacca) —
+  the largest oil chokepoint by volume, about 23 million barrels a day, with piracy as its chronic risk.
+  <b>Bab al-Mandab</b> (Bab el-Mandeb) — at the mouth of the Red Sea, where Houthi attacks from November
+  2023 cut oil flows by more than half and sent ships the long way round Dias's cape (D52). The Danish
+  straits (D5) and Suez (D31) already had their own lessons and stay in the background.</p>
+
+  <p class="gloss">Thirteen new entries. <b>Five close standing debts</b>: <i>wąski</i> (D32's <i>tor
+  szeroki/wąski</i>), <i>zbiornikowiec</i> (glossed inside D9's <i>zbiornik</i>, listed again D24),
+  <i>ubezpieczyć/ubezpieczenie</i> (D24's list), <i>udział</i> (inside D39's <i>uszkodzenie</i>: "z udziałem
+  ludzi") and <i>przylądek</i> (used untabled all through D52). All figures below were checked against the
+  EIA, the IEA and current reporting on 24 September 2026.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New Vocabulary</h2>
+  <p class="gloss">Thirteen entries. Click a row to open it. Debt closures are marked <b>DŁUG</b>.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wąski</span><span class="e">narrow</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. <b>wąski</b> · f. wąska · n. wąskie · m-os. l.mn. <b>WĄSCY</b> (sk→sc, jak
+        polski/polscy) · pozostałe l.mn. wąskie · Dop. m./n. wąskiego · Miejsc. f. wąskiej.<br>
+        Stopień wyższy <b>WĘŻSZY</b>, najwyższy <b>najwęższy</b> — DWIE wymiany naraz: ą→ę (jak ząb/zęba
+        D2) i z+j → ż (psł. *ǫz-jьš-; -k- w <i>wąski</i> to tylko sufiks stopnia równego). Przysł. <b>wąsko</b>, stopień wyższy <b>węziej</b>.<br>
+        <b>WĄSKIE GARDŁO</b> = bottleneck (patrz niżej) · wąski tor wodny · najwęższe miejsce cieśniny.</dd>
+        <dt>Etymologia</dt><dd>← psł. <b>*ǫzъkъ</b> ← PIE <b>*h₂enǵʰ-</b> „ciasny, ściskać". TEN SAM RDZEŃ co
+        łac. <b>angustus</b> „wąski" → hiszp. <b>ANGOSTO</b>, <i>angustia</i>; łac. <i>angere</i> „dusić" →
+        ang. <i>anguish, anxious</i>; niem. <b>eng</b>. Polskie ą to dawne *ǫ — nosówka przetrwała tam, gdzie
+        łacina ma <i>-n-</i>: w-<b>ą</b>-ski :: a-<b>n</b>-gosto.</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: <i>tor szeroki/wąski</i> stało w D32's haśle <i>tor</i> bez
+        własnej tabeli (a <i>szeroki</i> dostał swoją dopiero wczoraj, wewnątrz <i>szerokość</i>).</dd>
+        <dt>Wymowa</dt><dd>[ˈvɔ̃s.ki] — ą przed s zostaje prawdziwą nosówką [ɔ̃] (przed szczelinowymi się nie
+        rozkłada); węższy [ˈvɛ̃ʂ.ʂɨ]; wąscy [ˈvɔ̃s.t͡sɨ]. w=[v].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>wąski</i> = <i>angosto</i> with the Latin <i>-n-</i> hidden inside
+      the nasal <i>ą</i>. An <i>angustia</i> is literally a "narrowness" — which is exactly how a tanker
+      captain feels in Hormuz.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">gardło · wąskie gardło</span><span class="e">throat · bottleneck, chokepoint</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>N., temat twardy: Dop. <b>gardła</b> · Cel. gardłu · Narz. gardłem · Miejsc.
+        <b>GARDLE</b> (ł→l, jak D23's sprzęgło → sprzęgle) · l.mn. Mian./Biern. gardła · Dop. l.mn.
+        <b>GARDEŁ</b> (wstawione ruchome -e-, jak okno → okien D47) · Miejsc. l.mn. gardłach.<br>
+        <b>WĄSKIE GARDŁO</b> — w ekonomii, logistyce i technice „bottleneck"; w geopolityce morskiej
+        „chokepoint": <i>Ormuz to najważniejsze wąskie gardło dla gazu skroplonego</i>. Przym.
+        <i>gardłowy</i> (głoska gardłowa) — poznane mimochodem.</dd>
+        <dt>Rozbiór</dt><dd>← psł. <b>*gъrdlo</b> = <b>*gъr-</b> „połykać" + sufiks narzędziowy
+        <b>*-dlo</b> — dosłownie „narzędzie do połykania". Ten sam sufiks co w <i>mydło</i> (← myć) i
+        <i>radło</i>. Rdzeń ← PIE <b>*gʷerh₃-</b> „połykać", z którego łac. <b>vorāre</b> → hiszp.
+        <b>DEVORAR, VORAZ</b>, <i>carnívoro</i>. Pokrewne: ros. горло, czes. hrdlo.</dd>
+        <dt>Wymowa</dt><dd>[ˈɡar.dwɔ] — ł=[w]; w gardle [vˈɡar.dlɛ]; gardeł [ˈɡar.dɛw]. Akcent zawsze na
+        pierwszej sylabie (przedostatniej).</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>gardło</i> is the organ that <i>devora</i>. A strait is the throat
+      of a sea: everything must be swallowed through it — and a throat is exactly where you choke.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zbiornikowiec · tankowiec · gazowiec</span><span class="e">tanker · tanker · gas carrier (LNG/LPG)</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny (typ statku, jak D31's żaglowiec, parowiec), RUCHOME -e-:
+        Dop. <b>zbiornikowca</b> · Cel. zbiornikowcowi · Narz. zbiornikowcem · Miejsc. zbiornikowcu (temat
+        miękki -c → -u) · l.mn. <b>zbiornikowce</b> · Dop. l.mn. zbiornikowców.<br>
+        Tak samo: <b>tankowiec</b> → tankowca, tankowce · <b>gazowiec</b> → gazowca, gazowce.<br>
+        Rejestry: <i>zbiornikowiec</i> = termin fachowy i urzędowy; <i>tankowiec</i> = prasa i mowa
+        potoczna. <b>Gazowiec LNG</b> = LNG carrier.</dd>
+        <dt>Rozbiór</dt><dd>D9's <b>zbiornik</b> (z- + bior- ← brać + -nik) + <b>-owiec</b>, Tablica 7's
+        sufiks typu statku (kontenerowiec, żaglowiec, trałowiec). <b>tank-</b> ← ang. <i>tank</i> (dalsze
+        pochodzenie angielskiego słowa niepewne — oznaczam). <b>gaz-</b> = D12's <i>gaz</i>, słowo ukute przez
+        van Helmonta. Trzy statki, jeden sufiks: -owiec mówi „statek do…", rdzeń mówi „czego".</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: „zbiornikowiec = a tanker" stało w D9's haśle
+        <i>zbiornik</i> jako glosa i w D24's liście „poznane mimochodem" — czterdzieści cztery sesje bez
+        tabeli.</dd>
+        <dt>Wymowa</dt><dd>[zbjɔr.ɲiˈkɔ.vjɛt͡s] — ni=[ɲi]; tankowce [tanˈkɔf.t͡sɛ] — w ubezdźwięcznione
+        przed c (D3); gazowiec [ɡaˈzɔ.vjɛt͡s].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>-owiec</i> = "a ship for…". <i>Zbiornik</i> (tank) → <i>zbiornikowiec</i>
+      (tank-ship); <i>gaz</i> → <i>gazowiec</i>. Spanish needs a phrase (<i>buque cisterna, metanero</i>);
+      Polish needs a suffix.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">skraplać / skroplić · skroplony</span><span class="e">to liquefy (a gas) · liquefied</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>SKRAPLAĆ</b> (ndk., klasa III -am/-asz): skraplam, skraplasz, skrapla, skraplamy,
+        skraplacie, skraplają.<br>
+        <b>SKROPLIĆ</b> (dk., klasa II -ę/-isz): skroplę, skroplisz, skropli, skroplimy, skroplicie, skroplą —
+        formy PRZYSZŁE. Przeszły: skroplił, skropliła.<br>
+        Imiesłów bierny <b>SKROPLONY</b> (-y/-a/-e): <b>SKROPLONY GAZ ZIEMNY</b> = LNG (w tekstach często po
+        prostu „LNG", czytane [ɛl ɛn ɡʲe]) · <i>gaz skroplony</i> · <i>skraplanie gazu</i> (rzecz. odsłowny).</dd>
+        <dt>Aspekt</dt><dd>Para przez <b>wymianę o→a w temacie + zmianę klasy</b> — dokładnie jak D-owned
+        <i>obrócić/obracać</i>: skr<b>o</b>pl-ić → skr<b>a</b>pl-ać. Dokonany jest PODSTAWOWY, niedokonany
+        jest pochodny i dłuższy (ryzyko #10).</dd>
+        <dt>Rozbiór</dt><dd>S- „razem, w dół" + <b>kropl-</b> ← <b>kropla</b> „drop" (psł. *kroplja, pokrewne
+        <i>kropić</i> „skrapiać, spryskiwać"; dalsza etymologia PIE niepewna — oznaczam) + -ić. Dosłownie
+        „zamienić w krople". Hiszp. <i>licuar</i> ← łac. <i>liquāre</i> — zupełnie inny obraz (upłynnić, a nie
+        rozbić na krople).</dd>
+        <dt>Technika</dt><dd>Gaz ziemny (głównie metan) schładza się do około <b>−162 °C</b>; skroplony zajmuje
+        około <b>600 razy</b> mniej miejsca, dlatego może płynąć gazowcem tam, gdzie nie ma rurociągu (D12).</dd>
+        <dt>Wymowa</dt><dd>[ˈskrɔp.lʲit͡ɕ], [ˈskra.plat͡ɕ] — grupa skr- bez samogłoski, jak po hiszpańsku
+        nigdy na początku słowa: nie mów *eskroplić.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>kropla</i> = a drop. LNG is gas "beaten into drops" —
+      <i>s-kropl-ony</i>. And no Spanish <i>e-</i> in front: <i>skroplony</i>, not *eskroplony.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przylądek</span><span class="e">cape, headland</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny, RUCHOME -e-: Dop. <b>PRZYLĄDKA</b> (-a) · Cel. przylądkowi · Narz.
+        przylądkiem (k+i) · Miejsc. przylądku · l.mn. przylądki · Dop. l.mn. przylądków.<br>
+        <b>PRZYLĄDEK DOBREJ NADZIEI</b> (Cape of Good Hope; nazwa rządzi dopełniaczem: <i>wokół Przylądka
+        Dobrej Nadziei</i>) · <b>Przylądek Igielny</b> (Cape Agulhas) — to on, nie Przylądek Dobrej Nadziei, jest
+        najdalej na południe wysuniętym punktem Afryki.</dd>
+        <dt>Rozbiór</dt><dd><b>PRZY-</b> „przy, obok, doczepione" + D26's <b>LĄD</b> + zdrobnienie
+        <b>-ek</b> → „kawałek lądu doczepiony do morza". Hiszp. <b>cabo</b> ← łac. <i>caput</i> „głowa" — inny
+        obraz (głowa wystająca z lądu), ten sam przedmiot. Ą w <i>ląd/przylądek</i> się nie zmienia, bo
+        sylaba jest zamknięta w obu formach.</dd>
+        <dt>Historia</dt><dd>Dias opłynął go w 1488 r. (D52) i nazwał podobno <i>Cabo das Tormentas</i>
+        „Przylądkiem Burz"; król Jan II zmienił nazwę na <i>Cabo da Boa Esperança</i> — „dobrej nadziei" na
+        drogę do Indii.</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: D52 używał <i>opływał/opłynął przylądek</i> w §3A i w
+        tekście bez tabeli.</dd>
+        <dt>Wymowa</dt><dd>[pʂɨˈlɔn.dɛk] — prz = [pʂ] (rz ubezdźwięcznione po p); ą przed d rozkłada się
+        na [ɔn]; końcowe -k.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>przy-ląd-ek</i> = "a little bit of land stuck on". You already own
+      <i>ląd</i> (D26); the prefix and the diminutive do the rest.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">omijać / ominąć</span><span class="e">to bypass, go around, avoid (a place)</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>OMIJAĆ</b> (ndk., klasa III -am/-asz): omijam, omijasz, omija, omijamy, omijacie,
+        omijają.<br>
+        <b>OMINĄĆ</b> (dk., klasa -nąć, jak D16's uniknąć): ominę, ominiesz, ominie, ominiemy, ominiecie,
+        ominą. Przeszły: <b>ominął, ominęła, ominęli</b> (-ną- zostaje, jak w uniknął).<br>
+        + <b>BIERNIK</b>: <i>ominąć cieśninę, omijać Morze Czerwone</i> — patrz §3B.</dd>
+        <dt>Rozbiór</dt><dd><b>O-</b> „dookoła" (to samo o- co D52's o-płynąć) + <b>mijać/minąć</b> „mijać,
+        przechodzić obok" (psł. *mijati / *minǫti). Rodzina: <i>mijać</i> (pass by), <i>pomijać/pominąć</i>
+        (omit — poznane mimochodem D27), <i>omijać</i> (bypass). Aspekt: para przez sufiks, jak
+        unikać/uniknąć. Związek z PIE *mey- „zmieniać, przechodzić" bywa proponowany, ale nie jest pewny —
+        oznaczam.</dd>
+        <dt>Wymowa</dt><dd>[ɔˈmʲi.jat͡ɕ] — mi = [mʲi]; ominąć [ɔˈmʲi.nɔɲt͡ɕ] — ą przed ć = [ɔɲ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>o-</i> "around" + <i>minąć</i> "pass": <i>omijać</i> is to pass
+      <i>around</i> something rather than through it. Ships that <i>omijają</i> the Red Sea go round the
+      <i>przylądek</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">okrężny</span><span class="e">roundabout, circuitous (route)</span><span class="tag">przymiotnik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>m. okrężny · f. <b>okrężna</b> · n. okrężne · m-os. l.mn. okrężni · Dop. f. okrężnej
+        · Narz. f. okrężną.<br>
+        <b>TRASA OKRĘŻNA / DROGA OKRĘŻNA</b> = detour, the long way round · <i>okrężną drogą</i> (goły
+        narzędnik drogi, D3) = "by a roundabout way", także w przenośni.</dd>
+        <dt>Rozbiór</dt><dd>O- + <b>krąg</b> „koło, pierścień" + -ny. <b>ą→ę</b>: krąg / kręgu, okrąg /
+        okr<b>ę</b>żny — ta sama nosówka co w D33's <i>okrągły</i> (tamże ą, bo sylaba zamknięta), plus
+        <b>g→ż</b> przed -ny (jak <i>droga → drożny</i>). Psł. <b>*krǫgъ</b>, najpewniej wczesna pożyczka z
+        germańskiego *hringaz „pierścień" (ang. <i>ring</i>) — oznaczam jako prawdopodobne, nie pewne.</dd>
+        <dt>Wymowa</dt><dd>[ɔˈkrɛ̃ʐ.nɨ] — ę przed ż zostaje nosówką; ż = [ʐ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> D33 gave you <i>okrągły</i> "round". A route that goes round is
+      <i>okrężna</i> — same circle, different vowel.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">udział</span><span class="e">share, proportion; participation</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>M. nieżywotny: Dop. <b>udziału</b> (-u, abstrakcyjne D2) · Cel. udziałowi · Narz.
+        udziałem · Miejsc. <b>udziale</b> (ł→l) · l.mn. <b>udziały</b> (także: udziały w spółce, D-owned
+        spółka) · Dop. l.mn. udziałów.<br>
+        <b>UDZIAŁ W + MIEJSC.</b>: <i>udział w handlu morskim</i> = share of seaborne trade · <b>BRAĆ UDZIAŁ
+        W</b> = take part in · <b>Z UDZIAŁEM</b> + dop. = with the participation of (D39).</dd>
+        <dt>Rozbiór</dt><dd>U- + <b>dział</b> „część, dzielenie" (← dzielić; ten sam rdzeń co D-owned
+        <i>przedział</i> i <i>wododział</i>). Dosłownie „część przydzielona". Psł. *dělъ; porównanie z
+        got. <i>dails</i>, niem. <i>Teil</i>, ang. <i>deal</i> jest stare, ale czy to pokrewieństwo, czy
+        pożyczka — sporne (oznaczam).</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: <i>z udziałem ludzi</i> stało w D39's haśle
+        <i>uszkodzenie</i> bez własnej tabeli.</dd>
+        <dt>Wymowa</dt><dd>[ˈu.d͡ʑaw] — dzi = jedna afrykata [d͡ʑ]; końcowe ł = [w]; udziale [uˈd͡ʑa.lɛ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>u-dział</i> — your <i>dział</i> (part) of the pie. English
+      <i>deal</i> ("a great deal") may even be the same word.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zagrażać / zagrozić · zagrożenie</span><span class="e">to threaten, endanger · threat</span><span class="tag v">czasownik</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>ZAGRAŻAĆ</b> (ndk., klasa III): zagrażam, zagrażasz, zagraża, zagrażamy,
+        zagrażacie, zagrażają.<br>
+        <b>ZAGROZIĆ</b> (dk., klasa II -ę/-isz, z→ż w 1 os. l.poj. i 3 os. l.mn.): <b>zagrożę</b>, zagrozisz,
+        zagrozi, zagrozimy, zagrozicie, <b>zagrożą</b>.<br>
+        + <b>CELOWNIK</b>: <i>zagrażać żegludze, statkom, załodze</i> — patrz §3B.<br>
+        <b>ZAGROŻENIE</b> (n., -enie jak ciśnienie D9): Dop. zagrożenia · Dop. l.mn. <b>zagrożeń</b> ·
+        <i>zagrożenie dla</i> + dop. (zagrożenie dla żeglugi).</dd>
+        <dt>Aspekt</dt><dd>Dwie wymiany naraz, obie znane: o→a w temacie (jak dziś skroplić/skraplać) i z→ż
+        (jak D12's przewozić/przewożę): zagr<b>o</b>z- → zagr<b>aż</b>-ać.</dd>
+        <dt>Rozbiór</dt><dd>ZA- + <b>grozić</b> ← <b>groza</b> „groza, przerażenie" (psł. *groza; dalsze
+        pochodzenie niepewne — oznaczam). Pokrewne: <i>groźny</i> „groźny, niebezpieczny", <i>groźba</i>
+        „groźba". Hiszp. <i>amenazar</i> ← łac. <i>mināciae</i> — niespokrewnione.</dd>
+        <dt>Wymowa</dt><dd>[zaˈɡra.ʐat͡ɕ]; zagrożenie [za.ɡrɔˈʐɛ.ɲɛ]; zagrożę [zaˈɡrɔ.ʐɛ] — końcowe ę
+        prawie bez nosowości.</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>groza</i> is the dread in a horror film. <i>Za-grozić</i> =
+      "to point dread AT someone" — and the someone is in the dative, the case of the recipient.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ubezpieczenie · ubezpieczać / ubezpieczyć</span><span class="e">insurance · to insure</span><span class="tag n">nijaki</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>UBEZPIECZENIE</b> (n., -enie): Dop. ubezpieczenia · Miejsc. ubezpieczeniu · Dop.
+        l.mn. ubezpieczeń · <i>ubezpieczenie od ryzyka wojennego</i> = war-risk insurance.<br>
+        <b>UBEZPIECZAĆ</b> (ndk., III -am): ubezpieczam, ubezpieczasz, ubezpieczają.<br>
+        <b>UBEZPIECZYĆ</b> (dk., II, -ysz po cz jak D-owned tłoczyć): ubezpieczę, <b>ubezpieczysz</b>,
+        ubezpieczy, ubezpieczą.<br>
+        Rząd: ubezpieczyć <b>coś</b> (biern.) <b>OD</b> + dop.: <i>ubezpieczyć statek od ryzyka</i>.</dd>
+        <dt>Rozbiór</dt><dd>U- + <b>BEZ-</b> „bez" + <b>PIECZ-</b> ← dawne <i>piecza</i> „troska, opieka"
+        (to samo co w <i>opieka</i>) + -enie. <i>Bezpieczny</i> = „bez troski" → D-owned
+        <b>bezpieczeństwo</b> → ubezpieczyć = „uczynić bezpiecznym". <b>DOKŁADNIE TA SAMA BUDOWA CO ŁACINA</b>:
+        <i>sē-cūrus</i> = „bez troski" (sē- „bez" + cūra „troska") → hiszp. <b>SEGURO</b>, ang.
+        <i>secure</i>. Łacina i polski zbudowały to samo słowo z własnych klocków.</dd>
+        <dt>Dług</dt><dd><b>DŁUG ZAMKNIĘTY</b>: <i>ubezpieczyć</i> na D24's liście „poznane mimochodem",
+        <i>ubezpieczenie</i> też w liście D-owned <i>towarzystwo ubezpieczeniowe</i>.</dd>
+        <dt>Wymowa</dt><dd>[u.bɛs.pʲɛˈt͡ʂɛ.ɲɛ] — z w <i>bez-</i> ubezdźwięcznione przed p (D3): [bɛs];
+        cz = [t͡ʂ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>seguro</i> = <i>sē + cūra</i> = "without care" = <i>bez + piecza</i>.
+      A Spanish speaker already knows the logic; only the bricks are Slavic.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pirat · piractwo</span><span class="e">pirate · piracy</span><span class="tag">męski</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>PIRAT</b> — m. OSOBOWY: Dop./Biern. <b>pirata</b> · Cel. piratowi · Narz. piratem
+        · Miejsc./Woł. piracie (t→ci) · Mian. l.mn. <b>PIRACI</b> (t→ci, forma męskoosobowa) · Dop./Biern.
+        l.mn. piratów.<br>
+        <b>PIRACTWO</b> (n., -stwo jak D25's śledztwo): Dop. piractwa · Miejsc. piractwie · <i>piractwo
+        morskie</i>. Przym. <i>piracki</i>.</dd>
+        <dt>Etymologia</dt><dd>← łac. <b>pīrāta</b> ← gr. <b>peiratḗs</b> „ten, kto napada" ← <i>peiráō</i>
+        „próbować, atakować". WOLNY KOGNAT hiszp. <b>pirata, piratería</b>. Sufiks -stwo zamienia osobę w
+        zjawisko: pirat → piractwo, jak <i>towarzysz → towarzystwo</i> (D44).</dd>
+        <dt>Fakt</dt><dd>Wg EIA ataki (głównie kradzieże i próby przejęcia) w Cieśninie Malakka i koło Singapuru
+        wzrosły po 2023 roku; w 2026 r. eksperci notują też powrót piractwa u wybrzeży Somalii, bo okręty
+        wojenne przesunięto do Ormuzu i Bab al-Mandab.</dd>
+        <dt>Wymowa</dt><dd>[ˈpʲi.rat]; piraci [pʲiˈra.t͡ɕi]; piractwo [pʲiˈrat͡s.tfɔ] — w po t ubezdźwięcznione:
+        [tf].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>pirat</i> = <i>pirata</i>, free. The only trap: plural
+      <b>piraci</b>, because pirates are people (virile), exactly like <i>żołnierz → żołnierze</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">blokada · blokować / zablokować</span><span class="e">blockade, block · to block</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd><b>BLOKADA</b> (f., twarda jak brama D6): Dop. blokady · Cel./Miejsc. <b>BLOKADZIE</b>
+        (d→dzi, jak szkoda → szkodzie) · Biern. blokadę · Narz. blokadą · Dop. l.mn. <b>blokad</b> (zero).<br>
+        <i>blokada morska, blokada cieśniny, wprowadzić blokadę</i> (D-owned wprowadzać).<br>
+        <b>BLOKOWAĆ</b> (ndk., -ować/-uję D2): blokuję, blokujesz, blokują · <b>ZABLOKOWAĆ</b> (dk., SPOSÓB 1:
+        przedrostek za-, jak zacumować D-owned).</dd>
+        <dt>Etymologia</dt><dd>← niem. <b>Blockade</b> (← <i>blockieren</i> ← fr. <i>bloquer</i> ← <i>bloc</i> ←
+        śr.niderl. <i>blok</i> „kloc, pień"). Kolejne niemieckie ogniwo w słownictwie technicznym i
+        wojskowym. Hiszp. <b>bloqueo, bloquear</b> — to samo francuskie źródło.</dd>
+        <dt>Wymowa</dt><dd>[blɔˈka.da]; blokadzie [blɔˈka.d͡ʑɛ]; zablokować [za.blɔˈkɔ.vat͡ɕ].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> <i>blokada</i> = <i>bloqueo</i> with a German accent. The ending
+      <i>-ada</i> is the tell: <i>Blockade</i>.</div>
+      </div>
+    </div>
+
+    <div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">baryłka</span><span class="e">barrel (of oil: ≈159 l); small cask</span><span class="tag f">żeński</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl>
+        <dt>Formy</dt><dd>F., temat welarny (jak suwmiarka D3): Dop. <b>baryłki</b> (-i po k) · Cel./Miejsc.
+        <b>BARYŁCE</b> (k→c) · Biern. baryłkę · Narz. baryłką · l.mn. baryłki · Dop. l.mn. <b>BARYŁEK</b>
+        (ruchome -e-).<br>
+        <b>Z LICZEBNIKAMI</b> (D5/D19): dwa / trzy / cztery <b>miliony baryłek</b> · pięć, dwadzieścia
+        <b>milionów baryłek</b> · <b>mln b/d</b> czyta się „milionów baryłek dziennie" · <i>baryłka ropy</i>.</dd>
+        <dt>Rozbiór</dt><dd><b>baryła</b> „duża beczka" + zdrobnienie <b>-ka</b> (jak łopata → łopatka). Pochodzenie słowa <i>baryła</i> sporne: zwykle wiąże się je ze śr.łac. <i>barīle/barīllus</i>,
+        z którego hiszp. <b>barril</b>, wł. <i>barile</i> — ale droga do polszczyzny nie jest pewna
+        (oznaczam).</dd>
+        <dt>Wymowa</dt><dd>[baˈrɨw.ka] — ł = [w]; baryłek [baˈrɨ.wɛk].</dd>
+      </dl>
+      <div class="hook"><b>Hook:</b> a <i>baryłka</i> is a little <i>barril</i>. The oil industry kept
+      the old 42-gallon cask as its unit, and Polish kept the diminutive.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+  <p>No new case, tense, form or Tablica (still eleven, unchanged since D24) and no word-order instalment —
+  as PLAN-D53-D61.md predicted. Two existing tools are reactivated because today's figures and today's
+  verbs need them.</p>
+
+  <div class="rule"><b>§3A — PORÓWNANIE I ZESTAWIENIE (D32/D46), TRZECIA REAKTYWACJA — DZIŚ NA
+  PRAWDZIWYCH LICZBACH.</b> D32 gave six connectors for setting two things side by side; D46 used them on a
+  difference of <i>kind</i>. Today they carry <i>quantities</i>, so each one sits on top of D19's number
+  machinery. The mechanism to keep in mind: <b>the connector decides the logic (neutral comparison, contrast,
+  mapping); the case after it decides nothing about meaning — it is fixed by the connector's own
+  preposition.</b></div>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Łącznik</th><th>Rząd</th><th>Co robi</th><th>Przykład z dzisiejszych liczb</th></tr>
+    <tr><td>w porównaniu z</td><td>+ narz.</td><td>neutralne zestawienie</td><td>W porównaniu z Ormuzem Malakka przepuszcza więcej ropy.</td></tr>
+    <tr><td>w przeciwieństwie do</td><td>+ dop.</td><td>przeciwny biegun</td><td>W przeciwieństwie do Malakki Ormuz jest dziś prawie zamknięty.</td></tr>
+    <tr><td>natomiast</td><td>—</td><td>kontrast, drugie zdanie</td><td>W 2023 r. przez Bab al-Mandab płynęło 9,3 mln baryłek dziennie; w 2024 r. natomiast tylko 4,1 mln.</td></tr>
+    <tr><td>podczas gdy</td><td>—</td><td>kontrast w jednym zdaniu</td><td>Ruch przez Ormuz spadł, podczas gdy ruch wokół przylądka wzrósł.</td></tr>
+    <tr><td>o ile … o tyle</td><td>—</td><td>korelacja dwóch zdań</td><td>O ile Malakce zagrażają piraci, o tyle Ormuzowi zagraża wojna.</td></tr>
+    <tr><td>odpowiednio</td><td>—</td><td>mapowanie dwóch list</td><td>W 2023 i 2024 r. przez Bab al-Mandab płynęło odpowiednio 9,3 i 4,1 mln baryłek dziennie.</td></tr>
+  </table></div>
+
+  <p><b>The numbers underneath (D19, reactivated, nothing new):</b></p>
+  <div class="card">
+    <p><span class="pl">2, 3, 4 → mian. l.mn.</span> <i>dwadzieścia trzy <b>miliony</b> baryłek</i> ·
+    <span class="pl">5+ → dop. l.mn.</span> <i>dwadzieścia <b>milionów</b> baryłek</i> — and <i>baryłek</i>
+    is genitive plural in both, because it depends on <i>milion</i>.</p>
+    <p><span class="pl">Ułamki dziesiętne</span> (D19's fractions): 9,3 mln → <i>dziewięć i trzy dziesiąte
+    <b>miliona</b></i> — after a fraction the counted noun is <b>dopełniacz liczby pojedynczej</b>, exactly like
+    <i>półtora roku</i>. In speech also <i>dziewięć przecinek trzy miliona</i>. Polish writes a decimal
+    <b>comma</b>, not a point: 9,3.</p>
+    <p><span class="pl">o + BIERNIK = różnica</span> (D19): <i>ruch spadł <b>o</b> ponad dziewięćdziesiąt
+    procent</i> · <i>trasa jest dłuższa <b>o</b> tysiące kilometrów</i>. <span class="pl">około +
+    DOP.</span>: <i>około <b>dwudziestu</b> milionów</i> — delete <i>około</i> and the genitive is
+    unlicensed, D19's two-second test.</p>
+    <p><span class="pl">Czasownik po liczebniku 5+</span> — neuter singular (D19): <i>przez cieśninę
+    <b>przepływa</b> trzynaście statków · wielu armatorów <b>wybrało</b></i>.</p>
+  </div>
+
+  <p><b>Why <i>natomiast</i> and <i>podczas gdy</i> are not interchangeable:</b> <i>natomiast</i> is a
+  sentence adverb — it opens (or sits second in) the <i>second</i> of two independent statements and points
+  back at the first. <i>Podczas gdy</i> is a subordinating conjunction — it glues the contrast <i>inside one
+  sentence</i> and needs a comma. And <b>word order</b>: in <i>W 2024 r. natomiast tylko 4,1 mln</i> the date
+  goes first because it is the thing being contrasted (known frame → new figure last, D1's rule);
+  <i>natomiast</i> slips into second position, where Polish puts its weak connectors.</p>
+
+  <div class="rule"><b>§3B — TRZY CZASOWNIKI, TRZY PRZYPADKI (Tablica 11, D24), NA JEDNYM POLU
+  ZNACZENIOWYM.</b> "Avoid", "bypass", "threaten" — three near-neighbours in meaning, and each governs a
+  different case. Government is lexical memory (D7), but the <b>negation test</b> shows that the cases are
+  not decoration: they behave differently.</div>
+
+  <div class="scroll"><table class="g tight">
+    <tr><th>Czasownik</th><th>Przypadek</th><th>Twierdzenie</th><th>Przeczenie</th></tr>
+    <tr><td>unikać (D16)</td><td>DOPEŁNIACZ</td><td>Armatorzy unikają <b>cieśniny</b>.</td><td>Armatorzy nie unikają <b>cieśniny</b>. — bez zmiany</td></tr>
+    <tr><td>omijać (dziś)</td><td>BIERNIK</td><td>Statki omijają <b>cieśninę</b>.</td><td>Statki nie omijają <b>cieśniny</b>. — biern. → <b>dop.</b></td></tr>
+    <tr><td>zagrażać (dziś)</td><td>CELOWNIK</td><td>Piraci zagrażają <b>statkom</b>.</td><td>Piraci nie zagrażają <b>statkom</b>. — bez zmiany</td></tr>
+  </table></div>
+
+  <p><b>The mechanism.</b> Only the <b>biernik</b> reacts to negation, because only the biernik marks a
+  <i>direct object</i> — the thing the action fully reaches. Negation denies that it was reached, and Polish
+  expresses "not any of it" with the old partitive genitive (D2's <i>nie ma + dop.</i> is the same idea). A
+  verb that <i>already</i> takes the genitive (<i>unikać</i>) has nothing to change. The <b>celownik</b> is
+  not a direct object at all: it marks the party <i>towards whom</i> the action is directed — the recipient
+  of a gift (<i>dać komuś</i>), the one who yields (<i>ulegać</i> D23), the one who is subject to a rule
+  (<i>podlegać</i> D44), and today the one at whom a danger is pointed (<i>zagrażać komuś</i>). Negation does
+  not touch that relationship, so the dative stays.</p>
+
+  <p><b>A Spanish trap:</b> <i>amenazar a los barcos</i> and <i>evitar el estrecho</i> are both direct
+  objects in Spanish. Polish splits them: <i>zagrażać <b>statkom</b></i> (dative), <i>unikać
+  <b>cieśniny</b></i> (genitive), <i>omijać <b>cieśninę</b></i> (accusative). The noun <i>zagrożenie</i>
+  takes <b>dla + dop.</b> (<i>zagrożenie dla żeglugi</i>) — when a verb becomes a noun, a bare case is
+  usually replaced by a preposition or by the genitive (D24's §3B).</p>
+
+  <p><b>Word order with a dative verb:</b> <i>Piraci zagrażają statkom</i> answers "what do pirates do?";
+  <i>Statkom zagrażają piraci</i> answers "who threatens ships?" — the subject moved to the end because it is
+  now the new information. The endings (<i>-om</i>, <i>-i</i>) keep who threatens whom unambiguous in both
+  orders; that is why Polish can afford to use position for emphasis instead of for grammar.</p>
+  <p class="gloss">No new closed grammatical class beyond D26's standing exception, <i>powinien</i>.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences plus a four-line dialogue, as since Day 22. Click a sentence for translation and note.</p>
+  <div class="toolbar"><button onclick="toggleAll('.sent','show')">Pokaż tłumaczenie</button></div>
+  <div class="card">
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">1. Po wielkich odkryciach geograficznych handel stał się światowy, ale dziś duża część tego handlu płynie przez kilka wąskich cieśnin.</div>
+      <div class="t">After the great geographical discoveries trade became worldwide, but today a large part of that trade flows through a few narrow straits.</div>
+      <div class="n">D52's odkrycia (miejsc. l.mn. after po). <i>część</i> is a feminine noun, so the verb agrees with it: <b>płynie</b> (D19). kilka + dop. l.mn.: <b>wąskich cieśnin</b>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">2. Takie cieśniny nazywa się wąskimi gardłami: jeśli jedna z nich zostanie zablokowana, statki muszą szukać trasy okrężnej.</div>
+      <div class="t">Such straits are called bottlenecks: if one of them gets blocked, ships have to look for a roundabout route.</div>
+      <div class="n">nazywać + biern. + NARZ. (the name in instrumental, like D4's <i>być</i> + narz.): <b>wąskimi gardłami</b>. szukać + DOP.: <b>trasy okrężnej</b>. Passive with <i>zostać</i> + dk. participle = the event.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">3. W 2025 roku przez Cieśninę Ormuz przepływało dziennie około dwudziestu milionów baryłek ropy, czyli mniej więcej jedna czwarta morskiego handlu ropą.</div>
+      <div class="t">In 2025 around twenty million barrels of oil a day passed through the Strait of Hormuz — roughly one quarter of seaborne oil trade.</div>
+      <div class="n">około + DOP. (D19): <b>dwudziestu milionów</b>; verb neuter sg. <b>przepływało</b>. <i>handel ropą</i>: trade IN something takes the instrumental (handlować czym). jedna czwarta (D19 ułamki).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">4. Tą samą drogą płyną gazowce z Kataru i Zjednoczonych Emiratów Arabskich, które przewożą prawie dwadzieścia procent światowego handlu skroplonym gazem ziemnym.</div>
+      <div class="t">The same way go the gas carriers from Qatar and the UAE, which carry almost twenty per cent of world trade in liquefied natural gas.</div>
+      <div class="n">Bare instrumental of the route: <b>tą samą drogą</b> (D3). Subject after the verb = new information. <i>prawie</i> is transparent (D19): the numeral keeps its own government. <b>skroplonym gazem</b> — instrumental after <i>handel</i> again.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">5. Przez Cieśninę Malakka płynie jeszcze więcej ropy: w pierwszej połowie 2025 roku ponad dwadzieścia trzy miliony baryłek dziennie, czyli dwadzieścia dziewięć procent handlu morskiego.</div>
+      <div class="t">Even more oil goes through the Strait of Malacca: in the first half of 2025 over twenty-three million barrels a day, i.e. twenty-nine per cent of seaborne trade.</div>
+      <div class="n">więcej + DOP.: <b>ropy</b>. <b>dwadzieścia trzy miliony</b> — last digit 3, so nominative plural (2–4 rule). <i>ponad</i> transparent. <i>Malakka</i> left undeclined after <i>Cieśnina</i>, as the name of the strait usually is in the press.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">6. Najwęższy tor wodny na tej trasie ma niecałe trzy kilometry szerokości, a statkom od lat zagrażają tam piraci.</div>
+      <div class="t">The narrowest fairway on this route is under three kilometres wide, and pirates have been threatening ships there for years.</div>
+      <div class="n">mieć + biern. + DOP. wymiaru (D19): <b>trzy kilometry szerokości</b>. §3B: zagrażać + CEL. <b>statkom</b>, fronted; <b>piraci</b> at the end = new information. <i>od lat</i> + present = "have been … for years".</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">7. Przez Bab al-Mandab płynęło w 2023 roku dziewięć i trzy dziesiąte miliona baryłek dziennie, natomiast w 2024 roku, po atakach jemeńskich rebeliantów Huti na statki, tylko cztery i jedna dziesiąta miliona.</div>
+      <div class="t">In 2023, 9.3 million barrels a day went through the Bab el-Mandeb; in 2024, however, after the Yemeni Houthi rebels' attacks on ships, only 4.1 million.</div>
+      <div class="n">§3A: <b>natomiast</b>. Decimal fraction + <b>miliona</b> (dop. l.poj.). atak NA + biern. <i>rebeliant</i> — met in passing; <i>Huti</i> indeclinable.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">8. Wielu armatorów wybrało trasę okrężną wokół Przylądka Dobrej Nadziei, więc w 2024 roku płynęło tamtędy o ponad trzy miliony baryłek dziennie więcej niż rok wcześniej.</div>
+      <div class="t">Many shipowners chose the roundabout route round the Cape of Good Hope, so in 2024 over three million barrels a day more went that way than a year earlier.</div>
+      <div class="n"><b>wielu</b> + dop. → verb neuter sg. <b>wybrało</b> (D19). wokół + DOP.: <b>Przylądka</b>. o + BIERN. = the difference: <b>o ponad trzy miliony</b> (6,2 → 9,3 mln b/d, EIA).</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">9. Taka trasa omija Bab al-Mandab i Kanał Sueski, ale jest dłuższa o tysiące kilometrów, a ubezpieczenie i paliwo kosztują więcej.</div>
+      <div class="t">Such a route bypasses the Bab el-Mandeb and the Suez Canal, but it is thousands of kilometres longer, and insurance and fuel cost more.</div>
+      <div class="n">§3B: omijać + BIERN. — <b>Kanał Sueski</b> (inanimate masc.: biern. = mian.). o + biern. again: <b>o tysiące kilometrów</b>. D31's kanał.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">10. Od początku wojny USA i Izraela z Iranem w lutym 2026 roku ruch przez Ormuz spadł o ponad dziewięćdziesiąt procent, a we wrześniu analitycy firmy Kpler napisali, że przez cieśninę przepływa średnio trzynaście statków dziennie.</div>
+      <div class="t">Since the start of the US–Israeli war with Iran in February 2026, traffic through Hormuz has fallen by more than ninety per cent, and in September Kpler's analysts wrote that on average thirteen ships a day pass through the strait.</div>
+      <div class="n"><b>OPEN RISK #5:</b> napisali (past) + <b>przepływa</b> (unshifted present), and neuter singular because of <i>trzynaście</i> (5+). D48's ruch; o + biern. = difference. Before the war: around a hundred ships a day.</div></div>
+
+    <h4>Dialog — na mostku tankowca, wrzesień 2026</h4>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Kapitanie, płyniemy przez Bab al-Mandab czy wokół przylądka?</div>
+      <div class="t">— Captain, are we going through the Bab el-Mandeb or round the cape?</div>
+      <div class="n">Vocative <b>kapitanie</b> (D-owned kapitan). wokół + dop. <b>przylądka</b>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— Wokół przylądka. Armator mówi, że ubezpieczenie na Morzu Czerwonym jest za drogie.</div>
+      <div class="t">— Round the cape. The owner says insurance in the Red Sea is too expensive.</div>
+      <div class="n">za + adj. = too (D-owned). <i>Morze Czerwone</i>: na + miejsc. <b>Morzu Czerwonym</b>.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— To o ile dłużej potrwa rejs?</div>
+      <div class="t">— So how much longer will the voyage take?</div>
+      <div class="n">D19's question word <b>O ILE?</b> → answer with o + biern. <i>potrwać</i> = dk. of D-owned trwać.</div></div>
+
+    <div class="sent" onclick="tog(this,'show')"><div class="p">— O jakieś dwa tygodnie, ale na tej trasie nic nam nie zagraża.</div>
+      <div class="t">— By about two weeks, but on this route nothing threatens us.</div>
+      <div class="n"><b>o jakieś dwa tygodnie</b> — jakieś = colloquial "about" (transparent). §3B: zagrażać + CEL. <b>nam</b>; double negation <i>nic … nie</i> is obligatory in Polish.</div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three comprehension questions in Polish. Click to reveal the model answer.</p>
+  <div class="toolbar"><button onclick="toggleAll('.q2','show')">Pokaż / ukryj odpowiedzi</button></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">1. Ile ropy przepływało dziennie przez Cieśninę Ormuz w 2025 roku i jaki to był udział w morskim handlu ropą?</div>
+    <div class="qh">Sends you back to sentence 3.</div>
+    <div class="a"><span class="pl">Przez Cieśninę Ormuz przepływało dziennie około dwudziestu milionów
+    baryłek ropy. Była to mniej więcej jedna czwarta — około dwudziestu pięciu procent — morskiego handlu
+    ropą.</span> Grammar: <i>około</i> is a preposition → genitive throughout (<i>dwudziestu milionów
+    baryłek</i>); verb neuter singular; <i>udział w</i> + miejscownik in the question.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Porównaj Cieśninę Malakka i Bab al-Mandab. Użyj „natomiast" albo „podczas gdy" i jednej liczby.</div>
+    <div class="qh">Written. Needs one §3A connector and one D19 numeral.</div>
+    <div class="a"><span class="pl">Przez Cieśninę Malakka płynie ponad dwadzieścia trzy miliony baryłek
+    dziennie, podczas gdy przez Bab al-Mandab po atakach Huti płynęło w 2024 roku tylko cztery i jedna
+    dziesiąta miliona. Malakce zagrażają piraci, Bab al-Mandab natomiast — rebelianci.</span> Grammar:
+    <i>podczas gdy</i> inside one sentence, with a comma; <i>natomiast</i> in second position of its own
+    clause. <b>Malakce</b> — dative after <i>zagrażać</i>, and k→c before -e, D3's velar pattern.</div></div>
+
+  <div class="q q2" onclick="tog(this,'show')"><div class="qt">3. Co napisali analitycy firmy Kpler we wrześniu 2026 roku?</div>
+    <div class="qh">Sends you back to sentence 10 — open risk #5.</div>
+    <div class="a"><span class="pl">Analitycy firmy Kpler napisali, że przez cieśninę przepływa średnio
+    trzynaście statków dziennie.</span> The main verb is past (<i>napisali</i>), the reported verb stays
+    present (<i>przepływa</i>): Polish does not backshift. <i>*przepływało</i> would move the fact into an
+    earlier period. And the verb is neuter singular because <i>trzynaście</i> puts <i>statków</i> in the
+    genitive.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+    <li><b>Thirteen new entries — five standing debts closed</b>: <i>wąski</i> (D32), <i>zbiornikowiec</i>
+    (D9/D24), <i>ubezpieczenie</i> (D24), <i>udział</i> (D39), <i>przylądek</i> (D52).</li>
+
+    <li><b>Three cognate gifts for a Spanish speaker:</b> <i>wąski</i> = <i>angosto</i> (the Latin -n- hides
+    in the nasal ą); <i>gardło</i> shares its root with <i>devorar</i>; and <i>ubezpieczenie</i> is built
+    exactly like <i>seguro</i> — "without care", <i>bez + piecza</i> = <i>sē + cūra</i>.</li>
+
+    <li><b>Three verbs, three cases:</b> <i>unikać</i> + dop., <i>omijać</i> + biern., <i>zagrażać</i> +
+    cel. Only the biernik turns into the genitive under negation.</li>
+
+    <li><b>Aspect pattern seen twice today:</b> o→a in the stem makes the imperfective — <i>skroplić →
+    skraplać</i>, <i>zagrozić → zagrażać</i> — like <i>obrócić → obracać</i>.</li>
+
+    <li><b>No new grammar.</b> §3A: D32/D46's six comparison connectors on real traffic figures, with D19's
+    numerals underneath (miliony/milionów, decimal fractions + genitive singular, o + biernik for a
+    difference). §3B: Tablica 11's government on one semantic field, with the negation test. Open risk #5 in
+    sentence 10 and Question 3.</li>
+
+    <li><b>The facts:</b> Hormuz ≈ 20 mln b/d in 2025 (≈ ¼ of seaborne oil, ≈ ⅕ of LNG trade), largely shut
+    since 28 February 2026; Malacca ≈ 23 mln b/d (29%), the largest; Bab al-Mandab 9,3 → 4,1 mln b/d after
+    the Houthi attacks, with the Cape route up from 6,2 to 9,3. In mid-September 2026 the Houthis took Mocha
+    and the island of Perim, on the strait itself.</li>
+  </ul></div>
+
+  <div class="next"><b>Jutro — Dzień 54.</b> Polish History — slot 6: <b>Szczecin i Odra po 1945</b> — how
+  Poland's coastline moved west in 1945, the port at the mouth of the Oder, Świnoujście and the Szczecin
+  shipyard. It sits on D40 (the post-war merchant fleet) and D47 (Gdynia) without repeating them — and today's
+  lesson hands it a question: if the world's trade depends on a few straits, what does a country's trade
+  depend on when its own coast is redrawn? Grammar: reported speech or background/event as the material
+  needs; no new form. <b>Review quiz due</b> (54 is a multiple of three) — Days 52–53: navigation and
+  chokepoints, with the unshifted-present item and at least two written ones.</div>
+</section>
+
+</div>
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</body>
+</html>
