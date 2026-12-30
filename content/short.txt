@@ -743,3 +743,11 @@ Czy pompa jest gotowa? = Is the pump ready?
 Tak, jest gotowa. = Yes, it is ready.
 Gdzie jest dziennik? = Where is the log?
 Dziennik leży na stole. = The log is on the table.
+
+@107
+trasa = route ; stromy = steep ; przełęcz = mountain pass ; ojczyzna = homeland ; wiadukt = viaduct
+? A year takes *w ... roku*: *w 1852 roku*.
+Kim był Malinowski? = Who was Malinowski?
+Był polskim inżynierem. = He was a Polish engineer.
+Gdzie jest ta kolej? = Where is this railway?
+Ta kolej jest w Peru. = This railway is in Peru.

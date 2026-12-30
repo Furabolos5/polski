@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 107 — Ernest Malinowski i kolej transandyjska w Peru</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 107 — Ernest Malinowski i kolej transandyjska w Peru <span class="en">/ Ernest Malinowski and the Trans-Andean railway in Peru</span></h1>
+  <div class="meta">Cykl: <b>Polish History</b> · Sesja <b>107</b> · Gramatyka: <b>daty w Dopełniaczu; obce nazwy miejsc</b> · Quiz: <b>nie</b> (następny w sesji 108)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+<p>Polski inżynier poprowadził kolej wysoko w Andy. <i>(A Polish engineer took a railway high into the Andes.)</i> <b>Ernest Malinowski</b> (1818–1899) left his homeland young, trained as an engineer in France and went to Peru in 1852 on a six-year contract to build roads and bridges and to teach. He stayed for most of his life.</p>
+<p><b>Defender of Callao.</b> In 1866, during the war with Spain, he worked on the fortification of the port of Callao. In Peru he is remembered for this as well as for the railway.</p>
+<p><b>The line.</b> The Central Trans-Andean Railway starts at Callao, passes Lima and climbs towards La Oroya. Malinowski designed it and directed the work; the entrepreneur behind it was Henry Meiggs. It needed more than sixty tunnels, many bridges and viaducts, and zigzags where the slope was too steep for curves. Its highest point, at Ticlio, is <b>4818 m</b>, where a monument to him by Gustaw Zemła was placed in 1999.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Twelve entries for a life and a railway. Click a row to open it.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">ojczyzna</span><span class="e">homeland</span><span class="tag">rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>ojczyzna</b>: Dop. ojczyzny · Cel./Miejsc. ojczyźnie · Biern. ojczyznę · Narz. ojczyzną. <i>daleko od ojczyzny</i>, <i>wrócić do ojczyzny</i>.</dd><dt>Rozbiór</dt><dd>From <b>ojciec</b> “father” + <b>-yzna</b>: the fathers’ land.</dd><dt>Wymowa</dt><dd>[ɔjˈt͡ʂɨz.na]: <b>cz</b> is hard; stress on CZY. In the locative <i>ojczyźnie</i> both consonants turn soft.</dd><dt>Etymologia</dt><dd>Native formation from the word for father. Same idea as Latin <i>patria</i> ← <i>pater</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>patria</i> ← <i>padre</i>; Polish <i>ojczyzna</i> ← <i>ojciec</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przybyć · przybywać</span><span class="e">to arrive</span><span class="tag">czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przybyć</b> (dk.): przybędę, przybędziesz, przybędzie, przybędziemy, przybędziecie, przybędą; past przybył, przybyła. <b>przybywać</b> (ndk.): przybywam, przybywasz, przybywa, przybywamy, przybywacie, przybywają. <i>przybyć do Peru</i>.</dd><dt>Rozbiór</dt><dd><b>przy-</b> “towards, arriving” + <b>być</b> “to be”: to come to be somewhere.</dd><dt>Wymowa</dt><dd>[ˈpʂɨ.bɨt͡ɕ]: <b>prz</b> sounds like <b>psz</b>.</dd><dt>Etymologia</dt><dd>Native: <i>przy-</i> + <i>być</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Bookish, the language of biographies. In daily speech: <i>przyjechać</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">kierować · pokierować</span><span class="e">to direct, to run (+ Narzędnik)</span><span class="tag">czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kierować</b>: kieruję, kierujesz, kieruje, kierujemy, kierujecie, kierują. <b>pokierować</b> (dk.): pokieruję… Frame: <i>kierować <b>budową</b></i> (Narz.).</dd><dt>Rozbiór</dt><dd>Root <b>kier</b>, as in <i>kierunek</i> “direction” and <i>kierowca</i> “driver”.</dd><dt>Wymowa</dt><dd>[cɛˈrɔ.vat͡ɕ]: <b>kie</b> is one soft syllable.</dd><dt>Etymologia</dt><dd>Borrowed from German <i>kehren</i> “to turn” (standard account, not checked today).</dd></dl>
+      <div class="hook"><b>Hook:</b> A <i>kierownik</i> <b>kieruje</b>; a <i>kierowca</i> also <b>kieruje</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">trasa</span><span class="e">route, line</span><span class="tag">rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>trasa</b>: Dop. trasy · Cel./Miejsc. trasie · Biern. trasę · Narz. trasą · l.mn. trasy, Dop. <b>tras</b>. <i>na trasie</i>, <i>trasa kolei</i>.</dd><dt>Rozbiór</dt><dd>One root, no Polish parts.</dd><dt>Wymowa</dt><dd>[ˈtra.sa]: clear <b>s</b>.</dd><dt>Etymologia</dt><dd>From French <i>trace</i> through German <i>Trasse</i> (standard account, not checked today).</dd></dl>
+      <div class="hook"><b>Hook:</b> English <i>trace</i> a route.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odcinek</span><span class="e">section, stretch</span><span class="tag">rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>odcinek</b>: Dop. <b>odcinka</b> (e drops) · Cel. odcinkowi · Narz. odcinkiem · Miejsc. odcinku · l.mn. odcinki, Dop. odcinków. Also: an episode of a series.</dd><dt>Rozbiór</dt><dd><b>od-cin-ek</b>: <i>od</i> “off” + the root of <b>ciąć</b> “to cut”: a piece cut off.</dd><dt>Wymowa</dt><dd>[ɔtˈt͡ɕi.nɛk]: <b>d</b> becomes [t] before <b>ci</b>.</dd><dt>Etymologia</dt><dd>Native formation from <i>odciąć</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>sección</i> ← Latin <i>secare</i> “to cut”. Same picture.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">przełęcz</span><span class="e">mountain pass</span><span class="tag">rzecz. ż.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>przełęcz</b>: Dop. przełęczy · Biern. przełęcz · Narz. przełęczą · Miejsc. przełęczy · l.mn. przełęcze, Dop. przełęczy. <i>na przełęczy Ticlio</i>.</dd><dt>Rozbiór</dt><dd><b>prze-</b> “across” + an old root for “bend”, as in <i>łęk</i> “arch”: the bend you cross by.</dd><dt>Wymowa</dt><dd>[ˈpʂɛ.wɛnt͡ʂ]: <b>ę</b> before <b>cz</b> = [ɛn].</dd><dt>Etymologia</dt><dd>Native; the root link is recalled, not checked today.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>prze</b> = across: the pass is where you get <b>across</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zbocze</span><span class="e">slope, mountainside</span><span class="tag">rzecz. n.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zbocze</b>: Dop. zbocza · Cel. zboczu · Biern. zbocze · Narz. zboczem · l.mn. zbocza, Dop. <b>zboczy</b>. <i>na zboczu góry</i>.</dd><dt>Rozbiór</dt><dd><b>z-bocz-e</b>: from <b>bok</b> “side”. <i>k → cz</i>.</dd><dt>Wymowa</dt><dd>[ˈzbɔ.t͡ʂɛ]: <b>zb</b> fully voiced.</dd><dt>Etymologia</dt><dd>Native, from <i>bok</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> A <i>zbocze</i> is the <b>bok</b> of a mountain.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">stromy</span><span class="e">steep</span><span class="tag">przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>stromy, stroma, strome</b>; men l.mn. stromi. Przysł. <b>stromo</b>. Comparative: <b>bardziej stromy</b> or <i>stromszy</i>. <i>strome zbocze</i>, <i>stroma dolina</i>.</dd><dt>Rozbiór</dt><dd>One root.</dd><dt>Wymowa</dt><dd>[ˈstrɔ.mɨ]: <b>str</b> together, stress on STRO.</dd><dt>Etymologia</dt><dd>Native Slavic; not checked further today.</dd></dl>
+      <div class="hook"><b>Hook:</b> <b>strome</b> slopes are the <b>stro</b>ng ones to climb.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wiadukt</span><span class="e">viaduct</span><span class="tag">rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wiadukt</b>: Dop. wiaduktu · Cel. wiaduktowi · Narz. wiaduktem · Miejsc. <b>wiadukcie</b> · l.mn. wiadukty, Dop. wiaduktów.</dd><dt>Rozbiór</dt><dd>Latin <i>via</i> “road” + <i>ductus</i> “leading”.</dd><dt>Wymowa</dt><dd>[ˈvja.dukt]: two syllables, stress on WIA.</dd><dt>Etymologia</dt><dd>Latin, probably through French or English (not checked today).</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>viaducto</i>: the same word.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">drążyć · wydrążyć</span><span class="e">to bore, to hollow out</span><span class="tag">czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>drążyć</b> (ndk.): drążę, drążysz, drąży, drążymy, drążycie, drążą. <b>wydrążyć</b> (dk.): wydrążę, wydrążysz… <i>drążyć tunel</i> (Biern.).</dd><dt>Rozbiór</dt><dd>From <b>drąg</b> “pole, bar”: <i>g → ż</i>. <b>wy-</b> = out.</dd><dt>Wymowa</dt><dd>[ˈdrɔw̃.ʐɨt͡ɕ]: nasal <b>ą</b> before <b>ż</b>.</dd><dt>Etymologia</dt><dd>Native; older history not checked today.</dd></dl>
+      <div class="hook"><b>Hook:</b> Proverb: <i>Kropla drąży skałę</i>, a drop wears through rock.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zygzak</span><span class="e">zigzag</span><span class="tag">rzecz. m.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zygzak</b>: Dop. zygzaka · Narz. <b>zygzakiem</b> · l.mn. zygzaki, Dop. zygzaków. <i>jechać zygzakiem</i>.</dd><dt>Rozbiór</dt><dd>One borrowed piece.</dd><dt>Wymowa</dt><dd>[ˈzɨɡ.zak]: <b>y</b>, not <i>i</i>.</dd><dt>Etymologia</dt><dd>From German <i>Zickzack</i> or French <i>zigzag</i> (not checked today).</dd></dl>
+      <div class="hook"><b>Hook:</b> On a steep slope the train goes forward, stops, then backs up the next leg.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odsłonić · odsłaniać</span><span class="e">to unveil, to uncover</span><span class="tag">czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>odsłonić</b> (dk.): odsłonię, odsłonisz, odsłoni, odsłonimy, odsłonicie, odsłonią. <b>odsłaniać</b> (ndk.): odsłaniam, odsłaniasz, odsłania, odsłaniamy, odsłaniacie, odsłaniają. <i>odsłonić pomnik</i>.</dd><dt>Rozbiór</dt><dd><b>od-</b> “away” + the root of <b>zasłona</b> “curtain”: to take the curtain off.</dd><dt>Wymowa</dt><dd>[ɔtˈswɔ.ɲit͡ɕ]: <b>d → t</b> before <b>s</b>.</dd><dt>Etymologia</dt><dd>Native formation.</dd></dl>
+      <div class="hook"><b>Hook:</b> The opposite of <b>zasłonić</b>, to cover.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<p class="gloss">No new case or tense. Two jobs for forms you know: dating a life, and putting foreign places into Polish sentences.</p>
+<h3>§3A. Kiedy? Daty w Dopełniaczu</h3>
+<p><b>The mechanism.</b> <i>Kiedy?</i> is answered by the date in the Dopełniacz, with no preposition: the day is an ordinal (<i>piątego</i>) and the month is “of January” (<i>stycznia</i>).</p>
+<div class="scroll"><table class="g tight">
+<tr><th>What you say</th><th>Form</th><th>Example</th></tr>
+<tr><td>a full date</td><td>Dop.</td><td><i><b>piątego stycznia</b> 1818 roku</i></td></tr>
+<tr><td>a month only</td><td><i>w</i> + Miejsc.</td><td><i><b>w styczniu</b></i></td></tr>
+<tr><td>a year only</td><td><i>w … roku</i>, Miejsc.</td><td><i><b>w 1852 roku</b></i></td></tr>
+<tr><td>a span</td><td><i>od … do</i> + Dop.</td><td><i><b>od 1852 do 1899 roku</b></i></td></tr>
+</table></div>
+<p>Say the year with only the last words as ordinals: <i>w tysiąc osiemset <b>pięćdziesiątym drugim</b> roku</i>. The thousands and hundreds do not change.</p>
+<h3>§3B. Lima, Peru, Andy: obce nazwy</h3>
+<p><b>The mechanism.</b> A foreign name declines if its ending fits a Polish pattern, and stays frozen if it does not.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Name</th><th>Behaviour</th><th>Example</th></tr>
+<tr><td>Lima</td><td>feminine in -a: declines</td><td><i>z Limy, do Limy, w Limie</i></td></tr>
+<tr><td>Francja</td><td>declines</td><td><i>do Francji, we Francji</i></td></tr>
+<tr><td>Andy</td><td>plural only</td><td><i>w Andy</i> (into), <i>w Andach</i> (in), <i>szczyty Andów</i></td></tr>
+<tr><td>Peru, Callao, Ticlio</td><td>frozen</td><td><i>do Peru, w Callao, na przełęczy Ticlio</i></td></tr>
+</table></div>
+<p>Surnames in <b>-ski</b> decline like adjectives: <i>pomnik Malinowski<b>ego</b></i>, <i>rozmawiamy o Malinowski<b>m</b></i>.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences about the engineer and his line, plus a four-line dialogue. Click a sentence to reveal its translation and grammar note.</p>
+  <div class="card">
+<div class="sent" onclick="tog(this,'show')"><div class="p">1. Ernest Malinowski urodził się piątego stycznia 1818 roku w Sewerynach, na terenie dzisiejszej Ukrainy.</div>
+      <div class="t">Ernest Malinowski was born on 5 January 1818 in Seweryny, in what is now Ukraine.</div>
+      <div class="n"><b>piątego stycznia … roku</b>: the whole date in the Dopełniacz answers <i>kiedy?</i></div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">2. Jako młody człowiek wyjechał z <span class="sp">ojczyzny</span> i studiował inżynierię we Francji.</div>
+      <div class="t">As a young man he left his homeland and studied engineering in France.</div>
+      <div class="n"><b>z ojczyzny</b>: z + Dop. <b>we Francji</b>: <i>we</i> before the cluster <i>fr</i>.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">3. W 1852 roku <span class="sp">przybył</span> do Peru, żeby budować drogi i mosty oraz uczyć techników.</div>
+      <div class="t">In 1852 he arrived in Peru to build roads and bridges and to train technicians.</div>
+      <div class="n"><b>w … roku</b>: a year alone takes the Miejscownik. <b>Peru</b> never changes.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">4. W 1866 roku przygotował obronę portu Callao przed hiszpańską flotą.</div>
+      <div class="t">In 1866 he prepared the defence of the port of Callao against the Spanish fleet.</div>
+      <div class="n"><b>obronę portu</b>: Biern. + Dop. <b>przed</b> + Narz.: <i>przed flotą</i>.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">5. Potem <span class="sp">kierował</span> budową kolei z Limy w Andy.</div>
+      <div class="t">Then he directed the building of a railway from Lima into the Andes.</div>
+      <div class="n"><b>kierować</b> + Narz.: <i>budową</i>. <b>z Limy</b> (Dop.), <b>w Andy</b> (Biern., movement).</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">6. <span class="sp">Trasa</span> prowadzi przez głębokie doliny i <span class="sp">strome</span> <span class="sp">zbocza</span>.</div>
+      <div class="t">The route runs through deep valleys and steep mountainsides.</div>
+      <div class="n"><b>przez</b> + Biern. plural. <b>zbocze → zbocza</b>.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">7. Na <span class="sp">trasie</span> powstało ponad sześćdziesiąt tuneli, a także wiele mostów i <span class="sp">wiaduktów</span>.</div>
+      <div class="t">More than sixty tunnels were built on the line, as well as many bridges and viaducts.</div>
+      <div class="n">After <b>sześćdziesiąt</b> and <b>wiele</b>: Dop. plural, verb in neuter singular: <i>powstało</i>.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">8. Na stromych <span class="sp">odcinkach</span> pociąg jedzie <span class="sp">zygzakiem</span>: raz do przodu, raz do tyłu.</div>
+      <div class="t">On steep sections the train goes in zigzags: now forwards, now backwards.</div>
+      <div class="n"><b>zygzakiem</b>: Narz. of manner. <b>raz… raz…</b> = now… now…</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">9. Przewodnik mówi, że najwyższy punkt trasy leży na <span class="sp">przełęczy</span> Ticlio, na wysokości 4818 metrów.</div>
+      <div class="t">The guide says that the highest point of the line lies on the Ticlio pass, at 4,818 metres.</div>
+      <div class="n">Reported speech: present <b>leży</b> after <i>mówi, że</i>, and it would stay present after <i>powiedział, że</i>.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">10. W 1999 roku, sto lat po śmierci inżyniera, na przełęczy <span class="sp">odsłonięto</span> jego pomnik.</div>
+      <div class="t">In 1999, a hundred years after the engineer’s death, a monument to him was unveiled on the pass.</div>
+      <div class="n"><b>odsłonięto</b>: impersonal past, “they unveiled”; the object stays in the Biernik: <i>pomnik</i>.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">Ola: — Czy to prawda, że Malinowski umarł w Limie?</div>
+      <div class="t">“Is it true that Malinowski died in Lima?”</div>
+      <div class="n"><b>Lima</b> declines: <i>w Limie</i>.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">Marek: — Tak, drugiego marca 1899 roku.</div>
+      <div class="t">“Yes, on 2 March 1899.”</div>
+      <div class="n"><b>drugiego marca</b>: Dop., no preposition.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">Ola: — A kto <span class="sp">wydrążył</span> te wszystkie tunele?</div>
+      <div class="t">“And who bored all those tunnels?”</div>
+      <div class="n"><b>wydrążył</b>: perfective, the job is done.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">Marek: — Tysiące robotników. Inżynier <span class="sp">kierował</span>, ale pracowali ludzie.</div>
+      <div class="t">“Thousands of workers. The engineer directed, but it was people who did the work.”</div>
+      <div class="n"><b>tysiące robotników</b>: Dop. plural after <i>tysiące</i>.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one. Click a question to see the model answer.</p>
+<div class="q" onclick="tog(this,'show')"><div class="qt">1. Kiedy i gdzie urodził się Ernest Malinowski?</div>
+    <div class="qh">Sentence 1. Date in the Dopełniacz.</div>
+    <div class="a"><span class="pl">Urodził się piątego stycznia 1818 roku w Sewerynach.</span> No preposition before the date; <i>w</i> + Miejsc. for the place.</div></div>
+<div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Co Malinowski zrobił w Peru? Napisz dwa zdania z datami.</div>
+    <div class="qh">Written. Use <i>W … roku</i> twice.</div>
+    <div class="a"><span class="pl">W 1852 roku przybył do Peru. W 1866 roku przygotował obronę portu Callao.</span> <i>w … roku</i> (Miejsc.), perfective verbs for finished steps, frozen <i>Peru</i> and <i>Callao</i>.</div></div>
+<div class="q" onclick="tog(this,'show')"><div class="qt">3. Dlaczego pociąg czasem jedzie zygzakiem?</div>
+    <div class="qh">Sentence 8. Start with <i>Bo…</i></div>
+    <div class="a"><span class="pl">Bo zbocza są bardzo strome.</span> <i>zbocza</i> is plural, so <i>są strome</i>.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Twelve entries:</b> <i>ojczyzna, przybyć, kierować, trasa, odcinek, przełęcz, zbocze, stromy, wiadukt, drążyć, zygzak, odsłonić</i>.</li>
+<li><b>Grammar §3A:</b> a full date is Dopełniacz; a year alone is <i>w … roku</i>.</li>
+<li><b>Grammar §3B:</b> <i>Lima, Andy, Francja</i> decline; <i>Peru, Callao, Ticlio</i> do not.</li>
+<li><b>Watch out:</b> (1) <b>*w piątego stycznia</b>; (2) <b>*kierować budowę</b> for <i>budową</i>; (3) sounds <i>przybyć, przełęcz, drążyć</i>.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 108, General Engineering):</b> <i>Silnik indukcyjny i rozrusznik: jak rusza pompa</i> — how a pump motor starts, with a review quiz on days 106–107.</div>
+</section>
+
+<script type="application/json" id="lesson-meta">{"day": 107, "level": "A2", "domain": "history", "topic": "Ernest Malinowski i kolej transandyjska w Peru", "new_words": ["ojczyzna", "przybyć", "przybywać", "kierować", "pokierować", "trasa", "odcinek", "przełęcz", "zbocze", "stromy", "wiadukt", "drążyć", "wydrążyć", "zygzak", "odsłonić", "odsłaniać"], "recycled_words": ["urodzić się", "studiować", "obrona", "port", "budowa", "kolej", "dolina", "tunel", "most", "pomnik", "śmierć", "wysokość", "robotnik", "inżynier", "Ola", "Marek"], "grammar_topics": ["case-gen", "numerals", "case-loc", "case-ins", "reported", "past"], "quiz": false}</script>
+
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>
