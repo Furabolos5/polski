@@ -4,7 +4,7 @@
    - lessons/*.html: stale-while-revalidate in a separate cache that survives app updates
    - everything else: network first, cache as fallback */
 "use strict";
-var VERSION = "9bb5f1b8f9";
+var VERSION = "1a7a6fd0c6";
 var SHELL = "pdi-shell-" + VERSION;
 var LESSONS = "pdi-lessons-v1";
 var PRECACHE = [

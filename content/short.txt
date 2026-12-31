@@ -751,3 +751,11 @@ Kim był Malinowski? = Who was Malinowski?
 Był polskim inżynierem. = He was a Polish engineer.
 Gdzie jest ta kolej? = Where is this railway?
 Ta kolej jest w Peru. = This railway is in Peru.
+
+@108
+rozrusznik = starter ; stojan = stator ; przycisk = button ; ruszać = to start moving ; przekaźnik = relay
+? *bo* gives the reason: *Pompa stoi, bo nie ma prądu.*
+Czy pompa pracuje? = Is the pump working?
+Nie, pompa nie rusza. = No, the pump does not start.
+Gdzie jest przycisk? = Where is the button?
+Przycisk jest tutaj. = The button is here.
