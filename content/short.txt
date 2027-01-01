@@ -759,3 +759,11 @@ Czy pompa pracuje? = Is the pump working?
 Nie, pompa nie rusza. = No, the pump does not start.
 Gdzie jest przycisk? = Where is the button?
 Przycisk jest tutaj. = The button is here.
+
+@109
+poniedziałek = Monday ; piątek = Friday ; zajęty = busy ; odwołać = to cancel ; pojutrze = the day after tomorrow
+? *wpół do trzeciej* means half past two.
+Kiedy masz czas? = When are you free?
+Mam czas w piątek. = I am free on Friday.
+O której godzinie? = At what time?
+O szóstej wieczorem. = At six in the evening.

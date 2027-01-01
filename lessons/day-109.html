@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzień 109 — Umawianie się: terminy, daty i godziny</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+  --line:#e6e2dc; --accent:#c1121f; --accent-soft:#fdf0f0;
+  --blue:#0b4f6c; --blue-soft:#eef5f8; --gold:#8a6d1f; --gold-soft:#fbf6e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.6;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:26px}
+.kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+h1 .en{color:var(--muted);font-weight:400}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:16px;font-weight:700}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--blue)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.pl{font-weight:700}
+.gloss{color:var(--muted);font-style:italic}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+  background:#f3f1ed;padding:1px 5px;border-radius:4px}
+
+/* vocab */
+.vocab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.vrow{border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:none}
+.vhead{display:grid;grid-template-columns:1.4fr 1.4fr 90px 26px;gap:10px;align-items:baseline;
+  padding:12px 16px;cursor:pointer;user-select:none}
+.vhead:hover{background:#faf8f5}
+.vhead .w{font-size:18px;font-weight:700}
+.vhead .e{color:var(--muted)}
+.tag{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;
+  background:var(--blue-soft);color:var(--blue);font-weight:700}
+.tag.f{background:var(--accent-soft);color:var(--accent)}
+.tag.n{background:var(--gold-soft);color:var(--gold)}
+.tag.v{background:#eef7ee;color:#2d6a2d}
+.chev{color:var(--muted);transition:transform .18s;text-align:right;font-size:12px}
+.open .chev{transform:rotate(90deg)}
+.vbody{display:none;padding:2px 16px 18px;background:#fcfbf9}
+.open .vbody{display:block}
+.vbody dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14.5px}
+.vbody dt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px}
+.vbody dd{margin:0}
+.hook{margin-top:12px;padding:9px 12px;background:var(--gold-soft);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;font-size:14.5px}
+.hook b{color:var(--gold)}
+
+/* grammar */
+.rule{border-left:3px solid var(--blue);background:var(--blue-soft);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--card)}
+table.g th,table.g td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+table.g th{background:#f6f4f0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+table.g td:first-child{font-weight:700}
+.arrow{color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto}
+table.g.tight{font-size:14px}
+table.g.tight th,table.g.tight td{padding:6px 9px}
+
+/* text */
+.sent{padding:12px 0;border-bottom:1px dashed var(--line)}
+.sent:last-child{border-bottom:none}
+.sent .p{font-size:19px}
+.sent .t{color:var(--muted);font-size:15px;margin-top:3px;display:none}
+.sent.show .t{display:block}
+.sent .n{font-size:13.5px;color:var(--blue);margin-top:5px;display:none}
+.sent.show .n{display:block}
+.sent .p .sp{color:var(--accent);font-weight:700}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:700}
+.q .qh{font-size:13.5px;color:var(--muted);margin-top:4px}
+.a{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.q.show .a{display:block}
+.a .pl{color:var(--accent)}
+button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;
+  border-radius:20px;cursor:pointer;margin-top:10px}
+button:hover{background:#f4f1ec;border-color:#d6d0c8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px}
+.sum ul{padding-left:20px}
+.sum li{margin:7px 0}
+.next{margin-top:26px;padding:14px 18px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.next b{color:var(--accent)}
+.quizbox{border:2px solid var(--accent);border-radius:10px;padding:4px 18px 16px;background:var(--accent-soft)}
+@media(max-width:600px){
+  .vhead{grid-template-columns:1fr 70px 22px}
+  .vhead .e{grid-column:1/-1;margin-top:-4px}
+  .vbody dl{grid-template-columns:1fr;gap:2px 0}
+  .vbody dd{margin-bottom:8px}
+}
+.selfbox{border:2px solid var(--gold);border-radius:10px;padding:16px 20px;background:var(--gold-soft);margin:16px 0}
+.selfbox h3{margin-top:0;color:var(--gold)}
+.selfbox textarea{width:100%;min-height:120px;font-family:"Iowan Old Style",Georgia,serif;font-size:15px;
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;background:#fffdf8}
+.selfbox .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Polski dla inżynierów · Poziom A1</div>
+  <h1>Dzień 109 — Umawianie się: terminy, daty i godziny <span class="en">/ Arranging to meet: times, days and dates</span></h1>
+  <div class="meta">Cykl: <b>Real-life Polish</b> · Sesja <b>109</b> · Gramatyka: <b>godziny i daty</b> · Quiz: <b>nie</b> (następny w sesji 111)</div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Wprowadzenie / Introduction</h2>
+<p>Kiedy masz czas? <i>(When are you free?)</i> To arrange anything you need three things: the <b>day</b>, the <b>date</b> and the <b>hour</b>. Polish treats each with its own form, and today you put them side by side.</p>
+<p>The one trap is <b>wpół do</b>: it counts towards the next hour, so <i>wpół do trzeciej</i> is 2:30.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Nowe słownictwo / New vocabulary</h2>
+  <p class="gloss">Twelve entries for your calendar. Click a row to open it.</p>
+  <div class="toolbar"><button onclick="toggleAll('.vrow','open')">Rozwiń / zwiń wszystko</button></div>
+  <div class="vocab">
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">umawiać się · umówić się</span><span class="e">to arrange to meet, to make an appointment</span><span class="tag">czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>umawiać się</b>: umawiam się, umawiasz się, umawia się, umawiamy się, umawiacie się, umawiają się. <b>umówić się</b> (dk.): umówię się, umówisz się, umówi się, umówimy się, umówicie się, umówią się. <i>umówić się <b>z kimś na</b> środę</i>.</dd><dt>Rozbiór</dt><dd><b>u-mów-ić</b>: from <i>mówić</i> “to speak”: to settle something by speaking. <i>ó → a</i> in <i>umawiać</i>.</dd><dt>Wymowa</dt><dd>[uˈmu.vit͡ɕ ɕɛ].</dd><dt>Etymologia</dt><dd>Native, from <i>mówić</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> You <b>mówisz</b>, then you are <b>umówiony</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">zajęty</span><span class="e">busy, taken</span><span class="tag">przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>zajęty, zajęta, zajęte</b>; men l.mn. zajęci. <i>Jestem zajęty / zajęta.</i> <i>To miejsce jest zajęte.</i> Opposite: <b>wolny</b>.</dd><dt>Rozbiór</dt><dd>Participle of <i>zająć</i> “to occupy”.</dd><dt>Wymowa</dt><dd>[zaˈjɛn.tɨ]: <b>ę</b> before <b>t</b> = [ɛn].</dd><dt>Etymologia</dt><dd>Native.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>zajęty</i> = occupied: someone has <b>zajął</b> your time.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">odwoływać · odwołać</span><span class="e">to cancel, to call off</span><span class="tag">czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>odwołać</b> (dk.): odwołam, odwołasz, odwoła, odwołamy, odwołacie, odwołają. <b>odwoływać</b>: odwołuję, odwołujesz, odwołuje… <i>odwołać spotkanie</i> (Biern.).</dd><dt>Rozbiór</dt><dd><b>od-woł-ać</b>: <i>wołać</i> “to call”, <i>od-</i> back.</dd><dt>Wymowa</dt><dd>[ɔdˈvɔ.wat͡ɕ].</dd><dt>Etymologia</dt><dd>Native.</dd></dl>
+      <div class="hook"><b>Hook:</b> Exactly English <i>call off</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">poniedziałek · wtorek · środa</span><span class="e">Monday · Tuesday · Wednesday</span><span class="tag">rzecz.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><i>w poniedziałek</i>, <i><b>we</b> wtorek</i>, <i>w <b>środę</b></i> (Biern.). Dop.: poniedziałku, wtorku, środy.</dd><dt>Rozbiór</dt><dd><b>po-niedziałek</b>: the day after <i>niedziela</i>. <b>wtorek</b>: the second. <b>środa</b>: the middle.</dd><dt>Wymowa</dt><dd>[pɔ.ɲɛˈd͡ʑa.wɛk], [ˈftɔ.rɛk], [ˈɕrɔ.da].</dd><dt>Etymologia</dt><dd>Native Slavic day names.</dd></dl>
+      <div class="hook"><b>Hook:</b> German <i>Mittwoch</i> = <b>środa</b>: mid-week.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">czwartek · piątek · sobota · niedziela</span><span class="e">Thursday · Friday · Saturday · Sunday</span><span class="tag">rzecz.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><i>w czwartek</i>, <i>w piątek</i>, <i>w <b>sobotę</b></i>, <i>w <b>niedzielę</b></i>. Dop.: czwartku, piątku, soboty, niedzieli.</dd><dt>Rozbiór</dt><dd><b>czwart-ek</b>: fourth; <b>piąt-ek</b>: fifth. <b>niedziela</b>: <i>nie działać</i>, the day of no work.</dd><dt>Wymowa</dt><dd>[ˈt͡ʂfar.tɛk]: <b>w → f</b> after <b>cz</b>.</dd><dt>Etymologia</dt><dd><i>sobota</i> comes from the word for Sabbath, like Spanish <i>sábado</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> czwarty → <b>czwartek</b>, piąty → <b>piątek</b>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wieczór · wieczorem</span><span class="e">evening · in the evening</span><span class="tag">rzecz./przysł.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wieczór</b>: Dop. wieczoru · l.mn. wieczory. <b>wieczorem</b> = in the evening. <i>dobry wieczór</i>.</dd><dt>Rozbiór</dt><dd>The instrumental <i>wieczorem</i> works as an adverb, like <i>rano</i>.</dd><dt>Wymowa</dt><dd>[ˈvjɛ.t͡ʂur].</dd><dt>Etymologia</dt><dd>Native Slavic.</dd></dl>
+      <div class="hook"><b>Hook:</b> Latin <i>vesper</i> is a distant relative.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">pojutrze</span><span class="e">the day after tomorrow</span><span class="tag">przysł.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd>One form. <i>Spotkamy się pojutrze.</i></dd><dt>Rozbiór</dt><dd><b>po</b> “after” + <b>jutro</b>.</dd><dt>Wymowa</dt><dd>[pɔˈjut.ʂɛ]: <b>trz</b> sounds like <b>tsz</b>.</dd><dt>Etymologia</dt><dd>Native compound.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>pasado mañana</i>: the same logic.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">wpół do</span><span class="e">half past (literally: half way to)</span><span class="tag">wyr.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>wpół do trzeciej</b> = 2:30. <i>o wpół do dziewiątej</i> = at 8:30. The hour is the <b>next</b> one, in Dop.</dd><dt>Rozbiór</dt><dd><b>w + pół</b>: in the half.</dd><dt>Wymowa</dt><dd>[ˈfpuw dɔ].</dd><dt>Etymologia</dt><dd>Native.</dd></dl>
+      <div class="hook"><b>Hook:</b> Think German <i>halb drei</i>: 2:30.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">za kwadrans · kwadrans po</span><span class="e">quarter to · quarter past</span><span class="tag">wyr.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>kwadrans po drugiej</b> = 2:15 (Miejsc.). <b>za kwadrans trzecia</b> = 2:45 (Mian.). With <i>o</i>: <i>o kwadrans po drugiej</i> is avoided; say <i><b>kwadrans po drugiej</b></i> or <i>o drugiej piętnaście</i>.</dd><dt>Rozbiór</dt><dd><b>po</b> = after; <b>za</b> = still left before.</dd><dt>Wymowa</dt><dd>[za ˈkfa.drans].</dd><dt>Etymologia</dt><dd><i>kwadrans</i> ← Latin <i>quadrans</i>, a quarter.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>las tres menos cuarto</i> = <i>za kwadrans trzecia</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">propozycja · dogodny</span><span class="e">proposal · convenient</span><span class="tag">rz./przym.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>propozycja</b>: Dop. propozycji · Biern. propozycję. <b>dogodny, -a, -e</b>: <i>dogodny termin</i>.</dd><dt>Rozbiór</dt><dd><b>dogodny</b>: from <i>godzić</i> “to fit, to agree”.</dd><dt>Wymowa</dt><dd>[prɔ.pɔˈzɨt͡s.ja].</dd><dt>Etymologia</dt><dd><i>propozycja</i> from Latin <i>propositio</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>Czy ten termin jest dogodny?</i> = Does this time suit you?</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">rezerwacja · zarezerwować</span><span class="e">booking · to book</span><span class="tag">rz./czas.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>rezerwacja</b>: Dop. rezerwacji · Biern. rezerwację. <b>zarezerwować</b>: zarezerwuję, zarezerwujesz, zarezerwuje…</dd><dt>Rozbiór</dt><dd>International root + Polish <b>za-</b> and <b>-ować</b>.</dd><dt>Wymowa</dt><dd>[za.rɛ.zɛrˈvɔ.vat͡ɕ].</dd><dt>Etymologia</dt><dd>From Latin <i>reservare</i>.</dd></dl>
+      <div class="hook"><b>Hook:</b> Spanish <i>reservar</i>.</div></div></div>
+<div class="vrow"><div class="vhead" onclick="tog(this.parentNode)">
+      <span class="w">punktualnie · spóźnienie</span><span class="e">on time, sharp · delay, lateness</span><span class="tag">przysł./rz.</span><span class="chev">▶</span></div>
+      <div class="vbody"><dl><dt>Formy</dt><dd><b>punktualnie o ósmej</b> = at eight sharp. <b>spóźnienie</b>: Dop. spóźnienia. <i>Przepraszam za spóźnienie.</i></dd><dt>Rozbiór</dt><dd><b>spóźn-ienie</b>: from <i>późno</i> “late” (family of <i>spóźnić się</i>).</dd><dt>Wymowa</dt><dd>[ˈspuʑ.ɲɛ.ɲɛ].</dd><dt>Etymologia</dt><dd><i>punktualnie</i> from Latin <i>punctum</i> “point”.</dd></dl>
+      <div class="hook"><b>Hook:</b> <i>Przepraszam za spóźnienie</i>: learn it whole.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Gramatyka / Grammar</h2>
+<h3>§3A. Która godzina? O której?</h3>
+<p><b>The mechanism.</b> Hours are feminine ordinals because <i>godzina</i> is understood. <i>Która godzina?</i> takes the Mianownik; <i>o której?</i> takes the Miejscownik.</p>
+<div class="scroll"><table class="g tight">
+<tr><th>Time</th><th>What time is it?</th><th>At what time?</th></tr>
+<tr><td>2:00</td><td><i>druga</i></td><td><i>o drugiej</i></td></tr>
+<tr><td>2:15</td><td><i>kwadrans po drugiej</i></td><td><i>kwadrans po drugiej</i></td></tr>
+<tr><td>2:30</td><td><i>wpół do trzeciej</i></td><td><i>o wpół do trzeciej</i></td></tr>
+<tr><td>2:45</td><td><i>za kwadrans trzecia</i></td><td><i>za kwadrans trzecia</i></td></tr>
+</table></div>
+<h3>§3B. Kiedy? Dzień i data</h3>
+<div class="scroll"><table class="g tight">
+<tr><th>Unit</th><th>Form</th><th>Example</th></tr>
+<tr><td>weekday</td><td><i>w</i> + Biernik</td><td><i>w środę, we wtorek</i></td></tr>
+<tr><td>date</td><td>Dopełniacz, no preposition</td><td><i>piątego stycznia</i></td></tr>
+<tr><td>month</td><td><i>w</i> + Miejscownik</td><td><i>w styczniu</i></td></tr>
+<tr><td>moving to</td><td><i>na</i> + Biernik</td><td><i>przełożyć na piątek</i></td></tr>
+</table></div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Tekst / Reading</h2>
+  <p class="gloss">Ten sentences about a meeting that moves, plus a four-line dialogue. Click a sentence to reveal its translation and grammar note.</p>
+  <div class="card">
+<div class="sent" onclick="tog(this,'show')"><div class="p">1. Marek chce <span class="sp">umówić się</span> na spotkanie z Olą.</div>
+      <div class="t">Marek wants to arrange a meeting with Ola.</div>
+      <div class="n"><b>na</b> + Biern. for the event; <b>z</b> + Narz. for the person.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">2. W <span class="sp">poniedziałek</span> jest <span class="sp">zajęty</span>, bo ma odprawę o ósmej.</div>
+      <div class="t">On Monday he is busy, because he has a briefing at eight.</div>
+      <div class="n"><b>o ósmej</b>: o + Miejsc.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">3. Proponuje <span class="sp">wtorek</span>, piątego stycznia, <span class="sp">wpół do</span> trzeciej.</div>
+      <div class="t">He proposes Tuesday, the fifth of January, at half past two.</div>
+      <div class="n"><b>piątego stycznia</b>: date in Dop. <i>wpół do trzeciej</i> = 2:30.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">4. Ola odpisuje, że ten termin nie jest dla niej <span class="sp">dogodny</span>.</div>
+      <div class="t">Ola writes back that this time is not convenient for her.</div>
+      <div class="n">Present <i>jest</i> after <i>odpisuje, że</i>.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">5. Ona może przyjść dopiero w <span class="sp">czwartek</span> <span class="sp">wieczorem</span>.</div>
+      <div class="t">She can only come on Thursday evening.</div>
+      <div class="n"><b>dopiero</b> = not before.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">6. Marek sprawdza kalendarz i przyjmuje jej <span class="sp">propozycję</span>.</div>
+      <div class="t">Marek checks the calendar and accepts her proposal.</div>
+      <div class="n"><b>propozycję</b>: Biern. feminine.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">7. <span class="sp">Rezerwuje</span> stolik w małej restauracji i będzie tam <span class="sp">za kwadrans</span> siódma.</div>
+      <div class="t">He books a table in a small restaurant and will be there at a quarter to seven.</div>
+      <div class="n"><b>będzie</b>: future of <i>być</i>. <i>za kwadrans siódma</i> = 6:45.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">8. W środę kapitan zmienia grafik i Marek musi <span class="sp">odwołać</span> spotkanie.</div>
+      <div class="t">On Wednesday the captain changes the rota and Marek has to cancel the meeting.</div>
+      <div class="n"><b>musi</b> + infinitive.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">9. Pisze: „Przepraszam, czy możemy przełożyć spotkanie na <span class="sp">pojutrze</span>?”</div>
+      <div class="t">He writes: “Sorry, can we move the meeting to the day after tomorrow?”</div>
+      <div class="n"><b>przełożyć na</b> + Biern.: move to.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">10. Ola odpowiada, że w piątek ma czas i przyjdzie <span class="sp">punktualnie</span>.</div>
+      <div class="t">Ola answers that she has time on Friday and will come on time.</div>
+      <div class="n"><i>ma</i> stays present; <i>przyjdzie</i> is future.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">Ola: — O której się spotykamy?</div>
+      <div class="t">“What time are we meeting?”</div>
+      <div class="n"><b>o której</b> (godzinie).</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">Marek: — <span class="sp">Kwadrans po</span> szóstej przed kinem.</div>
+      <div class="t">“A quarter past six, in front of the cinema.”</div>
+      <div class="n"><b>po szóstej</b>: Miejsc.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">Ola: — Mogę mieć małe <span class="sp">spóźnienie</span>, dziesięć minut.</div>
+      <div class="t">“I may be a little late, ten minutes.”</div>
+      <div class="n"><b>dziesięć minut</b>: Dop. pl. after 10.</div></div>
+<div class="sent" onclick="tog(this,'show')"><div class="p">Marek: — Nie szkodzi. Do zobaczenia w piątek!</div>
+      <div class="t">“No problem. See you on Friday!”</div>
+      <div class="n"><b>do zobaczenia</b>: do + Dop.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Pytania / Questions</h2>
+  <p class="gloss">Three questions in Polish; question 2 is a <b>written</b> one.</p>
+<div class="q" onclick="tog(this,'show')"><div class="qt">1. Dlaczego Marek musi odwołać spotkanie?</div>
+    <div class="qh">Sentence 8.</div>
+    <div class="a"><span class="pl">Bo kapitan zmienia grafik.</span> <b>bo</b> + reason.</div></div>
+<div class="q q2" onclick="tog(this,'show')"><div class="qt">2. <b>NAPISZ.</b> Umów się na spotkanie w sobotę o wpół do ósmej. Napisz dwa zdania.</div>
+    <div class="qh">Written. A proposal, then a question.</div>
+    <div class="a"><span class="pl">Proponuję sobotę, o wpół do ósmej. Czy ten termin jest dogodny?</span> <i>sobotę</i>: Biern.; <i>ósmej</i> after <i>do</i>: Dop. This means 7:30.</div></div>
+<div class="q" onclick="tog(this,'show')"><div class="qt">3. O której Ola i Marek spotykają się w piątek?</div>
+    <div class="qh">The dialogue.</div>
+    <div class="a"><span class="pl">Kwadrans po szóstej, przed kinem.</span> <b>przed</b> + Narz. <i>kinem</i>.</div></div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Podsumowanie / Summary</h2>
+  <div class="sum"><ul>
+<li><b>Twelve entries:</b> <i>umówić się, zajęty, odwołać, dni tygodnia (2), wieczorem, pojutrze, wpół do, za kwadrans, propozycja, rezerwacja, punktualnie</i>.</li>
+<li><b>Grammar:</b> <i>o której?</i> + Miejsc.; <i>w środę</i> (Biern.); dates in Dop.</li>
+<li><b>Watch out:</b> <i>wpół do trzeciej</i> is 2:30, not 3:30.</li>
+  </ul></div>
+  <div class="next"><b>Jutro / Tomorrow (Dzień 110, Review):</b> <i>Blok jedenasty na jednej stronie</i> — days 101–109 and the cases after prepositions.</div>
+</section>
+
+<script type="application/json" id="lesson-meta">{"day": 109, "level": "A2", "domain": "everyday", "topic": "Umawianie się: terminy, daty i godziny", "new_words": ["umawiać się", "umówić się", "zajęty", "odwoływać", "odwołać", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela", "wieczór", "pojutrze", "wpół do", "za kwadrans", "kwadrans po", "propozycja", "dogodny", "rezerwacja", "zarezerwować", "punktualnie", "spóźnienie"], "recycled_words": ["spotkanie", "termin", "godzina", "kwadrans", "przełożyć", "potwierdzić", "odprawa", "grafik", "kapitan", "spóźnić się", "Ola", "Marek"], "grammar_topics": ["numerals", "case-loc", "case-gen", "case-acc", "reported", "modals"], "quiz": false}</script>
+
+<script>
+function tog(el,cls){el.classList.toggle(cls||'open');}
+function toggleAll(sel,cls){
+  var n=document.querySelectorAll(sel),any=false,i;
+  for(i=0;i<n.length;i++){if(!n[i].classList.contains(cls)){any=true;break;}}
+  for(i=0;i<n.length;i++){n[i].classList.toggle(cls,any);}
+}
+</script>
+</div>
+</body>
+</html>
