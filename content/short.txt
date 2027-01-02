@@ -767,3 +767,11 @@ Kiedy masz czas? = When are you free?
 Mam czas w piątek. = I am free on Friday.
 O której godzinie? = At what time?
 O szóstej wieczorem. = At six in the evening.
+
+@110
+kalendarz = calendar ; szukać = to look for ; znaleźć = to find ; dziennik = log ; piątek = Friday
+? *do* takes the genitive: *do kalendarza*.
+Czego szukasz? = What are you looking for?
+Szukam dziennika. = I am looking for the log.
+Gdzie jest kalendarz? = Where is the calendar?
+Kalendarz jest na stole. = The calendar is on the table.
